@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.113.0",
+    "version": "0.114.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -322,7 +322,10 @@
     "F08_5_3": "DIRECT_STRUCTURAL_REVIEW_COMPLETE_OPERATOR_REVIEW_AVAILABLE_RUNTIME_DEFERRED",
     "F08_6": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
     "F08_6_1": "FOCUSED_SOURCE_CONTRAST_AND_THREE_SKILLS_PREPARED",
-    "F08_6_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
+    "F08_6_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
+    "F08_7": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
+    "F08_7_1": "FOCUSED_SOURCE_CONTRAST_AND_FIVE_SKILLS_PREPARED",
+    "F08_7_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3487,10 +3490,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.16.0",
+    "version": "0.17.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "DATA_DOCUMENTARY_LIMITED_PLATFORM_NEXT",
+    "status": "PLATFORM_DOCUMENTARY_LIMITED_SECURITY_QUALITY_NEXT",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3648,7 +3651,7 @@
       {
         "id": "F08.7",
         "title": "Plataforma e infraestructura",
-        "status": "PENDING"
+        "status": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED"
       },
       {
         "id": "F08.8",
@@ -3679,7 +3682,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.7: research and author platform/infrastructure skills, direct structural and semantic review without new lab; preserve independent/runtime and differential gates",
+    "next": "F08.8: research and author test-automation, code-review, threat-modeling and dependency-audit, direct structural/semantic review; no new lab; preserve independent/runtime and differential gates",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4841,6 +4844,191 @@
           "ACK not business confirmation, atomic cursor or safe replay, no CRDT/LWW for constrained business effects",
           "no remote deletion guarantee offline, no authorization expansion",
           "distinct identifiers for catalog PD01–PD10 and evaluation D01–D10"
+        ],
+        "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
+      },
+      "review": "DIRECT_AUTHOR_REVIEW_STATIC_COMPLETE_INDEPENDENT_PENDING",
+      "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
+      "nativeLoad": "NOT_RUN",
+      "application": "NOT_RUN",
+      "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+      "comparison": "NOT_RUN",
+      "installable": false
+    },
+    "platformCandidate": {
+      "version": "0.1.0",
+      "last_modified": "2026-11-28",
+      "baseRevision": "a453fc68e380d445a873dbe4fdfa026924f6bf86",
+      "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
+      "contract": {
+        "path": "tests/F08-PLATFORM.md",
+        "version": "0.1.0"
+      },
+      "skills": [
+        {
+          "id": "desktop-tauri",
+          "owner": "Forja",
+          "version": "0.1.0",
+          "path": "team/skills/desktop-tauri/SKILL.md",
+          "references": [
+            "team/skills/desktop-tauri/references/native-platforms.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "windows-powershell",
+          "owner": "Forja",
+          "version": "0.1.0",
+          "path": "team/skills/windows-powershell/SKILL.md",
+          "references": [
+            "team/skills/windows-powershell/references/windows-automation.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "linux-infrastructure",
+          "owner": "Forja",
+          "version": "0.1.0",
+          "path": "team/skills/linux-infrastructure/SKILL.md",
+          "references": [
+            "team/skills/linux-infrastructure/references/linux-operations.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "devops-ci",
+          "owner": "Forja",
+          "version": "0.1.0",
+          "path": "team/skills/devops-ci/SKILL.md",
+          "references": [
+            "team/skills/devops-ci/references/delivery-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "performance-profiling",
+          "owner": "Forja",
+          "version": "0.1.0",
+          "path": "team/skills/performance-profiling/SKILL.md",
+          "references": [
+            "team/skills/performance-profiling/references/performance-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        }
+      ],
+      "knowledge": {
+        "name": "Forja Platform Intelligence",
+        "version": "0.1.0",
+        "mode": "five original conditional references; 40 contextual scenarios, no runtime or search engine",
+        "newAgent": false,
+        "newSkillBeyondPlanned": false
+      },
+      "sourceReview": "SEVEN_PINNED_GITHUB_OBJECTS_SIX_REPOSITORIES_AND_PRIMARY_TECHNICAL_DOCUMENTATION_CONCEPTUAL_ONLY",
+      "cases": [
+        {
+          "id": "PL01",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL02",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL03",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL04",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL05",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL06",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL07",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL08",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL09",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL10",
+          "status": "NOT_RUN"
+        }
+      ],
+      "directReview": {
+        "reviewer": "assistant (author; not independent)",
+        "checks": [
+          {
+            "id": "desktop-tauri",
+            "descriptionChars": 407,
+            "skillLines": 28,
+            "referenceLines": 20,
+            "reference": "references/native-platforms.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "windows-powershell",
+            "descriptionChars": 366,
+            "skillLines": 27,
+            "referenceLines": 16,
+            "reference": "references/windows-automation.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "linux-infrastructure",
+            "descriptionChars": 372,
+            "skillLines": 27,
+            "referenceLines": 16,
+            "reference": "references/linux-operations.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "devops-ci",
+            "descriptionChars": 413,
+            "skillLines": 28,
+            "referenceLines": 17,
+            "reference": "references/delivery-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "performance-profiling",
+            "descriptionChars": 426,
+            "skillLines": 27,
+            "referenceLines": 16,
+            "reference": "references/performance-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          }
+        ],
+        "semanticChecks": [
+          "activation/negative triggers; role/neighbor boundaries; target-specific Tauri runtime; effective IPC permission and business authorization; native exit status and 5.1/7 distinctions; no implicit WhatIf coverage; ownership/recovery; Linux init/namespace and privilege; CI untrusted input and artifact provenance; separation of build/release; comparable profiling and non-regression; authorization and evidence limits"
+        ],
+        "designCorrections": [
+          "avoid blanket Tauri or provider adoption",
+          "distinguish native capabilities from authorization and target build from install",
+          "explicit native exit handling and dry-run coverage",
+          "no privileged execution of untrusted PRs or implicit deployment",
+          "no performance claims from static review"
         ],
         "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
       },

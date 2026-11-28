@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.164.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.165.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -598,3 +598,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.6 Prisma Data Intelligence
 - Tres skills y tres referencias 0.1.0, síntesis original, fuentes fijadas y documentación primaria; contrato F08-DATA 0.1.0. Revisión directa estructural/semántica del autor, no independiente; D01–D10 NOT_RUN, sin laboratorio ni ejecución.
 - Manifiesto 0.113.0, familia datos 0.1.0, catálogo 0.28.0, investigación 0.24.0, roadmap/changelog 0.164.0. F08.6 cierre documental limitado, F08.7 siguiente. Sin activación, merge o release.
+
+## 2026-11-28 — F08.7 Forja Platform Intelligence
+- Cinco skills y cinco referencias 0.1.0, síntesis original y contrato F08-PLATFORM 0.1.0; revisión directa estructural/semántica, no independiente. PL01–PL10 NOT_RUN; no laboratorio ni ejecución.
+- Manifiesto 0.114.0, familia plataforma 0.1.0, catálogo 0.29.0, investigación 0.25.0, roadmap/changelog 0.165.0. F08.7 cierre documental limitado, F08.8 siguiente. Sin activación, merge o release.

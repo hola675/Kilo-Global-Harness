@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.164.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.165.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -608,3 +608,6 @@ Operador solicita crear y validar las skills directamente por estructura, sin nu
 
 ## F08.6 — Prisma: cierre documental limitado (2026-11-28)
 Investigación selectiva de ocho objetos Git y documentación primaria SQLite, PostgreSQL, Automerge y PowerSync; tres candidatas database-modeling, data-migrations, local-first-sync 0.1.0 y tres referencias propias de inteligencia contextual. Revisión estructural y semántica del autor, no independiente. Garantías de modelado/precisión/ámbito, migración verificable y restauración, autoridad offline/cola/cursor/conflictos. Contrato [F08-DATA](../tests/F08-DATA.md) 0.1.0, D01–D10 NOT_RUN; sin laboratorio, fixture, carga o runtime. Manifiesto 0.113.0, familia 0.1.0. F08.6 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; siguiente Forja, F08.7. Mantener anteriores y políticas intactos, no activar ni release.
+
+## F08.7 — Forja: cierre documental limitado (2026-11-28)
+Cinco candidatas 0.1.0 y cinco referencias propias: desktop-tauri, windows-powershell, linux-infrastructure, devops-ci y performance-profiling. Contraste de siete objetos Git en seis repositorios y documentación primaria; 40 escenarios contextuales. Revisión estructural y semántica del autor, no independiente. Contrato [F08-PLATFORM](../tests/F08-PLATFORM.md) 0.1.0, PL01–PL10 NOT_RUN; sin laboratorio, fixture, carga ni runtime. Manifiesto 0.114.0, familia 0.1.0, catálogo 0.29.0, investigación 0.25.0. F08.7 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; siguiente F08.8 seguridad/calidad. Anteriores, agentes y políticas intactos; no activar, merge o release.
