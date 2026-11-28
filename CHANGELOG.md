@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.157.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.158.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -573,3 +573,6 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.4.9 cierre del delta y F08.4.10 entrada funcional
 - Veritas y Code APTO CON CONDICIONES reportados, 8/8 criterios de U02; condición de registro resuelta en manifiesto 0.106.0, familia 0.6.0. R3 integridad posterior 43 blobs/68 protegidos MATCH reportados, sin nueva certificación runtime. Contrato 0.1.2 intacto y evidencia histórica preservada.
 - Roadmap/changelog 0.157.0. Entrada a diseño comparativo R/S agrupado; fixtures NOT_CREATED, calibración y U01–U10 NOT_RUN, sin cambios de skills, roles, política, permisos, main ni activación/release.
+
+## 2026-11-28 — F08.4.10 simplificación por decisión del operador
+- Un laboratorio especializado, 18 skills y nueve agentes; misión integrada y evaluación dirigida de carga, aplicación y resultado de cinco skills. Comparación R/S y revisión común diferidas, no eliminadas; U10 NOT_RUN y demás casos sin ejecución todavía. Contrato 0.1.2, roles, skills y política intactos. Manifiesto 0.107.0, familia 0.7.0, roadmap/changelog 0.158.0. Sin instalación, merge ni release.

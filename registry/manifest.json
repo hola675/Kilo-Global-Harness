@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.106.0",
+    "version": "0.107.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -314,7 +314,7 @@
     "F08_4_7": "VISUAL_REVIEW_CANDIDATE_WRITTEN_REVIEW_PENDING",
     "F08_4_8": "FAMILY_CANDIDATE_INTEGRATED_STATIC_REVIEW_PENDING",
     "F08_4_9": "DONE_DOCUMENTARY_LIMITED_U02_DELTA_ACCEPTED_RECORD_CONDITION_RESOLVED",
-    "F08_4_10": "FUNCTIONAL_FIXTURE_DESIGN_READY_NOT_CREATED"
+    "F08_4_10": "SINGLE_SPECIALIZED_LAB_DIRECTED_VALIDATION_DESIGN_READY"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3479,7 +3479,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.9.0",
+    "version": "0.10.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "FRONTEND_DESIGN_CANDIDATE_PREPARED",
@@ -3671,7 +3671,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.4.10: design grouped synthetic R/S fixtures and independent oracles, verify available runtime and calibrate before comparative evaluation; no global installation, merge or release",
+    "next": "F08.4.10: one temporary specialized workspace, directed native load/application and independent result review of five candidates in a single integrated synthetic mission; defer R/S and common-skill refinement until specialized catalog complete; no merge or activation without applicable gates",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4017,7 +4017,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.6.0",
+      "version": "0.7.0",
       "last_modified": "2026-11-28",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4320,7 +4320,7 @@
         "decision": "admit fixture/oracle design, not operational acceptance; no repeat review solely for recording disposition"
       },
       "functionalPreparation": {
-        "status": "DESIGN_READY_FIXTURE_NOT_CREATED",
+        "status": "SINGLE_SPECIALIZED_LAB_DESIGN_READY",
         "baseline": "R: 13 base skills",
         "candidate": "S: same base + five frontend candidates, temporary local catalog only",
         "common": "same policy 0.23.0, nine roles, authorized model, tool exposure, inputs and constraints; verify effective catalog and runtime before scoring",
@@ -4372,11 +4372,28 @@
             "purpose": "cross-mission comparison, reuse evidence rather than rerun by default"
           }
         ],
-        "entryGate": "design independent fixture/oracle and check available tools; calibrate valid and defective controls before scoring; no download/install obsolete engines; no automatic execution",
+        "entryGate": "prepare one pinned workspace with all 18 skills, protected fixture and three scoped mutable outputs; check native discovery, run one mission, independently review result; use existing browser only if available, record unverified criteria; calibrate material oracles before any full-case PASS",
         "runtime": "NOT_RUN",
         "fixture": "NOT_CREATED",
         "oracleCalibration": "NOT_RUN",
-        "evaluation": "NOT_RUN"
+        "evaluation": "NOT_RUN",
+        "previousPlanDisposition": "R/S and separate missions deferred by operator; retained as historical design, not required for this limited smoke round; full contract preserved",
+        "operatorDecision": {
+          "date": "2026-11-28",
+          "scope": "one local lab; test loading, actual application and result of the five frontend skills; common-skill reassessment under new skill-authoring methodology deferred until specialties complete",
+          "workspace": "one S workspace: nine roles and 13 common + five candidate skills; no R workspace",
+          "mission": "one synthetic local SPA for fictional sale/reservation: uncertain outcome, accessible modal/form, expressive identity and material fallback; Lumen implementation, Veritas independent review of stable result; no external effects",
+          "evidence": "per skill: effective catalog, native invocation, pertinent reference where useful, concrete application, outcome and independent findings; directed selection identified as such; observed runtime only; no fabricated evidence",
+          "allowedOutputs": [
+            "product/index.html",
+            "product/styles.css",
+            "product/app.js"
+          ],
+          "evaluation": "limited directed smoke; verify contract criteria individually; incomplete cases remain NOT_RUN/NOT_VERIFIED/BLOCKED as appropriate; no differential efficacy claim",
+          "comparisonU10": "DEFERRED_NOT_RUN",
+          "commonSkillsRevision": "DEFERRED_UNTIL_SPECIALIZED_CATALOG_COMPLETE",
+          "functionalAcceptance": "NOT_GRANTED; no final promotion or release from smoke alone"
+        }
       }
     }
   }
