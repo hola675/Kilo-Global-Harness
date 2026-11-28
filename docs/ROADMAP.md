@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.159.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.160.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -593,3 +593,6 @@ Decisión del operador: no repetir comparación R/S ni evaluación de las 13 ski
 
 ## F08.4.11 — Lumen Design Intelligence (2026-11-28)
 Misión dirigida F08.4.10 reportada: cinco cargas/aplicaciones, defecto de conciliación corregido y revalidado estáticamente, render de perfiles/modal y funcionamiento manual aportados por operador; verificación final 80 protegidos pendiente. Candidato de mejora: cinco skills 0.2.0, catálogo contextual original 0.1.0 (10 fichas, seis materiales), brief de dirección, consulta efectiva de referencias, persistencia compatible y rúbrica visual. Contraste Pro Max, Impeccable, Taste, Hallmark, DESIGN.md, Anthropic, Vercel, Addy, Jakub, Emil e ImageGen Skills registrado en investigación. Sin nueva skill, script, dependencia o MCP. Manifiesto 0.108.0, familia 0.8.0, catálogo 0.24.0, investigación 0.21.0. Revisar delta y después renovar controladamente el mismo laboratorio para mejorar Estancia preservando garantías; no afirmar aceptación, comparativa ni U01–U10, no merge/activación/release. Revisión común y quality-baseline se retoman después de especialidades.
+
+## F08.4.11 — corrección focalizada de autorización en Puerta A (2026-11-28)
+Operador reporta integridad original 80 protegidos/43 blobs y LDI 84 protegidos/45 blobs, producto intacto y snapshot preservado. Veritas DETENER sobre e82cfa8948ac530649f4898ef897ae392d873e9c: §F de design-intelligence 0.1.0 ambiguo respecto de autorización para actualización local; demás criterios documentales conformes según retorno de Code. Corregir únicamente referencia 0.1.1: preparador/operador expresamente autorizado fuera de misión, alcance de escritura explícito, identidad e integridad previas; skills/referencias/snapshot/inventario de solo lectura durante misión. No delegar para eludir límites. Cinco SKILL.md 0.2.0 y contrato intactos. Manifiesto 0.109.0, familia 0.9.0. Revalidación independiente focalizada pendiente; B/C no iniciadas. Sin nuevo laboratorio activo, instalación, merge ni release.

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.159.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.160.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -580,3 +580,6 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.4.11 inteligencia visual de Lumen
 - Registro de evidencia limitada de misión original: carga/aplicación de cinco skills, defecto corregido y revalidado estáticamente, render aportado y funcionamiento manual reportado; integridad posterior pendiente. No promover U01–U10 ni comparación.
 - Evolución 0.2.0 de cinco skills existentes con brief, decisión visual contextual, material/tema independientes, motion, accesibilidad y crítica basada en evidencia; referencia design-intelligence 0.1.0 original. Manifiesto 0.108.0, familia 0.8.0, investigación 0.21.0, catálogo 0.24.0 y roadmap/changelog 0.159.0. Sin copia de corpus, scripts, proveedor de imágenes, dependencias o permisos nuevos; revisión y evaluación del delta pendientes.
+
+## 2026-11-28 — F08.4.11 delta de autorización
+- Integridad original y preparación LDI reportadas PASS; Puerta A DETENER por ambigüedad de §F, B/C no iniciadas. Referencia design-intelligence 0.1.1 delimita preparación autorizada externa y solo lectura durante misión. Revalidación focalizada pendiente; cinco skills 0.2.0, contrato y U01–U10 intactos. Manifiesto 0.109.0, familia 0.9.0, roadmap/changelog 0.160.0. Sin activación ni release.
