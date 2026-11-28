@@ -2,7 +2,7 @@
 name: ux-product-design
 description: "Diseña y mejora recorridos de producto, navegación, formularios y flujos de trabajo: tareas reales, jerarquía de información, estados, decisiones, prevención de errores y recuperación accesible. Usar al definir o cambiar materialmente cómo una persona cumple un objetivo en una interfaz. No cargar para ajustes de estilo aislados, corrección textual sin efecto de interacción, requisitos sin diseño de flujo ni cambios internos sin impacto de usuario."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   last_modified: "2026-11-28"
 ---
 
@@ -15,6 +15,9 @@ Lumen convierte el objetivo y las restricciones aceptadas en una interacción ut
 - Determina quién actúa, qué intenta conseguir, qué información necesita para decidir, con qué frecuencia y en qué condiciones (dispositivo, entrada, conectividad, tiempo, capacidad y contexto operativo cuando importen). Identifica el resultado que puede observar, no solo el clic que realiza.
 - Reutiliza contrato, interfaz, navegación, patrones y resultados existentes pertinentes. Distingue observación verificada, hipótesis de diseño y dato desconocido. Una persona ficticia no es evidencia de investigación. Si una incógnita cambia autoridad, coste, seguridad o regla de negocio, eleva la pregunta concreta a Code; continúa partes independientes. Para decisiones reversibles justificadas, declara supuesto y criterio de comprobación.
 - Identifica la tarea primaria, tareas secundarias y puntos de abandono o error. Prioriza por impacto y frecuencia observados cuando existan; no simules métricas ni priorización basada en usuarios no investigados.
+
+## 1.1. Brief de producto consumible por diseño
+En una superficie nueva o rediseño material, concreta antes del código: actor, verbo/tarea primaria, frecuencia, información decisiva, densidad y dispositivo; clasifica cada zona como operación repetida, lectura, decisión o experiencia/descubrimiento (pueden coexistir). Entrega a Lumen/Code el resultado observable, estados críticos y qué NO debe cambiar. Describe la estructura justificada (tabla, flujo, navegación, detalle, comparación, mapa u otra), no el patrón visual por moda. En ausencia de marca, indica qué atributo del producto puede diferenciarlo; no inventes investigación, métricas o preferencias. Conserva esa decisión para que design-system pueda escoger material, ritmo y protagonismo sin competir con la tarea. Para incertidumbre material consulta la referencia de interacción con acceso autorizado y declara brecha si falta; no dar por aplicado un detalle no leído. No crear un documento por cada pantalla: el brief compacto puede permanecer en el contrato de tarea o sistema existente.
 
 ## 2. Diseñar el recorrido mínimo completo
 - Delimita punto de entrada, precondiciones, pasos necesarios, información y acciones por estado, salida y forma de retomar. Compara mantener lo existente, simplificar o introducir un nuevo patrón; elige el menor cambio que satisfaga el objetivo sin ocultar información decisiva.

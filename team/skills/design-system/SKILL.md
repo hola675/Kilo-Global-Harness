@@ -2,7 +2,7 @@
 name: design-system
 description: "Define o evoluciona sistemas visuales, tokens, familias de componentes, identidad de marca y dirección artística: color, tipografía, assets, materiales, iluminación, profundidad, estados y variantes Crystal World cuando pertinente. Usar para interfaces nuevas o cambios materiales de lenguaje visual compartido. No cargar para ajustar un margen aislado, cambiar texto sin impacto visual o imponer una marca/estética sobre un sistema vigente fuera de alcance."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   last_modified: "2026-11-28"
 ---
 
@@ -15,6 +15,10 @@ Lumen diseña lenguaje visual reusable, no sustituye flujo UX, contrato funciona
 - Identifica marca aprobada, audiencia, tareas, densidad, medio, hardware y referencias. Distingue reconstrucción fiel, evolución y creación original. Examina tokens/componentes y recursos existentes antes de crear; si hay conflicto material de marca o alcance, eleva a Code.
 - Diseña paleta, escala tipográfica, espaciado, geometría, iconos, materiales y ritmo como conjunto. Para selección de color, letra y assets consulta [color, tipografía y recursos](references/color-type-assets.md); para gramática material y variantes consulta [Crystal World](references/crystal-world.md) solo cuando pertinente. No encadenar lecturas por rutina.
 - Color expresivo por jerarquía: protagonista, soporte, acento, superficies y estados; reservar intensidad donde orienta. Evitar neutralidad dominante sin propósito, saturación uniforme, degradado multicolor indiscriminado, brillo que oculte texto y estética repetida por plantilla. Un fondo claro puede ser luminoso sin ser blanco plano; un tema oscuro puede ser rico sin ser negro puro.
+
+## 1.1. Lumen Design Intelligence — selección visual previa
+Para una identidad nueva, rediseño material o revisión específica de acabado, consultar [catálogo y protocolo de decisión](references/design-intelligence.md) y las referencias de color/material que resulten relevantes. Solicitar a Code acceso acotado a esas referencias si el contrato no las incluye; una carga del SKILL.md no demuestra su consulta. Registrar la decisión, no cargar todo por rutina. Para una creación de libertad estética y materialidad relevante, comparar dos direcciones breves y elegir una según producto, marca, superficie, densidad, soporte, coste, accesibilidad y carácter diferenciador; para continuidad de marca, comparar preservar frente a cambio focalizado. No imponer dos propuestas al usuario ni pedir aprobación rutinaria si existe libertad autorizada.
+Fijar antes del código un contrato visual verificable: concepto propio del producto, composición y protagonismo, paleta/rampas y tipografía por rol, material y dirección de luz, variantes de coste, componentes/estados, recursos existentes/necesarios, antipatrones contextuales y evidencia de aceptación. Un perfil Premium no es un color distinto ni una tarjeta opaca renombrada. Si el proyecto admite Crystal World, definir diferencia visible de material y profundidad en la misma marca y contraste estable; cuando no admita efectos, declarar alternativa y razón. Persistir solo si alcance permite, usando primero sistema de diseño del proyecto; distinguir tokens canónicos y excepciones, no crear archivos paralelos o reemplazar marca sin autorización.
 
 ## 2. Construir sistema semántico
 - Separar tokens primitivos de roles semánticos y variantes de componente cuando aporten valor. Marca, tema claro/oscuro y perfil material son dimensiones independientes. No duplicar código de componentes por paleta o perfil; respetar sistema de tokens existente, no introducir DTCG o generador si no hay necesidad.

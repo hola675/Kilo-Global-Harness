@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.107.0",
+    "version": "0.108.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -314,7 +314,8 @@
     "F08_4_7": "VISUAL_REVIEW_CANDIDATE_WRITTEN_REVIEW_PENDING",
     "F08_4_8": "FAMILY_CANDIDATE_INTEGRATED_STATIC_REVIEW_PENDING",
     "F08_4_9": "DONE_DOCUMENTARY_LIMITED_U02_DELTA_ACCEPTED_RECORD_CONDITION_RESOLVED",
-    "F08_4_10": "SINGLE_SPECIALIZED_LAB_DIRECTED_VALIDATION_DESIGN_READY"
+    "F08_4_10": "DIRECTED_NATIVE_LOAD_AND_APPLICATION_REPORTED_STATIC_DELTA_PASS_OPERATOR_RENDER_REPORTED_INTEGRITY_PENDING",
+    "F08_4_11": "DESIGN_INTELLIGENCE_CANDIDATE_PREPARED_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3479,7 +3480,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.10.0",
+    "version": "0.11.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "FRONTEND_DESIGN_CANDIDATE_PREPARED",
@@ -3625,7 +3626,7 @@
       {
         "id": "F08.4",
         "title": "Frontend, UX/UI y Crystal World",
-        "status": "DOCUMENTARY_REVIEW_COMPLETE_FUNCTIONAL_EVALUATION_PENDING"
+        "status": "DESIGN_INTELLIGENCE_DELTA_CANDIDATE_REVIEW_PENDING"
       },
       {
         "id": "F08.5",
@@ -3671,7 +3672,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.4.10: one temporary specialized workspace, directed native load/application and independent result review of five candidates in a single integrated synthetic mission; defer R/S and common-skill refinement until specialized catalog complete; no merge or activation without applicable gates",
+    "next": "F08.4.11: verify original single-lab integrity, review focused five-skill delta and original design-intelligence catalog; then controlled refresh of same laboratory and visual refinement only; defer comparison/common skills and MCP ImageGen",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4017,11 +4018,11 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.7.0",
+      "version": "0.8.0",
       "last_modified": "2026-11-28",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
-      "status": "STATIC_REVIEW_COMPLETE_DELTA_ACCEPTED_FUNCTIONAL_PENDING",
+      "status": "DESIGN_INTELLIGENCE_DELTA_CANDIDATE_WRITTEN_REVIEW_PENDING",
       "skills": [
         {
           "id": "ux-product-design",
@@ -4036,15 +4037,15 @@
             "B07",
             "B08"
           ],
-          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
-          "version": "0.1.0",
+          "implementation": "DESIGN_INTELLIGENCE_DELTA_WRITTEN_REVIEW_PENDING",
+          "version": "0.2.0",
           "path": "team/skills/ux-product-design/SKILL.md",
           "references": [
             "team/skills/ux-product-design/references/interaction-contract.md"
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_INSPECTED_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
+          "independentReview": "PENDING_NEW_DELTA",
           "necessity": "domain-specific interaction contract and recovery patterns beyond requirements-acceptance and Lumen role; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4063,15 +4064,15 @@
             "B08",
             "B09"
           ],
-          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
-          "version": "0.1.0",
+          "implementation": "DESIGN_INTELLIGENCE_DELTA_WRITTEN_REVIEW_PENDING",
+          "version": "0.2.0",
           "path": "team/skills/frontend-engineering/SKILL.md",
           "references": [
             "team/skills/frontend-engineering/references/platform-and-components.md"
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRIOR_PINNED_SKILLS_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
+          "independentReview": "PENDING_NEW_DELTA",
           "necessity": "domain-specific platform compatibility, component/state/render tradeoffs beyond general implementation discipline; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4087,16 +4088,17 @@
             "B08",
             "B09"
           ],
-          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
-          "version": "0.1.0",
+          "implementation": "DESIGN_INTELLIGENCE_DELTA_WRITTEN_REVIEW_PENDING",
+          "version": "0.2.0",
           "path": "team/skills/design-system/SKILL.md",
           "references": [
             "team/skills/design-system/references/crystal-world.md",
-            "team/skills/design-system/references/color-type-assets.md"
+            "team/skills/design-system/references/color-type-assets.md",
+            "team/skills/design-system/references/design-intelligence.md"
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRIOR_PINNED_SKILLS_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
+          "independentReview": "PENDING_NEW_DELTA",
           "necessity": "reusable visual grammar, semantic tokens, color/type/asset direction and material profiles beyond Lumen role; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4113,15 +4115,15 @@
             "B09",
             "B10"
           ],
-          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
-          "version": "0.1.0",
+          "implementation": "DESIGN_INTELLIGENCE_DELTA_WRITTEN_REVIEW_PENDING",
+          "version": "0.2.0",
           "path": "team/skills/accessibility/SKILL.md",
           "references": [
             "team/skills/accessibility/references/accessible-interaction.md"
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRACTITIONER_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
+          "independentReview": "PENDING_NEW_DELTA",
           "necessity": "detailed accessible interaction and criterion-specific evidence beyond Lumen/design and generic focused-testing; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4140,15 +4142,15 @@
             "B09",
             "B10"
           ],
-          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
-          "version": "0.1.0",
+          "implementation": "DESIGN_INTELLIGENCE_DELTA_WRITTEN_REVIEW_PENDING",
+          "version": "0.2.0",
           "path": "team/skills/visual-ui-review/SKILL.md",
           "references": [
             "team/skills/visual-ui-review/references/visual-evidence.md"
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRACTITIONER_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
+          "independentReview": "PENDING_NEW_DELTA",
           "necessity": "visual evidence comparability, aesthetic/functional distinction and review criteria beyond generic quality role; hypothesis not proven; compare no-change/reference-only"
         }
       ],
@@ -4239,12 +4241,12 @@
       "sourceReview": "focused conceptual source contrasts for all five; exact reuse licenses pending if external material proposed; no external material reused; runtime NOT_RUN",
       "implementation": "CANDIDATE_5_OF_5",
       "functionalEvaluation": "NOT_RUN",
-      "independentReview": "DOCUMENTARY_REVIEW_REPORTED_CONDITION_RESOLVED_BY_RECORD",
+      "independentReview": "PENDING_NEW_DELTA_V0_2_0",
       "installable": false,
       "integration": {
-        "status": "CANDIDATE_DOCUMENTARY_REVIEW_COMPLETE_FUNCTIONAL_PENDING",
-        "scope": "five unchanged skills with six relative references; initial review and U02 focused delta accepted for fixture design only",
-        "independentReview": "DOCUMENTARY_REVIEW_REPORTED_CONDITION_RESOLVED_BY_RECORD",
+        "status": "DESIGN_INTELLIGENCE_DELTA_CANDIDATE_PREPARED",
+        "scope": "five evolved skills plus seven references; no activation, no executable search tool",
+        "independentReview": "PENDING_NEW_DELTA_V0_2_0",
         "runtime": "NOT_RUN",
         "conditions": "OPEN_UNTIL_EVIDENCE",
         "baselineComparison": "NOT_RUN"
@@ -4320,7 +4322,7 @@
         "decision": "admit fixture/oracle design, not operational acceptance; no repeat review solely for recording disposition"
       },
       "functionalPreparation": {
-        "status": "SINGLE_SPECIALIZED_LAB_DESIGN_READY",
+        "status": "ORIGINAL_V0_1_0_DIRECTED_MISSION_REPORTED_INTEGRITY_PENDING",
         "baseline": "R: 13 base skills",
         "candidate": "S: same base + five frontend candidates, temporary local catalog only",
         "common": "same policy 0.23.0, nine roles, authorized model, tool exposure, inputs and constraints; verify effective catalog and runtime before scoring",
@@ -4393,7 +4395,92 @@
           "comparisonU10": "DEFERRED_NOT_RUN",
           "commonSkillsRevision": "DEFERRED_UNTIL_SPECIALIZED_CATALOG_COMPLETE",
           "functionalAcceptance": "NOT_GRANTED; no final promotion or release from smoke alone"
+        },
+        "originalMissionEvidence": {
+          "scope": "operator supplied Lumen and Veritas returns, Code consolidated report, six captures and manual success report; original candidate only",
+          "revision": "d8816f9e2aa156bc72f72b4e2eedf013d6e1dad1",
+          "skillCatalogConfigured": 18,
+          "skillsNativeLoadReported": 5,
+          "skillsAppliedReported": 5,
+          "materialDefect": "single pending operation could be overwritten by second uncertain operation",
+          "correction": "Code blocked new submissions while pending and closed modal to show reconciliation; independent Veritas delta static PASS reported",
+          "syntax": "node --check PASS reported",
+          "manualRender": "operator screenshots show three profiles and modal; operator reports page works without errors; browser version, full interaction steps, contrast and historical engines not verified",
+          "postMissionProtectedIntegrity": "PENDING_OPERATOR_OUTPUT",
+          "functionalAcceptance": "LIMITED_CONDITIONAL_REPORTED; no full U case PASS",
+          "comparison": "DEFERRED_NOT_RUN",
+          "qualityBaseline": "operator reaffirmed project lifecycle marker; deferred to common skills/policy evolution; no marker in restricted lab"
         }
+      },
+      "designIntelligence": {
+        "version": "0.1.0",
+        "last_modified": "2026-11-28",
+        "status": "DOCUMENTARY_CANDIDATE_PREPARED",
+        "previousRevision": "d8816f9e2aa156bc72f72b4e2eedf013d6e1dad1",
+        "previousSkills": [
+          {
+            "id": "ux-product-design",
+            "version": "0.1.0",
+            "path": "team/skills/ux-product-design/SKILL.md",
+            "blob": "ebc86c44dfb89925525c6f0ec9bdadccd42a817b",
+            "references": [
+              "team/skills/ux-product-design/references/interaction-contract.md"
+            ],
+            "priorReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT"
+          },
+          {
+            "id": "frontend-engineering",
+            "version": "0.1.0",
+            "path": "team/skills/frontend-engineering/SKILL.md",
+            "blob": "f49288c9508858e04459d87ac6636f96b36ecb06",
+            "references": [
+              "team/skills/frontend-engineering/references/platform-and-components.md"
+            ],
+            "priorReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT"
+          },
+          {
+            "id": "design-system",
+            "version": "0.1.0",
+            "path": "team/skills/design-system/SKILL.md",
+            "blob": "b857e81ced49464cf467ff9c13b9b0afde2a786f",
+            "references": [
+              "team/skills/design-system/references/crystal-world.md",
+              "team/skills/design-system/references/color-type-assets.md"
+            ],
+            "priorReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT"
+          },
+          {
+            "id": "accessibility",
+            "version": "0.1.0",
+            "path": "team/skills/accessibility/SKILL.md",
+            "blob": "f86f9a070ca8cde77db03218859e7278eda8a28a",
+            "references": [
+              "team/skills/accessibility/references/accessible-interaction.md"
+            ],
+            "priorReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT"
+          },
+          {
+            "id": "visual-ui-review",
+            "version": "0.1.0",
+            "path": "team/skills/visual-ui-review/SKILL.md",
+            "blob": "eb443c1c6faaed97edc72778fe5087c943d47fab",
+            "references": [
+              "team/skills/visual-ui-review/references/visual-evidence.md"
+            ],
+            "priorReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT"
+          }
+        ],
+        "reference": "team/skills/design-system/references/design-intelligence.md",
+        "knowledgeMode": "local contextual Markdown catalog; 10 original product-context fichas and six material families; model-guided retrieval, not executable search/BM25",
+        "selection": "hard constraints then limited relevant fichas; explicit direction/alternative and visual contract, preserve canonical identity; references actually consulted where applicable",
+        "newSkill": false,
+        "newAgent": false,
+        "scriptRuntime": "NOT_IMPLEMENTED",
+        "imageGen": "FUTURE_MCP_CAPABILITY_NOT_IMPLEMENTED",
+        "review": "PENDING",
+        "evaluation": "NOT_RUN",
+        "gate": "verify original lab post-mission integrity; review new delta; refresh same lab only after authorized identity/ownership verification; independent visual/functional delta evaluation",
+        "comparison": "DEFERRED_NOT_RUN"
       }
     }
   }

@@ -2,7 +2,7 @@
 name: accessibility
 description: "Diseña y verifica accesibilidad de interfaces: semántica, nombre y estado accesible, teclado, foco, contraste real, lectura, formularios, tamaño, movimiento y alternativas. Usar al construir o revisar interacción compleja, cambios de semántica, color, contenido o layout con impacto inclusivo. No cargar para cambios sin impacto de accesibilidad ni declarar conformidad integral por una inspección parcial."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   last_modified: "2026-11-28"
 ---
 
@@ -20,6 +20,9 @@ Lumen diseña o corrige dentro de escritura autorizada; Veritas verifica sin edi
 - Diseñar recorrido de teclado, foco visible y no oculto por overlays/cabeceras, sin trampas fuera de modalidades previstas; restaurar foco a origen o destino lógico tras cierre o cambio de contexto. Evitar tabindex positivo como parche. ARIA no implementa teclado por sí sola.
 - Mantener etiquetas persistentes, restricciones antes del error, descripción asociada, errores específicos y recuperación; conservar datos seguros. Anunciar cambios relevantes sin mover foco por rutina ni duplicar mensajes. Nunca presentar estado desconocido como éxito/fallo ni atribuir autoridad a control visual.
 - Comprobar contraste real por par y estado, incluyendo fondos compuestos, reflejos, hover/focus/selección y texto sobre assets. Preservar identidad cromática ajustando luminosidad, borde o superficie opaca, no exigir diseño gris. No usar brillo como indicador exclusivo. Adaptar objetivos táctiles, zoom/reflow, texto ampliado y espaciado; respetar movimiento reducido, colores forzados cuando soportados y alternativas a arrastre/gestos.
+
+## 2.1. Accesibilidad del contrato visual
+Para un sistema expresivo, convertir cada decisión material en comprobación: texto y controles sobre fondos extremos representativos y estados compuestos; legibilidad de cifras/ayudas, etiquetas persistentes, distinción de selección respecto a foco, overlays, interacción sin efectos y reducción de movimiento. No estimar contraste por hex de un elemento aislado si el fondo es translúcido. Cuando use assets informativos definir su equivalente textual, propósito y alternativas; decoración no añade ruido. Priorizar semántica y primitives existentes con evidencia para la plataforma; no importar componentes React a SPA ni instalar escáner por defecto. Si una limitación impide medir, marcar solo ese criterio NOT_VERIFIED y mantener resultado estático separado; no reemplazar medición por preferencia estética. En equipos limitados preservar información y teclado/táctil antes de efectos.
 
 ## 3. Verificar y entregar
 - Combinar inspección de código/árbol accesible, interacción manual, medición de contraste y automatización existente. Probar teclado y foco en estados alcanzables; comprobar lector de pantalla real autorizado cuando criterio dependa de anuncio/semántica efectiva. Árbol o simulación no demuestra comportamiento de todos los lectores; captura no prueba interacción. No instalar escáner ni navegador por rutina.

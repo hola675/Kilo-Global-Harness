@@ -2,7 +2,7 @@
 name: frontend-engineering
 description: "Construye, refactoriza y optimiza interfaces web o WebView en su stack real: HTML semántico, CSS moderno compatible, componentes, estado, contratos de datos, TypeScript cuando aplique, assets y rendimiento. Usar al implementar cambios materiales de frontend o corregir compatibilidad. No cargar para diseño conceptual sin código, edición textual, backend aislado o migraciones de stack no autorizadas."
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   last_modified: "2026-11-28"
 ---
 
@@ -20,6 +20,10 @@ Lumen implementa interfaz funcional dentro del alcance; no sustituye requisitos,
 - Componer por responsabilidad y contrato; mantener API pública pequeña y separar estado de interacción, datos remotos y estado derivado cuando tengan ciclos distintos. No copiar estado derivable ni introducir stores, effects, memoización o componentes genéricos sin necesidad. Validar entradas externas en frontera; tipado estático no acredita validación runtime.
 - Respetar autoridad de servidor/núcleo: ocultar botón no concede ni revoca permiso. Contemplar carga, vacío, error, éxito, desconexión, conflicto y datos antiguos según contrato. Proteger carreras y respuestas obsoletas; no simular éxito, reintentar efectos inciertos ni inventar idempotencia. Cancelar observación de solicitud no cancela necesariamente operación remota. Mantener entradas útiles cuando seguro.
 - Usar HTML nativo apropiado, nombres accesibles, teclado y foco; para widgets complejos respetar patrón comprobado y alternativas. Preferir layout flexible y componentes que respondan al espacio real; probar zoom, contenido largo, orientación y densidad pertinente. No asumir que una captura verifica interacción.
+
+## 2.1. Traducir dirección visual en implementación
+Si se ha autorizado crear o renovar identidad, recibe o define mediante la competencia pertinente un contrato visual breve antes de construir: layout, paleta semántica, escala tipográfica, geometría, luz/material, motion y recursos necesarios. En UI existente recuperar primero su fuente canónica. No confundir los perfiles de coste con temas o marcas: cambiar material/efectos sin sustituir el color protagonista ni clonar componentes salvo decisión explícita. Para mejoras de riqueza visual, prototipa una superficie representativa con fallback opaco y evalúa soporte real; si no hay renderer, distingue intención de resultado. No exigir librería o motor histórico para simular una estética.
+Para motion justifica respuesta de estado, continuidad o explicación; en tareas frecuentes preferir feedback inmediato, interrupción segura y reducción de movimiento. Evita reiniciar animaciones cuando cambia el estado, animar layout costoso por defecto o retrasar controles. Reutiliza primitives existentes y separa pruebas de interacción de capturas. Si asset autorizado no existe, registra su brief y usa una alternativa honesta, nunca una ruta ficticia. Iconos de acción deben conservar silueta y nombre accesible; recursos generados son decorativos o informativos, no controles rasterizados.
 
 ## 3. Implementar presentación profesional
 - Construir con tokens semánticos, estados y materiales del sistema aprobado. En creación visual autorizada, combinar color vivo, acentos luminosos, tipografía con carácter y profundidad intencional; no reducir todo a gris, ni saturar cada superficie. Asegurar jerarquía, legibilidad y contraste sobre fondo compuesto; nunca depender solo de color o brillo para estado.
