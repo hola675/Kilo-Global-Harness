@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.156.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.157.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -569,3 +569,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.4.9 revisión y delta U02
 - Revisión nativa independiente reportada: Veritas FAIL parcial (dos hallazgos U02), Bastión PASS parcial estático, Code APTO CON CONDICIONES; 43 blobs y 68 protegidos coincidentes antes/después, despacho paralelo sin solapamiento certificado. Conservar evidencia del candidato anterior; sin publicación de transcripciones ni datos locales.
 - Contrato F08-FRONTEND 0.1.2: claridad editorial, perfiles históricos WebView/Chromium 61 y Chromium 120, matriz documental de capacidades, oráculo observable y calibración positiva/negativa. Manifiesto 0.105.0, familia 0.5.0, roadmap/changelog 0.156.0. Delta pendiente de revisión; U01–U10 NOT_RUN; sin cambios de skills, agentes, políticas, permisos, instalación ni release.
+
+## 2026-11-28 — F08.4.9 cierre del delta y F08.4.10 entrada funcional
+- Veritas y Code APTO CON CONDICIONES reportados, 8/8 criterios de U02; condición de registro resuelta en manifiesto 0.106.0, familia 0.6.0. R3 integridad posterior 43 blobs/68 protegidos MATCH reportados, sin nueva certificación runtime. Contrato 0.1.2 intacto y evidencia histórica preservada.
+- Roadmap/changelog 0.157.0. Entrada a diseño comparativo R/S agrupado; fixtures NOT_CREATED, calibración y U01–U10 NOT_RUN, sin cambios de skills, roles, política, permisos, main ni activación/release.

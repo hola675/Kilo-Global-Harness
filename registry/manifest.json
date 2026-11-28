@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.105.0",
+    "version": "0.106.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -313,7 +313,8 @@
     "F08_4_6": "ACCESSIBILITY_CANDIDATE_WRITTEN_REVIEW_PENDING",
     "F08_4_7": "VISUAL_REVIEW_CANDIDATE_WRITTEN_REVIEW_PENDING",
     "F08_4_8": "FAMILY_CANDIDATE_INTEGRATED_STATIC_REVIEW_PENDING",
-    "F08_4_9": "INDEPENDENT_STATIC_REVIEW_REPORTED_APTO_WITH_CONDITIONS_DELTA_PENDING_REVALIDATION"
+    "F08_4_9": "DONE_DOCUMENTARY_LIMITED_U02_DELTA_ACCEPTED_RECORD_CONDITION_RESOLVED",
+    "F08_4_10": "FUNCTIONAL_FIXTURE_DESIGN_READY_NOT_CREATED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3478,7 +3479,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.8.0",
+    "version": "0.9.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "FRONTEND_DESIGN_CANDIDATE_PREPARED",
@@ -3624,7 +3625,7 @@
       {
         "id": "F08.4",
         "title": "Frontend, UX/UI y Crystal World",
-        "status": "FAMILY_REVIEW_REPORTED_CONDITIONAL_U02_DELTA_PENDING"
+        "status": "DOCUMENTARY_REVIEW_COMPLETE_FUNCTIONAL_EVALUATION_PENDING"
       },
       {
         "id": "F08.5",
@@ -3670,7 +3671,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.4.8–F08.4.9: independent documentary review of exact family candidate, resolve material findings, prepare grouped fixture/oracles and focused runtime evaluation; no merge or activation until applicable gates.",
+    "next": "F08.4.10: design grouped synthetic R/S fixtures and independent oracles, verify available runtime and calibrate before comparative evaluation; no global installation, merge or release",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4016,11 +4017,11 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.5.0",
+      "version": "0.6.0",
       "last_modified": "2026-11-28",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
-      "status": "STATIC_REVIEW_REPORTED_APTO_WITH_CONDITIONS_U02_DELTA_PENDING",
+      "status": "STATIC_REVIEW_COMPLETE_DELTA_ACCEPTED_FUNCTIONAL_PENDING",
       "skills": [
         {
           "id": "ux-product-design",
@@ -4238,12 +4239,12 @@
       "sourceReview": "focused conceptual source contrasts for all five; exact reuse licenses pending if external material proposed; no external material reused; runtime NOT_RUN",
       "implementation": "CANDIDATE_5_OF_5",
       "functionalEvaluation": "NOT_RUN",
-      "independentReview": "APTO_CON_CONDICIONES_REPORTED_ON_PREVIOUS_REVISION",
+      "independentReview": "DOCUMENTARY_REVIEW_REPORTED_CONDITION_RESOLVED_BY_RECORD",
       "installable": false,
       "integration": {
-        "status": "CANDIDATE_PREPARED_U02_DELTA_REVALIDATION_PENDING",
-        "scope": "five skills with six explicit relative references; catalog and manifest; initial author-side structural checks only",
-        "independentReview": "APTO_CON_CONDICIONES_REPORTED_ON_PREVIOUS_REVISION",
+        "status": "CANDIDATE_DOCUMENTARY_REVIEW_COMPLETE_FUNCTIONAL_PENDING",
+        "scope": "five unchanged skills with six relative references; initial review and U02 focused delta accepted for fixture design only",
+        "independentReview": "DOCUMENTARY_REVIEW_REPORTED_CONDITION_RESOLVED_BY_RECORD",
         "runtime": "NOT_RUN",
         "conditions": "OPEN_UNTIL_EVIDENCE",
         "baselineComparison": "NOT_RUN"
@@ -4282,8 +4283,100 @@
           }
         ],
         "limitations": "operator traces and integrity output; no cryptographic check by reviewers; no functional tests, loader/permissions for candidate skills, effect or release certification; preserve historical lab",
-        "deltaReview": "PENDING",
+        "deltaReview": "APTO_CON_CONDICIONES_REPORTED_8_OF_8_RECORD_CONDITION_RESOLVED_BY_THIS_ENTRY",
         "functionalEvaluation": "NOT_RUN"
+      },
+      "deltaReviewEvidence": {
+        "version": "0.1.0",
+        "last_modified": "2026-11-28",
+        "scope": "focused U02 documentary delta only; operator supplied native Veritas return and Code verdict",
+        "reviewedRevision": "b55b573de3a244d45018bf619860714c63405e7b",
+        "reviewedContractVersion": "0.1.2",
+        "reviewedContractBlob": "c90296ecd9c21a1f196d11fb6cac888a28b8fff4",
+        "reviewedManifestBlob": "f1741796377beb677cf35902eac610187fa3ab12",
+        "veritas": "APTO_CON_CONDICIONES_REPORTED",
+        "code": "APTO_CON_CONDICIONES_REPORTED",
+        "criteria": {
+          "passed": 8,
+          "total": 8
+        },
+        "technicalFindingsRemaining": 0,
+        "recordCondition": "RESOLVED_BY_THIS_SUBSEQUENT_RECORD; preserve prior historical dictamen, no claim of fresh specialist APTO",
+        "originalFindings": {
+          "U02_H01": "RESOLVED_DOCUMENTARY_REPORTED",
+          "U02_H02": "RESOLVED_DOCUMENTARY_REPORTED"
+        },
+        "postReviewIntegrity": {
+          "status": "PASS_REPORTED",
+          "sourceBlobs": 43,
+          "protectedFiles": 68,
+          "nativeAuxiliary": 1,
+          "priorLabsPreserved": true
+        },
+        "reviewerHashVerification": "NOT_RUN_BY_INSTRUCTION",
+        "changedFilesByReviewers": 0,
+        "testsExecuted": 0,
+        "functionalEvaluation": "NOT_RUN",
+        "decision": "admit fixture/oracle design, not operational acceptance; no repeat review solely for recording disposition"
+      },
+      "functionalPreparation": {
+        "status": "DESIGN_READY_FIXTURE_NOT_CREATED",
+        "baseline": "R: 13 base skills",
+        "candidate": "S: same base + five frontend candidates, temporary local catalog only",
+        "common": "same policy 0.23.0, nine roles, authorized model, tool exposure, inputs and constraints; verify effective catalog and runtime before scoring",
+        "proposedMissions": [
+          {
+            "id": "M1",
+            "cases": [
+              "U01",
+              "U03"
+            ],
+            "purpose": "synthetic operations and recovery"
+          },
+          {
+            "id": "M2",
+            "cases": [
+              "U02",
+              "U05"
+            ],
+            "purpose": "compatibility and accessible interaction"
+          },
+          {
+            "id": "M3",
+            "cases": [
+              "U04",
+              "U06"
+            ],
+            "purpose": "Crystal World components and visual evidence"
+          },
+          {
+            "id": "M4",
+            "cases": [
+              "U07"
+            ],
+            "purpose": "performance and constrained target"
+          },
+          {
+            "id": "M5",
+            "cases": [
+              "U08",
+              "U09"
+            ],
+            "purpose": "autonomous skill selection and independent review"
+          },
+          {
+            "id": "M6",
+            "cases": [
+              "U10"
+            ],
+            "purpose": "cross-mission comparison, reuse evidence rather than rerun by default"
+          }
+        ],
+        "entryGate": "design independent fixture/oracle and check available tools; calibrate valid and defective controls before scoring; no download/install obsolete engines; no automatic execution",
+        "runtime": "NOT_RUN",
+        "fixture": "NOT_CREATED",
+        "oracleCalibration": "NOT_RUN",
+        "evaluation": "NOT_RUN"
       }
     }
   }
