@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.165.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.166.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -611,3 +611,6 @@ Investigación selectiva de ocho objetos Git y documentación primaria SQLite, P
 
 ## F08.7 — Forja: cierre documental limitado (2026-11-28)
 Cinco candidatas 0.1.0 y cinco referencias propias: desktop-tauri, windows-powershell, linux-infrastructure, devops-ci y performance-profiling. Contraste de siete objetos Git en seis repositorios y documentación primaria; 40 escenarios contextuales. Revisión estructural y semántica del autor, no independiente. Contrato [F08-PLATFORM](../tests/F08-PLATFORM.md) 0.1.0, PL01–PL10 NOT_RUN; sin laboratorio, fixture, carga ni runtime. Manifiesto 0.114.0, familia 0.1.0, catálogo 0.29.0, investigación 0.25.0. F08.7 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; siguiente F08.8 seguridad/calidad. Anteriores, agentes y políticas intactos; no activar, merge o release.
+
+## F08.8 — Veritas y Bastión: cierre documental limitado (2026-11-28)
+Cuatro candidatas y cuatro referencias 0.1.0: test-automation, code-review, threat-modeling, dependency-audit. Contraste de nueve objetos Git en ocho repositorios y documentación primaria; 40 escenarios. Revisión estructural y semántica propia, no independiente. Revisores permanecen sin escritura; constructor asignado implementa. Contrato [F08-QUALITY-SECURITY](../tests/F08-QUALITY-SECURITY.md) 0.1.0, QS01–QS10 NOT_RUN; sin laboratorio, fixture, carga ni runtime. Manifiesto 0.115.0, familia 0.1.0, catálogo 0.30.0, investigación 0.26.0. F08.8 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; siguiente F08.9 investigación/editorial. Anteriores, agentes, políticas y quality-baseline intactos; no activar, merge o release.

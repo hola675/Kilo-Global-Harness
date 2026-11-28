@@ -1,0 +1,27 @@
+---
+name: code-review
+description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
+metadata:
+  version: "0.1.0"
+  last_modified: "2026-11-28"
+---
+
+# Revisión de código basada en evidencia y riesgo
+
+## Alcance
+Veritas revisa objeto estable sin editar código, pruebas ni marcador; Code acepta y asigna correcciones al propietario. Bastión revisa riesgos de seguridad, especialistas aportan criterio de dominio. El autor puede autoinspeccionar, nunca presentar eso como revisión independiente. No conceder acceso, ejecutar código desconocido ni ampliar alcance por descubrir un defecto.
+
+## 1. Establecer objeto y criterios
+Identificar base y revisión, estado real (incluidos cambios locales pertinentes), diff, requisitos/decisiones vigentes, propiedad, dependientes y evidencia previa. Si no hay Git, fijar identidad verificable por medio disponible; no inventar hashes. Evitar comparar contra rama móvil sin registrar base. Si cambia objeto durante revisión, delimitar delta invalidado y detener dictamen afectado. Leer contexto mínimo necesario más consumidores y contratos impactados; no inspeccionar secretos. Si no se conoce requisito material, señalar incertidumbre y escalar a Code.
+
+## 2. Recorrer cambios por comportamiento
+Consultar [inteligencia de revisión](references/review-intelligence.md) para cambios complejos o riesgos transversales según lectura autorizada. Comparar intención, especificación, convenciones y efecto real; rastrear entradas, invariantes, ramas de error, estados, dependencias, efectos, compatibilidad y recuperación. Revisar diseño/abstracciones según necesidad demostrable, complejidad, duplicación y claridad; no imponer preferencias personales ni nuevas arquitecturas. Distinguir defecto introducido, preexistente, de fixture/infraestructura y no determinado. Si falta competencia, solicitar a Code revisión especializada; no certificar por familiaridad superficial.
+
+## 3. Contrastar garantías
+Evaluar pruebas pertinentes y su sensibilidad, negativos, concurrencia, permisos, datos y consumidores según impacto; focused-testing gobierna selección y reutilización de evidencia, test-automation diseño de oráculos. No afirmar comportamiento por lectura, ni exigir ejecutar todo por rutina. Ejecutar solo comprobaciones con autorización, efectos y destino inspeccionados; no editar objeto ni pruebas ni alterar configuración para conseguir PASS. Si falta ejecución, especificar exactamente qué no se comprobó.
+
+## 4. Formular hallazgos accionables
+Por cada hallazgo: revisión, ruta y rango verificable, requisito o invariante, condición realista, evidencia, consecuencia y criterio mínimo de corrección. Clasificar bloqueante, defecto no bloqueante según política/riesgo, incertidumbre y sugerencia; no inventar severidad por preferencia. No exigir cambios preexistentes ajenos salvo dependencia material de aceptación. Agrupar causas comunes sin duplicar; no llenar informe de trivialidades. Si no hay defectos materiales, decirlo dentro del alcance, no afirmar ausencia universal. No proporcionar secretos o payloads sensibles en evidencias.
+
+## 5. Revalidar y entregar
+Code devuelve defecto al constructor, confirma escritor liberado y fija nueva identidad; revisar corrección y dependencias afectadas, conservar evidencia previa válida. No autocorregir por shell ni reiniciar revisión completa salvo invalidación material. Entregar a Code alcance, hallazgos priorizados, evidencias, pruebas ejecutadas/no ejecutadas/reutilizadas, dictamen por criterio, riesgos y limitaciones, archivos modificados ninguno cuando revisor. PASS solo para criterio demostrado, favorable estático solo para alcance estático. Code acepta; no fusionar, publicar ni activar por dictamen.

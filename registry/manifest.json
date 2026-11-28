@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.114.0",
+    "version": "0.115.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -325,7 +325,10 @@
     "F08_6_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
     "F08_7": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
     "F08_7_1": "FOCUSED_SOURCE_CONTRAST_AND_FIVE_SKILLS_PREPARED",
-    "F08_7_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
+    "F08_7_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
+    "F08_8": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
+    "F08_8_1": "FOCUSED_SOURCE_CONTRAST_AND_FOUR_SKILLS_PREPARED",
+    "F08_8_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3490,10 +3493,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.17.0",
+    "version": "0.18.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "PLATFORM_DOCUMENTARY_LIMITED_SECURITY_QUALITY_NEXT",
+    "status": "QUALITY_SECURITY_DOCUMENTARY_LIMITED_RESEARCH_EDITORIAL_NEXT",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3656,7 +3659,7 @@
       {
         "id": "F08.8",
         "title": "Seguridad y calidad",
-        "status": "PENDING"
+        "status": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED"
       },
       {
         "id": "F08.9",
@@ -3682,7 +3685,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.8: research and author test-automation, code-review, threat-modeling and dependency-audit, direct structural/semantic review; no new lab; preserve independent/runtime and differential gates",
+    "next": "F08.9: research and author technical-documentation and editorial-writing, direct structural/semantic review; no new lab; preserve independent/runtime and differential gates",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5029,6 +5032,174 @@
           "explicit native exit handling and dry-run coverage",
           "no privileged execution of untrusted PRs or implicit deployment",
           "no performance claims from static review"
+        ],
+        "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
+      },
+      "review": "DIRECT_AUTHOR_REVIEW_STATIC_COMPLETE_INDEPENDENT_PENDING",
+      "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
+      "nativeLoad": "NOT_RUN",
+      "application": "NOT_RUN",
+      "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+      "comparison": "NOT_RUN",
+      "installable": false
+    },
+    "qualitySecurityCandidate": {
+      "version": "0.1.0",
+      "last_modified": "2026-11-28",
+      "baseRevision": "d8c717bb13b8d4df4de8ecec71ea1eb7cc8094d7",
+      "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
+      "contract": {
+        "path": "tests/F08-QUALITY-SECURITY.md",
+        "version": "0.1.0"
+      },
+      "skills": [
+        {
+          "id": "test-automation",
+          "owner": "Veritas",
+          "version": "0.1.0",
+          "path": "team/skills/test-automation/SKILL.md",
+          "references": [
+            "team/skills/test-automation/references/test-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "code-review",
+          "owner": "Veritas",
+          "version": "0.1.0",
+          "path": "team/skills/code-review/SKILL.md",
+          "references": [
+            "team/skills/code-review/references/review-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "threat-modeling",
+          "owner": "Bastión",
+          "version": "0.1.0",
+          "path": "team/skills/threat-modeling/SKILL.md",
+          "references": [
+            "team/skills/threat-modeling/references/threat-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "dependency-audit",
+          "owner": "Bastión",
+          "version": "0.1.0",
+          "path": "team/skills/dependency-audit/SKILL.md",
+          "references": [
+            "team/skills/dependency-audit/references/supply-chain-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        }
+      ],
+      "knowledge": {
+        "names": [
+          "Veritas Quality Intelligence",
+          "Bastión Security Intelligence"
+        ],
+        "version": "0.1.0",
+        "mode": "four original contextual references, 40 scenarios; no executable search or scanner",
+        "newAgent": false,
+        "newSkillBeyondPlanned": false
+      },
+      "sourceReview": "NINE_PINNED_GITHUB_OBJECTS_EIGHT_REPOSITORIES_AND_PRIMARY_DOCUMENTATION_CONCEPTUAL_ONLY",
+      "cases": [
+        {
+          "id": "QS01",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS02",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS03",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS04",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS05",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS06",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS07",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS08",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS09",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS10",
+          "status": "NOT_RUN"
+        }
+      ],
+      "directReview": {
+        "reviewer": "assistant (author; not independent)",
+        "checks": [
+          {
+            "id": "test-automation",
+            "descriptionChars": 427,
+            "skillLines": 27,
+            "referenceLines": 18,
+            "reference": "references/test-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "code-review",
+            "descriptionChars": 460,
+            "skillLines": 27,
+            "referenceLines": 18,
+            "reference": "references/review-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "threat-modeling",
+            "descriptionChars": 408,
+            "skillLines": 27,
+            "referenceLines": 18,
+            "reference": "references/threat-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "dependency-audit",
+            "descriptionChars": 401,
+            "skillLines": 27,
+            "referenceLines": 18,
+            "reference": "references/supply-chain-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          }
+        ],
+        "semanticChecks": [
+          "positive/negative activation; reviewer read-only role; distinction from focused-testing/secure-development; independent oracle and safe fixture; stable object and scoped delta; evidence vs severity; trust boundaries and effective permissions; advisory identity and version semantics; scanner coverage/privacy; residual risk authority"
+        ],
+        "designCorrections": [
+          "test construction by assigned writer, never Veritas",
+          "no mandatory deletion or TDD ritual; no weak test oracle",
+          "no reviewer mutation or blanket certification",
+          "no automatic dependency updates or external scan",
+          "no quality-baseline policy change in specialization; deferred common review retained"
         ],
         "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
       },

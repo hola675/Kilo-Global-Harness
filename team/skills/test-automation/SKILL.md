@@ -1,0 +1,27 @@
+---
+name: test-automation
+description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para crear o cambiar pruebas materiales o revisar su capacidad de detectar defectos. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
+metadata:
+  version: "0.1.0"
+  last_modified: "2026-11-28"
+---
+
+# Automatización de pruebas que discriminan defectos
+
+## Alcance
+Veritas diseña criterios, evalúa pruebas y verifica independientemente sin editar objeto ni pruebas; Code asigna al constructor autorizado la implementación de pruebas y correcciones. Un constructor puede aplicar esta skill para escribir pruebas dentro de alcance, pero no certificar su propio cambio. No ampliar permisos ni sustituir focused-testing, que gobierna inventario, selección, equivalencia y línea base del sistema de calidad. No crear un runner, instalar paquetes, iniciar servicios o mutar datos reales por leer esta skill.
+
+## 1. Fijar garantía y oráculo
+Recuperar requisito/contrato aprobado, revisión estable, comportamiento observable, riesgo, frontera, entorno y runner existente. Definir entradas, estado inicial, acción y resultado esperado antes de observar implementación; distinguir expectativa normativa de salida actual. No copiar algoritmo productivo para calcular su propio resultado esperado. Identificar invariantes y negativos significativos; si la expectativa es ambigua, elevar a Code antes de fijarla. Consultar [inteligencia de pruebas](references/test-intelligence.md) ante brecha material de diseño, oráculo, fixture o nivel, cuando lectura autorizada; si falta acceso, declarar límite.
+
+## 2. Seleccionar pruebas mínimas suficientes
+Preferir frontera pública estable y el nivel más barato que observe garantía real. Unidad para lógica aislada, contrato para expectativas de interfaces, integración para motor/autoridad real, E2E para recorrido que requiere componentes unidos. No sustituir pruebas de persistencia, permisos, compatibilidad o interacción con mocks que omitan esa frontera. Para variantes equivalentes parametrizar sin ocultar diferencias críticas. Complementar pruebas positivas con rechazo y ausencia de efectos indebidos, límites, fallos parciales y recuperación según riesgo. No imponer número de pruebas, cobertura porcentual, TDD universal o nuevo framework.
+
+## 3. Diseñar ejecución reproducible
+Usar datos sintéticos, fixtures aisladas, reloj/semilla y dependencias controlados cuando pertinentes; no depender de orden, tiempo arbitrario, red real o estado compartido sin contrato. Esperar condición observable con límite en lugar de sleep ciego; conservar error inicial. Para carreras diseñar coordinación determinista cuando viable y verificar efectos, no solo retornos. En persistencia usar medio representativo si se pretende acreditar reinicio/atomicidad. El constructor autorizado implementa y mantiene aserciones; Veritas no modifica pruebas, fixtures protegidas ni objeto mediante shell/MCP. Caches, reports y archivos temporales son escrituras: permitir solo salidas y rutas autorizadas.
+
+## 4. Demostrar sensibilidad
+Cuando viable reproducir defecto conocido en base o fixture aislado autorizado y verificar corrección con el mismo oráculo; un fallo de sintaxis/infraestructura no demuestra que la aserción detecte la causa. No revertir cambios ajenos ni borrar producto para forzar red. Considerar mutación focalizada, propiedades o fuzzing defensivo acotado solo si aportan evidencia y herramienta/entorno autorizados; no mutar objeto protegido ni probar producción. Si el oráculo no distingue una variante inválida, devolver propuesta de corrección y no declarar garantía acreditada. Un test verde, cobertura de líneas o snapshot actualizado no bastan. Ante flaky investigar condiciones, no repetir hasta verde ni relajar expectativa; registrar primer fallo y reproducción.
+
+## 5. Verificar y entregar
+Comprobar descubrimiento, casos seleccionados/ejecutados/omitidos, resultado y efectos; cero casos, timeout, skip o xfail no equivalen a PASS de criterio obligatorio. Separar diseño, análisis estático, simulación y ejecución real. Entregar a Code garantías, oráculos, rutas, propuesta de escritor, comandos autorizados realmente ejecutados, versión, fixture y resultados PASS/FAIL/BLOCKED/NOT_RUN por criterio, límites y regresiones. Reutilizar evidencia vigente según focused-testing; no duplicar quality-baseline.json ni alterar marcador como revisor. Code acepta.
