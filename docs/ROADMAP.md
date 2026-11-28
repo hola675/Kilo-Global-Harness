@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.162.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.163.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -602,3 +602,6 @@ Operador autoriza cerrar Lumen y continuar. Puerta A favorable tras corrección;
 
 ## F08.5.2 — inteligencia de arquitectura e integración (2026-11-28)
 Dos candidatas 0.1.0 escritas: backend-api y integration-contracts, referencias propias operation-guarantees y architecture-integration-intelligence 0.1.0, doce fichas AN01–AN12. Contraste de diez repositorios (doce archivos fijados, lectura selectiva), RFC HTTP y OpenAPI. Selección por restricciones, autoridad, fronteras y garantías, sin imponer infraestructura. architecture-decisions común, roles, política, frontend cerrado y contrato AB intactos. Manifiesto 0.111.0, familia arquitectura/backend 0.2.0; revisión independiente pendiente, fixture NOT_CREATED, AB01–AB08 NOT_RUN. Siguiente preparación de un laboratorio único y misión integrada, sin instalación ni certificación/merge/release.
+
+## F08.5.3 — cierre documental limitado y paso a datos (2026-11-28)
+Operador solicita crear y validar las skills directamente por estructura, sin nuevo laboratorio. Revisión propia (no independiente): nombres/frontmatter/metadata, referencias relativas, activación/omisiones, responsabilidades, límites, garantías, evidencia y divulgación progresiva. Delta 0.1.1 en ambas skills y referencias: identidad semántica estable entre versiones, ámbito de identidad de mensaje/productor, deduplicación de efecto, distinción simulación/confirmación real y eliminación de referencias a etapas de desarrollo. F08.5 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; AB01–AB08, carga/aplicación, runtime y comparación NOT_RUN; revisión independiente pendiente. No aceptación global. Manifiesto 0.112.0, familia 0.3.0. Siguiente F08.6 datos, migraciones y local-first con investigación y revisión estructural directa, sin nuevo laboratorio por defecto. Conservar puertas posteriores y revisión común diferida.

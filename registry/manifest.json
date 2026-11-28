@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.111.0",
+    "version": "0.112.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -316,9 +316,10 @@
     "F08_4_9": "DONE_DOCUMENTARY_LIMITED_U02_DELTA_ACCEPTED_RECORD_CONDITION_RESOLVED",
     "F08_4_10": "DIRECTED_NATIVE_LOAD_AND_APPLICATION_REPORTED_STATIC_DELTA_PASS_OPERATOR_RENDER_REPORTED_INTEGRITY_PASS",
     "F08_4_11": "DONE_POC_LIMITED_REVIEW_APPLICATION_RENDER_AND_INTEGRITY_REPORTED",
-    "F08_5": "IN_PROGRESS",
+    "F08_5": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
     "F08_5_1": "SCOPE_AND_FOCUSED_RESEARCH_PREPARED",
-    "F08_5_2": "FOCUSED_SOURCE_CONTRAST_AND_TWO_SKILLS_CANDIDATE_PREPARED"
+    "F08_5_2": "FOCUSED_SOURCE_CONTRAST_AND_TWO_SKILLS_CANDIDATE_PREPARED",
+    "F08_5_3": "DIRECT_STRUCTURAL_REVIEW_COMPLETE_OPERATOR_REVIEW_AVAILABLE_RUNTIME_DEFERRED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3483,10 +3484,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.14.0",
+    "version": "0.15.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "FRONTEND_POC_LIMITED_CLOSED_ARCHITECTURE_BACKEND_IN_PROGRESS",
+    "status": "ARCHITECTURE_BACKEND_DOCUMENTARY_LIMITED_DATA_NEXT",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3634,7 +3635,7 @@
       {
         "id": "F08.5",
         "title": "Arquitectura y backend",
-        "status": "TWO_SPECIALIZED_SKILLS_WRITTEN_REVIEW_PENDING"
+        "status": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED"
       },
       {
         "id": "F08.6",
@@ -3675,7 +3676,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.5.3: prepare one isolated integrated mission with two new skills, explicit native loads and consultation, protected fixture, local preflight and independent review; runtime only after authorization; no common-skill reauditing",
+    "next": "F08.6: research data, migrations and local-first; author and directly review candidates by structure and semantics, no new lab by operator decision; preserve independent/runtime and differential gates for later evidence",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4555,10 +4556,10 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
-      "status": "TWO_SPECIALIZED_SKILLS_WRITTEN_REVIEW_PENDING",
+      "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
       "contract": {
         "path": "tests/F08-ARCHITECTURE-BACKEND.md",
         "version": "0.1.0"
@@ -4567,26 +4568,28 @@
         {
           "id": "backend-api",
           "owner": "Nexo",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "path": "team/skills/backend-api/SKILL.md",
           "references": [
             "team/skills/backend-api/references/operation-guarantees.md"
           ],
-          "status": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
           "evaluation": "NOT_RUN",
-          "necessity": "Domain operation guarantees and service contracts beyond common decisions and generic implementation; hypothesis, not proof"
+          "necessity": "Domain operation guarantees and service contracts beyond common decisions and generic implementation; hypothesis, not proof",
+          "independentReview": "PENDING"
         },
         {
           "id": "integration-contracts",
           "owner": "Atlas / Nexo",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "path": "team/skills/integration-contracts/SKILL.md",
           "references": [
             "team/skills/integration-contracts/references/architecture-integration-intelligence.md"
           ],
-          "status": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
           "evaluation": "NOT_RUN",
-          "necessity": "Cross-authority semantics, failure/recovery and evolution beyond generic architecture and local service logic; hypothesis, not proof"
+          "necessity": "Cross-authority semantics, failure/recovery and evolution beyond generic architecture and local service logic; hypothesis, not proof",
+          "independentReview": "PENDING"
         }
       ],
       "commonSkill": "architecture-decisions 0.2.0 unchanged; applicable, not re-audited",
@@ -4625,13 +4628,13 @@
           "status": "NOT_RUN"
         }
       ],
-      "review": "PENDING_INDEPENDENT",
-      "fixture": "NOT_CREATED",
-      "runtime": "NOT_RUN",
+      "review": "DIRECT_AUTHOR_REVIEW_STATIC_COMPLETE_INDEPENDENT_PENDING",
+      "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
+      "runtime": "NOT_RUN_OPERATOR_DEFERRED",
       "installable": false,
       "knowledge": {
         "name": "Atlas–Nexo Architecture & Integration Intelligence",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "reference": "team/skills/integration-contracts/references/architecture-integration-intelligence.md",
         "mode": "12 original conditional pattern fichas, model-guided retrieval, no executable search",
         "backendReference": "team/skills/backend-api/references/operation-guarantees.md",
@@ -4640,7 +4643,66 @@
         "newSkillBeyondPlanned": false,
         "runtime": "NOT_IMPLEMENTED"
       },
-      "sourceReview": "TEN_PUBLIC_REPOSITORIES_PINNED_SELECTIVE_STATIC_INSPECTION_PLUS_NORMATIVE_HTTP_REFERENCES_CONCEPTUAL_ONLY"
+      "sourceReview": "TEN_PUBLIC_REPOSITORIES_PINNED_SELECTIVE_STATIC_INSPECTION_PLUS_NORMATIVE_HTTP_REFERENCES_CONCEPTUAL_ONLY",
+      "directReview": {
+        "reviewedRevision": "cd070e55f7f3a2e0d8aaba0ca090ef15bcd57f9b",
+        "reviewer": "assistant (author; not independent)",
+        "operatorDecision": "no laboratory; direct structural review",
+        "checks": [
+          {
+            "id": "backend-api",
+            "descriptionChars": 562,
+            "skillLines": 31,
+            "referenceLines": 39,
+            "reference": "references/operation-guarantees.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "integration-contracts",
+            "descriptionChars": 554,
+            "skillLines": 30,
+            "referenceLines": 44,
+            "reference": "references/architecture-integration-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          }
+        ],
+        "semanticChecks": [
+          "activation/negative triggers; ownership and neighbors; scope and authorization; operation identity and uncertainty; compatibility and delivery semantics; data/architecture boundaries; evidence and fallback; progressive disclosure"
+        ],
+        "findings": [
+          {
+            "id": "AN-R1",
+            "severity": "material",
+            "finding": "operation identity tied to class/version may split deduplication on API version change",
+            "disposition": "clarify stable semantic identity across versions, conflict/reconciliation when incompatible"
+          },
+          {
+            "id": "AN-R2",
+            "severity": "medium",
+            "finding": "message identity uniqueness scope and retry stability unspecified",
+            "disposition": "explicit producer/operation scopes and effect-level deduplication"
+          },
+          {
+            "id": "AN-R3",
+            "severity": "editorial",
+            "finding": "fixture confirmation ambiguity and development-stage references in reusable text",
+            "disposition": "distinguish simulated from real confirmation; remove stage and AB labels"
+          }
+        ],
+        "independentReview": "PENDING",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
+      }
+    },
+    "specializationEvaluationDecision": {
+      "date": "2026-11-28",
+      "scope": "F08.5 and remaining specialization authoring rounds",
+      "method": "direct assistant/operator structural and semantic review, no new laboratory requested; do not claim independent review by author or actual Kilo execution",
+      "preserve": "full case, independent, native load/application and differential statuses remain NOT_RUN/PENDING where applicable; no global activation or release; common skills revision remains deferred",
+      "operatorAcceptance": "operator authorized method, not a blanket acceptance of unreviewed content"
     }
   }
 }
