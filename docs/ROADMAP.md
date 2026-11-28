@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.166.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.167.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -614,3 +614,6 @@ Cinco candidatas 0.1.0 y cinco referencias propias: desktop-tauri, windows-power
 
 ## F08.8 — Veritas y Bastión: cierre documental limitado (2026-11-28)
 Cuatro candidatas y cuatro referencias 0.1.0: test-automation, code-review, threat-modeling, dependency-audit. Contraste de nueve objetos Git en ocho repositorios y documentación primaria; 40 escenarios. Revisión estructural y semántica propia, no independiente. Revisores permanecen sin escritura; constructor asignado implementa. Contrato [F08-QUALITY-SECURITY](../tests/F08-QUALITY-SECURITY.md) 0.1.0, QS01–QS10 NOT_RUN; sin laboratorio, fixture, carga ni runtime. Manifiesto 0.115.0, familia 0.1.0, catálogo 0.30.0, investigación 0.26.0. F08.8 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; siguiente F08.9 investigación/editorial. Anteriores, agentes, políticas y quality-baseline intactos; no activar, merge o release.
+
+## F08.9 — Faro y Ágora: cierre documental limitado (2026-11-28)
+Dos candidatas y referencias 0.1.0: technical-documentation y editorial-writing, 20 escenarios, seis objetos Git fijados y documentación primaria. Revisión estructural/semántica propia, no independiente. Contrato [F08-RESEARCH-EDITORIAL](../tests/F08-RESEARCH-EDITORIAL.md), RE01–RE08 NOT_RUN; sin laboratorio, fixture, carga ni runtime. Manifiesto 0.116.0, familia 0.1.0, catálogo 0.31.0, investigación 0.27.0. F08.9 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; 21/21 candidatas escritas con revisión documental o PoC limitada según familia, no 21 certificadas. Siguiente F08.10 perfiles contextuales; conservar revisión común, evaluación independiente y consolidación pendientes. Roles, políticas y familias previas intactos; no activar, merge o release.

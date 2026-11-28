@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.166.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.167.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -606,3 +606,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.8 Veritas y Bastión
 - Cuatro skills y cuatro referencias 0.1.0, síntesis original y contrato F08-QUALITY-SECURITY 0.1.0; revisión directa estructural/semántica, no independiente. QS01–QS10 NOT_RUN; sin laboratorio ni ejecución. Revisores solo lectura del objeto, sin ampliar permisos.
 - Manifiesto 0.115.0, familia calidad/seguridad 0.1.0, catálogo 0.30.0, investigación 0.26.0, roadmap/changelog 0.166.0. F08.8 cierre documental limitado, F08.9 siguiente. Sin activación, merge o release.
+
+## 2026-11-28 — F08.9 Faro y Ágora
+- technical-documentation y editorial-writing 0.1.0 y dos referencias propias, contrato F08-RESEARCH-EDITORIAL 0.1.0. Revisión directa estructural/semántica, no independiente; RE01–RE08 NOT_RUN, sin laboratorio ni ejecución. Preservar permisos de ambos roles.
+- Manifiesto 0.116.0, familia 0.1.0, catálogo 0.31.0, investigación 0.27.0, roadmap/changelog 0.167.0. 21 candidatas escritas, no certificadas; F08.10 perfiles siguiente. Sin activación, merge o release.

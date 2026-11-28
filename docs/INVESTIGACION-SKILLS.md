@@ -1,5 +1,5 @@
 # Investigación comparada de skills propias
-Versión del archivo: 0.26.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.27.0 | Última modificación: 2026-11-28
 
 ## F06.1-R — team-routing
 Objetivo: mejorar selección proporcional y evitar el bloqueo de revisión observado en F05-B-R sin reconstruir Task ni cambiar modelo. Consulta web y lectura selectiva de archivos fijados en GitHub el 2026-11-25. No se ejecutaron harness externos; no es ranking de popularidad, auditoría integral, benchmark ni prueba de superioridad.
@@ -413,3 +413,17 @@ Objetivo: oráculos, revisión de objeto estable, amenazas y dependencias, sin d
 | [Threat Dragon](https://github.com/OWASP/Threat-Dragon/blob/c27988f2e69b27ff11c895309eeaf3ac638aff40/README.md) | e628a774193ef62dba0d105edb349aa0adea1e64 | Fuente de representación de modelo, nivel README; no instalar editor. |
 
 Documentación primaria contrastada: [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), [Google code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html), [OSV Schema](https://ossf.github.io/osv-schema/), [OSS-Fuzz](https://google.github.io/oss-fuzz/). Rechazar ejecución intrusiva, eliminación de código por TDD, escritura por revisores y escaneo/actualización automática. Cuatro skills/referencias 0.1.0, revisión documental directa, QS01–QS10 NOT_RUN. Sin laboratorio ni activación; revisión común y marcador quality-baseline diferidos según decisión previa.
+
+## F08.9 — Faro Research Intelligence y Ágora Editorial Intelligence (2026-11-28)
+Objetivo: procedimiento de evidencia/documentación y escritura contextual sin duplicar skill-authoring, requirements-acceptance, Lumen ni roles. Comparar base existente, referencias solas y dos skills previstas; activación diferenciada justifica candidatas, no superioridad probada. Lectura selectiva, no auditoría integral. Licencias por objeto no verificadas integralmente; síntesis conceptual sin copiar código, corpus ni ejemplos.
+
+| Fuente fijada | Blob | Decisión |
+|---|---|---|
+| [Hermes](https://github.com/NousResearch/hermes-agent/blob/fd3f6aada1ca2ab5d7dfd919400d183104cd4b31/skills/research/grounded-citations/SKILL.md) | 558e2fcf037e620a7ac5b56a319de0dd35c4011a | Trazabilidad de afirmación y evidencia; no adoptar script/ledger obligatorio. |
+| [Caneff](https://github.com/caneff/agent-skills/blob/e5a01ec9e0c89befd4b221bb0990236923ee16e8/research/SKILL.md) | fe7d5bf4f89e5d99a7a5af41495f9c4539f50db4 | Fuentes primarias y síntesis; rechazar obligación de delegar/escribir por Faro. |
+| [Vercel](https://github.com/vercel-labs/agent-desktop/blob/e3d65c25fd9a5271b6cbc0c98b7761a4815377c0/.agents/skills/technical-writer/SKILL.md) | 711fd4f95d23772ec5e765dc9438277e242d36b9 | Versión, comportamiento y comprobación técnica; no imponer referencias ni delegación. |
+| [Technical documentation](https://github.com/ramkumar-r-goml/agent-skills/blob/7d4704b86413383e8dfd26d5abd96be950c939a8/skills/writing-technical-documentation/SKILL.md) | 65355750efccc9bbc80dc4c1282c794dbca91dee | Elegir estructura por necesidad y plantilla; no copiar scripts ni crear archivos por rutina. |
+| [Diátaxis](https://github.com/evildmp/diataxis-documentation-framework/blob/957c09ca40b4a1edc23874f713e01937d50d54d5/source/index.rst) | e934dbced620e82973cbf151d81086097d4a5cce | Cuatro tipos por objetivo del lector, no cuatro archivos obligatorios. |
+| [Microsoft](https://github.com/MicrosoftDocs/windows-dev-docs/blob/a3812316d9d6678be4e526ffb4b1c4f3958d956d/hub/apps/design/style/writing-style.md) | 78eaf46e1fea0ddfb96463c02c8548b86a4c16eb | Voz, tono y recuperación; adaptar a español y contrato, no trasladar mensajes literalmente. |
+
+Documentación primaria abierta: [Diátaxis](https://diataxis.fr/start-here/), [Google procedimientos](https://developers.google.com/style/procedures), [Google accesibilidad](https://developers.google.com/style/accessibility), [GOV.UK UI writing](https://www.gov.uk/service-manual/design/writing-for-user-interfaces), [W3C etiquetas](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o4p06-clear-labels/) y [palabras claras](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p01-clear-words/) (orientación cognitiva suplementaria, no certificación WCAG). Ruta api-documentation-generator de Wshobson no accesible, no contabilizada. No imponer TDD editorial, agentes en background, ledger, buscador, generador ni archivos adicionales. Faro no escribe/ejecuta; Ágora no investiga externamente ni altera contrato; escritor técnico autorizado verifica. Dos skills/referencias 0.1.0, RE01–RE08 NOT_RUN, revisión documental directa; sin laboratorio/activación.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.115.0",
+    "version": "0.116.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -328,7 +328,10 @@
     "F08_7_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
     "F08_8": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
     "F08_8_1": "FOCUSED_SOURCE_CONTRAST_AND_FOUR_SKILLS_PREPARED",
-    "F08_8_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
+    "F08_8_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
+    "F08_9": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
+    "F08_9_1": "FOCUSED_SOURCE_CONTRAST_AND_TWO_SKILLS_PREPARED",
+    "F08_9_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3493,10 +3496,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.18.0",
+    "version": "0.19.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "QUALITY_SECURITY_DOCUMENTARY_LIMITED_RESEARCH_EDITORIAL_NEXT",
+    "status": "ALL_21_SPECIALIZED_CANDIDATES_WRITTEN_DOCUMENTARY_OR_LIMITED_POC_CONTEXT_PROFILES_NEXT",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3664,7 +3667,7 @@
       {
         "id": "F08.9",
         "title": "Investigación y editorial",
-        "status": "PENDING"
+        "status": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED"
       },
       {
         "id": "F08.10",
@@ -3685,7 +3688,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.9: research and author technical-documentation and editorial-writing, direct structural/semantic review; no new lab; preserve independent/runtime and differential gates",
+    "next": "F08.10: contextual profiles, routing and cross-family consistency; preserve native permissions, no additional labs by operator decision; common skills review and independent/runtime/differential gates still pending",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5200,6 +5203,126 @@
           "no reviewer mutation or blanket certification",
           "no automatic dependency updates or external scan",
           "no quality-baseline policy change in specialization; deferred common review retained"
+        ],
+        "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
+      },
+      "review": "DIRECT_AUTHOR_REVIEW_STATIC_COMPLETE_INDEPENDENT_PENDING",
+      "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
+      "nativeLoad": "NOT_RUN",
+      "application": "NOT_RUN",
+      "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+      "comparison": "NOT_RUN",
+      "installable": false
+    },
+    "researchEditorialCandidate": {
+      "version": "0.1.0",
+      "last_modified": "2026-11-28",
+      "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
+      "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
+      "contract": {
+        "path": "tests/F08-RESEARCH-EDITORIAL.md",
+        "version": "0.1.0"
+      },
+      "skills": [
+        {
+          "id": "technical-documentation",
+          "owner": "Faro / Ágora",
+          "version": "0.1.0",
+          "path": "team/skills/technical-documentation/SKILL.md",
+          "references": [
+            "team/skills/technical-documentation/references/research-documentation-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "editorial-writing",
+          "owner": "Ágora",
+          "version": "0.1.0",
+          "path": "team/skills/editorial-writing/SKILL.md",
+          "references": [
+            "team/skills/editorial-writing/references/editorial-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        }
+      ],
+      "knowledge": {
+        "names": [
+          "Faro Research Intelligence",
+          "Ágora Editorial Intelligence"
+        ],
+        "version": "0.1.0",
+        "mode": "two original contextual references, 20 scenarios; no executable search or writer runtime",
+        "newAgent": false,
+        "newSkillBeyondPlanned": false
+      },
+      "sourceReview": "SIX_PINNED_GITHUB_OBJECTS_SIX_REPOSITORIES_AND_PRIMARY_DOCUMENTATION_CONCEPTUAL_ONLY",
+      "cases": [
+        {
+          "id": "RE01",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RE02",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RE03",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RE04",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RE05",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RE06",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RE07",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RE08",
+          "status": "NOT_RUN"
+        }
+      ],
+      "directReview": {
+        "reviewer": "assistant (author; not independent)",
+        "checks": [
+          {
+            "id": "technical-documentation",
+            "descriptionChars": 461,
+            "skillLines": 29,
+            "referenceLines": 18,
+            "reference": "references/research-documentation-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "editorial-writing",
+            "descriptionChars": 396,
+            "skillLines": 27,
+            "referenceLines": 26,
+            "reference": "references/editorial-intelligence.md",
+            "format": "PASS_STATIC_CHECKS"
+          }
+        ],
+        "semanticChecks": [
+          "activation/negative triggers; Faro read-only no shell and authorized web; Ágora text-only assigned edit no web or shell; claim-source identity and version; contradictions, uncertainty and evidence type; audience and document type; preservation of contracts, identifiers, facts and commands; precise UI states, no duplicate payment retry; no implicit publication or permission"
+        ],
+        "designCorrections": [
+          "separate research return from authorized writing; no mandatory background agent or ledger",
+          "preserve source meaning and no invented citations",
+          "avoid mandatory templates or TDD-like ritual for writing",
+          "uncertain operation cannot be called rejected; recovery action must exist",
+          "preserve actual semantics of principal vs multiple activities"
         ],
         "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
       },
