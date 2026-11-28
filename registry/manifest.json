@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.110.0",
+    "version": "0.111.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -317,7 +317,8 @@
     "F08_4_10": "DIRECTED_NATIVE_LOAD_AND_APPLICATION_REPORTED_STATIC_DELTA_PASS_OPERATOR_RENDER_REPORTED_INTEGRITY_PASS",
     "F08_4_11": "DONE_POC_LIMITED_REVIEW_APPLICATION_RENDER_AND_INTEGRITY_REPORTED",
     "F08_5": "IN_PROGRESS",
-    "F08_5_1": "SCOPE_AND_FOCUSED_RESEARCH_PREPARED"
+    "F08_5_1": "SCOPE_AND_FOCUSED_RESEARCH_PREPARED",
+    "F08_5_2": "FOCUSED_SOURCE_CONTRAST_AND_TWO_SKILLS_CANDIDATE_PREPARED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3482,7 +3483,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.13.0",
+    "version": "0.14.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "FRONTEND_POC_LIMITED_CLOSED_ARCHITECTURE_BACKEND_IN_PROGRESS",
@@ -3633,7 +3634,7 @@
       {
         "id": "F08.5",
         "title": "Arquitectura y backend",
-        "status": "SCOPE_AND_FOCUSED_RESEARCH_PREPARED"
+        "status": "TWO_SPECIALIZED_SKILLS_WRITTEN_REVIEW_PENDING"
       },
       {
         "id": "F08.6",
@@ -3674,7 +3675,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.5.2: focused source contrast and authoring backend-api and integration-contracts, preserve architecture-decisions base; one integrated lab, explicit activation/application and independent review; defer common revision and full differential certification",
+    "next": "F08.5.3: prepare one isolated integrated mission with two new skills, explicit native loads and consultation, protected fixture, local preflight and independent review; runtime only after authorization; no common-skill reauditing",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4554,10 +4555,10 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
-      "status": "SCOPE_AND_FOCUSED_RESEARCH_PREPARED",
+      "status": "TWO_SPECIALIZED_SKILLS_WRITTEN_REVIEW_PENDING",
       "contract": {
         "path": "tests/F08-ARCHITECTURE-BACKEND.md",
         "version": "0.1.0"
@@ -4566,12 +4567,26 @@
         {
           "id": "backend-api",
           "owner": "Nexo",
-          "status": "PLANNED_NOT_CREATED"
+          "version": "0.1.0",
+          "path": "team/skills/backend-api/SKILL.md",
+          "references": [
+            "team/skills/backend-api/references/operation-guarantees.md"
+          ],
+          "status": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "evaluation": "NOT_RUN",
+          "necessity": "Domain operation guarantees and service contracts beyond common decisions and generic implementation; hypothesis, not proof"
         },
         {
           "id": "integration-contracts",
           "owner": "Atlas / Nexo",
-          "status": "PLANNED_NOT_CREATED"
+          "version": "0.1.0",
+          "path": "team/skills/integration-contracts/SKILL.md",
+          "references": [
+            "team/skills/integration-contracts/references/architecture-integration-intelligence.md"
+          ],
+          "status": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "evaluation": "NOT_RUN",
+          "necessity": "Cross-authority semantics, failure/recovery and evolution beyond generic architecture and local service logic; hypothesis, not proof"
         }
       ],
       "commonSkill": "architecture-decisions 0.2.0 unchanged; applicable, not re-audited",
@@ -4610,10 +4625,22 @@
           "status": "NOT_RUN"
         }
       ],
-      "review": "NOT_RUN",
+      "review": "PENDING_INDEPENDENT",
       "fixture": "NOT_CREATED",
       "runtime": "NOT_RUN",
-      "installable": false
+      "installable": false,
+      "knowledge": {
+        "name": "Atlas–Nexo Architecture & Integration Intelligence",
+        "version": "0.1.0",
+        "reference": "team/skills/integration-contracts/references/architecture-integration-intelligence.md",
+        "mode": "12 original conditional pattern fichas, model-guided retrieval, no executable search",
+        "backendReference": "team/skills/backend-api/references/operation-guarantees.md",
+        "activation": "only when boundary or material operation guarantee warrants consultation; no authority or permission conveyed",
+        "newAgent": false,
+        "newSkillBeyondPlanned": false,
+        "runtime": "NOT_IMPLEMENTED"
+      },
+      "sourceReview": "TEN_PUBLIC_REPOSITORIES_PINNED_SELECTIVE_STATIC_INSPECTION_PLUS_NORMATIVE_HTTP_REFERENCES_CONCEPTUAL_ONLY"
     }
   }
 }

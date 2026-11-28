@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.161.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.162.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -599,3 +599,6 @@ Operador reporta integridad original 80 protegidos/43 blobs y LDI 84 protegidos/
 
 ## F08.4 cierre limitado y F08.5.1 — Atlas/Nexo (2026-11-28)
 Operador autoriza cerrar Lumen y continuar. Puerta A favorable tras corrección; B cuatro cargas y consulta de tres referencias, fichas LD02/LD01/LD09, dirección Litoral diurno; C favorable estático reportado sin defectos materiales. Capturas del operador muestran tres perfiles y modal, diferencia material aún moderada. Integridad final reportada: 84 protegidos, 45 blobs, delta 6/6, auxiliar 1, CSS único modificado, HTML/JS originales, node --check PASS, snapshots conservados. F08.4 DONE_POC_LIMITED_CONDITIONS_CARRIED, U01–U10 NOT_RUN, sin certificación completa, comparación, activación o release. F08.5 IN_PROGRESS: [contrato arquitectura/backend](../tests/F08-ARCHITECTURE-BACKEND.md) 0.1.0, backend-api e integration-contracts planificadas, architecture-decisions común intacta; AB01–AB08 NOT_RUN, una misión integrada, fixture pendiente. Contraste inicial de fuentes en investigación; siguiente autoría focalizada y revisión. Manifiesto 0.110.0, familia frontend 0.10.0. Mantener PR draft y rama única temporal hasta puertas aplicables; no reabrir Lumen ni modificar main.
+
+## F08.5.2 — inteligencia de arquitectura e integración (2026-11-28)
+Dos candidatas 0.1.0 escritas: backend-api y integration-contracts, referencias propias operation-guarantees y architecture-integration-intelligence 0.1.0, doce fichas AN01–AN12. Contraste de diez repositorios (doce archivos fijados, lectura selectiva), RFC HTTP y OpenAPI. Selección por restricciones, autoridad, fronteras y garantías, sin imponer infraestructura. architecture-decisions común, roles, política, frontend cerrado y contrato AB intactos. Manifiesto 0.111.0, familia arquitectura/backend 0.2.0; revisión independiente pendiente, fixture NOT_CREATED, AB01–AB08 NOT_RUN. Siguiente preparación de un laboratorio único y misión integrada, sin instalación ni certificación/merge/release.

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.161.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.162.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -587,3 +587,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — cierre limitado Lumen y entrada Atlas/Nexo
 - F08.4 DONE_POC_LIMITED: revalidación favorable, aplicación dirigida y revisión estática reportadas, capturas del operador, integridad final 84/45, delta 6/6, CSS único modificado, sintaxis JS PASS; evidencias y límites en manifiesto 0.110.0. Sin certificar U01–U10 ni comparación; no activación/release.
 - F08.5.1: contrato arquitectura/backend 0.1.0, dos skills planificadas, ocho criterios AB NOT_RUN, una misión integrada, fuentes iniciales contrastadas, no fixture ni ejecución. Catálogo 0.25.0, investigación 0.22.0, roadmap/changelog 0.161.0.
+
+## 2026-11-28 — F08.5.2 candidatas Atlas/Nexo
+- backend-api e integration-contracts 0.1.0 y dos referencias propias 0.1.0: garantías de operación y catálogo AN01–AN12. Contraste de diez repositorios, doce objetos, más normativa HTTP. Sin código externo, dependencias, buscador ni nuevos agentes.
+- Manifiesto 0.111.0, familia 0.2.0, catálogo 0.26.0, investigación 0.23.0, roadmap/changelog 0.162.0. Contrato AB, skills comunes, frontend y permisos intactos; revisión/fixture/runtime pendientes, sin activación.
