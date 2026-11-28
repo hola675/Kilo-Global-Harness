@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.163.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.164.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -594,3 +594,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 
 ## 2026-11-28 — F08.5.3 revisión directa sin laboratorio
 - backend-api e integration-contracts y referencias 0.1.1: estabilidad de identidad entre versiones, ámbito y deduplicación de mensajes/efectos, claridad de simulación y eliminación de referencias a etapa. Revisión estructural y semántica del autor, no independiente; AB01–AB08 NOT_RUN, sin fixture, carga ni aplicación. Operador difiere laboratorios; cierre documental limitado. Manifiesto 0.112.0, familia 0.3.0, catálogo 0.27.0, roadmap/changelog 0.163.0. Siguiente F08.6, sin activación o release.
+
+## 2026-11-28 — F08.6 Prisma Data Intelligence
+- Tres skills y tres referencias 0.1.0, síntesis original, fuentes fijadas y documentación primaria; contrato F08-DATA 0.1.0. Revisión directa estructural/semántica del autor, no independiente; D01–D10 NOT_RUN, sin laboratorio ni ejecución.
+- Manifiesto 0.113.0, familia datos 0.1.0, catálogo 0.28.0, investigación 0.24.0, roadmap/changelog 0.164.0. F08.6 cierre documental limitado, F08.7 siguiente. Sin activación, merge o release.

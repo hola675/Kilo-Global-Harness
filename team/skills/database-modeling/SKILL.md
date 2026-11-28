@@ -1,0 +1,28 @@
+---
+name: database-modeling
+description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
+metadata:
+  version: "0.1.0"
+  last_modified: "2026-11-28"
+---
+
+# Modelado y persistencia con integridad
+
+## Alcance
+Prisma posee modelo, esquema, consultas y garantías de almacenamiento asignados; Nexo conserva reglas de dominio y contratos de servicio, Atlas decisiones transversales, Forja operación de infraestructura, Code asignación y aceptación. Bastión y Veritas revisan riesgos y resultados independientemente. No imponer motor, ORM, SQL, documento, JSON, nube o esquema nuevo. No conceder acceso a datos, shell, producción, instalación ni modificación fuera de contrato.
+
+## 1. Identificar invariantes y carga real
+Recuperar entidades y hechos, quién los crea y cambia, fuente de verdad, identidad estable, ciclo de vida, cardinalidad, obligatoriedad, ámbito/tenant, unidades y precisión, tiempo y retención aprobada. Distinguir datos de dominio, proyecciones y auditoría; no confundir un identificador externo con identidad interna ni inventar reglas de negocio. Inspeccionar esquema, migraciones, consultas, consumidores, motor, versión, driver y configuración efectiva solo en alcance autorizado. Distinguir volumen observado y estimado, frecuencia de lectura/escritura, concurrencia, hardware y modo offline. Si falta un invariante material o una autoridad, elevarlo a Code antes de fijarlo; continuar lo independiente.
+
+## 2. Seleccionar modelo suficiente
+Para una decisión material consultar [Prisma Data Intelligence](references/modeling-intelligence.md) según alcance de lectura. Comparar conservar modelo y alternativa viable, aplicar restricciones antes que preferencias; explicar coste de consistencia, compatibilidad y operación. Si falta acceso, declarar límite sin atribuir consulta. Para cambios pequeños conservar convenciones. Modelar claves, relaciones y significado de nulo/ausencia, precisión decimal o unidades enteras apropiadas y fechas con zona/contexto cuando corresponda. Conservar exactitud de dinero y mediciones según contrato; no usar coma flotante binaria para valores monetarios exactos. Normalizar para evitar hechos duplicados; desnormalizar solo con fuente, actualización y reconstrucción definidas. No reemplazar relaciones e invariantes con JSON opaco ni prohibir JSON cuando el dato realmente lo requiere.
+
+## 3. Hacer cumplir garantías
+Con Nexo, traducir invariantes al mecanismo efectivo: tipos y restricciones, claves únicas incluidas las de ámbito, referencias y acciones de borrado/actualización deliberadas, transacciones, operaciones atómicas y control de concurrencia según motor. No confundir CHECK que permite NULL con obligatoriedad ni índice con autorización. Validar restricciones en todas las conexiones/rutas necesarias; no confiar solo en ORM o comprobación previa. Elegir aislamiento y bloqueo según carreras posibles; considerar reintento de transacción completa solo cuando seguro, sin repetir efecto externo. Para operaciones idempotentes conservar identidad de negocio y protección atómica acordadas; no reiniciar deduplicación por versión de API. Consultas parametrizadas, proyecciones mínimas y separación de ámbitos; no asumir RLS o cifrado por usar un motor. No registrar datos sensibles.
+
+## 4. Consultas e índices por evidencia
+Definir consulta y resultado correcto, cardinalidad/selectividad, orden, filtros, joins y límites; inspeccionar plan y medidas representativas si autorizadas. Considerar índices por acceso real, orden de columnas, coste de escritura, almacenamiento y mantenimiento; no añadir índice por cada columna ni asumir que scan es defecto. Verificar resultado, duplicación por join, nulos, paginación y estabilidad del orden si contractual. No ejecutar instrumentos que puedan mutar datos sobre producción ni interpretar estimaciones como medidas; verificar efectos de EXPLAIN ANALYZE o equivalente. Mantener compatibilidad con versión efectiva; no instalar extensiones ni cambiar configuración por defecto.
+Si cambia el esquema existente, transferir plan de transformación/compatibilidad a data-migrations; si hay replicas, transferir reglas de sincronización a local-first-sync. No encadenar cargas automáticamente.
+
+## 5. Verificar y entregar
+Entregar modelo/delta, autoridad y relaciones, restricciones reales y mecanismo de concurrencia, consultas/índices justificados, supuestos, riesgos y evidencia. Seleccionar casos válidos/negativos (nulo, duplicado, referencia inválida, ámbito ajeno, límites), resultados de consultas y carreras si afectadas. Usar fixtures ficticios, motor y configuración representativos autorizados; no certificar concurrencia, rendimiento o durabilidad por lectura o memoria. No alterar pruebas protegidas ni operar datos reales sin permiso específico. Reportar pruebas ejecutadas/no ejecutadas, rutas y efectos observados, cambios de consumidores y handoff a Code. No auto-certificar aceptación.

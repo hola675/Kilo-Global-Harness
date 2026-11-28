@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.112.0",
+    "version": "0.113.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -319,7 +319,10 @@
     "F08_5": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
     "F08_5_1": "SCOPE_AND_FOCUSED_RESEARCH_PREPARED",
     "F08_5_2": "FOCUSED_SOURCE_CONTRAST_AND_TWO_SKILLS_CANDIDATE_PREPARED",
-    "F08_5_3": "DIRECT_STRUCTURAL_REVIEW_COMPLETE_OPERATOR_REVIEW_AVAILABLE_RUNTIME_DEFERRED"
+    "F08_5_3": "DIRECT_STRUCTURAL_REVIEW_COMPLETE_OPERATOR_REVIEW_AVAILABLE_RUNTIME_DEFERRED",
+    "F08_6": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
+    "F08_6_1": "FOCUSED_SOURCE_CONTRAST_AND_THREE_SKILLS_PREPARED",
+    "F08_6_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3484,10 +3487,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.15.0",
+    "version": "0.16.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "ARCHITECTURE_BACKEND_DOCUMENTARY_LIMITED_DATA_NEXT",
+    "status": "DATA_DOCUMENTARY_LIMITED_PLATFORM_NEXT",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3640,7 +3643,7 @@
       {
         "id": "F08.6",
         "title": "Datos y local-first",
-        "status": "PENDING"
+        "status": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED"
       },
       {
         "id": "F08.7",
@@ -3676,7 +3679,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.6: research data, migrations and local-first; author and directly review candidates by structure and semantics, no new lab by operator decision; preserve independent/runtime and differential gates for later evidence",
+    "next": "F08.7: research and author platform/infrastructure skills, direct structural and semantic review without new lab; preserve independent/runtime and differential gates",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4703,6 +4706,151 @@
       "method": "direct assistant/operator structural and semantic review, no new laboratory requested; do not claim independent review by author or actual Kilo execution",
       "preserve": "full case, independent, native load/application and differential statuses remain NOT_RUN/PENDING where applicable; no global activation or release; common skills revision remains deferred",
       "operatorAcceptance": "operator authorized method, not a blanket acceptance of unreviewed content"
+    },
+    "dataCandidate": {
+      "version": "0.1.0",
+      "last_modified": "2026-11-28",
+      "baseRevision": "e39d2e3a3d0b03c2833d09e4636c31639c302443",
+      "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
+      "contract": {
+        "path": "tests/F08-DATA.md",
+        "version": "0.1.0"
+      },
+      "skills": [
+        {
+          "id": "database-modeling",
+          "owner": "Prisma",
+          "version": "0.1.0",
+          "path": "team/skills/database-modeling/SKILL.md",
+          "references": [
+            "team/skills/database-modeling/references/modeling-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "data-migrations",
+          "owner": "Prisma",
+          "version": "0.1.0",
+          "path": "team/skills/data-migrations/SKILL.md",
+          "references": [
+            "team/skills/data-migrations/references/migration-recovery.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        },
+        {
+          "id": "local-first-sync",
+          "owner": "Prisma",
+          "version": "0.1.0",
+          "path": "team/skills/local-first-sync/SKILL.md",
+          "references": [
+            "team/skills/local-first-sync/references/sync-intelligence.md"
+          ],
+          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "independentReview": "PENDING",
+          "evaluation": "NOT_RUN"
+        }
+      ],
+      "knowledge": {
+        "name": "Prisma Data Intelligence",
+        "version": "0.1.0",
+        "mode": "three original contextual references; 10 modeling fichas, 8 migration scenarios, 10 sync fichas; no runtime/search engine",
+        "newAgent": false,
+        "newSkillBeyondPlanned": false
+      },
+      "sourceReview": "SELECTIVE_PINNED_GITHUB_OBJECTS_AND_PRIMARY_ENGINE_SYNC_DOCUMENTATION_CONCEPTUAL_ONLY",
+      "cases": [
+        {
+          "id": "D01",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D02",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D03",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D04",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D05",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D06",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D07",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D08",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D09",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "D10",
+          "status": "NOT_RUN"
+        }
+      ],
+      "directReview": {
+        "reviewer": "assistant (author; not independent)",
+        "checks": [
+          {
+            "id": "database-modeling",
+            "descriptionChars": 460,
+            "skillLines": 28,
+            "referenceLines": 26,
+            "format": "PASS_STATIC_CHECKS",
+            "reference": "references/modeling-intelligence.md"
+          },
+          {
+            "id": "data-migrations",
+            "descriptionChars": 470,
+            "skillLines": 30,
+            "referenceLines": 28,
+            "format": "PASS_STATIC_CHECKS",
+            "reference": "references/migration-recovery.md"
+          },
+          {
+            "id": "local-first-sync",
+            "descriptionChars": 512,
+            "skillLines": 28,
+            "referenceLines": 37,
+            "format": "PASS_STATIC_CHECKS",
+            "reference": "references/sync-intelligence.md"
+          }
+        ],
+        "semanticChecks": [
+          "activation/negative triggers; role boundaries; exact money and null semantics; engine-specific configuration; concurrency/transaction safety; migration compatibility and checkpoint after commit; destructive authorization; consistent backup and restore isolation; sync authority/identity and cursor; revocation, tombstones and invariant-preserving conflict policy; evidence separation"
+        ],
+        "designCorrections": [
+          "explicit version-stable operation identity, reject CHECK as NOT NULL substitute",
+          "checkpoint tied to committed effects, protect backfill from concurrent updates",
+          "ACK not business confirmation, atomic cursor or safe replay, no CRDT/LWW for constrained business effects",
+          "no remote deletion guarantee offline, no authorization expansion",
+          "distinct identifiers for catalog PD01–PD10 and evaluation D01–D10"
+        ],
+        "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
+      },
+      "review": "DIRECT_AUTHOR_REVIEW_STATIC_COMPLETE_INDEPENDENT_PENDING",
+      "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
+      "nativeLoad": "NOT_RUN",
+      "application": "NOT_RUN",
+      "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+      "comparison": "NOT_RUN",
+      "installable": false
     }
   }
 }
