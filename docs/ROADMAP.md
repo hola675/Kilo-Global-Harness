@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.155.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.156.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -581,3 +581,6 @@ Candidatas frontend-engineering y design-system 0.1.0, tres referencias 0.1.0: p
 
 ## F08.4.6–F08.4.8 — familia frontend candidata completa (2026-11-28)
 accessibility y visual-ui-review 0.1.0 con referencias contextualizadas; cinco candidatas y seis referencias, procedencia conceptual, revisión visual sin mutación. Contrato F08-FRONTEND 0.1.1 intacto; descripción U04 del manifiesto alineada con contrato sin cambiar garantías. Manifiesto 0.104.0, integración candidata, revisión independiente y evaluación U01–U10 pendientes. Rama work/f08-frontend PR #177 draft, sin merge ni instalación. Siguiente revisión conjunta y preparación focalizada de oráculos/fixture; no repetir F07 ni crear diez laboratorios.
+
+## F08.4.9 — revisión independiente y corrección focalizada U02 (2026-11-28)
+Operador reporta preparación R2, 43 blobs y 68 archivos protegidos MATCH antes/después, propiedad estable y auxiliar reconocido; cuatro skills base cargadas; Task nativa Veritas/Bastión con ambos retornos y despacho paralelo reportado, solapamiento de inferencia NOT_VERIFIED, Lumen no invocado. Veritas FAIL parcial por dos hallazgos medios U02; Bastión PASS parcial sin hallazgos materiales, Code APTO CON CONDICIONES sobre 9f3ec1a0712f36bc29733787749b919dad61d5fe. Hallazgo editorial corregido; condición de reproducibilidad abordada por contrato 0.1.2, perfiles de referencia WebView/Chromium 61 y Chromium 120, matriz BCD y oráculo de interacción/calibración. No afirmar prueba en motores ni instalar antiguos. Manifiesto 0.105.0, familia 0.5.0; cinco skills y seis referencias intactas. Revisión independiente del delta U02 pendiente, U01–U10 NOT_RUN, B01/B02 y demás límites conservados. No repetir revisión completa, preservar R2, main y activación/release; preparar fixture comparativo solo tras aceptación del delta.

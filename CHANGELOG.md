@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.155.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.156.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -565,3 +565,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 
 ## 2026-11-28 — F08.4.6–F08.4.8 familia frontend candidata
 - accessibility y visual-ui-review 0.1.0, dos referencias 0.1.0: interacción inclusiva por criterio y evidencia visual comparable, clasificación y límites. Cinco candidatas y seis referencias; descripción U04 alineada al contrato existente. Manifiesto 0.104.0, investigación 0.20.0, catálogo 0.23.0, roadmap/changelog 0.155.0. Revisión/evaluación pendientes; sin cambios de contrato, agentes, política, permisos ni activación.
+
+## 2026-11-28 — F08.4.9 revisión y delta U02
+- Revisión nativa independiente reportada: Veritas FAIL parcial (dos hallazgos U02), Bastión PASS parcial estático, Code APTO CON CONDICIONES; 43 blobs y 68 protegidos coincidentes antes/después, despacho paralelo sin solapamiento certificado. Conservar evidencia del candidato anterior; sin publicación de transcripciones ni datos locales.
+- Contrato F08-FRONTEND 0.1.2: claridad editorial, perfiles históricos WebView/Chromium 61 y Chromium 120, matriz documental de capacidades, oráculo observable y calibración positiva/negativa. Manifiesto 0.105.0, familia 0.5.0, roadmap/changelog 0.156.0. Delta pendiente de revisión; U01–U10 NOT_RUN; sin cambios de skills, agentes, políticas, permisos, instalación ni release.

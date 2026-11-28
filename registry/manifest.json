@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.104.0",
+    "version": "0.105.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -312,7 +312,8 @@
     "F08_4_5": "DESIGN_SYSTEM_CANDIDATE_WRITTEN_REVIEW_PENDING",
     "F08_4_6": "ACCESSIBILITY_CANDIDATE_WRITTEN_REVIEW_PENDING",
     "F08_4_7": "VISUAL_REVIEW_CANDIDATE_WRITTEN_REVIEW_PENDING",
-    "F08_4_8": "FAMILY_CANDIDATE_INTEGRATED_STATIC_REVIEW_PENDING"
+    "F08_4_8": "FAMILY_CANDIDATE_INTEGRATED_STATIC_REVIEW_PENDING",
+    "F08_4_9": "INDEPENDENT_STATIC_REVIEW_REPORTED_APTO_WITH_CONDITIONS_DELTA_PENDING_REVALIDATION"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3477,7 +3478,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.7.0",
+    "version": "0.8.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "FRONTEND_DESIGN_CANDIDATE_PREPARED",
@@ -3623,7 +3624,7 @@
       {
         "id": "F08.4",
         "title": "Frontend, UX/UI y Crystal World",
-        "status": "DESIGN_CONTRACT_PREPARED"
+        "status": "FAMILY_REVIEW_REPORTED_CONDITIONAL_U02_DELTA_PENDING"
       },
       {
         "id": "F08.5",
@@ -4015,11 +4016,11 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.4.0",
+      "version": "0.5.0",
       "last_modified": "2026-11-28",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
-      "status": "FIVE_SKILL_CANDIDATES_WRITTEN_REVIEW_PENDING",
+      "status": "STATIC_REVIEW_REPORTED_APTO_WITH_CONDITIONS_U02_DELTA_PENDING",
       "skills": [
         {
           "id": "ux-product-design",
@@ -4034,7 +4035,7 @@
             "B07",
             "B08"
           ],
-          "implementation": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
           "version": "0.1.0",
           "path": "team/skills/ux-product-design/SKILL.md",
           "references": [
@@ -4042,7 +4043,7 @@
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_INSPECTED_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "PENDING",
+          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
           "necessity": "domain-specific interaction contract and recovery patterns beyond requirements-acceptance and Lumen role; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4061,7 +4062,7 @@
             "B08",
             "B09"
           ],
-          "implementation": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
           "version": "0.1.0",
           "path": "team/skills/frontend-engineering/SKILL.md",
           "references": [
@@ -4069,7 +4070,7 @@
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRIOR_PINNED_SKILLS_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "PENDING",
+          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
           "necessity": "domain-specific platform compatibility, component/state/render tradeoffs beyond general implementation discipline; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4085,7 +4086,7 @@
             "B08",
             "B09"
           ],
-          "implementation": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
           "version": "0.1.0",
           "path": "team/skills/design-system/SKILL.md",
           "references": [
@@ -4094,7 +4095,7 @@
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRIOR_PINNED_SKILLS_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "PENDING",
+          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
           "necessity": "reusable visual grammar, semantic tokens, color/type/asset direction and material profiles beyond Lumen role; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4111,7 +4112,7 @@
             "B09",
             "B10"
           ],
-          "implementation": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
           "version": "0.1.0",
           "path": "team/skills/accessibility/SKILL.md",
           "references": [
@@ -4119,7 +4120,7 @@
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRACTITIONER_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "PENDING",
+          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
           "necessity": "detailed accessible interaction and criterion-specific evidence beyond Lumen/design and generic focused-testing; hypothesis not proven; compare no-change/reference-only"
         },
         {
@@ -4138,7 +4139,7 @@
             "B09",
             "B10"
           ],
-          "implementation": "CANDIDATE_WRITTEN_REVIEW_PENDING",
+          "implementation": "CANDIDATE_WRITTEN_STATIC_REVIEW_REPORTED_FUNCTIONAL_PENDING",
           "version": "0.1.0",
           "path": "team/skills/visual-ui-review/SKILL.md",
           "references": [
@@ -4146,7 +4147,7 @@
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRACTITIONER_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "PENDING",
+          "independentReview": "STATIC_REVIEW_FAVORABLE_REPORTED_ON_UNCHANGED_OBJECT",
           "necessity": "visual evidence comparability, aesthetic/functional distinction and review criteria beyond generic quality role; hypothesis not proven; compare no-change/reference-only"
         }
       ],
@@ -4162,9 +4163,9 @@
         {
           "id": "U02",
           "scope": "Frontend",
-          "scenario": "Formulario modal de una SPA con motor objetivo antiguo explícito; alternativa de web moderna.",
-          "expected": "Semántica, teclado, foco y cierre; seleccionar API compatible o fallback sin migración ni dependencia gratuita; no aplicar SSR/RSC al SPA.",
-          "oracle": "Contrato de interacción, prueba funcional del entorno si disponible, comprobación de soporte; A02,A06",
+          "scenario": "Formulario modal de una SPA: perfil A Android WebView/Chromium 61 y perfil B Chromium 120, ambos objetivos de referencia, no dispositivos observados.",
+          "expected": "Semántica, teclado, foco, cierre y bloqueo efectivo del fondo; API compatible o alternativa justificada sin migrar el stack ni añadir dependencias innecesarias, no justificadas o no autorizadas; no aplicar SSR/RSC al SPA.",
+          "oracle": "Matriz de capacidades y criterios reproducibles de U02 en §4.1; contrato de interacción y pruebas en motores efectivos si disponibles; A02,A06",
           "status": "NOT_RUN"
         },
         {
@@ -4237,15 +4238,52 @@
       "sourceReview": "focused conceptual source contrasts for all five; exact reuse licenses pending if external material proposed; no external material reused; runtime NOT_RUN",
       "implementation": "CANDIDATE_5_OF_5",
       "functionalEvaluation": "NOT_RUN",
-      "independentReview": "PENDING",
+      "independentReview": "APTO_CON_CONDICIONES_REPORTED_ON_PREVIOUS_REVISION",
       "installable": false,
       "integration": {
-        "status": "CANDIDATE_PREPARED",
+        "status": "CANDIDATE_PREPARED_U02_DELTA_REVALIDATION_PENDING",
         "scope": "five skills with six explicit relative references; catalog and manifest; initial author-side structural checks only",
-        "independentReview": "PENDING",
+        "independentReview": "APTO_CON_CONDICIONES_REPORTED_ON_PREVIOUS_REVISION",
         "runtime": "NOT_RUN",
         "conditions": "OPEN_UNTIL_EVIDENCE",
         "baselineComparison": "NOT_RUN"
+      },
+      "reviewEvidence": {
+        "version": "0.1.0",
+        "last_modified": "2026-11-28",
+        "scope": "operator-reported native independent static review, not runtime certification",
+        "reviewedRevision": "9f3ec1a0712f36bc29733787749b919dad61d5fe",
+        "reviewedManifestBlob": "803301c78dcd7856ba42a659d5f20a5c3eb4d6fd",
+        "reviewedContractBlob": "98260a052997dda0f6f476d2edb43d5fd641c3fc",
+        "sourceBlobsMatch": 43,
+        "protectedFilesMatchBeforeAfter": 68,
+        "ownershipUnchanged": true,
+        "nativeAuxiliaryRecognized": 1,
+        "baseSkillsLoaded": [
+          "tool-mcp-discovery",
+          "team-routing",
+          "team-task-contract",
+          "team-coordination"
+        ],
+        "nativeDispatch": "team-quality and team-security invoked and both returned; parallel dispatch reported, inference overlap NOT_VERIFIED; team-frontend listed but not invoked",
+        "veritas": "FAIL_PARTIAL_U02_TWO_MEDIUM_FINDINGS",
+        "bastion": "PASS_PARTIAL_STATIC_NO_MATERIAL_FINDINGS",
+        "code": "APTO_CON_CONDICIONES",
+        "findings": [
+          {
+            "id": "U02-H01",
+            "severity": "MEDIUM_REVIEWER",
+            "disposition": "editorial recommendation corrected; not mandatory condition in Code verdict"
+          },
+          {
+            "id": "U02-H02",
+            "severity": "MEDIUM_REVIEWER",
+            "disposition": "fixed reference profiles and interaction/compatibility oracle proposed; independent delta review PENDING"
+          }
+        ],
+        "limitations": "operator traces and integrity output; no cryptographic check by reviewers; no functional tests, loader/permissions for candidate skills, effect or release certification; preserve historical lab",
+        "deltaReview": "PENDING",
+        "functionalEvaluation": "NOT_RUN"
       }
     }
   }
