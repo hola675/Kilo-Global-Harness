@@ -2,8 +2,8 @@
 name: tool-mcp-discovery
 description: "Descubre y selecciona capacidades nativas, locales, Desktop y MCP según objetivo, exposición efectiva, permiso, coste y evidencia. Usar ante herramienta desconocida, necesidad especializada, alternativas solapadas, fallo de capacidad, incorporación de servidor o cambio de entorno. No cargar para operaciones conocidas con herramienta autorizada y contrato inequívoco."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-25"
+  version: "0.3.0"
+  last_modified: "2026-11-28"
 ---
 
 # Capacidades dinámicas con autorización efectiva
@@ -34,3 +34,6 @@ Reutilizar evidencia mínima por identidad de agente/sesión/proyecto, herramien
 Si ninguna capacidad autorizada satisface criterio, documentar brecha concreta, alternativas probadas, origen oficial/version/licencia, compatibilidad con runtime real, instalación/actualización, permisos y datos, coste, riesgo, prueba mínima, fallback y retirada. Distinguir SDK/CLI/MCP y plugin Desktop de plugin motor; no instalar duplicados ni crear MCP propio porque una herramienta esté oculta o bloqueada. Proponer configuración o herramienta existente antes de desarrollar extensión; respetar propiedad de configuración Desktop y mecanismos soportados, sin editar sidecars, ASAR, autenticación ni políticas globales directamente. La autorización de una dependencia no autoriza toda su funcionalidad ni acceso. F09/F10 requieren certificación por rol/sesión, incluidos negativos y cambios de catálogo; no declarar compatibilidad a partir de código fuente de otra revisión.
 
 Ejemplo: para inspeccionar una interfaz web, comprobar navegador autorizado y contrato de captura/DOM; si hay Playwright y DevTools disponibles, usar uno para recorrido funcional y el otro solo si hace falta una traza distinta. Si Playwright está conectado pero no expuesto al especialista, registrar brecha; no instalar otro navegador ni usar shell/HTTP para evadir deny. Si la herramienta de imagen expone recursos pero no generación, no declarar generación disponible; continuar diseño autorizado o devolver BLOCKED.
+
+## 6. Coordinación y evolución verificable
+Ante respuestas contradictorias, contrastar identidad, alcance, revisión y semántica mediante una consulta discriminante autorizada; no repetir indiscriminadamente ni escoger la respuesta conveniente. Compartir con Code evidencia reutilizable y límites de la capacidad, sin transferir permisos. Si la salida se trunca, recuperar únicamente el fragmento faltante antes de afirmar cobertura.
