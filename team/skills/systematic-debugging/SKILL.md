@@ -2,8 +2,8 @@
 name: systematic-debugging
 description: "Diagnostica defectos, fallos técnicos, regresiones y comportamiento inesperado mediante evidencia, aislamiento causal, hipótesis discriminantes y corrección verificable. Usar cuando la causa no sea inequívoca, haya recurrencia o riesgo de modificar el componente incorrecto. No cargar para consultas normales, errores triviales con causa demostrada o reanudación de contexto sin defecto técnico."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-25"
+  version: "0.3.0"
+  last_modified: "2026-11-28"
 ---
 
 # Diagnóstico causal con presupuesto proporcional
@@ -38,3 +38,6 @@ Cuando sea viable, verificar reproducción previa y mismo criterio después, ade
 Entregar a Code síntomas, causa y confianza delimitada, evidencia discriminante, cambios, resultado por criterio, límites, riesgos y siguiente acción mediante contrato existente; no declarar aceptación independiente propia. Para incidente recurrente o material, proponer aprendizaje breve con referencia y condición de aplicación, sin cambiar automáticamente política/skill ni generar postmortem obligatorio.
 
 Ejemplo F03: una lectura devuelve File not found y el hijo BLOCKED, aunque Task termina normalmente. Verificar referencia exacta y workspace conocido antes de buscar globalmente. Si el archivo alternativo correcto está autorizado y confirmado, corregir entrada, no reinstalar. Conservar resultado del diagnóstico y distinguir recuperación de lectura de recuperación de fallo terminal de Task.
+
+## 6. Integración incremental con el equipo
+Cuando varios especialistas investiguen síntomas relacionados, compartir con Code identidad de operación, entorno, hipótesis, evidencia discriminante y límites. Separar causas concurrentes de efectos en cascada; no aplicar correcciones incompatibles sobre recursos compartidos. Code asigna escritor y acepta evidencia reutilizable solo si corresponde al objeto y condiciones actuales.
