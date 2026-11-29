@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.51.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.52.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -7,9 +7,9 @@ Estado: núcleo común candidato completo (13/13), revisión transversal estáti
 
 | Skill | Responsabilidad primaria |
 |---|---|
-| [team-routing](team-routing/SKILL.md) | Decidir quién interviene, cohesión y nivel de reparto; no ejecutar el DAG. Candidata 0.4.0, revisión documental. |
+| [team-routing](team-routing/SKILL.md) | Decidir quién interviene, cohesión y nivel de reparto; no ejecutar el DAG. Candidata 0.5.0, revisión documental. |
 | [team-task-contract](team-task-contract/SKILL.md) | Entregar alcance, entradas, aceptación y handoff; no ordenar ejecución. Candidata 0.3.0, revisión documental. |
-| [team-coordination](team-coordination/SKILL.md) | Ejecutar dependencias, concurrencia, recursos, retornos y Swarm; no reconstruir contexto perdido. Candidata 0.3.0, revisión documental. |
+| [team-coordination](team-coordination/SKILL.md) | Ejecutar dependencias, concurrencia, recursos, retornos y Swarm; no reconstruir contexto perdido. Candidata 0.4.0, revisión documental. |
 | [team-context-recovery](team-context-recovery/SKILL.md) | Recuperar contexto material e identidad tras interrupción; no reintentar defectos técnicos. Candidata 0.3.0, revisión documental. |
 | [requirements-acceptance](requirements-acceptance/SKILL.md) | Precisar intención, requisitos y aceptación; no seleccionar arquitectura. |
 | [architecture-decisions](architecture-decisions/SKILL.md) | Decidir límites, alternativas, contratos y reversibilidad; no construir el cambio. |
@@ -95,3 +95,6 @@ Historial C02–X06 y fuentes: [investigación](../../docs/INVESTIGACION-SKILLS.
 
 ## F08-A02-R1 — Auditoría correctiva
 NC04 y NC05: team-task-contract y team-context-recovery 0.3.0, retorno compacto sin pérdida de garantías y comprobación de versión efectiva de compactación. Revisión documental parcial; NC01/02/03/06 pendientes de contraste. Manifiesto 0.136.0, F08 0.39.0, comunes 0.5.0. Runtime NOT_RUN, independiente pendiente, expansión suspendida.
+
+## F08-A02-R3 — Delimitación operativa (2026-11-29)
+Routing 0.5.0 y Coordination 0.4.0: competencias nativas prevalecen, reparto separado de ejecución, aceptación contractual separada de liberación, recuperación activa separada de continuidad. NC01/02/03/06 tratados documentalmente; equivalencia funcional no demostrada. Manifiesto 0.137.0, F08 0.40.0, comunes 0.6.0. Lectura y contraste normativo pendientes de cierre; runtime NOT_RUN, independiente pendiente, expansión suspendida.
