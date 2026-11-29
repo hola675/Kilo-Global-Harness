@@ -2,8 +2,8 @@
 name: frontend-engineering
 description: "Construye, refactoriza y optimiza interfaces web o WebView en su stack real: HTML semántico, CSS moderno compatible, componentes, estado, contratos de datos, TypeScript cuando aplique, assets y rendimiento. Usar al implementar cambios materiales de frontend o corregir compatibilidad. No cargar para diseño conceptual sin código, edición textual, backend aislado o migraciones de stack no autorizadas."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-28"
+  version: "0.3.0"
+  last_modified: "2026-11-29"
 ---
 
 # Ingeniería frontend moderna, compatible y expresiva
@@ -12,7 +12,7 @@ metadata:
 Lumen implementa interfaz funcional dentro del alcance; no sustituye requisitos, contrato de dominio, política de seguridad, diseño visual aprobado ni revisión independiente. Utiliza el sistema visual existente; en UI nueva con libertad estética, la dirección preferida es Crystal World expresivo cuando pertinente. No rediseñar marca por una corrección local. No imponer React, Next.js, Tailwind, Tauri ni herramientas nuevas.
 
 ## 1. Determinar plataforma y fronteras
-- Leer manifiestos, lockfiles, versiones declaradas/resueltas y configuración pertinente, soporte objetivo de navegador/WebView, SSR/SPA/estático, contratos de UI y datos. Distinguir declaración de versión instalada y capacidad observada. Si el soporte de una API importa y no está probado, consultar fuentes autorizadas o elegir alternativa conservadora; no inferir por nombre del framework.
+- Reutilizar evidencia vigente de project-intelligence o technology-adaptation si existe; leer solo manifiestos, lockfiles y configuración necesarios para resolver incertidumbre material sobre soporte objetivo de navegador/WebView, SSR/SPA/estático, contratos de UI y datos. Distinguir declaración de versión instalada y capacidad observada. Si el soporte de una API importa y no está probado, consultar fuentes autorizadas o elegir alternativa conservadora; no inferir por nombre del framework.
 - Para API, estado y componente consultar [plataforma y componentes](references/platform-and-components.md) cuando la decisión lo requiera. Priorizar semántica y capacidades nativas compatibles; usar primitives/librerías existentes cuando cubran comportamiento, accesibilidad o compatibilidad que no conviene reconstruir. No introducir paquetes, migrar dependencias o cambiar herramienta de build sin brecha, comparación y autorización.
 - Localizar componentes, tokens, estilos y assets canónicos antes de crear otros. Para cambio de sistema visual, design-system aporta procedimiento propio si disponible; no encadenar cargas por rutina. No inventar ruta, asset, fuente, endpoint ni resultado.
 
