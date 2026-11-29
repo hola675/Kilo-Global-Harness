@@ -1,5 +1,5 @@
 # Investigación comparada de skills propias
-Versión del archivo: 0.34.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.35.0 | Última modificación: 2026-11-28
 
 ## F06.1-R — team-routing
 Objetivo: mejorar selección proporcional y evitar el bloqueo de revisión observado en F05-B-R sin reconstruir Task ni cambiar modelo. Consulta web y lectura selectiva de archivos fijados en GitHub el 2026-11-25. No se ejecutaron harness externos; no es ranking de popularidad, auditoría integral, benchmark ni prueba de superioridad.
@@ -448,3 +448,6 @@ Candidata creative-problem-solving 0.1.0: reformulación, recursos existentes, s
 
 ## F08-C04 — Inteligencia sistémica (2026-11-28)
 Candidata systems-thinking 0.1.0: frontera proporcional, relaciones materiales, comportamiento compuesto, retroalimentación, retardos y propagación; intervención y comprobación integrada sin asumir autoridad. Fuentes consultadas por extractos: https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/, https://sre.google/sre-book/addressing-cascading-failures/ y https://www.flighttestsafety.setp.org/images/STPA_Handbook.pdf. Contraste documental con architecture-decisions, systematic-debugging y team-coordination; no certificación STPA ni sustitución de revisión. ST01–ST08 NOT_RUN, independiente pendiente. Complementarias 3/6 candidatas; manifiesto 0.124.0, F08 0.27.0, familia complementaria 0.3.0. Sin activación ni laboratorio. Siguiente C05; F08.11/F08.12 conservadas.
+
+## F08-C05 — Inteligencia de decisión (2026-11-28)
+Candidata decision-intelligence 0.1.0: criterios excluyentes, dominancia contextual, reversibilidad real, sensibilidad y valor de información; decisión autorizada separada de ejecución y aceptación. Fuentes consultadas por extractos: https://www.nasa.gov/reference/6-8-decision-analysis/ y https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/. Adaptación original sin matrices ni puntuaciones obligatorias; no sustituye arquitectura ni routing. DI01–DI08 NOT_RUN, independiente pendiente. Complementarias 4/6 candidatas; manifiesto 0.125.0, F08 0.28.0, familia complementaria 0.4.0. Sin activación ni laboratorio. Siguiente C06; F08.11/F08.12 conservadas.
