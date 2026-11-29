@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.119.0",
+    "version": "0.120.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -334,7 +334,8 @@
     "F08_9_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
     "F08_10": "DONE_DOCUMENTARY_LIMITED_CONTEXT_PROFILES_PREPARED",
     "F08_10_R1": "QUALITY_BASELINE_LIFECYCLE_CANDIDATE_REVIEW_PENDING",
-    "F08_10_R2": "DIRECTION_COORDINATION_REFINEMENT_CANDIDATE_REVIEW_PENDING"
+    "F08_10_R2": "DIRECTION_COORDINATION_REFINEMENT_CANDIDATE_REVIEW_PENDING",
+    "F08_10_R3": "ENGINEERING_REFINEMENT_CANDIDATE_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3499,10 +3500,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.22.0",
+    "version": "0.23.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "COMMON_REFINEMENT_IN_PROGRESS_DIRECTION_COORDINATION_PREPARED",
+    "status": "COMMON_REFINEMENT_IN_PROGRESS_ENGINEERING_PREPARED",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3691,7 +3692,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.10-R3: direct review of requirements-acceptance, architecture-decisions, implementation-discipline and systematic-debugging; then Git/tool discovery/security/skill authoring; preserve independent/runtime/differential gates; no new lab by default",
+    "next": "F08.10-R4: Git, tool discovery, security and skill authoring; independent and runtime gates remain pending",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5420,11 +5421,11 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "last_modified": "2026-11-28",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
-      "status": "IN_PROGRESS_QUALITY_AND_DIRECTION_REFINEMENT_PREPARED",
-      "recordScope": "current candidate inventory after F08.10-R2, F06/F07 and F08.10 historical evidence retained without PASS transfer",
+      "status": "IN_PROGRESS_QUALITY_DIRECTION_ENGINEERING_PREPARED",
+      "recordScope": "current candidate inventory after F08.10-R3; historical evidence retained without PASS transfer",
       "policy": {
         "path": "team/policies/AGENTS.md",
         "version": "0.24.0",
@@ -5453,23 +5454,23 @@
         },
         {
           "path": "team/skills/requirements-acceptance/SKILL.md",
-          "version": "0.2.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.3.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/architecture-decisions/SKILL.md",
-          "version": "0.2.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.3.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/implementation-discipline/SKILL.md",
-          "version": "0.2.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.3.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/systematic-debugging/SKILL.md",
-          "version": "0.2.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.3.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/focused-testing/SKILL.md",
@@ -5670,6 +5671,63 @@
         "runtime": "NOT_RUN",
         "comparison": "NOT_RUN",
         "installable": false
+      },
+      "engineering": {
+        "version": "0.1.0",
+        "baseRevision": "b496ffaffe7023a37cd7ca72265a8a54d4909470",
+        "status": "AUTHOR_DOCUMENTARY_DELTA_INDEPENDENT_PENDING",
+        "cases": [
+          {
+            "id": "IE01",
+            "criterion": "Interpretación ambigua",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE02",
+            "criterion": "Contradicciones",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE03",
+            "criterion": "Criterios verificables",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE04",
+            "criterion": "Reutilización arquitectónica",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE05",
+            "criterion": "Alternativas",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE06",
+            "criterion": "Sobreingeniería",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE07",
+            "criterion": "Implementación completa",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE08",
+            "criterion": "Contratos y alcance",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE09",
+            "criterion": "Diagnóstico causal",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "IE10",
+            "criterion": "Regresiones",
+            "status": "NOT_RUN"
+          }
+        ]
       }
     }
   }
