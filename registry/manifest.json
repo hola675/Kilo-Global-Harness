@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.134.0",
-    "last_modified": "2026-11-28"
+    "version": "0.135.0",
+    "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
   "targetHarnessVersion": "1.0.0",
@@ -349,7 +349,8 @@
     "F08_X03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_X06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_X06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_A01": "CORRECTIONS_PENDING_FULL_AUDIT"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3514,8 +3515,8 @@
     }
   },
   "f08Candidate": {
-    "version": "0.37.0",
-    "last_modified": "2026-11-28",
+    "version": "0.38.0",
+    "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
@@ -3706,7 +3707,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-X07: context-engineering; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
+    "next": "F08-A02: auditoría individual común; X07 y ampliaciones suspendidas hasta dictamen",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6369,6 +6370,30 @@
       ],
       "plannedProfiles": 20,
       "plannedHardeningCapabilities": 10
+    },
+    "audit": {
+      "version": "0.1.0",
+      "baselineRevision": "ba53ce13c666035dfff42e88a2cf962e537d76eb",
+      "status": "PRELIMINARY_DOCUMENTARY_CORRECTIONS",
+      "inventory": {
+        "common": 13,
+        "specialized": 21,
+        "complementary": 6,
+        "contextual": 5
+      },
+      "expansionHold": true,
+      "findings": {
+        "AUD01": "PENDING_RUNTIME",
+        "AUD02": "PENDING_SEMANTIC_REVIEW",
+        "AUD03": "CATALOG_CORRECTED",
+        "AUD04": "CATALOG_HISTORY_CONSOLIDATED",
+        "AUD05": "METADATA_CORRECTED",
+        "AUD06": "PROPOSALS_NOT_QUOTAS",
+        "AUD07": "PENDING_CROSS_REVIEW"
+      },
+      "independentReview": "PENDING",
+      "runtime": "NOT_RUN",
+      "installable": false
     }
   }
 }
