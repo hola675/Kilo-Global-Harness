@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.137.0",
+    "version": "0.138.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -352,7 +352,8 @@
     "F08_X06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_A01": "CORRECTIONS_PENDING_FULL_AUDIT",
     "F08_A02_R1": "PARTIAL_AUTHOR_AUDIT_CORRECTIONS",
-    "F08_A02_R3": "AUTHOR_DOCUMENTARY_CORRECTIONS_INDEPENDENT_PENDING"
+    "F08_A02_R3": "AUTHOR_DOCUMENTARY_CORRECTIONS_INDEPENDENT_PENDING",
+    "F08_A02_R4": "AUTHOR_DOCUMENTARY_COMPLETE_INDEPENDENT_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3517,7 +3518,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.40.0",
+    "version": "0.41.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3709,7 +3710,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-A02-R4: cierre documental común y contraste normativo",
+    "next": "F08-A03: auditoría correctiva de 21 especializadas",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5438,7 +5439,7 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.6.0",
+      "version": "0.7.0",
       "last_modified": "2026-11-29",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
@@ -5506,8 +5507,8 @@
         },
         {
           "path": "team/skills/secure-development/SKILL.md",
-          "version": "0.2.0",
-          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.3.0",
+          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/skill-authoring/SKILL.md",
@@ -6398,8 +6399,8 @@
       "installable": false,
       "commonRound": {
         "base": "c78ea08c96d060ff985dd89f5e4c19910ecf7fc3",
-        "fullRead": 11,
-        "partialRead": 2,
+        "fullRead": 13,
+        "partialRead": 0,
         "corrected": [
           "NC01",
           "NC02",
@@ -6409,11 +6410,14 @@
           "NC06"
         ],
         "remaining": [
-          "complete secure-development and skill-authoring reading",
-          "policy and agent cross-check"
+          "independent review",
+          "runtime evaluation"
         ],
         "runtime": "NOT_RUN",
-        "correctionScope": "documentary clarification; no functional equivalence demonstrated"
+        "correctionScope": "documentary clarification; no functional equivalence demonstrated",
+        "status": "AUTHOR_DOCUMENTARY_REVIEW_COMPLETE",
+        "additionalFinding": "NC07: obsolete future-tense security specialization reference corrected",
+        "policyCrossCheck": "relevant AGENTS.md provisions and nine agent frontmatters; no conflict identified"
       }
     }
   }
