@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.123.0",
+    "version": "0.124.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -338,7 +338,8 @@
     "F08_10_R3": "ENGINEERING_REFINEMENT_CANDIDATE_REVIEW_PENDING",
     "F08_10_R4": "OPERATIONAL_REFINEMENT_CANDIDATE_REVIEW_PENDING",
     "F08_C02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_C03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_C03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_C04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3503,7 +3504,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.26.0",
+    "version": "0.27.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3695,7 +3696,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-C04: inteligencia sistémica; F08.11/F08.12 pendientes",
+    "next": "F08-C05: inteligencia de decisión; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5791,7 +5792,7 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
@@ -5805,6 +5806,11 @@
           "path": "team/skills/creative-problem-solving/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/systems-thinking/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
@@ -5814,7 +5820,10 @@
         "https://aitriz.org/pages/triz",
         "https://ojs.ijosi.org/index.php/IJOSI/article/download/175/374/2388",
         "https://www.nasa.gov/reference/4-4-design-solution-definition/",
-        "https://www.nasa.gov/reference/6-8-decision-analysis/"
+        "https://www.nasa.gov/reference/6-8-decision-analysis/",
+        "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
+        "https://sre.google/sre-book/addressing-cascading-failures/",
+        "https://www.flighttestsafety.setp.org/images/STPA_Handbook.pdf"
       ],
       "cases": [
         {
@@ -5894,6 +5903,46 @@
         },
         {
           "id": "CP08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST01",
+          "criterion": "Frontera proporcional",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST02",
+          "criterion": "Impacto indirecto",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST03",
+          "criterion": "Garantía emergente",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST04",
+          "criterion": "Amplificación de reintentos",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST05",
+          "criterion": "Retardo y saturación",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST06",
+          "criterion": "Desplazamiento de coste",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST07",
+          "criterion": "Separación DAG y causalidad",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ST08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
