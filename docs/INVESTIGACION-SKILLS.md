@@ -1,5 +1,5 @@
 # Investigación comparada de skills propias
-Versión del archivo: 0.39.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.40.0 | Última modificación: 2026-11-28
 
 ## F06.1-R — team-routing
 Objetivo: mejorar selección proporcional y evitar el bloqueo de revisión observado en F05-B-R sin reconstruir Task ni cambiar modelo. Consulta web y lectura selectiva de archivos fijados en GitHub el 2026-11-25. No se ejecutaron harness externos; no es ranking de popularidad, auditoría integral, benchmark ni prueba de superioridad.
@@ -463,3 +463,6 @@ Contraste documental de autor: seis skills C08, política team/policies/AGENTS.m
 
 ## F08-X02 — Project Intelligence (2026-11-28)
 Candidata project-intelligence 0.1.0: identidad, reconocimiento progresivo, mapa mínimo, vigencia y límites. Contraste por extractos: https://github.github.com/spec-kit/how-to/existing-projects.html, https://docs.bmad-method.org/existing-codebases/set-and-maintain-project-context/ y https://docs.cline.bot/core-workflows/plan-and-act. Adaptación propia sin instalar herramientas ni generar instrucciones por defecto. PI01–PI08 NOT_RUN; independiente pendiente; no instalable. Manifiesto 0.130.0, F08 0.33.0. Ampliación propuesta a 20 perfiles y diez capacidades de blindaje sujeta a análisis de huecos. Siguiente X03 codebase-navigation.
+
+## F08-X03 — Codebase Navigation (2026-11-28)
+Candidata codebase-navigation 0.1.0: localización progresiva, referencias semánticas opcionales, fallback textual, consumidores dinámicos y cobertura explícita. Fuentes por extractos: https://aider.chat/docs/repomap.html, https://github.com/oraios/serena/, https://github.com/oraios/serena/issues/478, https://arxiv.org/html/2407.01489 y https://arxiv.org/html/2405.15793. Adaptación original sin instalar índices, MCP ni motores. CN01–CN08 NOT_RUN; 16 casos contextuales acumulados NOT_RUN. Manifiesto 0.131.0, F08 0.34.0, contextuales 0.2.0. Independiente pendiente, no instalable. Siguiente X04 technology-adaptation.
