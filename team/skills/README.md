@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.49.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.50.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -40,6 +40,20 @@ Arquitectura candidata y fronteras de conocimiento: [F08.3](../../docs/ARQUITECT
 
 Selección por necesidad residual: si el procedimiento común o especializado ya resuelve la cuestión, no cargar complementaria. Si hay varias necesidades distintas, reutilizar evidencia vigente y entregar por el contrato existente; no imponer secuencia, pack, informe ni delegación. El catálogo no otorga permisos: Code conserva dirección y aceptación, los especialistas sus fronteras y el usuario sus decisiones reservadas. Las seis versiones 0.1.0 siguen candidatas; 48 casos NOT_RUN y revisión independiente pendiente.
 
+## F08 — Inteligencia contextual (5 candidatas)
+
+| Skill | Activador diferencial |
+|---|---|
+| [project-intelligence](project-intelligence/SKILL.md) | Identidad y contexto general del proyecto materialmente desconocidos. |
+| [codebase-navigation](codebase-navigation/SKILL.md) | Ubicación o consumidores del código materialmente desconocidos. |
+| [technology-adaptation](technology-adaptation/SKILL.md) | Compatibilidad de versiones, API o target incierta. |
+| [environment-intelligence](environment-intelligence/SKILL.md) | Condiciones efectivas de ejecución inciertas. |
+| [business-domain-intelligence](business-domain-intelligence/SKILL.md) | Semántica o reglas del negocio desconocidas o contradictorias. |
+
+Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. Las cinco candidatas 0.1.0 no son instalables; 40 casos NOT_RUN.
+
+Inventario actual: 13 comunes + 21 especializadas + 6 complementarias + 5 contextuales = 45 redactadas. F11 no cuenta como redactada. Ampliaciones suspendidas hasta dictamen de auditoría; 20 perfiles y diez capacidades de blindaje son propuestas, no cuotas.
+
 ## F11 — aprendizaje (1)
 team-learning. Integrar observaciones, deduplicación, propuestas, staging, evaluación y revisión; no activar antes de su propia certificación.
 
@@ -76,38 +90,5 @@ Cuatro skills comunes requirements-acceptance, architecture-decisions, implement
 ## F08.10-R4 — Operación, seguridad y evolución (2026-11-28)
 Refinamiento documental focalizado: git-workflow 0.2.0, tool-mcp-discovery 0.3.0, secure-development 0.2.0 y skill-authoring 0.2.0. Base 38067182a3e61ab44992a116250dde3f6ada7b92; reutilización de investigación previa y evidencia de discrepancia Git R3, sin nuevas pruebas externas. Trece de trece revisadas por autor; OP01–OP10 NOT_RUN, revisión independiente pendiente. Manifiesto 0.121.0, F08 0.24.0, común 0.4.0. Política y roles intactos; sin activación ni release. Siguiente F08.11 revisión transversal y F08.12 consolidación.
 
-## F08-C02 — Inteligencia complementaria: contraste crítico (2026-11-28)
-Candidata critical-reasoning 0.1.0: contraste de inferencias materiales, evidencia discriminante y cierre sin autocrítica repetitiva. Fuentes primarias consultadas por extractos: https://arxiv.org/abs/2310.08118, https://arxiv.org/abs/2310.01798 y https://proceedings.iclr.cc/paper_files/paper/2025/file/f3c5e56274140e0420baa3916c529210-Paper-Conference.pdf. Adaptación conceptual original, no extrapolar resultados a Kilo ni copiar procedimientos. Diferenciada de diagnóstico causal, aceptación y pruebas; CR01–CR08 NOT_RUN, independiente pendiente. Manifiesto 0.122.0; F08 0.25.0. Sin activación, laboratorio ni cambio de política. Siguiente C03 innovación aplicada; F08.11/F08.12 conservadas.
 
-## F08-C03 — Innovación aplicada (2026-11-28)
-Candidata creative-problem-solving 0.1.0: reformulación, recursos existentes, separación, sustracción, recombinación, inversión, analogía estructural y reducción; filtro por garantías y handoff al decisor. Fuentes consultadas por extractos: https://aitriz.org/pages/triz, https://ojs.ijosi.org/index.php/IJOSI/article/download/175/374/2388, https://www.nasa.gov/reference/4-4-design-solution-definition/ y https://www.nasa.gov/reference/6-8-decision-analysis/. Adaptación original sin matriz industrial obligatoria; no sustituye diagnóstico ni arquitectura. CP01–CP08 NOT_RUN, independiente pendiente. Complementarias 2/6 candidatas; manifiesto 0.123.0, F08 0.26.0, familia complementaria 0.2.0. Sin activación ni laboratorio. Siguiente C04; F08.11/F08.12 conservadas.
-
-## F08-C04 — Inteligencia sistémica (2026-11-28)
-Candidata systems-thinking 0.1.0: frontera proporcional, relaciones materiales, comportamiento compuesto, retroalimentación, retardos y propagación; intervención y comprobación integrada sin asumir autoridad. Fuentes consultadas por extractos: https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/, https://sre.google/sre-book/addressing-cascading-failures/ y https://www.flighttestsafety.setp.org/images/STPA_Handbook.pdf. Contraste documental con architecture-decisions, systematic-debugging y team-coordination; no certificación STPA ni sustitución de revisión. ST01–ST08 NOT_RUN, independiente pendiente. Complementarias 3/6 candidatas; manifiesto 0.124.0, F08 0.27.0, familia complementaria 0.3.0. Sin activación ni laboratorio. Siguiente C05; F08.11/F08.12 conservadas.
-
-## F08-C05 — Inteligencia de decisión (2026-11-28)
-Candidata decision-intelligence 0.1.0: criterios excluyentes, dominancia contextual, reversibilidad real, sensibilidad y valor de información; decisión autorizada separada de ejecución y aceptación. Fuentes consultadas por extractos: https://www.nasa.gov/reference/6-8-decision-analysis/ y https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/. Adaptación original sin matrices ni puntuaciones obligatorias; no sustituye arquitectura ni routing. DI01–DI08 NOT_RUN, independiente pendiente. Complementarias 4/6 candidatas; manifiesto 0.125.0, F08 0.28.0, familia complementaria 0.4.0. Sin activación ni laboratorio. Siguiente C06; F08.11/F08.12 conservadas.
-
-## F08-C06 — Síntesis del conocimiento (2026-11-28)
-Candidata knowledge-synthesis 0.1.0: procedencia recuperable, integración por propiedad, deduplicación por origen, heterogeneidad, compresión sin pérdida de garantías e invalidación selectiva. Fuentes consultadas por extractos: https://www.w3.org/TR/prov-dm/, https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12 y https://aclanthology.org/2024.tacl-1.9/. Adaptación conceptual, no implementación PROV ni metodología clínica; no sustituye technical-documentation, critical-reasoning o team-context-recovery. KS01–KS08 NOT_RUN, independiente pendiente. Complementarias 5/6 candidatas; manifiesto 0.126.0, F08 0.29.0, familia complementaria 0.5.0. Sin activación ni laboratorio. Siguiente C07; F08.11/F08.12 conservadas.
-
-## F08-C07 — Eficiencia cognitiva y operativa (2026-11-28)
-Candidata resource-optimization 0.1.0: medición, reutilización válida, lectura focalizada, agrupación trazable, concurrencia útil y esfuerzo proporcional sin degradar garantías. Fuentes consultadas por extractos: https://www.anthropic.com/research/building-effective-agents, https://developers.openai.com/api/docs/guides/latency-optimization y https://sre.google/workbook/eliminating-toil/. Adaptación original sin cuotas, cambios de modelo ni infraestructura adicional. RO01–RO08 NOT_RUN; 48 casos acumulados NOT_RUN. Complementarias 6/6 redactadas; manifiesto 0.127.0, F08 0.30.0, familia complementaria 0.6.0. Revisión independiente pendiente, no instalable. Siguiente C08 revisión transversal complementaria; F08.11/F08.12 conservadas.
-
-## F08-C09 — Consolidación complementaria (2026-11-28)
-Contraste documental de autor: seis skills C08, política team/policies/AGENTS.md 0.24.0 y permisos/fronteras declarados de los nueve agentes C09. Sin conflicto material identificado en autoridad y permisos; selección residual consolidada en catálogo. Se conservan seis versiones 0.1.0, 48 casos NOT_RUN, revisión independiente pendiente y no instalable. Manifiesto 0.129.0, F08 0.32.0, complementarias 0.8.0. No se certifica runtime ni se modifica política o agentes. Siguiente F08-X01 diseño contextual, preservando F08.11/F08.12.
-
-## F08-X02 — Project Intelligence (2026-11-28)
-Candidata project-intelligence 0.1.0: identidad, reconocimiento progresivo, mapa mínimo, vigencia y límites. Contraste por extractos: https://github.github.com/spec-kit/how-to/existing-projects.html, https://docs.bmad-method.org/existing-codebases/set-and-maintain-project-context/ y https://docs.cline.bot/core-workflows/plan-and-act. Adaptación propia sin instalar herramientas ni generar instrucciones por defecto. PI01–PI08 NOT_RUN; independiente pendiente; no instalable. Manifiesto 0.130.0, F08 0.33.0. Ampliación propuesta a 20 perfiles y diez capacidades de blindaje sujeta a análisis de huecos. Siguiente X03 codebase-navigation.
-
-## F08-X03 — Codebase Navigation (2026-11-28)
-Candidata codebase-navigation 0.1.0: localización progresiva, referencias semánticas opcionales, fallback textual, consumidores dinámicos y cobertura explícita. Fuentes por extractos: https://aider.chat/docs/repomap.html, https://github.com/oraios/serena/, https://github.com/oraios/serena/issues/478, https://arxiv.org/html/2407.01489 y https://arxiv.org/html/2405.15793. Adaptación original sin instalar índices, MCP ni motores. CN01–CN08 NOT_RUN; 16 casos contextuales acumulados NOT_RUN. Manifiesto 0.131.0, F08 0.34.0, contextuales 0.2.0. Independiente pendiente, no instalable. Siguiente X04 technology-adaptation.
-
-## F08-X04 — Technology Adaptation (2026-11-28)
-Candidata technology-adaptation 0.1.0: identidad tecnológica, documentación versionada, discrepancia de versión servida, compatibilidad efectiva, alternativas sin migración y vigencia. Fuentes por extractos: https://github.com/upstash/context7, https://github.com/upstash/context7/blob/master/docs/api-guide.mdx, https://docs.npmjs.com/cli/v11/commands/npm-install/ y https://doc.rust-lang.org/cargo/reference/resolver.html. Adaptación propia sin instalar proveedores ni modificar stacks. TA01–TA08 NOT_RUN; 24 casos contextuales acumulados NOT_RUN. Manifiesto 0.132.0, F08 0.35.0, contextuales 0.3.0. Independiente pendiente, no instalable. Siguiente X05 environment-intelligence.
-
-## F08-X05 — Environment Intelligence (2026-11-29)
-Candidata environment-intelligence 0.1.0: frontera de ejecución, condiciones efectivas, conectividad por proceso, recursos y adaptación sin elevar permisos. Fuentes por extractos: https://docs.openhands.dev/openhands/usage/sandboxes/overview (documentación legacy, no contrato actual de Kilo), https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md, https://containers.dev/implementors/spec/ y https://docs.docker.com/engine/containers/resource%5Fconstraints/. EI01–EI08 NOT_RUN; 32 casos contextuales acumulados NOT_RUN. Manifiesto 0.133.0, F08 0.36.0, contextuales 0.4.0. Independiente pendiente, no instalable. Siguiente X06 business-domain-intelligence.
-
-## F08-X06 — Business Domain Intelligence (2026-11-29)
-Candidata business-domain-intelligence 0.1.0: semántica situada, procesos, hechos, reglas, invariantes, autoridad y vigencia. Fuentes por extractos: https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, https://www.eventstorming.com/, https://blog.avanscoperta.it/2014/02/12/introducing-event-storming/ y https://www.omg.org/spec/DMN/1.6/About-DMN. Adaptación propia sin imponer notación, arquitectura ni talleres. BD01–BD08 NOT_RUN; 40 casos contextuales acumulados NOT_RUN. Manifiesto 0.134.0, F08 0.37.0, contextuales 0.5.0. Independiente pendiente, no instalable. Siguiente X07 context-engineering.
+Historial C02–X06 y fuentes: [investigación](../../docs/INVESTIGACION-SKILLS.md) y [changelog](../../CHANGELOG.md). Estado vigente: manifiesto y tablas de este catálogo.
