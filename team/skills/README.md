@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.40.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.41.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -74,3 +74,6 @@ Candidata systems-thinking 0.1.0: frontera proporcional, relaciones materiales, 
 
 ## F08-C05 — Inteligencia de decisión (2026-11-28)
 Candidata decision-intelligence 0.1.0: criterios excluyentes, dominancia contextual, reversibilidad real, sensibilidad y valor de información; decisión autorizada separada de ejecución y aceptación. Fuentes consultadas por extractos: https://www.nasa.gov/reference/6-8-decision-analysis/ y https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/. Adaptación original sin matrices ni puntuaciones obligatorias; no sustituye arquitectura ni routing. DI01–DI08 NOT_RUN, independiente pendiente. Complementarias 4/6 candidatas; manifiesto 0.125.0, F08 0.28.0, familia complementaria 0.4.0. Sin activación ni laboratorio. Siguiente C06; F08.11/F08.12 conservadas.
+
+## F08-C06 — Síntesis del conocimiento (2026-11-28)
+Candidata knowledge-synthesis 0.1.0: procedencia recuperable, integración por propiedad, deduplicación por origen, heterogeneidad, compresión sin pérdida de garantías e invalidación selectiva. Fuentes consultadas por extractos: https://www.w3.org/TR/prov-dm/, https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12 y https://aclanthology.org/2024.tacl-1.9/. Adaptación conceptual, no implementación PROV ni metodología clínica; no sustituye technical-documentation, critical-reasoning o team-context-recovery. KS01–KS08 NOT_RUN, independiente pendiente. Complementarias 5/6 candidatas; manifiesto 0.126.0, F08 0.29.0, familia complementaria 0.5.0. Sin activación ni laboratorio. Siguiente C07; F08.11/F08.12 conservadas.
