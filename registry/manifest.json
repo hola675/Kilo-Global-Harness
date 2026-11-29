@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.124.0",
+    "version": "0.125.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -339,7 +339,8 @@
     "F08_10_R4": "OPERATIONAL_REFINEMENT_CANDIDATE_REVIEW_PENDING",
     "F08_C02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_C04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_C04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_C05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3504,7 +3505,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.27.0",
+    "version": "0.28.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3696,7 +3697,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-C05: inteligencia de decisión; F08.11/F08.12 pendientes",
+    "next": "F08-C06: síntesis del conocimiento; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5792,7 +5793,7 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
@@ -5811,6 +5812,11 @@
           "path": "team/skills/systems-thinking/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/decision-intelligence/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
@@ -5823,7 +5829,8 @@
         "https://www.nasa.gov/reference/6-8-decision-analysis/",
         "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
         "https://sre.google/sre-book/addressing-cascading-failures/",
-        "https://www.flighttestsafety.setp.org/images/STPA_Handbook.pdf"
+        "https://www.flighttestsafety.setp.org/images/STPA_Handbook.pdf",
+        "https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/"
       ],
       "cases": [
         {
@@ -5943,6 +5950,46 @@
         },
         {
           "id": "ST08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI01",
+          "criterion": "Restricción excluyente",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI02",
+          "criterion": "Dominancia contextual",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI03",
+          "criterion": "Criterios correlacionados",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI04",
+          "criterion": "Reversibilidad real",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI05",
+          "criterion": "Sensibilidad de elección",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI06",
+          "criterion": "Valor de información",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI07",
+          "criterion": "Autoridad reservada",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "DI08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
