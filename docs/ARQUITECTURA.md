@@ -1,5 +1,5 @@
 # Arquitectura y estructura
-Versión del archivo: 0.5.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.6.0 | Última modificación: 2026-11-28
 
 ## Capas
 1. Host: Kilo Desktop y su engine, proveedor/modelo seleccionado por el usuario. Code conserva modo y prompt nativos. Selección de modelos independiente de roles, skills y coordinación.
@@ -68,23 +68,11 @@ No asigna permisos, modelos ni nuevas cargas automáticas; los ID existentes son
 | Forja | team-platform | desktop-tauri, windows-powershell, linux-infrastructure, devops-ci, performance-profiling | dependency-audit, test-automation, integration-contracts | Plataforma objetivo confirmada; no desplegar ni ampliar permisos. |
 | Bastión | team-security | threat-modeling, dependency-audit | code-review, accessibility si riesgo aplicable, secure-development (base) | Análisis defensivo y contraste; no mutar objeto revisado. |
 | Veritas | team-quality | test-automation, code-review, visual-ui-review, accessibility | performance-profiling, dependency-audit | Certificar con evidencia independiente; no editar objeto ni tests del autor. |
-| Faro | team-research | skill-authoring (base; contraste de fuentes) | Referencias de dominio solicitadas, technical-documentation si aporta valor | Investigar y contrastar; no nuevo rol ni skill de investigación redundante. |
+| Faro | team-research | technical-documentation para investigación material | Referencias de dominio pertinentes, skill-authoring solo para evolución de skills | Investigar y contrastar sin escribir ni ejecutar; no nuevo rol ni skill redundante. |
 | Ágora | team-editorial | technical-documentation, editorial-writing | ux-product-design, design-system si exige lenguaje de interfaz | Documentación y lenguaje; no sustituir revisión técnica. |
 
 ### 5. Perfiles de proyecto sin duplicación
-Los perfiles son combinaciones de hechos/criterios, no paquetes, reglas de instalación ni un nuevo formato obligatorio. Usar AGENTS.md y documentación/manifiestos/contratos ya existentes del proyecto; registrar hechos solo donde corresponda y con autorización. No crear team/profiles/ ejecutable, YAML paralelo, detector automático o lockfile de skills propio en esta etapa. No almacenar identidad de cliente, rutas privadas, secretos o estado efímero en catálogo global. Un proyecto puede combinar perfiles y no requiere uno exclusivo. Ejemplos generales, no inspección de proyectos productivos.
-
-| Perfil | Hechos materiales | Selección contextual candidata |
-|---|---|---|
-| Web y comercial | Runtime web, soporte navegador, SEO si requerido, tráfico, contenido y marca | Frontend/UX, backend, editorial; Crystal Premium candidato si identidad lo admite |
-| ERP y gestión | Invariantes, roles, auditoría, densidad, volumen, persistencia | Backend, datos, calidad, UI; Crystal Professional candidato |
-| Desktop | Sistema operativo, WebView efectivo, stack, permisos, empaquetado y distribución | desktop-tauri solo Tauri confirmado; plataforma y UI según hardware |
-| Industrial | Seguridad operacional, protocolos y autoridades, aislamiento IT/OT, disponibilidad, hardware | Plataforma, integración, datos, seguridad; Crystal Lite si no degrada operación |
-| Móvil/TPV | SO/API, memoria, pantalla, periféricos, conectividad, estado de operación | Datos/local-first si requerido, plataforma, UI; Crystal Lite candidato |
-| Infraestructura y automatización | SO/shell/runner, permisos, servicios, cambios y recuperación | Forja, Bastión, Veritas; sin requisitos visuales artificiales |
-| Documentación y contenido | Audiencia, propósito, versión fuente, idioma, medio y revisión | Ágora y especialista de dominio según evidencia |
-
-Crystal World: lenguaje visual original candidato, no norma obligatoria ni librería instalada; separar geometría/material/luz/elevación de paleta de marca y tokens semánticos. Preservar identidad existente y alcance local; priorizar legibilidad, foco, semántica, contraste sobre fondo efectivo y estados reales; reducir movimiento y transparencias, ofrecer fallback opaco. Premium, Professional y Lite son perfiles candidatos de representación, no tres copias de componentes. Probar soporte y rendimiento en entorno representativo, no asumir que WebView soporta API de Chrome actual. UI industrial conserva autoridad de operación, alarmas y controles; ninguna estética modifica interlocks ni sustituye revisión de seguridad. F08.4 diseñará componentes y criterios con referencias específicas.
+Los siete perfiles de F08.3 se concretan en [F08.10 — perfiles y selección contextual](#f0810--perfiles-y-selección-contextual). Son combinaciones de hechos/criterios, no packs, rutas runtime, permisos o formatos obligatorios. Mantener hechos del proyecto en sus instrucciones y documentación autorizadas, no en habilidades globales. No crear detector, YAML paralelo, orquestador, servicio, registro de perfiles ni mecanismo de carga automática. El diseño y revisión históricos de F08.3 se conservan por revisión en el manifiesto.
 
 ### 6. Vigencia, evaluación y gobierno
 La versión de skill/referencia representa modificación propia, independiente del producto y de versión tecnológica. Revalidar cuando cambia API/dependencia/entorno, aparece deprecación o aviso material, fuente contradice criterio o resultado demuestra defecto. No caducidad rígida ni polling de noticias. Faro contrasta fuentes y licencia exacta; dueño de dominio redacta original, Veritas valida evidencia y Bastión contrasta riesgo material; Code acepta tras revisión aplicable. F11 recibe observación sanitizada y prepara propuesta, sin autoeditar activos; F09/F10 resuelven herramientas solo si capacidad demostrada, F12 prueba integración real, F13 distribución. No actualizar automáticamente, enviar telemetría ni agregar infraestructura para consultar referencias. Registrar adopción/descartar con motivos, una historia central por sección; no borrar evidencia histórica.
@@ -106,3 +94,84 @@ Casos lógicos discriminantes, todavía NOT_RUN. Agrupar con casos de familia y 
 | A10 | Comparación válida | Misma tarea con/sin candidato y posible divergencia de modelo/origen | Congela condiciones observables, separa activación, aplicación, resultado y coste; si identidad no verificable no atribuye beneficio causal. |
 
 Salida F08.3: revisión independiente de identidad, coherencia, no duplicación, aplicabilidad, límites nativos, perfiles, gobierno y criterios verificables; APTO documental para diseñar F08.4, no aceptación funcional. Resolver hallazgos materiales antes de implementar. Después definir alcance de las cinco skills frontend, contraste de fuentes exactas, riesgos, pruebas por familia y candidato en rama temporal según AGENTS.md. Si baseline ya cumple, no crear skill por cuota. Sin cambios de agentes/políticas, permisos, componentes instalables ni certificación integral.
+
+## F08.10 — perfiles y selección contextual
+Versión de la sección: 0.1.0 | Fecha: 2026-11-28
+
+Estado: diseño documental candidato, no configuración del motor ni evidencia de selección automática. Es la única tabla ampliada de perfiles del catálogo; las descripciones de skills, política y roles siguen siendo fuentes operativas. Este documento vive en el repositorio de desarrollo, **no es dependencia runtime de un especialista ni se presupone distribuido**. Code puede aplicar la lógica desde el catálogo nativo y contexto del proyecto; durante la revisión común se evaluará si alguna regla discriminante merece integrarse en team-routing, sin copiar tablas completas ni introducir otra fuente normativa.
+
+### 1. Contexto mínimo y decisión
+Obtener solo hechos que cambian la decisión: objetivo y aceptación, tipo de resultado (decidir, construir, diagnosticar, investigar, revisar o redactar), revisión/estado, stack efectivo si relevante, restricciones operativas y de datos, autorización/capacidades, riesgos y recursos. Usar instrucciones, manifiestos, lockfiles, configuración y contratos existentes del proyecto cuando pertinentes. Declarado/resuelto/observado son estados distintos. No escanear todo el proyecto ni otros workspaces por rutina. No almacenar rutas privadas, secretos, identidad de cliente ni estado efímero en conocimiento global.
+
+1. Identificar entregable y dueño; Code conserva decisión, reparto y aceptación. Elegir nivel N1–N4 por team-routing/política, no por perfil.
+2. Identificar perfil o combinación de perfiles si material; si no encaja, resolver por objetivo y restricciones sin forzar etiqueta. Seleccionar por procedimiento y su activador positivo/negativo, no por nombre del proyecto.
+3. Verificar disponibilidad, procedencia, permiso y alcance efectivos de skill/referencia si necesarios. Cargar solo procedimiento que añade garantía o criterio no cubierto; consultar referencia concreta cuando incida en decisión. No pasar listas completas de skills a hijos ni inventar parámetros de Task.
+4. Resolver solapamiento por dueño y frontera, no por orden de carga. Un escritor por recurso; revisión independiente posterior sobre objeto estable, no escritor paralelo. Coordinar mediante contratos y herramientas nativas realmente disponibles, nunca con orquestación nueva.
+5. Si falta capacidad/referencia, mantener mínimos de política, usar alternativa autorizada o bloquear únicamente parte dependiente. No afirmar consulta, ejecución ni independencia sin evidencia. Registrar decisión y criterio solo cuando material, en retorno/contexto existente; no un nuevo archivo por tarea.
+
+### 2. Siete perfiles combinables
+Cada fila es una **selección condicional**, no una lista de cargas automáticas. No todos los roles ni skills enumerados intervienen. Ante un cambio pequeño, bastan los hechos estrictamente afectados.
+
+| ID y perfil | Hechos discriminantes | Competencia según resultado | Procedimientos candidatos, solo si se activa su condición | Exclusión explícita |
+|---|---|---|---|---|
+| CP01 — Web y comercial | Framework/runtime y navegador efectivos, tarea visual o de servicio, audiencia, marca y contenido, accesibilidad y SEO solo si requerido. | Lumen si UI/UX; Nexo si lógica/contrato; Ágora si texto; Atlas solo decisión transversal. | `ux-product-design` si interacción/flujo, `frontend-engineering` si implementación, `design-system` si identidad/componentes, `accessibility` si garantía afectada, `visual-ui-review` si revisión visual; `backend-api` si operación; `editorial-writing` si significado textual. | No Tauri, SSR/RSC, backend o Crystal World por tratarse de web; una etiqueta aislada no activa UI completa. |
+| CP02 — ERP y gestión | Invariantes de negocio, actores/ámbito, datos exactos, autoridad, auditoría, concurrencia, integraciones, densidad operativa. | Nexo para operación, Prisma para persistencia, Lumen para interfaz; Atlas si fronteras, revisores por riesgo. | `backend-api` si operación, `database-modeling` si modelo/consulta, `data-migrations` si transformación, `integration-contracts` si frontera, `local-first-sync` solo réplica offline; UI según tarea. | No imponer SQL/ORM, microservicios, sincronización ni diseño Professional; conservar autoridad y precisión. |
+| CP03 — Desktop | Stack confirmado, SO/CPU, WebView real, versión, permisos, rutas, recursos, distribución e integración nativa. | Forja para plataforma; Lumen para UI, Nexo para contratos y Prisma para datos si afectados. | `desktop-tauri` únicamente Tauri confirmado y delta nativo; `windows-powershell` o `linux-infrastructure` si operación de ese host; `devops-ci` si entrega; `performance-profiling` si objetivo medible. | No migrar Electron/web a Tauri; no asumir soporte móvil, WebView moderno ni permiso de instalar. |
+| CP04 — Industrial | Autoridad de operación, protocolos, fronteras IT/OT, hardware y seguridad operacional, modo degradado, restricciones de intervención. | Atlas para límites, Nexo para contrato, Prisma para datos, Forja para entorno, Bastión y Veritas por riesgo; Lumen si interfaz. | `integration-contracts` si frontera; `backend-api` si servicio; `database-modeling` y `local-first-sync` si garantías respectivas; `linux-infrastructure`/`windows-powershell` solo host real; `threat-modeling` para riesgo material. | No API directa si canal exclusivo BD; no comandos físicos, cambios de interlock, desactivación de controles ni estéticas que oculten estado. |
+| CP05 — Móvil y TPV | SO/API/ABI, dispositivo y WebView efectivo, pantalla, memoria, periféricos, conectividad, autoridad de cobro/venta e inventario. | Forja para target/periférico, Lumen para interacción, Nexo para operación, Prisma para persistencia/sync; revisores por riesgo. | `desktop-tauri` solo Tauri y delta nativo; `frontend-engineering`, `accessibility` si afectados; `backend-api` para venta, `local-first-sync` solo si intercambio offline, `performance-profiling` si medida necesaria. | No atribuir éxito de impresora por mock, confirmar cobro por ACK, forzar Lite, introducir réplica o actualizar dispositivo por defecto. |
+| CP06 — Infraestructura y automatización | Host, shell/versión, permisos, proceso/servicio, runner, red, dependencias, artefactos, recuperación. | Forja para operación, Bastión para permisos/cadena de suministro, Veritas para evidencia; Code autoriza. | `windows-powershell`/`linux-infrastructure` según destino; `devops-ci` para build/entrega; `dependency-audit` si aviso o componente material, `performance-profiling` si síntoma medible. | No cambiar red, instalar, elevar, desplegar o publicar por perfil; no introducir plataforma UI ni CI innecesaria. |
+| CP07 — Documentación y contenido | Audiencia, propósito, idioma, voz, hechos/contrato y versión fuente, canal, acción y restricciones. | Faro si incertidumbre técnica; Ágora si texto/documento; dueño técnico si hay comandos/contrato; Code acepta. | `technical-documentation` ante investigación/documento material, `editorial-writing` ante comprensión/tono/terminología; `code-review` solo si cambio técnico exige revisión. | No convocar equipo completo por texto; Faro no escribe/ejecuta, Ágora no investiga fuera de su permiso; no inventar hechos ni publicar. |
+
+### 3. Modificadores transversales (no perfiles nuevos)
+- **Offline/local-first:** distinguir persistencia local sin réplica de sincronización requerida; autoridad, estado pendiente/desconocido, identidad estable y recuperación. No confirmar efecto remoto por ACK.
+- **Compatibilidad y recursos limitados:** versionar objetivo real, shell/WebView/ABI, presupuesto y fallback; medir si se afirma rendimiento. No imponer actualización ni dependencias.
+- **Riesgo material:** autorización/aislamiento, datos exactos, efectos irreversibles, recuperación incierta, distribución o frontera de confianza. Aplicar controles y revisión independiente exigidos por política, aunque no se cargue skill.
+- **Identidad visual:** Crystal World es lenguaje candidato, no obligación. Elegir materiales, color, tipografía, profundidad y representación Premium/Professional/Lite solo según marca, contexto operativo, recursos y accesibilidad; mantener semántica/estados y fallback opaco. No sustituir identidad existente ni asignar perfil visual por sector. Verificación de contraste/render/rendimiento requiere evidencia representativa.
+- **Conectividad/energía y herramientas restringidas:** evitar descargas/lecturas repetidas, reutilizar evidencia y checkpoints existentes, no ampliar permisos o eludir deny. No deducir capacidades de instalación ni configuración de perfil.
+
+### 4. Activación de las trece habilidades comunes
+No son una carga inicial obligatoria. La política sigue aplicando siempre, aunque no se cargue una skill. Respetar descripciones y alcance real.
+| Skill | Señal de activación, subordinada a su descripción |
+|---|---|
+| `team-routing` | Reparto no trivial o fallido; Code decide nivel/competencia. |
+| `team-task-contract` | Encargo delegado que necesita entradas, límites y salida verificables. |
+| `team-coordination` | Dependencias, concurrencia, retornos, conflictos materiales N3/N4. |
+| `team-context-recovery` | Pérdida o contradicción material de contexto/identidad. |
+| `requirements-acceptance` | Intención o aceptación ambigua, funcionalidad o cambio semántico. |
+| `architecture-decisions` | Decisión estructural, fronteras o alternativas transversales. |
+| `implementation-discipline` | Construcción de incremento material, sin duplicar procedimiento de dominio. |
+| `systematic-debugging` | Causa no inequívoca, fallo recurrente o riesgo de corrección errónea. |
+| `focused-testing` | Adopción de calidad, selección/evolución material de pruebas, revisión o release; marcador según política. |
+| `git-workflow` | Operación material de ramas, índice, refs e integración. |
+| `tool-mcp-discovery` | Incertidumbre material sobre capacidad efectiva, permisos o alternativa autorizada. |
+| `secure-development` | Construcción de controles por cambio material de confianza, datos, privilegios o efectos. |
+| `skill-authoring` | Crear, mejorar, consolidar o retirar habilidad; no investigar cualquier tema por rutina. |
+
+### 5. Resolver intersecciones entre familias
+| Intersección | Decisión de propiedad y procedimiento |
+|---|---|
+| Interfaz y texto | `ux-product-design` define flujo, `frontend-engineering` materializa, `design-system` define representación, `accessibility` garantiza interacción accesible, `editorial-writing` protege significado; `visual-ui-review` evalúa evidencia (autoinspección explícita o Veritas independiente). |
+| Operación y almacenamiento | `backend-api` define semántica de servicio con Nexo; `database-modeling` protege almacenamiento con Prisma; `integration-contracts` fija frontera entre partes; `local-first-sync` añade garantías de réplica cuando requerida; `data-migrations` transforma estado existente. Atlas decide autoridad transversal con Code. |
+| Entorno y producto | `desktop-tauri` integra puente/target confirmado; `windows-powershell` y `linux-infrastructure` gobiernan operación del host; `devops-ci` entrega; `performance-profiling` localiza y mide, el dueño del componente corrige. |
+| Pruebas y revisión | `focused-testing` gobierna sistema de calidad, selección/equivalencia y línea base; `test-automation` diseña oráculos; `code-review` contrasta delta; revisores no escriben objeto ni pruebas. |
+| Seguridad y construcción | `secure-development` guía controles por constructor; `threat-modeling` modela y contrasta amenazas; `dependency-audit` analiza procedencia/avisos; `devops-ci` implementa controles de entrega asignados. Sin escaneo/instalación automática. |
+| Investigación y contenido | `technical-documentation` conecta evidencia técnica con documentos; `editorial-writing` mejora comprensión sin alterar significado; `skill-authoring` solo para evolución de skills. Faro no ejecuta ni edita, Ágora no redefine hechos. |
+| Diagnóstico y recuperación | `systematic-debugging` aísla causa técnica; `team-context-recovery` recupera identidad/estado de misión; `team-coordination` gobierna ejecución activa; `performance-profiling` exige objetivo y medición. No confundir fallos de contexto con regresiones. |
+
+Si dos procedimientos aportan la misma garantía, elegir el más específico suficiente; si complementan garantías distintas, usarlos solo cuando el resultado lo exige. Ningún perfil concede permisos, ordena editar o exige cargar otra skill. Si existe conflicto de interpretación, Code fija autoridad por contrato y solicita contraste proporcional. Los roles actuales se contrastan con f06Candidate.roles; teamCandidate es registro histórico F05, no inventario vigente.
+
+### 6. Ejemplos discriminantes de selección
+Ejemplos documentales hipotéticos, no sesiones Kilo ni resultados ejecutados. Reutilizar A01–A10 y los contratos por familia al evaluar en el futuro, sin crear pruebas duplicadas.
+| Situación | Selección esperada | Exclusiones/garantías |
+|---|---|---|
+| Cambio de etiqueta sin efecto funcional | CP07 (y CP01 si web): N1 directo si inequívoco; `editorial-writing` solo si hay dificultad semántica/material. | No cargar Tauri, diseño, backend, pruebas extensas ni marcador nuevo por rutina. |
+| Nuevo flujo web con regla de negocio ya fijada | CP01: Lumen y Nexo solo si hay entregables separados; N3 si contratos estables y escritores distintos. | No añadir Atlas/Prisma si no cambia frontera/datos; revisor según riesgo. |
+| ERP local: venta incierta con sincronización requerida | CP02 + CP05: N4, autoridad y contrato antes de efectos; Nexo/Prisma/Lumen por delta y revisores tras objeto estable. | No confirmar venta por recepción, no CRDT para saldo por defecto ni sobrescribir pendientes. |
+| Desktop no Tauri con problema de rendimiento | CP03: `performance-profiling` si objetivo medible, Forja y dueño del cuello de botella. | Excluir `desktop-tauri` y nueva infraestructura; no inventar ganancia. |
+| Industrial con intercambio exclusivo por BD | CP04: Atlas/Nexo/Prisma según frontera, `integration-contracts`; Forja solo entorno y Bastión según riesgo. | Excluir API directa y control físico no autorizado, conservar operación local exigida. |
+| Fallo de build con proxy en host Windows | CP06 + CP03 si desktop: Forja; `systematic-debugging` y procedimiento Windows/Tauri/CI solo si el diagnóstico lo requiere. | No desactivar TLS, reinstalar todo, cambiar red o tocar lockfiles por ensayo. |
+| Actualización de dependencia con aviso de seguridad | CP06 y perfil de producto afectado: Bastión `dependency-audit`; escritor autorizado remedia, Veritas verifica delta. | No actualizar automáticamente ni convertir coincidencia de versión en explotación demostrada. |
+| Fuente técnica contradictoria y documento obsoleto | CP07: Faro contrasta fuente mediante `technical-documentation` si permiso; Ágora actualiza texto asignado tras retorno. | No hacer que Faro escriba, Ágora busque por vía no autorizada, ni afirmar ejecución. |
+
+### 7. Salida y límites
+Inspección estática del catálogo fijado: 34 SKILL.md (13 comunes + 21 especializadas), 24 referencias existentes (23 especializadas + quality-baseline), coincidencia de nombres/versiones y enlaces especializados declarados, sin archivos SKILL.md/references ausentes o extra en el árbol team/skills. Nueve archivos de agentes, versión conforme a f06Candidate.roles, mode subagent, task deny y sin modelo fijo declarado. Esto no acredita descubrimiento, colisión, carga, lectura de referencias externas ni autorización efectiva en runtime. No modifica ningún SKILL.md, rol, política o contrato de prueba. Revisión propia documental, no independiente; A01–A10 y casos por familia conservan NOT_RUN, PoC limitada de Lumen se conserva como evidencia histórica. F08.11 mantiene evaluación/revisión pendiente y brechas B01–B10; revisar las 13 skills comunes y el marcador quality-baseline antes de consolidar, sin degradar garantías ni activar.

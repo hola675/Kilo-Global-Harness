@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.167.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.168.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -617,3 +617,6 @@ Cuatro candidatas y cuatro referencias 0.1.0: test-automation, code-review, thre
 
 ## F08.9 — Faro y Ágora: cierre documental limitado (2026-11-28)
 Dos candidatas y referencias 0.1.0: technical-documentation y editorial-writing, 20 escenarios, seis objetos Git fijados y documentación primaria. Revisión estructural/semántica propia, no independiente. Contrato [F08-RESEARCH-EDITORIAL](../tests/F08-RESEARCH-EDITORIAL.md), RE01–RE08 NOT_RUN; sin laboratorio, fixture, carga ni runtime. Manifiesto 0.116.0, familia 0.1.0, catálogo 0.31.0, investigación 0.27.0. F08.9 DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED; 21/21 candidatas escritas con revisión documental o PoC limitada según familia, no 21 certificadas. Siguiente F08.10 perfiles contextuales; conservar revisión común, evaluación independiente y consolidación pendientes. Roles, políticas y familias previas intactos; no activar, merge o release.
+
+## F08.10 — perfiles y selección contextual (2026-11-28)
+Diseño documental 0.1.0 en [arquitectura](ARQUITECTURA.md#f0810--perfiles-y-selección-contextual) 0.6.0: siete perfiles combinables CP01–CP07, cinco modificadores, trece activadores comunes, intersecciones de familias y ocho ejemplos hipotéticos, no ejecutados. Inspección estática de revisión b13143f: 34/34 nombres/versiones, 24 referencias presentes, 23 enlaces especializados declarados, sin faltantes/extras de skill/referencia; nueve roles coinciden con f06Candidate.roles, sin modelo fijado ni task permitido. Sin alterar skills, roles, política, pruebas, histórico F08.3 o A01–A10. F08.10 DONE_DOCUMENTARY_LIMITED_CONTEXT_PROFILES_PREPARED; manifiesto 0.117.0, familia F08 0.20.0, catálogo 0.32.0. Revisión común y ciclo quality-baseline antes de F08.11; revisión independiente/runtime/comparación pendientes, sin laboratorio nuevo ni activación/merge/release.

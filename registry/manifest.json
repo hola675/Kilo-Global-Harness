@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.116.0",
+    "version": "0.117.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -331,7 +331,8 @@
     "F08_8_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
     "F08_9": "DONE_DOCUMENTARY_LIMITED_RUNTIME_DEFERRED",
     "F08_9_1": "FOCUSED_SOURCE_CONTRAST_AND_TWO_SKILLS_PREPARED",
-    "F08_9_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED"
+    "F08_9_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
+    "F08_10": "DONE_DOCUMENTARY_LIMITED_CONTEXT_PROFILES_PREPARED"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3496,10 +3497,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.19.0",
+    "version": "0.20.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "ALL_21_SPECIALIZED_CANDIDATES_WRITTEN_DOCUMENTARY_OR_LIMITED_POC_CONTEXT_PROFILES_NEXT",
+    "status": "ALL_SPECIALIZED_CANDIDATES_AND_CONTEXT_PROFILES_PREPARED_COMMON_REVIEW_NEXT",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3672,7 +3673,7 @@
       {
         "id": "F08.10",
         "title": "Perfiles contextuales",
-        "status": "PENDING"
+        "status": "DONE_DOCUMENTARY_LIMITED_CONTEXT_PROFILES_PREPARED"
       },
       {
         "id": "F08.11",
@@ -3688,7 +3689,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.10: contextual profiles, routing and cross-family consistency; preserve native permissions, no additional labs by operator decision; common skills review and independent/runtime/differential gates still pending",
+    "next": "Before F08.11 consolidation review, refine the 13 common skills and quality-baseline lifecycle proportionally, with contextual selection and documented prior evidence; preserve independence/runtime/differential gates, no new labs by default",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5331,6 +5332,88 @@
       "nativeLoad": "NOT_RUN",
       "application": "NOT_RUN",
       "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+      "comparison": "NOT_RUN",
+      "installable": false
+    },
+    "contextualProfilesCandidate": {
+      "version": "0.1.0",
+      "last_modified": "2026-11-28",
+      "baseRevision": "b13143f34929fc7a8995d6decb60411ff8e6b3ad",
+      "document": "docs/ARQUITECTURA.md",
+      "section": "F08.10 — perfiles y selección contextual",
+      "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
+      "profiles": [
+        {
+          "id": "CP01",
+          "name": "Web y comercial"
+        },
+        {
+          "id": "CP02",
+          "name": "ERP y gestión"
+        },
+        {
+          "id": "CP03",
+          "name": "Desktop"
+        },
+        {
+          "id": "CP04",
+          "name": "Industrial"
+        },
+        {
+          "id": "CP05",
+          "name": "Móvil y TPV"
+        },
+        {
+          "id": "CP06",
+          "name": "Infraestructura y automatización"
+        },
+        {
+          "id": "CP07",
+          "name": "Documentación y contenido"
+        }
+      ],
+      "modifiers": [
+        "offline/local-first",
+        "compatibility and constrained resources",
+        "material risk",
+        "visual identity",
+        "limited connectivity/energy/tools"
+      ],
+      "selection": "goal and acceptance -> relevant project facts -> owner/level -> conditional native skill -> permitted specific reference -> evidence; no automatic loads or stack mandate",
+      "runtimeDependency": false,
+      "inventory": {
+        "revision": "b13143f34929fc7a8995d6decb60411ff8e6b3ad",
+        "tree": "d8f980fa6e71742d0bffd7be85d75168d1ec2288",
+        "commonSkills": 13,
+        "specializedSkills": 21,
+        "skillHeadersAndManifestVersionsMatched": 34,
+        "specializedReferenceLinksMatched": 23,
+        "referenceFilesPresent": 24,
+        "missingFiles": 0,
+        "extraSkillOrReferenceFiles": 0,
+        "rolesMatchedCurrentF06Inventory": 9,
+        "roleMode": "subagent",
+        "roleTaskPermission": "deny",
+        "fixedModelsDeclared": 0,
+        "scope": "remote static file headers, relative links and tree; no effective runtime discovery/access"
+      },
+      "directReview": {
+        "reviewer": "assistant (author; not independent)",
+        "checks": [
+          "seven existing logical categories preserved, composable and not installed",
+          "all 34 skill IDs included in conditional selection or overlap guidance",
+          "13 common skill activators mapped without modifying their bodies",
+          "nine roles and ownership, no new permissions or nested tasks",
+          "negative cases and eight hypothetical walkthroughs; not run",
+          "single existing architecture document and catalog pointer; no runtime dependency"
+        ],
+        "hypotheticalWalkthroughs": 8,
+        "walkthroughStatus": "DESIGNED_NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "nativeLoad": "NOT_RUN",
+      "effectiveReferenceAccess": "NOT_VERIFIED",
+      "runtime": "NOT_RUN",
       "comparison": "NOT_RUN",
       "installable": false
     }

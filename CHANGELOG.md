@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.167.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.168.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -610,3 +610,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.9 Faro y Ágora
 - technical-documentation y editorial-writing 0.1.0 y dos referencias propias, contrato F08-RESEARCH-EDITORIAL 0.1.0. Revisión directa estructural/semántica, no independiente; RE01–RE08 NOT_RUN, sin laboratorio ni ejecución. Preservar permisos de ambos roles.
 - Manifiesto 0.116.0, familia 0.1.0, catálogo 0.31.0, investigación 0.27.0, roadmap/changelog 0.167.0. 21 candidatas escritas, no certificadas; F08.10 perfiles siguiente. Sin activación, merge o release.
+
+## 2026-11-28 — F08.10 perfiles contextuales
+- Arquitectura 0.6.0: selección por resultado, siete perfiles, cinco modificadores, 13 activadores comunes, propiedad entre familias y ocho ejemplos hipotéticos. 34 skills/24 referencias y nueve roles inspeccionados estáticamente, sin nuevas cargas ni permisos. Actualizar nota histórica de Lumen en catálogo sin cambiar evidencia.
+- Manifiesto 0.117.0, familia F08 0.20.0, catálogo 0.32.0, roadmap/changelog 0.168.0. Cierre documental limitado, evaluación independiente y runtime pendientes; siguiente revisión común y quality-baseline. Sin activación, merge o release.
