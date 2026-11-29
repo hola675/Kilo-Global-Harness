@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.172.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.173.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -628,3 +628,6 @@ Cuatro skills comunes requirements-acceptance, architecture-decisions, implement
 
 ## F08.10-R4 — Operación, seguridad y evolución (2026-11-28)
 Refinamiento documental focalizado: git-workflow 0.2.0, tool-mcp-discovery 0.3.0, secure-development 0.2.0 y skill-authoring 0.2.0. Base 38067182a3e61ab44992a116250dde3f6ada7b92; reutilización de investigación previa y evidencia de discrepancia Git R3, sin nuevas pruebas externas. Trece de trece revisadas por autor; OP01–OP10 NOT_RUN, revisión independiente pendiente. Manifiesto 0.121.0, F08 0.24.0, común 0.4.0. Política y roles intactos; sin activación ni release. Siguiente F08.11 revisión transversal y F08.12 consolidación.
+
+## F08-C02 — Inteligencia complementaria: contraste crítico (2026-11-28)
+Candidata critical-reasoning 0.1.0: contraste de inferencias materiales, evidencia discriminante y cierre sin autocrítica repetitiva. Fuentes primarias consultadas por extractos: https://arxiv.org/abs/2310.08118, https://arxiv.org/abs/2310.01798 y https://proceedings.iclr.cc/paper_files/paper/2025/file/f3c5e56274140e0420baa3916c529210-Paper-Conference.pdf. Adaptación conceptual original, no extrapolar resultados a Kilo ni copiar procedimientos. Diferenciada de diagnóstico causal, aceptación y pruebas; CR01–CR08 NOT_RUN, independiente pendiente. Manifiesto 0.122.0; F08 0.25.0. Sin activación, laboratorio ni cambio de política. Siguiente C03 innovación aplicada; F08.11/F08.12 conservadas.
