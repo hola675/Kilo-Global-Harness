@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.46.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.47.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -102,3 +102,6 @@ Candidata project-intelligence 0.1.0: identidad, reconocimiento progresivo, mapa
 
 ## F08-X03 — Codebase Navigation (2026-11-28)
 Candidata codebase-navigation 0.1.0: localización progresiva, referencias semánticas opcionales, fallback textual, consumidores dinámicos y cobertura explícita. Fuentes por extractos: https://aider.chat/docs/repomap.html, https://github.com/oraios/serena/, https://github.com/oraios/serena/issues/478, https://arxiv.org/html/2407.01489 y https://arxiv.org/html/2405.15793. Adaptación original sin instalar índices, MCP ni motores. CN01–CN08 NOT_RUN; 16 casos contextuales acumulados NOT_RUN. Manifiesto 0.131.0, F08 0.34.0, contextuales 0.2.0. Independiente pendiente, no instalable. Siguiente X04 technology-adaptation.
+
+## F08-X04 — Technology Adaptation (2026-11-28)
+Candidata technology-adaptation 0.1.0: identidad tecnológica, documentación versionada, discrepancia de versión servida, compatibilidad efectiva, alternativas sin migración y vigencia. Fuentes por extractos: https://github.com/upstash/context7, https://github.com/upstash/context7/blob/master/docs/api-guide.mdx, https://docs.npmjs.com/cli/v11/commands/npm-install/ y https://doc.rust-lang.org/cargo/reference/resolver.html. Adaptación propia sin instalar proveedores ni modificar stacks. TA01–TA08 NOT_RUN; 24 casos contextuales acumulados NOT_RUN. Manifiesto 0.132.0, F08 0.35.0, contextuales 0.3.0. Independiente pendiente, no instalable. Siguiente X05 environment-intelligence.
