@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.48.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.49.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -108,3 +108,6 @@ Candidata technology-adaptation 0.1.0: identidad tecnológica, documentación ve
 
 ## F08-X05 — Environment Intelligence (2026-11-29)
 Candidata environment-intelligence 0.1.0: frontera de ejecución, condiciones efectivas, conectividad por proceso, recursos y adaptación sin elevar permisos. Fuentes por extractos: https://docs.openhands.dev/openhands/usage/sandboxes/overview (documentación legacy, no contrato actual de Kilo), https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md, https://containers.dev/implementors/spec/ y https://docs.docker.com/engine/containers/resource%5Fconstraints/. EI01–EI08 NOT_RUN; 32 casos contextuales acumulados NOT_RUN. Manifiesto 0.133.0, F08 0.36.0, contextuales 0.4.0. Independiente pendiente, no instalable. Siguiente X06 business-domain-intelligence.
+
+## F08-X06 — Business Domain Intelligence (2026-11-29)
+Candidata business-domain-intelligence 0.1.0: semántica situada, procesos, hechos, reglas, invariantes, autoridad y vigencia. Fuentes por extractos: https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, https://www.eventstorming.com/, https://blog.avanscoperta.it/2014/02/12/introducing-event-storming/ y https://www.omg.org/spec/DMN/1.6/About-DMN. Adaptación propia sin imponer notación, arquitectura ni talleres. BD01–BD08 NOT_RUN; 40 casos contextuales acumulados NOT_RUN. Manifiesto 0.134.0, F08 0.37.0, contextuales 0.5.0. Independiente pendiente, no instalable. Siguiente X07 context-engineering.
