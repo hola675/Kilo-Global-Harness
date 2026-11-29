@@ -2,14 +2,14 @@
 name: secure-development
 description: "Incorpora seguridad proporcional al riesgo en diseño, código, datos, dependencias, interfaces y operaciones de agentes. Usar para cambios materiales de fronteras de confianza, autenticación/autorización, secretos, datos sensibles, entradas no confiables, integraciones, privilegios, distribución o incidentes. No cargar para cambios triviales sin impacto de seguridad; los límites de autorización siempre aplican."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-28"
+  version: "0.3.0"
+  last_modified: "2026-11-29"
 ---
 
 # Ingeniería segura con autonomía autorizada
 
 ## Responsabilidad y límites
-Code decide alcance y aceptación dentro de autorización. Cada constructor implementa y prueba controles de su dominio; Atlas incorpora fronteras e invariantes al diseño, Bastión revisa seguridad de forma independiente sin editar objeto ni pruebas, Veritas contrasta aceptación general reutilizando evidencia. Routing determina participación, no un equipo fijo por palabra clave. Requirements-acceptance y architecture-decisions determinan requisitos y estructura; implementation-discipline realiza cambios; tool-mcp-discovery resuelve capacidad efectiva; focused-testing selecciona verificaciones y conserva garantías; threat-modeling y dependency-audit especializarán evaluación posterior. No depende de que estén cargadas. No otorga permisos, certificación normativa, acceso a datos reales, autorización para pruebas intrusivas o cambios de controles globales.
+Code decide alcance y aceptación dentro de autorización. Cada constructor implementa y prueba controles de su dominio; Atlas incorpora fronteras e invariantes al diseño, Bastión revisa seguridad de forma independiente sin editar objeto ni pruebas, Veritas contrasta aceptación general reutilizando evidencia. Routing determina participación, no un equipo fijo por palabra clave. Requirements-acceptance y architecture-decisions determinan requisitos y estructura; implementation-discipline realiza cambios; tool-mcp-discovery resuelve capacidad efectiva; focused-testing selecciona verificaciones y conserva garantías; threat-modeling y dependency-audit cubren evaluación especializada cuando estén efectivamente disponibles y autorizadas; su existencia documental no acredita activación ni certificación. No depende de que estén cargadas. No otorga permisos, certificación normativa, acceso a datos reales, autorización para pruebas intrusivas o cambios de controles globales.
 
 ## 1. Delimitar activos, confianza y riesgo
 Antes de cambios de seguridad material, identificar activo y operación, actores/identidades, datos y su destino, límites de confianza, privilegio efectivo, entradas y salidas, invariantes y consecuencia de fallo/abuso. Considerar confidencialidad, integridad y disponibilidad, recuperación, separación de tenants/proyectos y efectos parciales. Inspeccionar solo flujos afectados, controles existentes y contratos; no imponer checklist de web a escritorio, CLI, Android u OT. Para incertidumbre estructural o exposición alta, proponer modelado focalizado y revisión de Bastión antes de aceptar diseño/implementación; no crear informe obligatorio. Distinguir riesgo observado, hipótesis y evidencia ausente; no inventar CVSS, clasificación legal o cumplimiento.
