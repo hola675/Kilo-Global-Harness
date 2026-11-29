@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.132.0",
+    "version": "0.133.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -347,7 +347,8 @@
     "F08_C09": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
     "F08_X02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_X04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_X04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_X05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3512,7 +3513,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.35.0",
+    "version": "0.36.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3704,7 +3705,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-X05: environment-intelligence; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
+    "next": "F08-X06: business-domain-intelligence; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6110,7 +6111,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -6129,6 +6130,11 @@
           "path": "team/skills/technology-adaptation/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/environment-intelligence/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
@@ -6143,7 +6149,11 @@
         "https://github.com/upstash/context7",
         "https://github.com/upstash/context7/blob/master/docs/api-guide.mdx",
         "https://docs.npmjs.com/cli/v11/commands/npm-install/",
-        "https://doc.rust-lang.org/cargo/reference/resolver.html"
+        "https://doc.rust-lang.org/cargo/reference/resolver.html",
+        "https://docs.openhands.dev/openhands/usage/sandboxes/overview",
+        "https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md",
+        "https://containers.dev/implementors/spec/",
+        "https://docs.docker.com/engine/containers/resource%5Fconstraints/"
       ],
       "cases": [
         {
@@ -6263,6 +6273,46 @@
         },
         {
           "id": "TA08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI01",
+          "criterion": "Frontera host/contenedor",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI02",
+          "criterion": "Identidad y shell efectivos",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI03",
+          "criterion": "Capacidad nominal frente a límite",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI04",
+          "criterion": "Proxy por proceso",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI05",
+          "criterion": "Alternativa offline",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI06",
+          "criterion": "Permiso denegado",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI07",
+          "criterion": "Vigencia tras cambio de sesión",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "EI08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
