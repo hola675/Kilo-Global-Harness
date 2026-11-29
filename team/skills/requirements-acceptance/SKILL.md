@@ -2,8 +2,8 @@
 name: requirements-acceptance
 description: "Convierte intención del usuario en alcance, requisitos y criterios de aceptación comprobables; resuelve ambigüedades por evidencia, autonomía reversible y aclaración focalizada. Usar para funcionalidad nueva, cambios de comportamiento, objetivos ambiguos o aceptación disputada. No cargar para cambios triviales inequívocos ni sustituir diseño, routing o ejecución de pruebas."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-25"
+  version: "0.3.0"
+  last_modified: "2026-11-28"
 ---
 
 # Requisitos fieles y aceptación verificable
@@ -43,3 +43,6 @@ Ejemplo: «Mejorar el guardado de una venta sin conexión». Si offline es requi
 Distinguir verificación (cumple criterios especificados) de validación (resuelve necesidad real) y aceptación explícita del operador cuando sea requerida. Una demo, captura, build, informe o prueba verde solo respalda los criterios que realmente examina. Mapear evidencia pertinente a cada obligación, registrar PASS/FAIL/BLOCKED/NOT_RUN según hechos; criterio no comprobado no es PASS. Revisión independiente y pruebas según riesgo/política; no sustituirlas por autoevaluación. No declarar satisfacción del usuario sin confirmación cuando sea necesaria.
 
 Si el usuario cambia intención o aparece discrepancia material, actualizar alcance/criterio y referencia de decisión, identificar consumidores afectados y conservar evidencia vigente del resto. No rebajar criterios para que el código pase ni reabrir todo el trabajo por cambio local. Comunicar resultado, desviaciones, decisiones propias, supuestos relevantes y pendientes en lenguaje claro y proporcional; no presentar propuesta o aceptación parcial como implementación certificada.
+
+## 6. Integración incremental con el equipo
+Distinguir criterio acordado, parte estable aceptada por Code para liberar un consumidor y aceptación final del producto. Identificar versión, alcance y evidencia de cada parte; un cambio material invalida solo criterios y consumidores afectados, que Code reconcilia mediante el contrato vigente. No liberar una parte con supuestos materiales abiertos.
