@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.47.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.48.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -105,3 +105,6 @@ Candidata codebase-navigation 0.1.0: localización progresiva, referencias semá
 
 ## F08-X04 — Technology Adaptation (2026-11-28)
 Candidata technology-adaptation 0.1.0: identidad tecnológica, documentación versionada, discrepancia de versión servida, compatibilidad efectiva, alternativas sin migración y vigencia. Fuentes por extractos: https://github.com/upstash/context7, https://github.com/upstash/context7/blob/master/docs/api-guide.mdx, https://docs.npmjs.com/cli/v11/commands/npm-install/ y https://doc.rust-lang.org/cargo/reference/resolver.html. Adaptación propia sin instalar proveedores ni modificar stacks. TA01–TA08 NOT_RUN; 24 casos contextuales acumulados NOT_RUN. Manifiesto 0.132.0, F08 0.35.0, contextuales 0.3.0. Independiente pendiente, no instalable. Siguiente X05 environment-intelligence.
+
+## F08-X05 — Environment Intelligence (2026-11-29)
+Candidata environment-intelligence 0.1.0: frontera de ejecución, condiciones efectivas, conectividad por proceso, recursos y adaptación sin elevar permisos. Fuentes por extractos: https://docs.openhands.dev/openhands/usage/sandboxes/overview (documentación legacy, no contrato actual de Kilo), https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md, https://containers.dev/implementors/spec/ y https://docs.docker.com/engine/containers/resource%5Fconstraints/. EI01–EI08 NOT_RUN; 32 casos contextuales acumulados NOT_RUN. Manifiesto 0.133.0, F08 0.36.0, contextuales 0.4.0. Independiente pendiente, no instalable. Siguiente X06 business-domain-intelligence.
