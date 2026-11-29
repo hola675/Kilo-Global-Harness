@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.120.0",
+    "version": "0.121.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -335,7 +335,8 @@
     "F08_10": "DONE_DOCUMENTARY_LIMITED_CONTEXT_PROFILES_PREPARED",
     "F08_10_R1": "QUALITY_BASELINE_LIFECYCLE_CANDIDATE_REVIEW_PENDING",
     "F08_10_R2": "DIRECTION_COORDINATION_REFINEMENT_CANDIDATE_REVIEW_PENDING",
-    "F08_10_R3": "ENGINEERING_REFINEMENT_CANDIDATE_REVIEW_PENDING"
+    "F08_10_R3": "ENGINEERING_REFINEMENT_CANDIDATE_REVIEW_PENDING",
+    "F08_10_R4": "OPERATIONAL_REFINEMENT_CANDIDATE_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3500,10 +3501,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.23.0",
+    "version": "0.24.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "COMMON_REFINEMENT_IN_PROGRESS_ENGINEERING_PREPARED",
+    "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3692,7 +3693,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.10-R4: Git, tool discovery, security and skill authoring; independent and runtime gates remain pending",
+    "next": "F08.11: revisión transversal independiente; F08.12 consolidación",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5421,11 +5422,11 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "last_modified": "2026-11-28",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
-      "status": "IN_PROGRESS_QUALITY_DIRECTION_ENGINEERING_PREPARED",
-      "recordScope": "current candidate inventory after F08.10-R3; historical evidence retained without PASS transfer",
+      "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
+      "recordScope": "current candidate inventory after F08.10-R4; historical evidence retained without PASS transfer",
       "policy": {
         "path": "team/policies/AGENTS.md",
         "version": "0.24.0",
@@ -5479,23 +5480,23 @@
         },
         {
           "path": "team/skills/git-workflow/SKILL.md",
-          "version": "0.1.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.2.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/tool-mcp-discovery/SKILL.md",
-          "version": "0.2.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.3.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/secure-development/SKILL.md",
-          "version": "0.1.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.2.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/skill-authoring/SKILL.md",
-          "version": "0.1.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.2.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "references": [
@@ -5725,6 +5726,63 @@
           {
             "id": "IE10",
             "criterion": "Regresiones",
+            "status": "NOT_RUN"
+          }
+        ]
+      },
+      "operational": {
+        "version": "0.1.0",
+        "baseRevision": "38067182a3e61ab44992a116250dde3f6ada7b92",
+        "status": "AUTHOR_DOCUMENTARY_DELTA_INDEPENDENT_PENDING",
+        "cases": [
+          {
+            "id": "OP01",
+            "criterion": "Identidad Git",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP02",
+            "criterion": "Ancestros y concurrencia",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP03",
+            "criterion": "Publicación coherente",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP04",
+            "criterion": "Capacidad efectiva",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP05",
+            "criterion": "Respuesta contradictoria",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP06",
+            "criterion": "Permisos",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP07",
+            "criterion": "Seguridad parcial",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP08",
+            "criterion": "Invalidación de garantías",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP09",
+            "criterion": "Duplicación de skills",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "OP10",
+            "criterion": "Promoción controlada",
             "status": "NOT_RUN"
           }
         ]
