@@ -2,8 +2,8 @@
 name: team-routing
 description: "Decide si Code debe ejecutar, delegar o coordinar una misión de ingeniería según competencias, acoplamiento, riesgo, dependencias y coste. Usar al repartir trabajos no triviales o replantear un reparto fallido. No cargar para lecturas conocidas, respuestas directas o cambios locales sin necesidad especializada ni riesgo material."
 metadata:
-  version: "0.4.0"
-  last_modified: "2026-11-28"
+  version: "0.5.0"
+  last_modified: "2026-11-29"
 ---
 
 # Routing de ingeniería proporcional
@@ -29,7 +29,7 @@ Dos decisiones prevalecen sobre la cantidad de trabajo:
 Comparar coste cualitativo de llamadas, contexto, espera, integración y retrabajo frente al valor de especialización y concurrencia. No estimar tokens, precios, velocidad ni límites del motor sin evidencia. No serializar por costumbre ni paralelizar por apariencia. No degradar garantías por ahorrar llamadas.
 
 ## 3. Elegir competencia por resultado
-Consultar catálogo nativo disponible y descripciones de los agentes, no asumir su disponibilidad por nombre. Usar estos contrastes semánticos cuando correspondan al equipo instalado:
+Consultar catálogo nativo disponible y descripciones de los agentes, no asumir su disponibilidad por nombre. Las definiciones nativas vigentes son la fuente de competencias y permisos; estos contrastes son orientativos y no las sustituyen:
 | Competencia primaria | Resultado que la justifica | Límite frente a otra competencia |
 |---|---|---|
 | Atlas / arquitectura | Fronteras, contratos transversales, decisión estructural | Nexo para regla de negocio acotada; Prisma para persistencia. |
@@ -54,8 +54,8 @@ Antes de cada Task, verificar:
 
 Si falta una entrada, mantener planned/blocked; no enviar una tarea que solo puede esperar. Preparar criterios de revisión anticipadamente es un resultado distinto de revisar el objeto. Para revisar, entregar versión o texto concreto, criterios y supuestos. Un resultado completed/BLOCKED no satisface dependencias. Si el trabajo de dos escritores afecta el mismo objeto, unificar o secuenciar; considerar también generadores, esquemas, fixtures y efectos compartidos. Un contrato de interfaz acordado permite trabajo paralelo solo si las entradas dependientes son suficientes y la propiedad de recursos está resuelta. Contrato no equivale a bloqueo técnico.
 
-## 5. Ejecutar la decisión
-Code usa Task nativa con los parámetros expuestos en su sesión; no inventa category, load_skills ni otros argumentos de herramientas externas. Proporcionar objetivo, entrada, aceptación, alcance y dependencias en el prompt. Usar foreground para prerrequisito inmediato; background cuando haya trabajo independiente útil. No sobrescribir el modelo autorizado, ni delegar a un rol sin capacidad. Si falta una herramienta o especialista, evaluar una alternativa nativa autorizada con la misma garantía; si no existe, reducir alcance o declarar bloqueo, sin simular revisión ni eludir deny.
+## 5. Transferir la decisión al despacho
+Code aplica el reparto mediante Task nativa; en ejecución concurrente o dependiente, la gestión de retornos, recursos y liberación corresponde a team-coordination. Para un despacho aislado bastan las siguientes garantías. Usar los parámetros expuestos en su sesión; no inventa category, load_skills ni otros argumentos de herramientas externas. Proporcionar objetivo, entrada, aceptación, alcance y dependencias en el prompt. Usar foreground para prerrequisito inmediato; background cuando haya trabajo independiente útil. No sobrescribir el modelo autorizado, ni delegar a un rol sin capacidad. Si falta una herramienta o especialista, evaluar una alternativa nativa autorizada con la misma garantía; si no existe, reducir alcance o declarar bloqueo, sin simular revisión ni eludir deny.
 
 En N2–N4 basta comunicar el reparto y su razón en términos útiles al usuario; no crear planes persistentes por rutina. En cierre, comprobar llamadas reales, retornos, integración y revisión necesaria. Resolver únicamente el nodo bloqueado con entradas corregidas; si el objeto cambia materialmente, revisar el delta según riesgo. No declarar cierre completo si una garantía obligatoria sigue pendiente. No afirmar simultaneidad sin evidencia temporal.
 
