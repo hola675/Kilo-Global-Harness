@@ -2,8 +2,8 @@
 name: team-context-recovery
 description: "Recupera continuidad verificable después de compactación, reapertura, interrupción, cambio de sesión o pérdida material de contexto; preserva decisiones, resultados válidos, referencias y límites. Usar al preparar un punto de continuación necesario o reconstruir trabajo incierto. No cargar en cada turno normal ni para reintentar un fallo de ejecución con contexto intacto."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-28"
+  version: "0.3.0"
+  last_modified: "2026-11-29"
 ---
 
 # Continuidad por evidencia mínima
@@ -42,7 +42,7 @@ Separar resultado aceptado, estado operativo actual y exclusividad de escritura.
 - Misma raíz confirmada: usar task_id exacto del hijo propio solo cuando exista trabajo adicional autorizado o recuperación confirmada, bajo las reglas de coordination/política; si identidad, cese o capacidad son inciertos, no usarlo.
 - Raíz nueva: trasladar únicamente objetivo, decisiones, resultados y pendientes autorizados con evidencia accesible; no reanudar hijos de otra raíz ni reutilizar su cursor. Una nueva tarea solo si corresponde a trabajo necesario, sin escritor conflictivo y con autorización efectiva; confirmar que no duplica un resultado ya aceptado o una operación aún incierta. No copiar estado operativo histórico como estado actual ni asumir que una raíz nueva ha liberado recursos de la anterior.
 - Cancelación explícita sigue vigente después de compactar o reiniciar; no reactivar sin nueva autorización. Ante operación interrumpida, distinguir intención, llamada y efecto confirmado; no marcar éxito ni repetir por defecto.
-- Si se solicita compactación, usar mecanismo nativo realmente disponible y conforme a condiciones del runtime; en Desktop auditado /compact actúa entre turnos con chat iniciado y modelo seleccionado. No emitir texto simulando comando, no forzar límite de contexto ni terminar procesos para probar recuperación. Una compactación fallida no demuestra pérdida de datos ni permite prometer recuperación. No cambiar configuración/modelo por iniciativa propia.
+- Si se solicita compactación, usar mecanismo nativo realmente disponible y conforme a condiciones del runtime; comprobar comando, condiciones de sesión y restricciones de la versión efectiva antes de invocarlo; no asumir que el comportamiento de una versión auditada sigue vigente. No emitir texto simulando comando, no forzar límite de contexto ni terminar procesos para probar recuperación. Una compactación fallida no demuestra pérdida de datos ni permite prometer recuperación. No cambiar configuración/modelo por iniciativa propia.
 
 ## 5. Cierre de recuperación
 Entregar a Code o usuario, solo cuando sea material, qué contexto se recuperó, qué evidencia sigue vigente, qué estado permanece incierto, qué decisiones se conservaron y cuál es la próxima acción segura. No confundir recuperación de contexto con recuperación de ejecución ni aceptación. Si no hay evidencia suficiente, declarar bloqueo localizado y evitar acciones irreversibles; no pedir al usuario información ya disponible. Reutilizar resultados válidos y no reabrir fases aceptadas sin regresión o cambio material.
