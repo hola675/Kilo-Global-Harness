@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.41.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.42.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -77,3 +77,6 @@ Candidata decision-intelligence 0.1.0: criterios excluyentes, dominancia context
 
 ## F08-C06 — Síntesis del conocimiento (2026-11-28)
 Candidata knowledge-synthesis 0.1.0: procedencia recuperable, integración por propiedad, deduplicación por origen, heterogeneidad, compresión sin pérdida de garantías e invalidación selectiva. Fuentes consultadas por extractos: https://www.w3.org/TR/prov-dm/, https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12 y https://aclanthology.org/2024.tacl-1.9/. Adaptación conceptual, no implementación PROV ni metodología clínica; no sustituye technical-documentation, critical-reasoning o team-context-recovery. KS01–KS08 NOT_RUN, independiente pendiente. Complementarias 5/6 candidatas; manifiesto 0.126.0, F08 0.29.0, familia complementaria 0.5.0. Sin activación ni laboratorio. Siguiente C07; F08.11/F08.12 conservadas.
+
+## F08-C07 — Eficiencia cognitiva y operativa (2026-11-28)
+Candidata resource-optimization 0.1.0: medición, reutilización válida, lectura focalizada, agrupación trazable, concurrencia útil y esfuerzo proporcional sin degradar garantías. Fuentes consultadas por extractos: https://www.anthropic.com/research/building-effective-agents, https://developers.openai.com/api/docs/guides/latency-optimization y https://sre.google/workbook/eliminating-toil/. Adaptación original sin cuotas, cambios de modelo ni infraestructura adicional. RO01–RO08 NOT_RUN; 48 casos acumulados NOT_RUN. Complementarias 6/6 redactadas; manifiesto 0.127.0, F08 0.30.0, familia complementaria 0.6.0. Revisión independiente pendiente, no instalable. Siguiente C08 revisión transversal complementaria; F08.11/F08.12 conservadas.
