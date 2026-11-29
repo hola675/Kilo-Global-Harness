@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.174.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.175.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -638,3 +638,6 @@ Candidata critical-reasoning 0.1.0: contraste de inferencias materiales, evidenc
 
 ## F08-C03 — Innovación aplicada (2026-11-28)
 Candidata creative-problem-solving 0.1.0: reformulación, recursos existentes, separación, sustracción, recombinación, inversión, analogía estructural y reducción; filtro por garantías y handoff al decisor. Fuentes consultadas por extractos: https://aitriz.org/pages/triz, https://ojs.ijosi.org/index.php/IJOSI/article/download/175/374/2388, https://www.nasa.gov/reference/4-4-design-solution-definition/ y https://www.nasa.gov/reference/6-8-decision-analysis/. Adaptación original sin matriz industrial obligatoria; no sustituye diagnóstico ni arquitectura. CP01–CP08 NOT_RUN, independiente pendiente. Complementarias 2/6 candidatas; manifiesto 0.123.0, F08 0.26.0, familia complementaria 0.2.0. Sin activación ni laboratorio. Siguiente C04; F08.11/F08.12 conservadas.
+
+## F08-C04 — Inteligencia sistémica (2026-11-28)
+Candidata systems-thinking 0.1.0: frontera proporcional, relaciones materiales, comportamiento compuesto, retroalimentación, retardos y propagación; intervención y comprobación integrada sin asumir autoridad. Fuentes consultadas por extractos: https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/, https://sre.google/sre-book/addressing-cascading-failures/ y https://www.flighttestsafety.setp.org/images/STPA_Handbook.pdf. Contraste documental con architecture-decisions, systematic-debugging y team-coordination; no certificación STPA ni sustitución de revisión. ST01–ST08 NOT_RUN, independiente pendiente. Complementarias 3/6 candidatas; manifiesto 0.124.0, F08 0.27.0, familia complementaria 0.3.0. Sin activación ni laboratorio. Siguiente C05; F08.11/F08.12 conservadas.
