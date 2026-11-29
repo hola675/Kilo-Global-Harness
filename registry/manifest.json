@@ -3710,7 +3710,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-A03: auditoría correctiva de habilidades especializadas",
+    "next": "F08-A03: auditoría especializada",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6411,16 +6411,21 @@
         ],
         "remaining": [
           "independent review",
-          "runtime and differential evaluation"
+          "runtime differential evaluation"
         ],
         "runtime": "NOT_RUN",
         "correctionScope": "documentary clarification; no functional equivalence demonstrated",
-        "status": "AUTHOR_DOCUMENTARY_REVIEW_COMPLETE",
+        "status": "AUTHOR_DOCUMENTARY_REVIEW_COMPLETE_INDEPENDENT_PENDING",
         "additionalFinding": "NC07: obsolete future-tense security specialization reference corrected",
         "policyCrossCheck": "relevant AGENTS.md provisions and nine agent frontmatters; no conflict identified",
         "policyVersion": "0.24.0",
         "agentCheck": "nine frontmatters: descriptions and declared permissions only",
-        "additionalCorrection": "skill-authoring: respect active audit gate; distinguish candidate corrections from promotion"
+        "additionalCorrection": "skill-authoring: respect active audit gate; distinguish candidate corrections from promotion",
+        "normativeCrossCheck": "focused policy and nine agent responsibility excerpts; no material conflict identified in reviewed excerpts",
+        "additionalCorrections": [
+          "security specialist availability wording",
+          "authoring expansion gate and routing/coordination boundary"
+        ]
       }
     }
   }
