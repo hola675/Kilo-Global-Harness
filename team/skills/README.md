@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.33.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.34.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -7,10 +7,10 @@ Estado: núcleo común candidato completo (13/13), revisión transversal estáti
 
 | Skill | Responsabilidad primaria |
 |---|---|
-| [team-routing](team-routing/SKILL.md) | Decidir quién interviene, cohesión y nivel de reparto; no ejecutar el DAG. |
-| [team-task-contract](team-task-contract/SKILL.md) | Entregar alcance, entradas, aceptación y handoff; no ordenar ejecución. |
-| [team-coordination](team-coordination/SKILL.md) | Ejecutar dependencias, concurrencia, recursos, retornos y Swarm; no reconstruir contexto perdido. |
-| [team-context-recovery](team-context-recovery/SKILL.md) | Recuperar contexto material e identidad tras interrupción; no reintentar defectos técnicos. |
+| [team-routing](team-routing/SKILL.md) | Decidir quién interviene, cohesión y nivel de reparto; no ejecutar el DAG. Candidata 0.4.0, revisión documental. |
+| [team-task-contract](team-task-contract/SKILL.md) | Entregar alcance, entradas, aceptación y handoff; no ordenar ejecución. Candidata 0.2.0, revisión documental. |
+| [team-coordination](team-coordination/SKILL.md) | Ejecutar dependencias, concurrencia, recursos, retornos y Swarm; no reconstruir contexto perdido. Candidata 0.3.0, revisión documental. |
+| [team-context-recovery](team-context-recovery/SKILL.md) | Recuperar contexto material e identidad tras interrupción; no reintentar defectos técnicos. Candidata 0.2.0, revisión documental. |
 | [requirements-acceptance](requirements-acceptance/SKILL.md) | Precisar intención, requisitos y aceptación; no seleccionar arquitectura. |
 | [architecture-decisions](architecture-decisions/SKILL.md) | Decidir límites, alternativas, contratos y reversibilidad; no construir el cambio. |
 | [implementation-discipline](implementation-discipline/SKILL.md) | Construir incremento completo, preservar trabajo y limpiar con evidencia. |
@@ -50,6 +50,9 @@ Cuatro candidatas 0.1.0 revisadas directamente: oráculos y revisión de código
 
 ## F08.9 — Faro Research Intelligence y Ágora Editorial Intelligence
 Dos candidatas 0.1.0 revisadas directamente: [evidencia y documentación](technical-documentation/references/research-documentation-intelligence.md) y [claridad editorial](editorial-writing/references/editorial-intelligence.md). Faro solo lectura y web autorizada; Ágora escritura textual asignada, sin web/shell. Contrato [F08-RESEARCH-EDITORIAL](../../tests/F08-RESEARCH-EDITORIAL.md), RE01–RE08 NOT_RUN. 21/21 especializadas escritas, revisión documental o PoC limitada según familia; no certificación ni activación. Perfiles contextuales preparados en F08.10; revisión común y transversal pendientes.
+
+## F08.10-R2 — Dirección y coordinación
+Cuatro comunes refinadas en versión candidata: selección por resultado, no por pack; contrato con parte/versión y conocimiento pertinente; aceptación explícita y liberación de consumidores listos sin esperar oleadas; conciliación de contrato y resultado incierto; continuidad preservando evidencia, identidad y propiedad. Inventario actual en manifiesto, DR01–DR10 NOT_RUN, revisión independiente pendiente. Sin nuevas capacidades ni cambios de política/roles.
 
 ## Método y evidencia
 Aplicar [skill-authoring](skill-authoring/SKILL.md) como procedimiento único de creación/evolución. Fuentes iniciales y criterios: [FUENTES](../../docs/FUENTES.md); contraste por habilidad: [investigación](../../docs/INVESTIGACION-SKILLS.md); [evaluación F06](../../tests/F06-SKILLS.md); secuencia y estado de puertas: [roadmap](../../docs/ROADMAP.md); historia resumida: [changelog](../../CHANGELOG.md). No duplicar estos registros aquí. Validar comandos con efectos únicamente en entorno autorizado e inspeccionado.

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.169.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.170.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -618,3 +618,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.10-R1 línea base de calidad
 - AGENTS.md 0.24.0, focused-testing 0.3.0 y quality-baseline 0.2.0 (schema 1): adopción inicial de proyectos nuevos/existentes, estado parcial explícito, único escritor, preservación de marcadores ajenos y reuso focalizado. Sin marcador creado en proyecto real, sin ejecución, QB01–QB10 NOT_RUN e independiente pendiente.
 - Manifiesto 0.118.0, F08 0.21.0, catálogo 0.33.0, investigación 0.28.0, roadmap/changelog 0.169.0. Histórico y 33 skills restantes intactos. Revisión común continúa; no activar ni publicar release.
+
+## 2026-11-28 — F08.10-R2 dirección y coordinación
+- team-routing 0.4.0, team-task-contract 0.2.0, team-coordination 0.3.0 y team-context-recovery 0.2.0: selección contextual, entrega parcial estable, consumidores listos, versión de contrato/recepción, retry seguro y preservación de operaciones inciertas. Revisión documental propia, no independiente; DR01–DR10 NOT_RUN.
+- Manifiesto 0.119.0, F08 0.22.0, común 0.2.0, catálogo 0.34.0, investigación 0.29.0, roadmap/changelog 0.170.0. Cinco de trece comunes revisadas; sin cambio de política, roles, pruebas, runtime ni activación.

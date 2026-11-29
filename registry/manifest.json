@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.118.0",
+    "version": "0.119.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -333,7 +333,8 @@
     "F08_9_1": "FOCUSED_SOURCE_CONTRAST_AND_TWO_SKILLS_PREPARED",
     "F08_9_2": "DIRECT_AUTHOR_STRUCTURAL_SEMANTIC_REVIEW_COMPLETE_RUNTIME_DEFERRED",
     "F08_10": "DONE_DOCUMENTARY_LIMITED_CONTEXT_PROFILES_PREPARED",
-    "F08_10_R1": "QUALITY_BASELINE_LIFECYCLE_CANDIDATE_REVIEW_PENDING"
+    "F08_10_R1": "QUALITY_BASELINE_LIFECYCLE_CANDIDATE_REVIEW_PENDING",
+    "F08_10_R2": "DIRECTION_COORDINATION_REFINEMENT_CANDIDATE_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3498,10 +3499,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.21.0",
+    "version": "0.22.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "COMMON_REFINEMENT_IN_PROGRESS_QUALITY_BASELINE_CANDIDATE_PREPARED",
+    "status": "COMMON_REFINEMENT_IN_PROGRESS_DIRECTION_COORDINATION_PREPARED",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3690,7 +3691,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.10-R2: direct review and focused refinement of remaining 12 common skills (routing, task contract, coordination, context recovery, requirements, architecture, implementation, debugging, Git, tool discovery, security, skill authoring); retain existing guarantees, avoid changes without evidence; then F08.11 cross-review and F08.12 consolidation; no new labs by default",
+    "next": "F08.10-R3: direct review of requirements-acceptance, architecture-decisions, implementation-discipline and systematic-debugging; then Git/tool discovery/security/skill authoring; preserve independent/runtime/differential gates; no new lab by default",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5419,11 +5420,11 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "last_modified": "2026-11-28",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
-      "status": "IN_PROGRESS_QUALITY_BASELINE_LIFECYCLE_PREPARED",
-      "recordScope": "current candidate inventory for common skills and policy after F08.10-R1; historic F06/F07 evidence and F08.10 inventory preserved, no PASS transfer",
+      "status": "IN_PROGRESS_QUALITY_AND_DIRECTION_REFINEMENT_PREPARED",
+      "recordScope": "current candidate inventory after F08.10-R2, F06/F07 and F08.10 historical evidence retained without PASS transfer",
       "policy": {
         "path": "team/policies/AGENTS.md",
         "version": "0.24.0",
@@ -5432,23 +5433,23 @@
       "skills": [
         {
           "path": "team/skills/team-routing/SKILL.md",
-          "version": "0.3.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.4.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/team-task-contract/SKILL.md",
-          "version": "0.1.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.2.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/team-coordination/SKILL.md",
-          "version": "0.2.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.3.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/team-context-recovery/SKILL.md",
-          "version": "0.1.0",
-          "review": "PENDING_REFINEMENT_REVIEW"
+          "version": "0.2.0",
+          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
         },
         {
           "path": "team/skills/requirements-acceptance/SKILL.md",
@@ -5570,7 +5571,106 @@
       "review": "AUTHOR_DOCUMENTARY_DELTA_ONLY; INDEPENDENT_PENDING",
       "runtime": "NOT_RUN",
       "comparison": "NOT_RUN",
-      "installable": false
+      "installable": false,
+      "directionCoordination": {
+        "version": "0.1.0",
+        "baseRevision": "2308d70e83b671d111ce5ac474170ce5c6b1ad62",
+        "status": "AUTHOR_DOCUMENTARY_DELTA_REVIEW_COMPLETE_INDEPENDENT_PENDING",
+        "checks": [
+          {
+            "id": "team-routing",
+            "previousVersion": "0.3.0",
+            "version": "0.4.0",
+            "baseBlob": "338c11cd5250f6db110518276beb0b881dc331b6",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "team-task-contract",
+            "previousVersion": "0.1.0",
+            "version": "0.2.0",
+            "baseBlob": "c235a205f341c3feb530db30880999feb619663a",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "team-coordination",
+            "previousVersion": "0.2.0",
+            "version": "0.3.0",
+            "baseBlob": "bcad80849f1fcc05349421cc95eab51f438cff13",
+            "format": "PASS_STATIC_CHECKS"
+          },
+          {
+            "id": "team-context-recovery",
+            "previousVersion": "0.1.0",
+            "version": "0.2.0",
+            "baseBlob": "dcaaadb986d07ef5c143cde143b82fb06a4f54ab",
+            "format": "PASS_STATIC_CHECKS"
+          }
+        ],
+        "changes": [
+          "contextual selection by result, profile facts not skill packs; plan risk review before dispatch, review real object",
+          "handoff exact part and version, knowledge provenance conditional, Code accepts only stable partial output",
+          "ready consumer release on acceptance; no assumed Swarm receipt; reconcile active contract changes and uncertain retry",
+          "preserve multiple uncertain identities, accepted evidence and project/root distinction; no repeated quality audit"
+        ],
+        "priorEvidence": "F06 R1/R2 limited and F07 context/coordination history; F08.4 Lumen uncertain operation correction; F08.10 profiles and R1 quality baseline; no runtime evidence transferred",
+        "cases": [
+          {
+            "id": "DR01",
+            "criterion": "Selección por entregable, no por perfil ni cantidad de agentes; N1 conserva adopción de calidad si aplica",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR02",
+            "criterion": "Contraste material previsto al repartir; objeto real estable antes de revisión",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR03",
+            "criterion": "Handoff con versión, acceso y parte exacta requerida; no cargas en bloque",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR04",
+            "criterion": "Resultado parcial candidato no libera consumidor hasta aceptación y estabilidad/acceso sin colisión",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR05",
+            "criterion": "A y B independientes; C depende solo de A; al aceptar A, Code libera C si recursos compatibles",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR06",
+            "criterion": "Cambio de contrato con hijo activo: no inferir recepción por post; reconciliar versión",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR07",
+            "criterion": "Retry de efecto incierto solo con ausencia acreditada o deduplicación efectiva de identidad estable, autorización y corrección material",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR08",
+            "criterion": "Interrupción con varias operaciones inciertas: preservar todas, no reemplazar por nueva",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR09",
+            "criterion": "Continuación en raíz distinta no reanuda hijo ni presume liberación; conserva evidencia aceptada vigente",
+            "status": "NOT_RUN"
+          },
+          {
+            "id": "DR10",
+            "criterion": "Cambio de versión o compactación: revisar delta afectado, no repetir auditoría ni transferir PASS",
+            "status": "NOT_RUN"
+          }
+        ],
+        "independentReview": "PENDING",
+        "nativeLoad": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "installable": false
+      }
     }
   }
 }

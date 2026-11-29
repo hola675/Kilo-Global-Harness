@@ -2,8 +2,8 @@
 name: team-routing
 description: "Decide si Code debe ejecutar, delegar o coordinar una misión de ingeniería según competencias, acoplamiento, riesgo, dependencias y coste. Usar al repartir trabajos no triviales o replantear un reparto fallido. No cargar para lecturas conocidas, respuestas directas o cambios locales sin necesidad especializada ni riesgo material."
 metadata:
-  version: "0.3.0"
-  last_modified: "2026-11-25"
+  version: "0.4.0"
+  last_modified: "2026-11-28"
 ---
 
 # Routing de ingeniería proporcional
@@ -14,7 +14,7 @@ Code es dueño de la misión, la decisión de reparto y la integración. Esta sk
 ## 1. Clasificar antes de explorar
 Extraer objetivo, aceptación, alcance permitido, incertidumbre material y garantías que no pueden degradarse. No leer por anticipado el objeto que analizará otro salvo prerrequisito. Si el usuario restringe delegación, coste, fuentes o herramientas, respetarlo. Resolver supuestos reversibles; consultar solo decisiones materiales no inferibles o autorizaciones ausentes.
 
-Proponer unidades por **resultado coherente**, no por número de archivos, longitud del prompt ni cantidad de agentes disponibles. Para cada unidad identificar resultado verificable, competencia, entradas, escrituras y dependencia de otros resultados. Eliminar unidades sin aportación distinta.
+Proponer unidades por **resultado coherente**, no por número de archivos, longitud del prompt ni cantidad de agentes disponibles. Para cada unidad identificar resultado verificable, competencia, entradas, escrituras y dependencia de otros resultados. Eliminar unidades sin aportación distinta. Distinguir desde el reparto las decisiones de autoridad/contrato compartidas, la implementación, los criterios de revisión y la revisión del objeto real. Code conserva un resultado propio de dirección/integración o trabajo no asignado; no delega su responsabilidad ni duplica construcción. Planificar contraste independiente exigido por riesgo desde el inicio, pero despacharlo sobre objeto concreto accesible y estable; preparar criterios por anticipado no acredita esa revisión.
 
 ## 2. Elegir el menor nivel suficiente
 - N1 directo: tarea acotada de bajo riesgo, sin necesidad material de especialista o revisión; ejecutar sin informe de routing ni llamadas extra.
@@ -42,6 +42,8 @@ Consultar catálogo nativo disponible y descripciones de los agentes, no asumir 
 | Bastión / seguridad | Frontera de confianza, acceso, exposición y amenazas | No sustituye implementación ni toda la revisión funcional. |
 | Ágora / editorial | Claridad, fidelidad de mensajes, documentación y contenido | No redefine semántica de negocio ni interacción técnica. |
 
+El perfil del proyecto aporta hechos y restricciones, no asignaciones ni packs: seleccionar primero el resultado y su propietario, luego el procedimiento pertinente por sus señales de activación y exclusión, y la referencia específica cuando material. Tauri solo si el stack está confirmado, persistencia local no implica réplica, cambio textual aislado no implica revisión visual completa. No depender de la tabla de perfiles del repositorio de desarrollo en runtime ni pasar al hijo una lista completa de skills. La adopción de calidad corresponde a Code al entrar en trabajo material, no a cada hijo; N1 no exime esa obligación si aplica.
+
 La tabla no es una lista de llamadas obligatorias. Para solapamientos, escoger un propietario del resultado y un contraste focalizado solo si aporta una garantía distinta. Evitar consultar varios roles para la misma decisión sin necesidad.
 
 ## 4. Puerta de preparación
@@ -50,7 +52,7 @@ Antes de cada Task, verificar:
 - Entradas reales accesibles al hijo dentro de lo autorizado; incluir contexto concreto o referencia exacta. No asumir herencia completa de la conversación.
 - Dependencias satisfechas, escrituras compatibles y capacidad/autorización efectiva.
 
-Si falta una entrada, mantener planned/blocked; no enviar una tarea que solo puede esperar. Preparar criterios de revisión anticipadamente es un resultado distinto de revisar el objeto. Para revisar, entregar versión o texto concreto, criterios y supuestos. Un resultado completed/BLOCKED no satisface dependencias. Si el trabajo de dos escritores afecta el mismo objeto, unificar o secuenciar; contrato no equivale a bloqueo técnico.
+Si falta una entrada, mantener planned/blocked; no enviar una tarea que solo puede esperar. Preparar criterios de revisión anticipadamente es un resultado distinto de revisar el objeto. Para revisar, entregar versión o texto concreto, criterios y supuestos. Un resultado completed/BLOCKED no satisface dependencias. Si el trabajo de dos escritores afecta el mismo objeto, unificar o secuenciar; considerar también generadores, esquemas, fixtures y efectos compartidos. Un contrato de interfaz acordado permite trabajo paralelo solo si las entradas dependientes son suficientes y la propiedad de recursos está resuelta. Contrato no equivale a bloqueo técnico.
 
 ## 5. Ejecutar la decisión
 Code usa Task nativa con los parámetros expuestos en su sesión; no inventa category, load_skills ni otros argumentos de herramientas externas. Proporcionar objetivo, entrada, aceptación, alcance y dependencias en el prompt. Usar foreground para prerrequisito inmediato; background cuando haya trabajo independiente útil. No sobrescribir el modelo autorizado, ni delegar a un rol sin capacidad. Si falta una herramienta o especialista, evaluar una alternativa nativa autorizada con la misma garantía; si no existe, reducir alcance o declarar bloqueo, sin simular revisión ni eludir deny.
