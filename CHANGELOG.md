@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.183.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.184.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -661,3 +661,6 @@ Candidata technology-adaptation 0.1.0: identidad tecnológica, documentación ve
 
 ## F08-X05 — Environment Intelligence (2026-11-29)
 Candidata environment-intelligence 0.1.0: frontera de ejecución, condiciones efectivas, conectividad por proceso, recursos y adaptación sin elevar permisos. Fuentes por extractos: https://docs.openhands.dev/openhands/usage/sandboxes/overview (documentación legacy, no contrato actual de Kilo), https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md, https://containers.dev/implementors/spec/ y https://docs.docker.com/engine/containers/resource%5Fconstraints/. EI01–EI08 NOT_RUN; 32 casos contextuales acumulados NOT_RUN. Manifiesto 0.133.0, F08 0.36.0, contextuales 0.4.0. Independiente pendiente, no instalable. Siguiente X06 business-domain-intelligence.
+
+## F08-X06 — Business Domain Intelligence (2026-11-29)
+Candidata business-domain-intelligence 0.1.0: semántica situada, procesos, hechos, reglas, invariantes, autoridad y vigencia. Fuentes por extractos: https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, https://www.eventstorming.com/, https://blog.avanscoperta.it/2014/02/12/introducing-event-storming/ y https://www.omg.org/spec/DMN/1.6/About-DMN. Adaptación propia sin imponer notación, arquitectura ni talleres. BD01–BD08 NOT_RUN; 40 casos contextuales acumulados NOT_RUN. Manifiesto 0.134.0, F08 0.37.0, contextuales 0.5.0. Independiente pendiente, no instalable. Siguiente X07 context-engineering.
