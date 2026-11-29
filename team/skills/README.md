@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.42.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.43.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -26,6 +26,19 @@ Code carga por necesidad real de procedimiento, no por asociación temática. La
 ## F08 — especialización (21 ID candidatos)
 [ux-product-design](ux-product-design/SKILL.md) (candidata 0.2.0, PoC dirigida aceptada con límites; certificación pendiente), [visual-ui-review](visual-ui-review/SKILL.md) (candidata 0.2.0, PoC dirigida aceptada con límites; certificación pendiente), [accessibility](accessibility/SKILL.md) (candidata 0.2.0, PoC dirigida aceptada con límites; certificación pendiente), [frontend-engineering](frontend-engineering/SKILL.md) (candidata 0.2.0, PoC dirigida aceptada con límites; certificación pendiente), [design-system](design-system/SKILL.md) (candidata 0.2.0, PoC dirigida aceptada con límites; certificación pendiente), [backend-api](backend-api/SKILL.md) (candidata 0.1.1, revisión directa documental; ejecución pendiente), [integration-contracts](integration-contracts/SKILL.md) (candidata 0.1.1, revisión directa documental; ejecución pendiente), [database-modeling](database-modeling/SKILL.md) (candidata 0.1.0, revisión documental), [data-migrations](data-migrations/SKILL.md) (candidata 0.1.0, revisión documental), [local-first-sync](local-first-sync/SKILL.md) (candidata 0.1.0, revisión documental), [desktop-tauri](desktop-tauri/SKILL.md) (candidata 0.1.0, revisión documental), [windows-powershell](windows-powershell/SKILL.md) (candidata 0.1.0, revisión documental), [linux-infrastructure](linux-infrastructure/SKILL.md) (candidata 0.1.0, revisión documental), [devops-ci](devops-ci/SKILL.md) (candidata 0.1.0, revisión documental), [performance-profiling](performance-profiling/SKILL.md) (candidata 0.1.0, revisión documental), [test-automation](test-automation/SKILL.md) (candidata 0.1.0, revisión documental), [code-review](code-review/SKILL.md) (candidata 0.1.0, revisión documental), [threat-modeling](threat-modeling/SKILL.md) (candidata 0.1.0, revisión documental), [dependency-audit](dependency-audit/SKILL.md) (candidata 0.1.0, revisión documental), [technical-documentation](technical-documentation/SKILL.md) (candidata 0.1.0, revisión documental), [editorial-writing](editorial-writing/SKILL.md) (candidata 0.1.0, revisión documental).
 Arquitectura candidata y fronteras de conocimiento: [F08.3](../../docs/ARQUITECTURA.md#f083--arquitectura-candidata-de-conocimiento-especializado), requisitos en [investigación F08.2](../../docs/INVESTIGACION-SKILLS.md). Revisión pendiente; no son skills aceptadas ni cuota. Activar desktop-tauri solo si proyecto lo exige; local-first-sync cuando exista ese requisito; no imponer stack ni proveedor. F08 requiere puerta F06 superada.
+
+## F08-C08 — Inteligencia complementaria (6 candidatas)
+
+| Skill | Activador diferencial |
+|---|---|
+| [critical-reasoning](critical-reasoning/SKILL.md) | Validez de una inferencia material incierta. |
+| [creative-problem-solving](creative-problem-solving/SKILL.md) | Necesidad de un mecanismo alternativo. |
+| [systems-thinking](systems-thinking/SKILL.md) | Consecuencias de interacciones entre componentes. |
+| [decision-intelligence](decision-intelligence/SKILL.md) | Elección material entre opciones viables. |
+| [knowledge-synthesis](knowledge-synthesis/SKILL.md) | Integración de evidencias heterogéneas existentes. |
+| [resource-optimization](resource-optimization/SKILL.md) | Desperdicio material del proceso de trabajo. |
+
+Selección por necesidad residual: si el procedimiento común o especializado ya resuelve la cuestión, no cargar complementaria. Si hay varias necesidades distintas, reutilizar evidencia vigente y entregar por el contrato existente; no imponer secuencia, pack, informe ni delegación. El catálogo no otorga permisos: Code conserva dirección y aceptación, los especialistas sus fronteras y el usuario sus decisiones reservadas. Las seis versiones 0.1.0 siguen candidatas; 48 casos NOT_RUN y revisión independiente pendiente.
 
 ## F11 — aprendizaje (1)
 team-learning. Integrar observaciones, deduplicación, propuestas, staging, evaluación y revisión; no activar antes de su propia certificación.
