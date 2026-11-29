@@ -3710,7 +3710,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-A03: auditoría correctiva de 21 especializadas",
+    "next": "F08-A03: auditoría correctiva de habilidades especializadas",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5512,8 +5512,8 @@
         },
         {
           "path": "team/skills/skill-authoring/SKILL.md",
-          "version": "0.2.0",
-          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.3.0",
+          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         }
       ],
       "references": [
@@ -6411,13 +6411,16 @@
         ],
         "remaining": [
           "independent review",
-          "runtime evaluation"
+          "runtime and differential evaluation"
         ],
         "runtime": "NOT_RUN",
         "correctionScope": "documentary clarification; no functional equivalence demonstrated",
         "status": "AUTHOR_DOCUMENTARY_REVIEW_COMPLETE",
         "additionalFinding": "NC07: obsolete future-tense security specialization reference corrected",
-        "policyCrossCheck": "relevant AGENTS.md provisions and nine agent frontmatters; no conflict identified"
+        "policyCrossCheck": "relevant AGENTS.md provisions and nine agent frontmatters; no conflict identified",
+        "policyVersion": "0.24.0",
+        "agentCheck": "nine frontmatters: descriptions and declared permissions only",
+        "additionalCorrection": "skill-authoring: respect active audit gate; distinguish candidate corrections from promotion"
       }
     }
   }
