@@ -2,8 +2,8 @@
 name: git-workflow
 description: "Gestiona Git con ramas mínimas, cambios concurrentes protegidos, commits coherentes, integración verificable y consolidación segura. Usar ante creación/cambio de rama o worktree, staging, commit, conflicto, sincronización, PR, merge, limpieza de refs o release. No cargar para lectura o ajustes locales sin operación Git material."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-25"
+  version: "0.2.0"
+  last_modified: "2026-11-28"
 ---
 
 # Git: mínima divergencia, integración y conservación
@@ -31,3 +31,6 @@ Elegir merge, squash o rebase según convenciones, trazabilidad y alcance aproba
 Inventariar ramas locales/remotas reales y worktrees pertinentes; clasificar principal/protegida, activa, integrada, dependida, única/no integrada o incierta. Comprobar PR asociado y head final, inclusión por ancestros o equivalencia de contenido/patch y destino actual cuando hubo squash/rebase; un PR cerrado, antigüedad, nombre temporal o fecha no demuestra integración. No confundir eliminación local, remoto, tracking y registro worktree. Antes de retirar, comprobar escritores, worktrees, cambios sin commit, commits únicos, PR dependientes, referencias de evidencia y autorización aplicable. Si alguna condición incierta, conservar y reportar. No borrar ramas ajenas ni usar eliminación masiva/forzada para cumplir límite; si Git rechaza eliminación segura por squash, demostrar inclusión y obtener autorización específica para método excepcional, o conservar. Nunca aplicar force-delete genérico ni prune destructivo a espacios administrados. Limpiar solo ramas/worktrees propios integrados y autorizados, verificando estado posterior. Si no existe capacidad de retirada, informar inventario y plan/manual seguro; no simular limpieza.
 Para marcador quality-baseline, conservar historial y revisión/inputs reales inspeccionados. No cambiar audited_revision al nuevo commit por mera integración, no reescribir JSON por cada commit. Tras merge/squash/rebase verificar identidad, contenido de inputs y garantías afectadas; recuperar evidencia por objeto equivalente cuando demostrable y revalidar ámbitos desactualizados. Resolver conflicto de marcador por evidencia/alcance, no por fecha o COMPLETE más reciente. No convertir marcador en check PASS ni omitir CI. No crear tag para auditoría.
 Entregar a Code/usuario: rama/base/head, cambios propios, estado local/remoto observado, pruebas/revisión vigentes o pendientes, PR/merge y limpieza realmente ejecutados, bloqueos y siguiente acción concreta. Distinguir commit, push, merge, release y despliegue. No afirmar consolidación si permanecen ramas pendientes o no se observó estado local.
+
+## 6. Coordinación y evolución verificable
+Ante discrepancia entre ref anunciada y revisión esperada, consultar head exacto y relación de ancestros; no mover la ref por mera existencia del commit. Avanzar solo si el destino y alcance están autorizados y la inclusión del historial está demostrada. Preferir un commit coherente para skill, inventario y documentación mediante capacidad atómica disponible; si solo hay escrituras secuenciales, declarar ventana de inconsistencia, verificar cada paso y reconciliar antes de aceptar. Confirmar head y delta final.
