@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.186.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.187.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -670,3 +670,6 @@ Catálogo 0.50.0: tabla contextual, activación residual, inventario de 45 redac
 
 ## F08-A02-R1 — Auditoría correctiva
 NC04 y NC05: team-task-contract y team-context-recovery 0.3.0, retorno compacto sin pérdida de garantías y comprobación de versión efectiva de compactación. Revisión documental parcial; NC01/02/03/06 pendientes de contraste. Manifiesto 0.136.0, F08 0.39.0, comunes 0.5.0. Runtime NOT_RUN, independiente pendiente, expansión suspendida.
+
+## F08-A02-R3 — Delimitación operativa (2026-11-29)
+Routing 0.5.0 y Coordination 0.4.0: competencias nativas prevalecen, reparto separado de ejecución, aceptación contractual separada de liberación, recuperación activa separada de continuidad. NC01/02/03/06 tratados documentalmente; equivalencia funcional no demostrada. Manifiesto 0.137.0, F08 0.40.0, comunes 0.6.0. Lectura y contraste normativo pendientes de cierre; runtime NOT_RUN, independiente pendiente, expansión suspendida.
