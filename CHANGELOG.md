@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.178.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.179.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -646,3 +646,6 @@ Candidata knowledge-synthesis 0.1.0: procedencia recuperable, integración por p
 
 ## F08-C07 — Eficiencia cognitiva y operativa (2026-11-28)
 Candidata resource-optimization 0.1.0: medición, reutilización válida, lectura focalizada, agrupación trazable, concurrencia útil y esfuerzo proporcional sin degradar garantías. Fuentes consultadas por extractos: https://www.anthropic.com/research/building-effective-agents, https://developers.openai.com/api/docs/guides/latency-optimization y https://sre.google/workbook/eliminating-toil/. Adaptación original sin cuotas, cambios de modelo ni infraestructura adicional. RO01–RO08 NOT_RUN; 48 casos acumulados NOT_RUN. Complementarias 6/6 redactadas; manifiesto 0.127.0, F08 0.30.0, familia complementaria 0.6.0. Revisión independiente pendiente, no instalable. Siguiente C08 revisión transversal complementaria; F08.11/F08.12 conservadas.
+
+## F08-C09 — Consolidación complementaria (2026-11-28)
+Contraste documental de autor: seis skills C08, política team/policies/AGENTS.md 0.24.0 y permisos/fronteras declarados de los nueve agentes C09. Sin conflicto material identificado en autoridad y permisos; selección residual consolidada en catálogo. Se conservan seis versiones 0.1.0, 48 casos NOT_RUN, revisión independiente pendiente y no instalable. Manifiesto 0.129.0, F08 0.32.0, complementarias 0.8.0. No se certifica runtime ni se modifica política o agentes. Siguiente F08-X01 diseño contextual, preservando F08.11/F08.12.
