@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.168.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.169.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -614,3 +614,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.10 perfiles contextuales
 - Arquitectura 0.6.0: selección por resultado, siete perfiles, cinco modificadores, 13 activadores comunes, propiedad entre familias y ocho ejemplos hipotéticos. 34 skills/24 referencias y nueve roles inspeccionados estáticamente, sin nuevas cargas ni permisos. Actualizar nota histórica de Lumen en catálogo sin cambiar evidencia.
 - Manifiesto 0.117.0, familia F08 0.20.0, catálogo 0.32.0, roadmap/changelog 0.168.0. Cierre documental limitado, evaluación independiente y runtime pendientes; siguiente revisión común y quality-baseline. Sin activación, merge o release.
+
+## 2026-11-28 — F08.10-R1 línea base de calidad
+- AGENTS.md 0.24.0, focused-testing 0.3.0 y quality-baseline 0.2.0 (schema 1): adopción inicial de proyectos nuevos/existentes, estado parcial explícito, único escritor, preservación de marcadores ajenos y reuso focalizado. Sin marcador creado en proyecto real, sin ejecución, QB01–QB10 NOT_RUN e independiente pendiente.
+- Manifiesto 0.118.0, F08 0.21.0, catálogo 0.33.0, investigación 0.28.0, roadmap/changelog 0.169.0. Histórico y 33 skills restantes intactos. Revisión común continúa; no activar ni publicar release.
