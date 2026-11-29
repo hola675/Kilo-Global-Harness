@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.121.0",
+    "version": "0.122.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -336,7 +336,8 @@
     "F08_10_R1": "QUALITY_BASELINE_LIFECYCLE_CANDIDATE_REVIEW_PENDING",
     "F08_10_R2": "DIRECTION_COORDINATION_REFINEMENT_CANDIDATE_REVIEW_PENDING",
     "F08_10_R3": "ENGINEERING_REFINEMENT_CANDIDATE_REVIEW_PENDING",
-    "F08_10_R4": "OPERATIONAL_REFINEMENT_CANDIDATE_REVIEW_PENDING"
+    "F08_10_R4": "OPERATIONAL_REFINEMENT_CANDIDATE_REVIEW_PENDING",
+    "F08_C02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3501,7 +3502,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.24.0",
+    "version": "0.25.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3693,7 +3694,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.11: revisión transversal independiente; F08.12 consolidación",
+    "next": "F08-C03: innovación aplicada; revisión transversal F08.11 y consolidación F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5787,6 +5788,66 @@
           }
         ]
       }
+    },
+    "complementaryCandidate": {
+      "version": "0.1.0",
+      "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
+      "installable": false,
+      "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
+      "skills": [
+        {
+          "path": "team/skills/critical-reasoning/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        }
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2310.08118",
+        "https://arxiv.org/abs/2310.01798",
+        "https://proceedings.iclr.cc/paper_files/paper/2025/file/f3c5e56274140e0420baa3916c529210-Paper-Conference.pdf"
+      ],
+      "cases": [
+        {
+          "id": "CR01",
+          "criterion": "Conclusión respaldada sin ritual",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CR02",
+          "criterion": "Fuentes dependientes",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CR03",
+          "criterion": "Contradicción de revisión",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CR04",
+          "criterion": "Hipótesis discriminante",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CR05",
+          "criterion": "Autocrítica sin evidencia",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CR06",
+          "criterion": "Verificador no disponible",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CR07",
+          "criterion": "Efecto incierto",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CR08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        }
+      ]
     }
   }
 }
