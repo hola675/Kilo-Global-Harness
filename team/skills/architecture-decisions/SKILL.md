@@ -2,8 +2,8 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-25"
+  version: "0.3.0"
+  last_modified: "2026-11-28"
 ---
 
 # Arquitectura suficiente, verificable y evolutiva
@@ -36,3 +36,6 @@ Para decisión material dejar registro breve en mecanismo de decisiones existent
 Contrastar con requisitos, invariantes y escenarios críticos; revisión independiente de riesgos materiales conforme política. Entregar a Code decisión, límites/contratos, consecuencias y evidencia necesaria, distinguiendo análisis, spike, diseño aceptado e implementación verificada. Revisar solo decisiones afectadas cuando cambie evidencia, alcance o contexto operativo; no reabrir todas por rutina. Definir señal concreta de reconsideración para decisiones inciertas, no complejidad preventiva para todo futuro hipotético.
 
 Ejemplo: ERP local con pocas instalaciones y conectividad intermitente. No escoger microservicios por expectativa de crecimiento. Si el requisito offline y la integridad local están confirmados, contrastar estructura modular en un proceso con alternativas realmente necesarias; definir propiedad, transacciones y sincronización según contrato. Extraer servicio solo ante necesidad justificada y comprobar coste operativo. Si el entorno exige aislamiento o compatibilidad industrial específicos, evaluar esa restricción antes de elegir topología o stack.
+
+## 6. Integración incremental con el equipo
+Separar decisiones abiertas de contratos parciales estables: identificar versión, invariantes, consumidores, condiciones de validez y límites de la parte entregada. Code puede aceptar esa parte para trabajo independiente sin aceptar toda la arquitectura. Si cambia una condición de validez, identificar interfaces y evidencia afectadas antes de continuar; no imponer espera global.
