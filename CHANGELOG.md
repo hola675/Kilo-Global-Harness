@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.177.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.178.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -643,3 +643,6 @@ Candidata decision-intelligence 0.1.0: criterios excluyentes, dominancia context
 
 ## F08-C06 — Síntesis del conocimiento (2026-11-28)
 Candidata knowledge-synthesis 0.1.0: procedencia recuperable, integración por propiedad, deduplicación por origen, heterogeneidad, compresión sin pérdida de garantías e invalidación selectiva. Fuentes consultadas por extractos: https://www.w3.org/TR/prov-dm/, https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12 y https://aclanthology.org/2024.tacl-1.9/. Adaptación conceptual, no implementación PROV ni metodología clínica; no sustituye technical-documentation, critical-reasoning o team-context-recovery. KS01–KS08 NOT_RUN, independiente pendiente. Complementarias 5/6 candidatas; manifiesto 0.126.0, F08 0.29.0, familia complementaria 0.5.0. Sin activación ni laboratorio. Siguiente C07; F08.11/F08.12 conservadas.
+
+## F08-C07 — Eficiencia cognitiva y operativa (2026-11-28)
+Candidata resource-optimization 0.1.0: medición, reutilización válida, lectura focalizada, agrupación trazable, concurrencia útil y esfuerzo proporcional sin degradar garantías. Fuentes consultadas por extractos: https://www.anthropic.com/research/building-effective-agents, https://developers.openai.com/api/docs/guides/latency-optimization y https://sre.google/workbook/eliminating-toil/. Adaptación original sin cuotas, cambios de modelo ni infraestructura adicional. RO01–RO08 NOT_RUN; 48 casos acumulados NOT_RUN. Complementarias 6/6 redactadas; manifiesto 0.127.0, F08 0.30.0, familia complementaria 0.6.0. Revisión independiente pendiente, no instalable. Siguiente C08 revisión transversal complementaria; F08.11/F08.12 conservadas.
