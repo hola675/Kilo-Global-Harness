@@ -1,5 +1,5 @@
 # Investigación comparada de skills propias
-Versión del archivo: 0.29.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.30.0 | Última modificación: 2026-11-28
 
 ## F06.1-R — team-routing
 Objetivo: mejorar selección proporcional y evitar el bloqueo de revisión observado en F05-B-R sin reconstruir Task ni cambiar modelo. Consulta web y lectura selectiva de archivos fijados en GitHub el 2026-11-25. No se ejecutaron harness externos; no es ranking de popularidad, auditoría integral, benchmark ni prueba de superioridad.
@@ -433,3 +433,6 @@ Reutilizar contraste vigente de F06/F08.8 y evidencia limitada de F08.4: laborat
 
 ## F08.10-R2 — refinamiento común, dirección y coordinación (2026-11-28)
 Reutilizar investigación F06/F07 y perfiles F08.10, sin nueva búsqueda por rutina: objetos fijados en 2308d70e83b671d111ce5ac474170ce5c6b1ad62; team-routing 338c11cd5250f6db110518276beb0b881dc331b6; team-task-contract c235a205f341c3feb530db30880999feb619663a; team-coordination bcad80849f1fcc05349421cc95eab51f438cff13; team-context-recovery dcaaadb986d07ef5c143cde143b82fb06a4f54ab. F06-R1b diseño reportó diferencia entre revisión genérica y primer despacho con objeto concreto, sin demostrar mejora causal; F07 trató contexto/Swarm y estado incierto; F08.4 revisión detectó pérdida de operación pendiente por una segunda operación. R1 fijó adopción de calidad por Code. Contrastar conservar, crear orquestador/skill adicional o precisar procedimientos existentes; se elige delta focalizado sin duplicar política ni introducir runtime. Los riesgos de perfil como pack, parte no congelada, contrato cambiado sin recepción y repetición de efecto incierto son contraejemplos documentales, no incidentes adicionales observados. Ajustes de cuatro skills y criterios DR01–DR10; revisión del autor y formato estático, no nueva certificación. Historial, permisos y política preservados.
+
+## F08.10-R3 — Ingeniería de software (2026-11-28)
+Cuatro skills comunes requirements-acceptance, architecture-decisions, implementation-discipline y systematic-debugging 0.3.0: refinamiento focalizado de aceptación parcial, contratos estables, handoff e invalidación selectiva de evidencia, diagnóstico compartido. Base b496ffaffe7023a37cd7ca72265a8a54d4909470; lectura directa de cuatro objetos y reutilización de investigación F06/F07/R2, sin nueva prueba externa. Nueve de trece revisadas documentalmente; IE01–IE10 NOT_RUN, independiente pendiente. Manifiesto 0.120.0, F08 0.23.0, común 0.3.0. Política y roles sin cambios; no instalación ni release. Siguiente R4.
