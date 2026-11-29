@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.131.0",
+    "version": "0.132.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -346,7 +346,8 @@
     "F08_C08": "AUTHOR_CROSS_REVIEW_PARTIAL",
     "F08_C09": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
     "F08_X02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_X03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_X03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_X04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3511,7 +3512,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.34.0",
+    "version": "0.35.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3703,7 +3704,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-X04: technology-adaptation; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
+    "next": "F08-X05: environment-intelligence; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6109,7 +6110,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -6123,6 +6124,11 @@
           "path": "team/skills/codebase-navigation/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/technology-adaptation/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
@@ -6133,7 +6139,11 @@
         "https://github.com/oraios/serena/",
         "https://github.com/oraios/serena/issues/478",
         "https://arxiv.org/html/2407.01489",
-        "https://arxiv.org/html/2405.15793"
+        "https://arxiv.org/html/2405.15793",
+        "https://github.com/upstash/context7",
+        "https://github.com/upstash/context7/blob/master/docs/api-guide.mdx",
+        "https://docs.npmjs.com/cli/v11/commands/npm-install/",
+        "https://doc.rust-lang.org/cargo/reference/resolver.html"
       ],
       "cases": [
         {
@@ -6213,6 +6223,46 @@
         },
         {
           "id": "CN08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA01",
+          "criterion": "Versiones declarada/resuelta/efectiva",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA02",
+          "criterion": "Documentación de versión divergente",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA03",
+          "criterion": "API y feature verificadas",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA04",
+          "criterion": "Host frente a target",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA05",
+          "criterion": "Compatibilidad transitiva",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA06",
+          "criterion": "Alternativa sin migración",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA07",
+          "criterion": "Incertidumbre offline",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "TA08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
