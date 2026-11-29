@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.188.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.189.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -682,3 +682,6 @@ Secure Development y Skill Authoring 0.3.0: disponibilidad especializada condici
 
 ## F08-A02-R4 — Cierre documental común (2026-11-29)
 13 habilidades revisadas acumulativamente; contraste focalizado de política y cabeceras/límites de nueve agentes. Skill-authoring y secure-development 0.3.0: escritor autorizado, separación reparto/ejecución y disponibilidad efectiva de especialización. NC07/08 tratados; seis habilidades corregidas acumuladas. Manifiesto 0.138.0, F08 0.41.0, comunes 0.7.0. Revisión de autor, independiente pendiente, runtime NOT_RUN, expansión suspendida. Sigue A03 especializadas.
+
+## F08-A03-R1 — Lumen (2026-11-29)
+Cinco skills leídas, siete referencias inspeccionadas estructuralmente. Frontend-engineering, design-system y visual-ui-review 0.3.0: reutilización de evidencia, consulta por decisión residual y evaluación Crystal World según contrato aprobado. UX y accessibility conservadas. Manifiesto 0.139.0, F08 0.42.0, frontend 0.11.0. Evidencia histórica no transferida a versiones nuevas; runtime NOT_RUN, independiente pendiente, expansión suspendida. Sigue lectura de referencias y arquitectura/backend.
