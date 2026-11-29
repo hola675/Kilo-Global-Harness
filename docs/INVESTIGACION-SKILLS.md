@@ -1,5 +1,5 @@
 # Investigación comparada de skills propias
-Versión del archivo: 0.38.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.39.0 | Última modificación: 2026-11-28
 
 ## F06.1-R — team-routing
 Objetivo: mejorar selección proporcional y evitar el bloqueo de revisión observado en F05-B-R sin reconstruir Task ni cambiar modelo. Consulta web y lectura selectiva de archivos fijados en GitHub el 2026-11-25. No se ejecutaron harness externos; no es ranking de popularidad, auditoría integral, benchmark ni prueba de superioridad.
@@ -460,3 +460,6 @@ Candidata resource-optimization 0.1.0: medición, reutilización válida, lectur
 
 ## F08-C09 — Consolidación complementaria (2026-11-28)
 Contraste documental de autor: seis skills C08, política team/policies/AGENTS.md 0.24.0 y permisos/fronteras declarados de los nueve agentes C09. Sin conflicto material identificado en autoridad y permisos; selección residual consolidada en catálogo. Se conservan seis versiones 0.1.0, 48 casos NOT_RUN, revisión independiente pendiente y no instalable. Manifiesto 0.129.0, F08 0.32.0, complementarias 0.8.0. No se certifica runtime ni se modifica política o agentes. Siguiente F08-X01 diseño contextual, preservando F08.11/F08.12.
+
+## F08-X02 — Project Intelligence (2026-11-28)
+Candidata project-intelligence 0.1.0: identidad, reconocimiento progresivo, mapa mínimo, vigencia y límites. Contraste por extractos: https://github.github.com/spec-kit/how-to/existing-projects.html, https://docs.bmad-method.org/existing-codebases/set-and-maintain-project-context/ y https://docs.cline.bot/core-workflows/plan-and-act. Adaptación propia sin instalar herramientas ni generar instrucciones por defecto. PI01–PI08 NOT_RUN; independiente pendiente; no instalable. Manifiesto 0.130.0, F08 0.33.0. Ampliación propuesta a 20 perfiles y diez capacidades de blindaje sujeta a análisis de huecos. Siguiente X03 codebase-navigation.
