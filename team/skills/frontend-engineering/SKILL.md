@@ -2,7 +2,7 @@
 name: frontend-engineering
 description: "Construye, refactoriza y optimiza interfaces web o WebView en su stack real: HTML semántico, CSS moderno compatible, componentes, estado, contratos de datos, TypeScript cuando aplique, assets y rendimiento. Usar al implementar cambios materiales de frontend o corregir compatibilidad. No cargar para diseño conceptual sin código, edición textual, backend aislado o migraciones de stack no autorizadas."
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   last_modified: "2026-11-29"
 ---
 
@@ -33,4 +33,4 @@ Para motion justifica respuesta de estado, continuidad o explicación; en tareas
 ## 4. Optimizar y verificar el delta
 - Priorizar defectos funcionales y de seguridad, solicitudes independientes serializadas sin necesidad, peso de recursos y trabajo de render repetido antes de microoptimizaciones. Paralelizar solo operaciones realmente independientes y con límites; no cambiar orden de efectos. Medir cuello de botella antes/después si material; no imponer virtualización, lazy loading, memo ni splitting por rutina. En web distinguir datos de campo y laboratorio, en WebView medir dispositivo objetivo cuando posible.
 - Usar runner, tipos, lint y build existentes; probar interacción y estados afectados en navegador/plataforma autorizados. Verificar soporte, fallback, teclado, contraste, assets y regresiones según riesgo; si falta medio, informar NOT_RUN/BLOCKED/NOT_VERIFIED según corresponda. No instalar navegador/runner ni conceder permisos para lograr evidencia.
-- Entregar incremento funcional, archivos/contratos afectados, decisiones y alternativas, versiones/soporte, resultados observables, limitaciones y siguiente acción. Una revisión propia no es independiente; Code integra con evidencia y preserva B01–B10. No certificar rendimiento ni compatibilidad por código estático.
+- Entregar incremento funcional, archivos/contratos afectados, decisiones y alternativas, versiones/soporte, resultados observables, limitaciones y siguiente acción. Una revisión propia no es independiente; Code integra con evidencia y preserva las garantías aplicables del contrato y de AGENTS.md; los identificadores de evaluación del repositorio de desarrollo no son dependencias runtime. No certificar rendimiento ni compatibilidad por código estático.
