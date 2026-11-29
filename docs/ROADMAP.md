@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.176.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.177.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -644,3 +644,6 @@ Candidata systems-thinking 0.1.0: frontera proporcional, relaciones materiales, 
 
 ## F08-C05 — Inteligencia de decisión (2026-11-28)
 Candidata decision-intelligence 0.1.0: criterios excluyentes, dominancia contextual, reversibilidad real, sensibilidad y valor de información; decisión autorizada separada de ejecución y aceptación. Fuentes consultadas por extractos: https://www.nasa.gov/reference/6-8-decision-analysis/ y https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/. Adaptación original sin matrices ni puntuaciones obligatorias; no sustituye arquitectura ni routing. DI01–DI08 NOT_RUN, independiente pendiente. Complementarias 4/6 candidatas; manifiesto 0.125.0, F08 0.28.0, familia complementaria 0.4.0. Sin activación ni laboratorio. Siguiente C06; F08.11/F08.12 conservadas.
+
+## F08-C06 — Síntesis del conocimiento (2026-11-28)
+Candidata knowledge-synthesis 0.1.0: procedencia recuperable, integración por propiedad, deduplicación por origen, heterogeneidad, compresión sin pérdida de garantías e invalidación selectiva. Fuentes consultadas por extractos: https://www.w3.org/TR/prov-dm/, https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12 y https://aclanthology.org/2024.tacl-1.9/. Adaptación conceptual, no implementación PROV ni metodología clínica; no sustituye technical-documentation, critical-reasoning o team-context-recovery. KS01–KS08 NOT_RUN, independiente pendiente. Complementarias 5/6 candidatas; manifiesto 0.126.0, F08 0.29.0, familia complementaria 0.5.0. Sin activación ni laboratorio. Siguiente C07; F08.11/F08.12 conservadas.
