@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.34.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.35.0 | Última modificación: 2026-11-28
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -56,3 +56,6 @@ Cuatro comunes refinadas en versión candidata: selección por resultado, no por
 
 ## Método y evidencia
 Aplicar [skill-authoring](skill-authoring/SKILL.md) como procedimiento único de creación/evolución. Fuentes iniciales y criterios: [FUENTES](../../docs/FUENTES.md); contraste por habilidad: [investigación](../../docs/INVESTIGACION-SKILLS.md); [evaluación F06](../../tests/F06-SKILLS.md); secuencia y estado de puertas: [roadmap](../../docs/ROADMAP.md); historia resumida: [changelog](../../CHANGELOG.md). No duplicar estos registros aquí. Validar comandos con efectos únicamente en entorno autorizado e inspeccionado.
+
+## F08.10-R3 — Ingeniería de software (2026-11-28)
+Cuatro skills comunes requirements-acceptance, architecture-decisions, implementation-discipline y systematic-debugging 0.3.0: refinamiento focalizado de aceptación parcial, contratos estables, handoff e invalidación selectiva de evidencia, diagnóstico compartido. Base b496ffaffe7023a37cd7ca72265a8a54d4909470; lectura directa de cuatro objetos y reutilización de investigación F06/F07/R2, sin nueva prueba externa. Nueve de trece revisadas documentalmente; IE01–IE10 NOT_RUN, independiente pendiente. Manifiesto 0.120.0, F08 0.23.0, común 0.3.0. Política y roles sin cambios; no instalación ni release. Siguiente R4.
