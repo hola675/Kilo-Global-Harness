@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.170.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.171.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -622,3 +622,6 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 ## 2026-11-28 — F08.10-R2 dirección y coordinación
 - team-routing 0.4.0, team-task-contract 0.2.0, team-coordination 0.3.0 y team-context-recovery 0.2.0: selección contextual, entrega parcial estable, consumidores listos, versión de contrato/recepción, retry seguro y preservación de operaciones inciertas. Revisión documental propia, no independiente; DR01–DR10 NOT_RUN.
 - Manifiesto 0.119.0, F08 0.22.0, común 0.2.0, catálogo 0.34.0, investigación 0.29.0, roadmap/changelog 0.170.0. Cinco de trece comunes revisadas; sin cambio de política, roles, pruebas, runtime ni activación.
+
+## F08.10-R3 — Ingeniería de software (2026-11-28)
+Cuatro skills comunes requirements-acceptance, architecture-decisions, implementation-discipline y systematic-debugging 0.3.0: refinamiento focalizado de aceptación parcial, contratos estables, handoff e invalidación selectiva de evidencia, diagnóstico compartido. Base b496ffaffe7023a37cd7ca72265a8a54d4909470; lectura directa de cuatro objetos y reutilización de investigación F06/F07/R2, sin nueva prueba externa. Nueve de trece revisadas documentalmente; IE01–IE10 NOT_RUN, independiente pendiente. Manifiesto 0.120.0, F08 0.23.0, común 0.3.0. Política y roles sin cambios; no instalación ni release. Siguiente R4.
