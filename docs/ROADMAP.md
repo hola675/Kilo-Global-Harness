@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.185.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.186.0 | Última modificación: 2026-11-29
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -671,3 +671,6 @@ Candidata business-domain-intelligence 0.1.0: semántica situada, procesos, hech
 
 ## F08-A01 — Correcciones preliminares (2026-11-29)
 Catálogo 0.50.0: tabla contextual, activación residual, inventario de 45 redactadas y reducción de historial duplicado (conservado en investigación y changelog). Manifiesto 0.135.0, F08 0.38.0: fechas corregidas y expansión suspendida hasta dictamen. AUD03–AUD06 tratados documentalmente; AUD01, AUD02 y AUD07 pendientes. A02 comunes, A03 especializadas, A04 complementarias, A05 contextuales, A06 coherencia transversal, A07 consolidación. No se modifican skills, permisos ni política; no se transfiere PASS. Independiente pendiente, runtime NOT_RUN, no instalable. X07 y ampliaciones suspendidas.
+
+## F08-A02-R1 — Auditoría correctiva
+NC04 y NC05: team-task-contract y team-context-recovery 0.3.0, retorno compacto sin pérdida de garantías y comprobación de versión efectiva de compactación. Revisión documental parcial; NC01/02/03/06 pendientes de contraste. Manifiesto 0.136.0, F08 0.39.0, comunes 0.5.0. Runtime NOT_RUN, independiente pendiente, expansión suspendida.
