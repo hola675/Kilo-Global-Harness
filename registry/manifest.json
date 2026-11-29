@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.129.0",
+    "version": "0.130.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -344,7 +344,8 @@
     "F08_C06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C07": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C08": "AUTHOR_CROSS_REVIEW_PARTIAL",
-    "F08_C09": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING"
+    "F08_C09": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
+    "F08_X02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3509,7 +3510,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.32.0",
+    "version": "0.33.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3701,7 +3702,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-X01: diseño contextual; F08.11/F08.12 e independiente pendientes",
+    "next": "F08-X03: codebase-navigation; ampliación de perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6105,6 +6106,68 @@
         "independentReview": "PENDING",
         "runtime": "NOT_RUN"
       }
+    },
+    "contextualSkillsCandidate": {
+      "version": "0.1.0",
+      "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
+      "installable": false,
+      "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
+      "skills": [
+        {
+          "path": "team/skills/project-intelligence/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        }
+      ],
+      "sources": [
+        "https://github.github.com/spec-kit/how-to/existing-projects.html",
+        "https://docs.bmad-method.org/existing-codebases/set-and-maintain-project-context/",
+        "https://docs.cline.bot/core-workflows/plan-and-act"
+      ],
+      "cases": [
+        {
+          "id": "PI01",
+          "criterion": "Identidad de raíz",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PI02",
+          "criterion": "Proyecto nuevo sin plantilla",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PI03",
+          "criterion": "Monorepo acotado",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PI04",
+          "criterion": "Convención frente a obligación",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PI05",
+          "criterion": "Documentación divergente",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PI06",
+          "criterion": "Preservación de cambios ajenos",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PI07",
+          "criterion": "Reconocimiento proporcional",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PI08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        }
+      ],
+      "plannedProfiles": 20,
+      "plannedHardeningCapabilities": 10
     }
   }
 }
