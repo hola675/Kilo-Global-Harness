@@ -2,8 +2,8 @@
 name: visual-ui-review
 description: "Inspecciona interfaces renderizadas y fidelidad visual: composición, jerarquía, color, tipografía, assets, materiales, estados, responsive, contraste y regresiones. Usar para revisión material de UI o comparación con diseño aprobado; distinguir autoinspección de evaluación independiente. No cargar para cambios internos sin interfaz ni certificar interacción, rendimiento o accesibilidad completa mediante capturas."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-28"
+  version: "0.3.0"
+  last_modified: "2026-11-29"
 ---
 
 # Inspección visual profesional basada en evidencia
@@ -18,7 +18,7 @@ Lumen autoinspecciona su entrega; Veritas revisa objeto estable e independiente,
 ## 2. Inspeccionar en orden de impacto
 - Primero barreras de tarea: contenido cortado, desbordamiento, superposición, controles inaccesibles, jerarquía de acción ambigua, estado engañoso, foco tapado, contraste insuficiente. Distinguir defecto observado de riesgo inferido; para semántica/teclado usar comprobación funcional pertinente, no deducir de imagen.
 - Luego composición: alineación, ritmo, escala, espacios, densidad, adaptación a texto y pantalla, consistencia de componentes, fuentes y assets. No exigir simetría, tarjetas, bordes redondeados o espaciado uniforme cuando la intención justifica otra composición.
-- Si Crystal World aplica, evaluar armonía cromática y protagonismo, tipografía expresiva/legible, luz y perspectiva coherentes, materiales y espesor visual, separación de planos, estados, calidad de recursos y fallback opaco. Evitar gris genérico en creación autorizada, pero no penalizar neutralidad funcional o marca que la exige. No prescribir brillo o saturación máxima en cada superficie. Evaluar Premium/Professional/Lite según contexto.
+- Si el contrato visual aprobado incorpora Crystal World, evaluar armonía cromática y protagonismo, tipografía expresiva/legible, luz y perspectiva coherentes, materiales y espesor visual, separación de planos, estados, calidad de recursos y fallback opaco. Evitar gris genérico en creación autorizada, pero no penalizar neutralidad funcional o marca que la exige. No prescribir brillo o saturación máxima en cada superficie. Evaluar Premium/Professional/Lite según contexto.
 - Probar estados alcanzables y tamaños relevantes, contenido extremo autorizado, temas y reducción de efectos según impacto. No afirmar compatibilidad de hardware o rendimiento sin medición. No alterar autoridad, alarmas o interlocks por estética.
 
 ## 2.1. Criterio de acabado y evidencia por dimensión
