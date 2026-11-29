@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.135.0",
+    "version": "0.136.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -350,7 +350,8 @@
     "F08_X04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_A01": "CORRECTIONS_PENDING_FULL_AUDIT"
+    "F08_A01": "CORRECTIONS_PENDING_FULL_AUDIT",
+    "F08_A02_R1": "PARTIAL_AUTHOR_AUDIT_CORRECTIONS"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3515,7 +3516,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.38.0",
+    "version": "0.39.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3707,7 +3708,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-A02: auditoría individual común; X07 y ampliaciones suspendidas hasta dictamen",
+    "next": "F08-A02-R2: completar lectura y contraste normativo",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5436,8 +5437,8 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.4.0",
-      "last_modified": "2026-11-28",
+      "version": "0.5.0",
+      "last_modified": "2026-11-29",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
       "recordScope": "current candidate inventory after F08.10-R4; historical evidence retained without PASS transfer",
@@ -5454,8 +5455,8 @@
         },
         {
           "path": "team/skills/team-task-contract/SKILL.md",
-          "version": "0.2.0",
-          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.3.0",
+          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/team-coordination/SKILL.md",
@@ -5464,8 +5465,8 @@
         },
         {
           "path": "team/skills/team-context-recovery/SKILL.md",
-          "version": "0.2.0",
-          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.3.0",
+          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/requirements-acceptance/SKILL.md",
@@ -6393,7 +6394,23 @@
       },
       "independentReview": "PENDING",
       "runtime": "NOT_RUN",
-      "installable": false
+      "installable": false,
+      "commonRound": {
+        "base": "c78ea08c96d060ff985dd89f5e4c19910ecf7fc3",
+        "fullRead": 9,
+        "partialRead": 4,
+        "corrected": [
+          "NC04",
+          "NC05"
+        ],
+        "remaining": [
+          "NC01",
+          "NC02",
+          "NC03",
+          "NC06"
+        ],
+        "runtime": "NOT_RUN"
+      }
     }
   }
 }
