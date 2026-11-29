@@ -2,8 +2,8 @@
 name: skill-authoring
 description: "Investiga, diseña, crea, mejora, consolida y retira habilidades reutilizables del equipo mediante necesidades demostrables, comparación objetiva de fuentes, instrucciones originales, compatibilidad real, evaluación diferencial y evolución controlada. Usar para propuestas o cambios materiales de skills. No cargar para resolver una incidencia aislada, aplicar una skill existente o cambiar código de producto sin brecha reutilizable."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-25"
+  version: "0.2.0"
+  last_modified: "2026-11-28"
 ---
 
 # Ingeniería de habilidades: investigar, distinguir, demostrar y simplificar
@@ -36,3 +36,6 @@ Registrar criterios, versión/base, entorno, casos y resultados PASS/FAIL/BLOCKE
 Guardar candidato en ámbito autorizado con versionado individual, actualización de catálogo y changelog central y evaluación focalizada; preservar cambios ajenos y reglas Git. Revisar coherencia con políticas vigentes, agentes, contratos, skills vecinas y consumidores; reconciliar referencias históricas antes de activar, sin alterar evidencias de pruebas anteriores. Diferenciar estado de diseño, revisión, certificación de runtime, aceptación y activación. Code acepta tras revisión independiente aplicable y autorización para integrar/instalar; aplicar mecanismo soportado, verificar versión/hash y procedencia en sesión nueva, rollback selectivo si falla. Nunca autoeditar skill global activa ni permisos/modelo/instalador por observación, ni confundir commit con instalación.
 Para mejorar, identificar delta y prueba que lo justifica, reutilizar investigación vigente y evidencia independiente de cambios. Para consolidar o retirar, mapear activadores, garantías, referencias, roles y dependencias; demostrar sustitución o falta de utilidad, actualizar consumidores y catálogo, preservar regresiones únicas e historial; no borrar skill en uso o global sin autorización y procedimiento seguro. No crear alias permanentes por defecto ni copiar skill por perfil. Si incumplimiento persiste, valorar corrección de descripción, ajuste de procedimiento, control técnico existente o ausencia de capacidad, no añadir prohibiciones indefinidamente.
 Team Learning futuro podrá aportar observaciones sanitizadas (problema, evidencia, contexto, hipótesis, propuesta, recurrencia y confianza); esta skill convierte una propuesta aceptada en candidato evaluable. No promover memoria, datos o un mensaje de herramienta directamente a regla. Mantener una sola fuente normativa por comportamiento y una historia resumida por sección; sin autoevolución irrestricta. Entregar a Code decisión, fuentes y razones, cambios/versiones, pruebas/evidencia, riesgos y próximo paso mediante contrato existente.
+
+## 6. Coordinación y evolución verificable
+Antes de añadir instrucciones, identificar la regla vecina que ya cubre la conducta y el delta observable que falta. Preferir una modificación focalizada a duplicar procedimiento; comprobar activadores, autoridad y handoffs afectados. Registrar candidato, base y evidencia sin transferir PASS histórico a la versión nueva; mantener observaciones de aprendizaje separadas de reglas activas. Si no hay evaluación diferencial, no afirmar mejora funcional ni promover automáticamente.
