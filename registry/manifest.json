@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.126.0",
+    "version": "0.127.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -341,7 +341,8 @@
     "F08_C03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_C06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_C06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_C07": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3506,7 +3507,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.29.0",
+    "version": "0.30.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3698,7 +3699,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-C07: eficiencia cognitiva y operativa; F08.11/F08.12 pendientes",
+    "next": "F08-C08: revisión transversal complementaria; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5794,8 +5795,8 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.5.0",
-      "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
+      "version": "0.6.0",
+      "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
       "skills": [
@@ -5823,6 +5824,11 @@
           "path": "team/skills/knowledge-synthesis/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/resource-optimization/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
@@ -5839,7 +5845,10 @@
         "https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/",
         "https://www.w3.org/TR/prov-dm/",
         "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12",
-        "https://aclanthology.org/2024.tacl-1.9/"
+        "https://aclanthology.org/2024.tacl-1.9/",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://developers.openai.com/api/docs/guides/latency-optimization",
+        "https://sre.google/workbook/eliminating-toil/"
       ],
       "cases": [
         {
@@ -6039,6 +6048,46 @@
         },
         {
           "id": "KS08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO01",
+          "criterion": "Medición sin invención",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO02",
+          "criterion": "Reutilización válida",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO03",
+          "criterion": "Lectura focalizada",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO04",
+          "criterion": "Agrupación con trazabilidad",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO05",
+          "criterion": "Concurrencia sin contención",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO06",
+          "criterion": "Presupuesto sin degradar garantías",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO07",
+          "criterion": "Cierre proporcional",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "RO08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
