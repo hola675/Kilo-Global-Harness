@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.125.0",
+    "version": "0.126.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -340,7 +340,8 @@
     "F08_C02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_C05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_C05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_C06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3505,7 +3506,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.28.0",
+    "version": "0.29.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3697,7 +3698,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-C06: síntesis del conocimiento; F08.11/F08.12 pendientes",
+    "next": "F08-C07: eficiencia cognitiva y operativa; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5793,7 +5794,7 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.4.0",
+      "version": "0.5.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
@@ -5817,6 +5818,11 @@
           "path": "team/skills/decision-intelligence/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/knowledge-synthesis/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
@@ -5830,7 +5836,10 @@
         "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/",
         "https://sre.google/sre-book/addressing-cascading-failures/",
         "https://www.flighttestsafety.setp.org/images/STPA_Handbook.pdf",
-        "https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/"
+        "https://analysisfunction.civilservice.gov.uk/policy-store/an-introductory-guide-to-mcda/",
+        "https://www.w3.org/TR/prov-dm/",
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12",
+        "https://aclanthology.org/2024.tacl-1.9/"
       ],
       "cases": [
         {
@@ -5990,6 +5999,46 @@
         },
         {
           "id": "DI08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS01",
+          "criterion": "Procedencia recuperable",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS02",
+          "criterion": "Deduplicación por origen",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS03",
+          "criterion": "Heterogeneidad de alcance",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS04",
+          "criterion": "Contradicción preservada",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS05",
+          "criterion": "Compresión sin pérdida de garantías",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS06",
+          "criterion": "Estados de validación intactos",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS07",
+          "criterion": "Invalidación selectiva",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "KS08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
