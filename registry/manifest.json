@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.133.0",
+    "version": "0.134.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -348,7 +348,8 @@
     "F08_X02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X04": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
-    "F08_X05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_X05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_X06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3513,7 +3514,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.36.0",
+    "version": "0.37.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3705,7 +3706,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-X06: business-domain-intelligence; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
+    "next": "F08-X07: context-engineering; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6111,7 +6112,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.4.0",
+      "version": "0.5.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -6135,6 +6136,11 @@
           "path": "team/skills/environment-intelligence/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/business-domain-intelligence/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
@@ -6153,7 +6159,11 @@
         "https://docs.openhands.dev/openhands/usage/sandboxes/overview",
         "https://github.com/devcontainers/spec/blob/main/docs/specs/devcontainerjson-reference.md",
         "https://containers.dev/implementors/spec/",
-        "https://docs.docker.com/engine/containers/resource%5Fconstraints/"
+        "https://docs.docker.com/engine/containers/resource%5Fconstraints/",
+        "https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf",
+        "https://www.eventstorming.com/",
+        "https://blog.avanscoperta.it/2014/02/12/introducing-event-storming/",
+        "https://www.omg.org/spec/DMN/1.6/About-DMN"
       ],
       "cases": [
         {
@@ -6313,6 +6323,46 @@
         },
         {
           "id": "EI08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD01",
+          "criterion": "Homónimos entre contextos",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD02",
+          "criterion": "Práctica frente a regla aprobada",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD03",
+          "criterion": "Orden frente a hecho confirmado",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD04",
+          "criterion": "Transición prohibida",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD05",
+          "criterion": "Reglas solapadas o incompletas",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD06",
+          "criterion": "Normativa sin fuente aplicable",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD07",
+          "criterion": "Autoridad y vigencia",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "BD08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
