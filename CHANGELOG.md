@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.173.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.174.0 | Última modificación: 2026-11-28
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -631,3 +631,6 @@ Refinamiento documental focalizado: git-workflow 0.2.0, tool-mcp-discovery 0.3.0
 
 ## F08-C02 — Inteligencia complementaria: contraste crítico (2026-11-28)
 Candidata critical-reasoning 0.1.0: contraste de inferencias materiales, evidencia discriminante y cierre sin autocrítica repetitiva. Fuentes primarias consultadas por extractos: https://arxiv.org/abs/2310.08118, https://arxiv.org/abs/2310.01798 y https://proceedings.iclr.cc/paper_files/paper/2025/file/f3c5e56274140e0420baa3916c529210-Paper-Conference.pdf. Adaptación conceptual original, no extrapolar resultados a Kilo ni copiar procedimientos. Diferenciada de diagnóstico causal, aceptación y pruebas; CR01–CR08 NOT_RUN, independiente pendiente. Manifiesto 0.122.0; F08 0.25.0. Sin activación, laboratorio ni cambio de política. Siguiente C03 innovación aplicada; F08.11/F08.12 conservadas.
+
+## F08-C03 — Innovación aplicada (2026-11-28)
+Candidata creative-problem-solving 0.1.0: reformulación, recursos existentes, separación, sustracción, recombinación, inversión, analogía estructural y reducción; filtro por garantías y handoff al decisor. Fuentes consultadas por extractos: https://aitriz.org/pages/triz, https://ojs.ijosi.org/index.php/IJOSI/article/download/175/374/2388, https://www.nasa.gov/reference/4-4-design-solution-definition/ y https://www.nasa.gov/reference/6-8-decision-analysis/. Adaptación original sin matriz industrial obligatoria; no sustituye diagnóstico ni arquitectura. CP01–CP08 NOT_RUN, independiente pendiente. Complementarias 2/6 candidatas; manifiesto 0.123.0, F08 0.26.0, familia complementaria 0.2.0. Sin activación ni laboratorio. Siguiente C04; F08.11/F08.12 conservadas.
