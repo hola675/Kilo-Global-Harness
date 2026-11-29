@@ -2,8 +2,8 @@
 name: implementation-discipline
 description: "Implementa cambios de software completos, incrementales y mantenibles: inspecciona el flujo real, reutiliza capacidades, protege cambios ajenos, elimina duplicación justificada y verifica el delta. Usar al construir o modificar comportamiento no trivial, refactorizar o retirar código. No cargar para lectura, diseño sin implementación o ediciones triviales inequívocas."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-25"
+  version: "0.3.0"
+  last_modified: "2026-11-28"
 ---
 
 # Implementación mínima completa
@@ -35,3 +35,6 @@ Después de cada incremento material, ejecutar la comprobación de menor coste q
 Inspeccionar diff final y archivos nuevos/retirados en alcance; comprobar consumidores, referencias, errores y cambios ajenos según necesidad, sin atribuir integridad de archivos no rastreados a git diff. Verificar que requisitos obligatorios tienen implementación real y evidencia o estado pendiente. Si alguna garantía no se puede ejecutar, entregar resultado parcial con razón y riesgo, no PASS. Mantener código utilizable en alcance acordado o declarar limitación explícita. Devolver a Code archivos, decisiones, criterios y evidencia, pruebas no ejecutadas y bloqueos mediante contrato existente; no generar informe obligatorio ni autoaprobar revisión independiente. Commit, merge, instalación y publicación siguen reglas vigentes de Git/proyecto, no son efectos automáticos de esta skill.
 
 Ejemplo: agregar exportación de ventas. Comprobar servicio y permisos existentes, conectar acción al flujo real y devolver errores sin éxito ficticio; reutilizar exportador si contrato lo permite. Verificar datos, permisos y formato según criterios. No inventar un endpoint ni dejar un botón que solo muestre una notificación. Si servicio real no está disponible, declarar bloqueo de integración, no simular exportación terminada.
+
+## 6. Integración incremental con el equipo
+Para entregar una parte consumible, identificar archivos, versión, contrato, criterios cubiertos y evidencia vigente; congelar su identidad para el handoff y comunicar cambios posteriores a Code. No liberar consumidores por mera existencia de código. Ante cambios de dependencias o contrato, reevaluar únicamente evidencia afectada y preservar resultados independientes válidos.
