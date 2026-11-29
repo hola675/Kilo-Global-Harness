@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.136.0",
+    "version": "0.137.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -351,7 +351,8 @@
     "F08_X05": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_X06": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_A01": "CORRECTIONS_PENDING_FULL_AUDIT",
-    "F08_A02_R1": "PARTIAL_AUTHOR_AUDIT_CORRECTIONS"
+    "F08_A02_R1": "PARTIAL_AUTHOR_AUDIT_CORRECTIONS",
+    "F08_A02_R3": "AUTHOR_DOCUMENTARY_CORRECTIONS_INDEPENDENT_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3516,7 +3517,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.39.0",
+    "version": "0.40.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3708,7 +3709,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-A02-R2: completar lectura y contraste normativo",
+    "next": "F08-A02-R4: cierre documental común y contraste normativo",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5437,7 +5438,7 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.5.0",
+      "version": "0.6.0",
       "last_modified": "2026-11-29",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
@@ -5450,8 +5451,8 @@
       "skills": [
         {
           "path": "team/skills/team-routing/SKILL.md",
-          "version": "0.4.0",
-          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.5.0",
+          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/team-task-contract/SKILL.md",
@@ -5460,8 +5461,8 @@
         },
         {
           "path": "team/skills/team-coordination/SKILL.md",
-          "version": "0.3.0",
-          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.4.0",
+          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/team-context-recovery/SKILL.md",
@@ -6397,19 +6398,22 @@
       "installable": false,
       "commonRound": {
         "base": "c78ea08c96d060ff985dd89f5e4c19910ecf7fc3",
-        "fullRead": 9,
-        "partialRead": 4,
+        "fullRead": 11,
+        "partialRead": 2,
         "corrected": [
-          "NC04",
-          "NC05"
-        ],
-        "remaining": [
           "NC01",
           "NC02",
           "NC03",
+          "NC04",
+          "NC05",
           "NC06"
         ],
-        "runtime": "NOT_RUN"
+        "remaining": [
+          "complete secure-development and skill-authoring reading",
+          "policy and agent cross-check"
+        ],
+        "runtime": "NOT_RUN",
+        "correctionScope": "documentary clarification; no functional equivalence demonstrated"
       }
     }
   }
