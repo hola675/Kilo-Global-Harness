@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.130.0",
+    "version": "0.131.0",
     "last_modified": "2026-11-28"
   },
   "id": "kilo-global-harness-team",
@@ -345,7 +345,8 @@
     "F08_C07": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
     "F08_C08": "AUTHOR_CROSS_REVIEW_PARTIAL",
     "F08_C09": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
-    "F08_X02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
+    "F08_X02": "CANDIDATE_INDEPENDENT_REVIEW_PENDING",
+    "F08_X03": "CANDIDATE_INDEPENDENT_REVIEW_PENDING"
   },
   "globalInstructionEvidence": {
     "inventoryStatus": "PASS_REPORTED",
@@ -3510,7 +3511,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.33.0",
+    "version": "0.34.0",
     "last_modified": "2026-11-28",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -3702,7 +3703,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-X03: codebase-navigation; ampliación de perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
+    "next": "F08-X04: technology-adaptation; perfiles y blindaje pendientes; F08.11/F08.12 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6108,7 +6109,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -6117,12 +6118,22 @@
           "path": "team/skills/project-intelligence/SKILL.md",
           "version": "0.1.0",
           "review": "AUTHOR_DOCUMENTARY_REVIEW"
+        },
+        {
+          "path": "team/skills/codebase-navigation/SKILL.md",
+          "version": "0.1.0",
+          "review": "AUTHOR_DOCUMENTARY_REVIEW"
         }
       ],
       "sources": [
         "https://github.github.com/spec-kit/how-to/existing-projects.html",
         "https://docs.bmad-method.org/existing-codebases/set-and-maintain-project-context/",
-        "https://docs.cline.bot/core-workflows/plan-and-act"
+        "https://docs.cline.bot/core-workflows/plan-and-act",
+        "https://aider.chat/docs/repomap.html",
+        "https://github.com/oraios/serena/",
+        "https://github.com/oraios/serena/issues/478",
+        "https://arxiv.org/html/2407.01489",
+        "https://arxiv.org/html/2405.15793"
       ],
       "cases": [
         {
@@ -6162,6 +6173,46 @@
         },
         {
           "id": "PI08",
+          "criterion": "Activación negativa",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN01",
+          "criterion": "Localización progresiva",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN02",
+          "criterion": "Identidad de símbolo",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN03",
+          "criterion": "Índice incompleto",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN04",
+          "criterion": "Consumidores dinámicos",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN05",
+          "criterion": "Fallback textual",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN06",
+          "criterion": "Referencias vigentes",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN07",
+          "criterion": "Límites de cobertura",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "CN08",
           "criterion": "Activación negativa",
           "status": "NOT_RUN"
         }
