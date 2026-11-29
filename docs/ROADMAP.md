@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.170.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.171.0 | Última modificación: 2026-11-28
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -626,3 +626,6 @@ Detectada brecha documental: la política 0.23.0 restringía adopción a proyect
 
 ## F08.10-R2 — dirección y coordinación (2026-11-28)
 Refinamiento focalizado: team-routing 0.4.0, team-task-contract 0.2.0, team-coordination 0.3.0, team-context-recovery 0.2.0. Perfiles orientan hechos, no cargas; criterios de revisión previstos y objeto estable antes de despacho; handoff exacto de parte/versión y aceptación explícita, liberación de consumidores listos, cambios de contrato con hijos activos sin presuponer recepción por Swarm, retry de efecto incierto con identidad/garantía efectiva, preservación de varias operaciones inciertas y continuidad sin repetir auditoría. Cinco comunes revisadas directamente de trece; DR01–DR10 NOT_RUN, independiente pendiente. Manifiesto 0.119.0, F08 0.22.0, familia común 0.2.0, catálogo 0.34.0, investigación 0.29.0. Política 0.24.0, roles, restantes skills, histórico y QB intactos. Siguiente R3 requisitos, arquitectura, implementación, debugging; sin laboratorio, activación o release.
+
+## F08.10-R3 — Ingeniería de software (2026-11-28)
+Cuatro skills comunes requirements-acceptance, architecture-decisions, implementation-discipline y systematic-debugging 0.3.0: refinamiento focalizado de aceptación parcial, contratos estables, handoff e invalidación selectiva de evidencia, diagnóstico compartido. Base b496ffaffe7023a37cd7ca72265a8a54d4909470; lectura directa de cuatro objetos y reutilización de investigación F06/F07/R2, sin nueva prueba externa. Nueve de trece revisadas documentalmente; IE01–IE10 NOT_RUN, independiente pendiente. Manifiesto 0.120.0, F08 0.23.0, común 0.3.0. Política y roles sin cambios; no instalación ni release. Siguiente R4.
