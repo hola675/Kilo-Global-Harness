@@ -1,5 +1,5 @@
 # Color expresivo, tipografía y dirección de assets
-Versión del archivo: 0.1.1 | Última modificación: 2026-11-29
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Referencia original de design-system para UI nueva o evolución autorizada. El color debe aportar identidad, orientación y emoción sin competir con la tarea. No asignar significado cultural universal a un tono.
 
@@ -33,3 +33,27 @@ Fuentes de criterio consultadas 2026-11-28: [MDN color](https://developer.mozill
 Para cada tema definir roles canvas, surface, text, muted, accent, on-accent, border, focus y estados semánticos; resolver pares de contraste efectivos antes de aprobar. Mantener acento cálido/frío según marca, no imponer azul-naranja. En claro usar fondos tintados y texto profundo; en oscuro superficies escalonadas y texto luminoso estable. No invertir imágenes automáticamente. Para tipografía definir display, heading, body, label, caption y numeric; elegir pesos y altura de línea según lectura y densidad, probar texto largo, zoom y fallback. Los valores concretos pertenecen al proyecto, no al Harness.
 ## Crystal Assets — entrega
 Registrar por recurso identificador, propósito, origen/licencia, dimensiones, formato, alfa requerida, variantes, presupuesto y alternativa. Para familia 3D fijar cámara, luz, material y escala comunes; iconos de acción conservan símbolo reconocible sin volumen. Verificar sobre ambos temas y no afirmar generación sin archivo real.
+
+
+## Crystal Asset Intelligence — producción y aceptación 0.1.0
+Activar solo para recursos necesarios dentro del encargo. Reutilizar inventario canónico antes de producir. No confundir ilustración de referencia con archivo autorizado.
+
+| Familia | Entregable preferente según destino | Control específico |
+|---|---|---|
+| Marca/logotipo | Maestro vectorial editable cuando viable, variantes monocromas y raster necesarias | Silueta, área de reserva, tamaño mínimo, derechos y texto exacto |
+| Icono funcional | SVG seguro o recurso nativo, símbolo consistente | Reconocimiento a tamaño real, nombre accesible, estado y contraste |
+| Icono 3D/objeto | Raster con alfa real si se superpone; fuente editable si disponible | Cámara, escala, bisel, luz, contacto, bordes y lectura en ambos temas |
+| Personaje/escena | Maestro y recortes por composición | Continuidad de rasgos, proporción, perspectiva, espacio para texto editable |
+| Fondo/patrón | Recurso adaptable o geometría CSS/SVG compatible | Recorte, repetición, contraste del contenido y coste |
+| Fotografía | Original autorizado y derivados responsivos | Derechos, fidelidad, encuadre y ausencia de afirmaciones engañosas |
+
+### Flujo de producción
+1. Inventariar recursos existentes y brecha; decidir reutilizar, dibujar, generar o adquirir con autorización. Definir brief por familia: significado, silueta, composición, cámara, luz, materiales, paleta, fondo, relación de aspecto, tamaños destino y exclusiones.
+2. Descubrir capacidad real y permiso por Code conforme a design-intelligence E. No inventar herramienta ni eludir deny. Si falta capacidad, entregar brief y alternativa existente; marcar generación BLOCKED o NOT_RUN según corresponda.
+3. Inspeccionar archivo producido: formato real, dimensiones, peso, canal alfa cuando requerido, integridad, procedencia y derechos conocidos. No asumir licencia por proveedor ni certificar ausencia de similitud marcaria. No enviar secretos, datos personales ni recursos restringidos a generadores externos.
+4. Separar maestro y derivados solo si aporta valor. Elegir SVG para geometría, PNG para alfa compatible, WebP/AVIF cuando soporte efectivo y presupuesto lo justifiquen; JPEG para fotografía opaca cuando adecuado. No convertir raster en supuesto vector editable. No introducir herramientas de conversión sin autorización. Para SVG externo revisar scripts, eventos, referencias remotas y contenido activo antes de integrar; no incrustar markup no confiable.
+5. Integrar mediante rutas reales, dimensiones reservadas, variantes responsivas, alternativa textual y fallback. Mantener texto, botones y estados como UI semántica. Evitar cargar todos los derivados; conservar funcionamiento offline cuando requerido.
+6. Verificar sobre fondos claro/oscuro y tamaños destino: halos, recorte, nitidez, consistencia de familia, contraste compuesto, carga y coste. Registrar evidencia por criterio; sin renderer o medición, NOT_VERIFIED.
+
+### Registro mínimo reutilizable
+Usar inventario existente, no crear un sistema paralelo: id, rol, ruta real, origen, licencia/estado de derechos, maestro/derivado, formato, dimensiones, bytes, alfa requerida/observada, variante, alternativa, revisión y evidencia. Hash si contrato de integridad lo exige. Estados de producción: PLANNED, BLOCKED, PRODUCED, VERIFIED; aceptación independiente separada. No declarar VERIFIED sin inspección pertinente. No conservar descartes pesados en distribución ni eliminar originales compartidos sin autorización.

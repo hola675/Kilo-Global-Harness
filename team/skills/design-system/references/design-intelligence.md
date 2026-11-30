@@ -1,5 +1,5 @@
 # Lumen Design Intelligence — catálogo contextual y contrato de dirección
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.2.1 | Última modificación: 2026-11-29
 
 Referencia propia de design-system, no skill autónoma, runtime, biblioteca de componentes ni autoridad superior. Consulta bajo demanda; el proyecto conserva sus fuentes de verdad. Inspiración conceptual contrastada en investigación F08.4.11; no se incorporan textos, bases de datos, código, fuentes ni assets de terceros.
 
@@ -45,7 +45,7 @@ Registrar únicamente lo pertinente, con origen y estado aprobado/propuesto:
 - evidencia esperada para Veritas: estados, tamaños, modo/material, criterio observado, límites.
 Usar contrato de tarea si local; para sistema reutilizable recuperar fuente existente (tokens y documentación). Si no existe y se autoriza persistencia, un DESIGN.md o documento maestro equivalente con referencias a tokens existentes y excepciones de página, sin duplicar valores ni imponer formato alpha. No confundir con quality-baseline.json (auditoría de sistema de calidad). No escribir fuera de alcance ni copiar identidad entre proyectos.
 
-## E. Adaptador de assets futuro (no implementado)
+## E. Descubrimiento de capacidad de assets (adaptador ejecutable no implementado)
 ImageGen es una capacidad opcional que Code autoriza y descubre efectivamente en fase MCP; no inventar nombres, tool IDs, parámetros, cuotas, salida o sesión. Preparar brief con propósito y rol (decorativo/informativo), material, luz, perspectiva, paleta, dimensiones/aspecto, fondo/transparencia, texto alternativo/alternativa, presupuesto y ruta autorizada. Reutilizar assets propios/licenciados primero. Sin capacidad, entregar brief y alternativa local honesta. Cuando se habilite, contrastar resultados reales (archivo, formato, dimensiones, peso, licencia/procedencia, coherencia, no datos privados), optimizar/usar fallback y no sustituir UI semántica por imágenes de texto. No instalar generador, proveedor, credenciales ni invocar red en este paso.
 
 ## F. Evaluación de desarrollo: Estancia (no procedimiento runtime)
@@ -70,3 +70,5 @@ Extiende A–E sin duplicar el contrato. Activar en identidad original o redise�
 | Luz cinética | Azul eléctrico, acento lima, formas direccionales y feedback breve | Movilidad y herramientas rápidas |
 | Cristal botánico | Verdes, tonos miel, formas orgánicas y luz difusa | Bienestar o naturaleza |
 No asignar estilo por sector automáticamente. Cada dirección admite claro/oscuro y perfiles de coste; no implica conformidad de contraste ni rendimiento. Mantener colores de alarma y autoridad intactos. Registrar alternativa descartada y decisión en contrato existente; no crear catálogos por proyecto ni copiar recursos de referencia.
+
+Para producción y aceptación de archivos consultar Crystal Asset Intelligence en color-type-assets cuando exista brecha real. Este enlace no habilita proveedor ni ejecución.

@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.60.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.61.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -128,3 +128,6 @@ Visual-ui-review 0.5.0, evidencia visual 0.2.0 y Veritas 0.2.1. Matriz CQ01–CQ
 
 ## Crystal Creative Intelligence
 Design-system 0.6.0, design-intelligence 0.2.0 y Lumen 0.3.2. Protocolo creativo contextual; sin nuevas skills ni permisos. Runtime NOT_RUN.
+
+## Crystal Asset Intelligence
+Design-system 0.7.0, color-type-assets 0.2.0, design-intelligence 0.2.1. Producción contextual de recursos, sin adaptador ejecutable ni nuevas skills. Runtime NOT_RUN.

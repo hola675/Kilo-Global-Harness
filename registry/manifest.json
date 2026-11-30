@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.146.0",
+    "version": "0.147.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.49.0",
+    "version": "0.50.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.18.0",
+      "version": "0.19.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4132,7 +4132,7 @@
             "B09"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.6.0",
+          "version": "0.7.0",
           "path": "team/skills/design-system/SKILL.md",
           "references": [
             "team/skills/design-system/references/crystal-world.md",
@@ -4618,6 +4618,15 @@
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"
+      },
+      "crystalAssetIntelligence": {
+        "version": "0.1.0",
+        "reference": "team/skills/design-system/references/color-type-assets.md",
+        "referenceVersion": "0.2.0",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING",
+        "designIntelligenceVersion": "0.2.1"
       }
     },
     "architectureBackendCandidate": {

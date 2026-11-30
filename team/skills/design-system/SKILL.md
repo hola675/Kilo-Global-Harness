@@ -2,7 +2,7 @@
 name: design-system
 description: "Define o evoluciona sistemas visuales, tokens, familias de componentes, identidad de marca y dirección artística: color, tipografía, assets, materiales, iluminación, profundidad, estados y variantes Crystal World cuando pertinente. Usar para interfaces nuevas o cambios materiales de lenguaje visual compartido. No cargar para ajustar un margen aislado, cambiar texto sin impacto visual o imponer una marca/estética sobre un sistema vigente fuera de alcance."
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   last_modified: "2026-11-29"
 ---
 
@@ -37,3 +37,6 @@ Entregar roles semánticos y variantes por tema/material/perfil, anatomía y est
 
 ## Creatividad contextual
 En creación original autorizada, aplicar Crystal Creative Intelligence en la sección G de design-intelligence cuando falte dirección. Definir firma propia y comparar alternativas materialmente distintas; conservar identidad entre temas y perfiles. No exigir mascotas, paletas fijas ni recursos generados. Evaluar diferenciación con evidencia del contrato, no puntuación estética automática.
+
+## Producción de recursos
+Cuando exista una brecha material de assets, aplicar Crystal Asset Intelligence en color-type-assets. Definir familia, brief, procedencia, formato, derivados y aceptación; reutilizar inventario existente. No atribuir generación a una herramienta no disponible ni ampliar permisos. Entregar archivos reales solo cuando autorizados y comprobados.
