@@ -1,5 +1,5 @@
 # Crystal World — gramática de materiales, iluminación y profundidad
-Versión del archivo: 0.3.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.3.1 | Última modificación: 2026-11-29
 
 Dirección artística propia, contextual y adaptable; no librería ni marca universal. Preferencia para creación visual autorizada: riqueza cromática, profundidad tangible, superficies pulidas y luminosidad intencional. No aspecto neutro genérico. Preservar el contexto operativo, marca aprobada y accesibilidad. No simular refracción física real si solo es aproximación CSS.
 
@@ -82,3 +82,6 @@ Registrar en el contrato de diseño ya existente (no abrir archivos por pantalla
 | Rendimiento | dispositivos/perfiles objetivo | Recursos y efectos medidos cuando posible; NOT_VERIFIED si no hay renderer/telemetría |
 
 **Puerta de revisión:** un bloqueo funcional, semántico, de seguridad o accesibilidad material no se compensa con acabado artístico. Lumen construye dentro del contrato; Veritas inspecciona el objeto estable independientemente, sin modificarlo. Registrar evidencia, fallos, supuestos, límites y NOT_RUN; no atribuir conformidad a este documento. No instalar nuevas dependencias, motores 3D o recursos externos por defecto.
+
+## Crystal Components y Crystal Motion — implementación contextual
+Reutilizar primitives existentes. Definir por componente anatomía, roles semánticos, estados alcanzables, teclado, densidad y fallback. Botones: etiqueta real y foco; tarjetas: no convertir toda superficie en control si contiene acciones anidadas; navegación: activo semántico y retorno; formularios: etiqueta persistente y error asociado; tablas: encabezados, cifras alineadas y selección distinguible. Separar tema, material y estado sin clonar lógica. Motion: tokens de duración y easing por función, respuesta inmediata para acción, transición breve para continuidad, ambientación opcional; cancelar movimiento decorativo con prefers-reduced-motion y mantener estado final visible. Medir en destino si material; sin evidencia NOT_VERIFIED. No añadir motor ni dependencia por defecto.

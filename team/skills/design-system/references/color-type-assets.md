@@ -1,5 +1,5 @@
 # Color expresivo, tipografía y dirección de assets
-Versión del archivo: 0.1.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.1.1 | Última modificación: 2026-11-29
 
 Referencia original de design-system para UI nueva o evolución autorizada. El color debe aportar identidad, orientación y emoción sin competir con la tarea. No asignar significado cultural universal a un tono.
 
@@ -28,3 +28,8 @@ Seleccionar familia de display con carácter y familia de lectura/interfaz compa
 Definir familia de recursos con propósito: hero/ilustración, fondo, objeto de cristal, icono, fotografía, patrón y gráfico. Mantener perspectiva, dirección de luz, escala, temperatura cromática y nivel de detalle coherentes. Reservar objetos hero y reflejos fuertes para zonas de protagonismo; no recargar datos, formularios o tablas con imágenes decorativas. Para iconos funcionales priorizar reconocimiento, contraste y consistencia de trazo; variante volumétrica decorativa no sustituye símbolo funcional. Recursos originales o autorizados con licencia/procedencia, tamaño y formato adecuados; comprobar transparencia real si necesaria, bordes y legibilidad en fondos claro/oscuro. No usar texto incrustado como sustituto de texto accesible, ni copiar assets de referencia. Aplicar alternativa de formato, texto alternativo según función y presupuesto de carga; no generar/descargar recursos en ausencia de capacidad autorizada. Entregar brief de asset cuando falte herramienta, no fingir archivo producido.
 
 Fuentes de criterio consultadas 2026-11-28: [MDN color](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_color_wisely), [OKLCH](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch), [color-mix](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix), [web.dev tipografía](https://web.dev/learn/design/typography), [imágenes responsivas](https://web.dev/learn/images/responsive-images), [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Principios y paletas propios; no se incluyen fuentes tipográficas, imágenes o código de terceros.
+
+## Crystal Color y Crystal Typography — aplicación
+Para cada tema definir roles canvas, surface, text, muted, accent, on-accent, border, focus y estados semánticos; resolver pares de contraste efectivos antes de aprobar. Mantener acento cálido/frío según marca, no imponer azul-naranja. En claro usar fondos tintados y texto profundo; en oscuro superficies escalonadas y texto luminoso estable. No invertir imágenes automáticamente. Para tipografía definir display, heading, body, label, caption y numeric; elegir pesos y altura de línea según lectura y densidad, probar texto largo, zoom y fallback. Los valores concretos pertenecen al proyecto, no al Harness.
+## Crystal Assets — entrega
+Registrar por recurso identificador, propósito, origen/licencia, dimensiones, formato, alfa requerida, variantes, presupuesto y alternativa. Para familia 3D fijar cámara, luz, material y escala comunes; iconos de acción conservan símbolo reconocible sin volumen. Verificar sobre ambos temas y no afirmar generación sin archivo real.

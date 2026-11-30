@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.191.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.192.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -691,3 +691,6 @@ Cinco skills y siete referencias leídas documentalmente. frontend-engineering 0
 
 ## F08 — Evolución Mundo de Cristal
 Dirección artística derivada de imágenes del operador y exportación Vecidya dist.zip: World/Depth, capas de producción, Focal/Quiet/Solid Readable, narrativa, luz, alfa, motion y marca independiente. Referencia crystal-world 0.2.0; Lumen 0.3.0; UX 0.3.0, diseño/ingeniería/revisión visual 0.4.0. Manifiesto 0.142.0, F08 0.45.0, frontend 0.14.0. Sin copia de assets/CSS, sitio vivo NOT_VERIFIED, runtime NOT_RUN, independiente pendiente.
+
+## F08 — Crystal World 2.0 consolidación
+Lumen 0.3.1, crystal-world 0.3.1 y color-type-assets 0.1.1: contrato claro/oscuro, reglas de componentes, motion y recursos; manifiesto 0.143.0, F08 0.46.0, frontend 0.15.0. Sin nueva skill, instalación, runtime ni revisión independiente. Evidencia histórica preservada.

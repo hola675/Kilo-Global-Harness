@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.56.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.57.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -116,3 +116,6 @@ Cinco skills y siete referencias leídas documentalmente. frontend-engineering 0
 
 ## F08 — Evolución Mundo de Cristal
 Dirección artística derivada de imágenes del operador y exportación Vecidya dist.zip: World/Depth, capas de producción, Focal/Quiet/Solid Readable, narrativa, luz, alfa, motion y marca independiente. Referencia crystal-world 0.2.0; Lumen 0.3.0; UX 0.3.0, diseño/ingeniería/revisión visual 0.4.0. Manifiesto 0.142.0, F08 0.45.0, frontend 0.14.0. Sin copia de assets/CSS, sitio vivo NOT_VERIFIED, runtime NOT_RUN, independiente pendiente.
+
+## Crystal World 2.0 — consolidación
+Lumen 0.3.1; referencia [Crystal World](design-system/references/crystal-world.md) 0.3.1 y [color/tipografía/assets](design-system/references/color-type-assets.md) 0.1.1. Cinco capacidades integradas en referencias existentes, no nuevas skills. Runtime NOT_RUN, revisión independiente pendiente.

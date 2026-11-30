@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.142.0",
+    "version": "0.143.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.45.0",
+    "version": "0.46.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,8 +4057,8 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.14.0",
-      "last_modified": "2026-11-28",
+      "version": "0.15.0",
+      "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
       "status": "DONE_POC_LIMITED_CONDITIONS_CARRIED",
@@ -6455,12 +6455,15 @@
           "reason": "Estancia evaluation only; no runtime laboratory dependency"
         },
         "crystalWorld": {
-          "version": "0.2.0",
+          "version": "0.3.1",
           "source": "operator images and dist.zip static inspection",
-          "agentVersion": "0.3.0",
+          "agentVersion": "0.3.1",
           "liveSite": "NOT_VERIFIED",
           "runtime": "NOT_RUN",
-          "independentReview": "PENDING"
+          "independentReview": "PENDING",
+          "colorTypeAssetsVersion": "0.1.1",
+          "protocolRevision": "12deef346e885dbf7db229b77cccacc8ae0be7b1",
+          "currentDelta": "DOCUMENTARY_ONLY"
         }
       }
     }
