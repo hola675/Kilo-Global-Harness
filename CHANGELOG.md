@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.249.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.250.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -865,3 +865,6 @@ Veritas 0.3.0, test-automation 0.7.1, code-review 0.5.0, candidato Veritas 0.11.
 
 ## F08 — Bastión: Security Architecture Intelligence
 Especialización documental 0.1.0; Bastión 0.3.1, threat-modeling y referencia 0.2.0, candidato Bastión 0.1.0, familia calidad/seguridad 0.13.0, catálogo 0.114.0, F08 0.103.0, manifiesto 0.200.0. Veritas consolidado preservado, permisos y secure-development intactos. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Bastión: Threat Modeling Engineering
+Especialización documental 0.1.0; Bastión 0.3.2, threat-modeling y referencia 0.3.0, candidato Bastión 0.2.0, familia calidad/seguridad 0.14.0, catálogo 0.115.0, F08 0.104.0, manifiesto 0.201.0. Veritas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.

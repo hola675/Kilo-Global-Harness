@@ -2,7 +2,7 @@
 name: threat-modeling
 description: "Evalúa arquitectura de seguridad, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-30"
 ---
 
@@ -28,3 +28,6 @@ Registrar modelo mínimo en mecanismo existente: activo, flujo/frontera, condici
 
 ## 6. Security Architecture Intelligence
 Consultar sección A de threat-intelligence ante arquitectura nueva o cambio material de autoridad, aislamiento, flujo de datos, exposición o efecto privilegiado. Trazar garantías a fronteras, controles efectivos, dependencias, propietarios y criterios positivos/negativos; contrastar estados de fallo y recuperación. No confundir diseño con enforcement, defensa en profundidad con controles duplicados ni compatibilidad con permiso para debilitar seguridad. Atlas decide estructura por Code; secure-development conserva construcción, dependency-audit cadena de suministro especializada y Veritas aceptación general. Bastión revisa sin escribir objeto, pruebas, configuración ni permisos. No imponer nueva arquitectura o estándar ni ejecutar validaciones activas por consultar esta referencia.
+
+## 7. Threat Modeling Engineering
+Consultar sección B de threat-intelligence al construir o revalidar un modelo material de amenazas. Seleccionar método proporcional (STRIDE, perspectiva de riesgo PASTA, privacidad LINDDUN o escenarios de abuso), registrar supuestos, flujos y condiciones, priorizar consecuencias y controles verificables. Mantener identidad, procedencia y vigencia por amenaza; reexaminar fronteras y dependencias afectadas, no repetir auditoría completa por rutina. No inventar puntuaciones ni certificar seguridad a partir de un modelo; no formular procedimientos de ataque ni ejecutar pruebas activas por consultar referencia. Code asigna escritor y acepta riesgos conforme política; Bastión no modifica objeto ni pruebas.
