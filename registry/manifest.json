@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.165.0",
+    "version": "0.166.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.68.0",
+    "version": "0.69.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4747,7 +4747,7 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.17.0",
+      "version": "0.18.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
       "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
@@ -4759,7 +4759,7 @@
         {
           "id": "backend-api",
           "owner": "Nexo",
-          "version": "0.8.0",
+          "version": "0.9.0",
           "path": "team/skills/backend-api/SKILL.md",
           "references": [
             "team/skills/backend-api/references/operation-guarantees.md"
@@ -5025,6 +5025,32 @@
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"
+      },
+      "backendReliability": {
+        "version": "0.1.0",
+        "skillVersion": "0.9.0",
+        "referenceVersion": "0.9.0",
+        "agentVersion": "0.3.0",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "nexoConsolidation": {
+        "version": "0.1.0",
+        "status": "DOCUMENTARY_CANDIDATE_COMPLETE",
+        "capabilities": [
+          "backendIntelligence",
+          "businessLogicIntelligence",
+          "apiIntelligence",
+          "transactionIntelligence",
+          "securityEngineering",
+          "performanceIntelligence",
+          "asyncProcessingIntelligence",
+          "backendReliability"
+        ],
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
       }
     },
     "specializationEvaluationDecision": {

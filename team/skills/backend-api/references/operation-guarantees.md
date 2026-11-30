@@ -1,5 +1,5 @@
 # Garantías de operaciones y servicios
-Versión del archivo: 0.8.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.9.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de backend-api. No es un esquema universal, instalador ni especificación de proveedor. Elegir solo garantías afectadas. Enlazar integración cuando exista otra autoridad. No usar datos reales ni ejecutar fuera del contrato.
 
@@ -159,3 +159,22 @@ Distinguir evento ocurrido de comando solicitado; evento inmutable describe hech
 Definir cancelación cooperativa y puntos seguros; distinguir cancelar pendiente, solicitar parada y compensar efecto ya confirmado. Liberar recursos, limitar concurrencia y tamaño de lotes, aplicar presión inversa y tiempos máximos compatibles con tarea. Scheduler define zona horaria, calendario, solapamiento, recuperación de ejecuciones perdidas y comportamiento ante reloj incorrecto; no asumir UTC o ejecución única. En trabajo periódico distinguir instante programado de instante efectivo y proteger duplicados por identidad de ventana. En sistemas industriales respetar límites físicos y autoridad; trabajo diferido no sustituye interlocks.
 ### Verificación y transferencia
 Probar con entorno y datos autorizados: duplicado, caída antes/después de persistencia, crash tras efecto y antes de ack, lease vencido, reintento, cancelación, payload antiguo, orden concurrente y backlog. Comprobar efectos únicos por identidad, recuperación, ausencia de pérdida según garantía, límites y trazabilidad; una prueba en memoria no acredita durabilidad. Medir antigüedad de cola, tiempo de ejecución, reintentos, fallos y saturación si objetivo lo requiere. Nexo define semántica; Prisma garantías de almacenamiento/outbox; Forja supervisión/recursos; Atlas contratos; Bastión/Veritas revisión independiente vía Code. Registrar NOT_RUN/NOT_VERIFIED y no ejecutar fallos destructivos en producción.
+
+
+## M. Backend Reliability — fiabilidad operacional 0.1.0
+### Señales y diagnóstico
+Identificar funciones esenciales, dependencias críticas/opcionales y objetivos aprobados de disponibilidad, latencia, recuperación y pérdida tolerable. Distinguir liveness (proceso viable), readiness (capaz de aceptar trabajo) y diagnóstico profundo; adaptar a runtime local o remoto. No reiniciar proceso por fallo transitorio de dependencia externa ni exponer detalles sensibles en health checks. Acotar tiempo y coste de sondas; no ejecutar mutaciones empresariales como comprobación de salud. Señales de servicio: latencia, tráfico, errores, saturación y antigüedad de trabajo pendiente cuando pertinentes. Correlacionar logs estructurados, métricas y trazas con identidad de operación no sensible; limitar cardinalidad, muestreo y retención según política. No registrar secretos ni datos personales innecesarios.
+### Fallos y degradación
+| Condición | Control candidato | Oráculo |
+|---|---|---|
+| Dependencia lenta | Presupuesto temporal propagado y cancelación cooperativa | Respuesta acotada, resultado incierto preservado |
+| Fallo transitorio | Retry limitado con backoff/jitter conforme I/L | Recuperación sin duplicar efectos ni amplificar carga |
+| Dependencia persistentemente fallida | Circuit breaker si justificado, sondeo limitado | Fallo rápido, recuperación controlada |
+| Saturación de recurso | Bulkhead, límites, backpressure | Funciones esenciales conservadas según contrato |
+| Dependencia opcional caída | Degradación explícita y segura | Resultado parcial identificado, sin falsos éxitos |
+| Reinicio o corte eléctrico | Reanudación y conciliación durable con Prisma | Pendientes conservados, invariantes intactos |
+No imponer circuit breaker, microservicios, tracing distribuido ni plataforma de observabilidad. Definir fallback autorizado; nunca sustituir autorización, datos confirmados o controles físicos por valores inventados. Diferenciar rechazo definitivo, indisponibilidad transitoria y resultado desconocido. Evitar retries multiplicativos entre capas; coordinar presupuesto total y propietario del retry. Circuito abierto no demuestra que una operación previa no tuvo efecto.
+### Arranque, parada y recuperación
+Validar configuración sin revelar secretos; comprobar compatibilidad de esquema y dependencias según contrato. Arranque parcial solo si funciones habilitadas son seguras; no aceptar trabajo antes de readiness efectiva. En parada dejar de admitir trabajo cuando proceda, acotar drenaje, conservar pendientes y liberar recursos; no prometer finalización ante corte abrupto. Al reiniciar reconciliar identidades y estados persistidos antes de reemitir efectos; preservar múltiples incertidumbres. Restauración de backups y RTO/RPO corresponden a contratos Atlas/Prisma/Forja; Nexo verifica comportamiento de servicio y no declara recuperación por arranque exitoso.
+### Evidencia y handoff
+Seleccionar casos autorizados de dependencia lenta/caída, saturación, reinicio, pérdida de respuesta, recuperación de pendientes, fallo de telemetría y degradación. Verificar resultado empresarial, ausencia de efectos duplicados, límites y señales útiles; no usar health 200 como prueba de integridad. Registrar versión, entorno, condición, duración, observación y riesgo residual. Nexo entrega controles y diagnóstico, Forja runbook/alertas/operación, Prisma durabilidad, Atlas objetivos y fronteras, Bastión/Veritas revisión independiente por Code. No inyectar fallos en producción sin autorización específica; NOT_RUN/NOT_VERIFIED según evidencia.

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.214.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.215.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -760,3 +760,6 @@ Backend-api y referencia 0.7.0, Nexo 0.2.7: diagnóstico, recursos, caché, medi
 
 ## F08 — Nexo Async Processing Intelligence
 Backend-api y referencia 0.8.0, Nexo 0.2.8: trabajos diferidos, eventos, reintentos, leases, cancelación, scheduler y recuperación. Manifiesto 0.165.0, F08 0.68.0, arquitectura/backend 0.17.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Nexo Backend Reliability y cierre documental
+Backend-api y referencia 0.9.0, Nexo 0.3.0: señales, degradación, recuperación y selección contextual; ocho capacidades documentales completas. Manifiesto 0.166.0, F08 0.69.0, arquitectura/backend 0.18.0. Runtime NOT_RUN, revisión pendiente, no instalable.
