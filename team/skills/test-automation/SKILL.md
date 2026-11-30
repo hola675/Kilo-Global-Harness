@@ -2,7 +2,7 @@
 name: test-automation
 description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-30"
 ---
 
@@ -31,3 +31,6 @@ Consultar sección A de test-intelligence cuando se necesite diseñar una estrat
 
 ## 7. Unit Testing Intelligence
 Consultar sección B de test-intelligence para pruebas unitarias materiales. Diseñar por comportamiento observable y contratos, con entradas válidas, límites, negativas y propiedades pertinentes; aislar dependencias sin simular la garantía bajo prueba. Validar aserciones, excepciones, asincronía, determinismo y sensibilidad; evitar acoplamiento a métodos privados y mocks que solo repiten implementación. Seleccionar runner compatible existente y no imponer cobertura, framework ni TDD. Veritas no modifica código o pruebas; el constructor autorizado implementa y Code acepta. focused-testing conserva selección y equivalencia de casos.
+
+## 8. Integration Testing Engineering
+Consultar sección C de test-intelligence para diseño o revisión material de pruebas entre componentes, servicios, bases de datos, migraciones, IPC y sincronización. Definir frontera, versiones, contrato, configuración y fixture representativos, comprobar efectos mediante observación independiente y cubrir fallos parciales, autorización y reconciliación según riesgo. No extrapolar mocks, motores sustitutos o transacciones de prueba a garantías reales no observadas. No probar producción, levantar servicios ni cambiar esquema por lectura de esta referencia; Code asigna escritor y autoriza ejecución, Veritas conserva independencia.
