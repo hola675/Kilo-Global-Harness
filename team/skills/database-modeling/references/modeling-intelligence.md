@@ -1,5 +1,5 @@
 # Prisma Data Intelligence — selección de persistencia y garantías
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de database-modeling, no instalador, motor ejecutable, política ni autorización. La selección de motor material corresponde a Atlas/Code con Prisma. Elegir fichas por invariantes, autoridad, acceso, motor/versión real, concurrencia, tamaño y coste. Comparar conservar frente a alternativa viable; no inventar benchmarks ni seleccionar por popularidad.
 
@@ -43,3 +43,19 @@ No introducir persistencia políglota sin beneficio material y coste de coordina
 Definir propietario por entidad/hecho, quién escribe, quién lee, copias derivadas, fronteras de transacción y ruta de recuperación. Para réplicas definir consistencia requerida y retraso tolerable; transferir conflictos y sincronización a local-first-sync. Para cambios de esquema o motor transferir a data-migrations; no ejecutar migración por decisión documental. Para datos binarios externos definir vínculo durable y recuperación de referencias huérfanas, sin asumir atomicidad entre sistemas. En integración industrial preservar autoridad y separación OT/IT aprobadas; no introducir conexión directa ni modificar controles físicos.
 ### Decisión y evidencia
 Entregar matriz de requisitos/alternativas, modelo de autoridad, garantías y límites, compatibilidad, coste de operación y salida, riesgos y casos discriminantes. Evaluar con fixtures ficticios y entorno autorizado cuando proceda: restricciones, concurrencia, desconexión, reinicio, recuperación y consultas representativas. No extrapolar de memoria a disco ni de PC potente a TPV; no afirmar durabilidad, rendimiento o recuperación sin prueba. Atlas acepta impacto transversal vía Code; Nexo confirma invariantes y consumidores; Forja operación; Bastión y Veritas revisión independiente. Registrar NOT_RUN/NOT_VERIFIED según evidencia.
+
+
+## E. Database Engineering — garantías efectivas del motor 0.1.0
+### Identidad y contrato de ejecución
+Registrar motor y versión realmente cargados, driver/binding/ORM y versiones, plataforma, modo de conexión, configuración efectiva y alcance (conexión, sesión, base o instancia). Diferenciar versión de CLI de biblioteca embebida y servidor remoto de cliente. Verificar capacidades con documentación primaria de la versión y pruebas autorizadas; no inferir soporte por nombre de paquete. Definir propietario de conexiones, transacciones, cancelación, cierre y recuperación; no compartir conexión concurrentemente si binding no lo permite. Acotar pools y esperas según capacidad; devolver sesiones limpias, sin transacción abierta ni contexto de tenant residual. Parametrizar valores y permitir identificadores dinámicos solo mediante lista autorizada.
+### Matriz de ingeniería por motor
+| Contexto | Comprobación específica | Límite |
+|---|---|---|
+| SQLite embebido | Ruta efectiva, permisos, versión del binding, foreign_keys por conexión, journal_mode, synchronous, busy timeout y soporte de filesystem | WAL no elimina escritor único; no rebajar durabilidad para ganar velocidad |
+| PostgreSQL servidor | Versión servidor/driver, rol efectivo, search_path, aislamiento, timeouts, conexiones y estado de transacción | No asumir que pool, réplica o RLS garantizan aislamiento |
+| MySQL/MariaDB si existentes | Versión y motor de tablas, SQL mode, collation, autocommit y semántica de DDL | No extrapolar garantías de PostgreSQL ni asumir equivalencia entre productos |
+| Motor analítico/documental/KV | Modelo de concurrencia, persistencia, límites y consistencia de lecturas/escrituras | No inferir ACID global ni aptitud como autoridad OLTP |
+### Concurrencia y diagnóstico
+Con Nexo definir invariante y frontera; comprobar restricciones, aislamiento y mecanismo atómico efectivo. Distinguir espera por conexión, bloqueo, deadlock, conflicto de serialización, fallo de disco y pérdida de conexión. Clasificar errores mediante códigos reales del driver, no texto localizado; retry acotado de unidad completa solo ante aborto confirmado y semántica segura. Ante commit desconocido reconciliar identidad durable. Mantener transacciones breves y orden coherente de adquisición cuando aplique. En SQLite distinguir contención BUSY de LOCKED según causa y binding; en PostgreSQL no reutilizar transacción abortada sin recuperación válida. No forzar desbloqueo, terminar sesiones ni reparar archivos activos por defecto.
+### Operación y evidencia
+Evaluar espacio libre, crecimiento de journal/WAL, mantenimiento y checkpoints, estadísticas y capacidad de conexiones según motor; no ejecutar VACUUM, REINDEX, CHECKPOINT, ALTER ni cambios de configuración por rutina. Forja posee operación autorizada y data-migrations recuperación/migración; Prisma entrega diagnóstico, delta y efectos esperados. Usar fixtures ficticios y motor representativo para comprobar conexiones nuevas, restricciones, dos escritores, rollback, fallo de conexión, reinicio y limpieza de sesión según alcance. Registrar versión/configuración no sensible, oráculo, resultado y límites; no acreditar durabilidad por base en memoria ni por lectura de configuración. NOT_RUN/NOT_VERIFIED cuando corresponda.

@@ -2,7 +2,7 @@
 name: database-modeling
 description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-29"
 ---
 
@@ -29,3 +29,6 @@ Entregar modelo/delta, autoridad y relaciones, restricciones reales y mecanismo 
 
 ## 6. Data Architecture Intelligence — arquitectura de persistencia contextual
 Consultar sección D de modeling-intelligence para decisiones materiales de almacenamiento. Separar modelo lógico, motor, topología, autoridad y ciclo de vida; contrastar alternativas y garantías efectivas. Prisma propone y concreta persistencia, Atlas decide fronteras transversales y Code acepta. No imponer almacenamiento múltiple ni migración.
+
+## 7. Database Engineering — garantías efectivas del motor
+Consultar secciones B y E de modeling-intelligence ante cambios de acceso, configuración, conexiones, transacciones o diagnóstico del motor. Verificar identidad efectiva del motor/driver, alcance de configuración y garantías por conexión; coordinar semántica con Nexo y operación con Forja mediante Code. No aplicar ajustes, extensiones ni comandos de mantenimiento sin autorización.
