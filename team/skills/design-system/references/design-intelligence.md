@@ -1,5 +1,5 @@
 # Lumen Design Intelligence — catálogo contextual y contrato de dirección
-Versión del archivo: 0.1.2 | Última modificación: 2026-11-28
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Referencia propia de design-system, no skill autónoma, runtime, biblioteca de componentes ni autoridad superior. Consulta bajo demanda; el proyecto conserva sus fuentes de verdad. Inspiración conceptual contrastada en investigación F08.4.11; no se incorporan textos, bases de datos, código, fuentes ni assets de terceros.
 
@@ -50,3 +50,23 @@ ImageGen es una capacidad opcional que Code autoriza y descubre efectivamente en
 
 ## F. Evaluación de desarrollo: Estancia (no procedimiento runtime)
 Solo en una misión de evaluación explícitamente autorizada sobre Estancia: mantener flujo, datos ficticios, tabla, formularios, estado incierto y corrección de conciliación. En otros proyectos aplicar criterios del contrato real; no reproducir este laboratorio ni exigir sus casos. Comparar resultado anterior y delta visual en el mismo workspace de evaluación autorizado, sin duplicar laboratorio. La preparación o actualización de skills locales y la conservación del snapshot externo corresponden exclusivamente al operador o preparador expresamente autorizado, fuera de la misión de diseño y revisión, con alcance de escritura explícito, identidad fijada y verificación previa de integridad. Esta referencia no concede permisos: durante la misión, skills, referencias, snapshot e inventario permanecen de solo lectura; si falta una actualización, detener la parte dependiente y reportar a Code, sin realizarla ni pedir a otro agente que la realice. Criterios: decisión y referencia efectivamente consultada, identidad coherente y no genérica, material/luz diferenciables entre perfiles con marca estable, legibilidad y foco, semántica/acciones y corrección transaccional sin regresión, evidencia renderizada cuando disponible. No exigir assets generados sin herramienta. Una captura no prueba interacción, contraste o coste; revisión de código no demuestra acabado. No inferir causalidad global ni sustituir U01–U10. Esta versión es un catálogo inicial consultable por el modelo: no contiene BM25, buscador ejecutable ni prueba de recuperación automática. Considerar índice ejecutable solo si evidencia de coste/selección lo justifica.
+
+
+## G. Crystal Creative Intelligence — protocolo 0.1.0
+Extiende A–E sin duplicar el contrato. Activar en identidad original o rediseño material autorizado, no en mantenimiento local.
+1. Extraer del producto tres atributos verificables (actividad, audiencia, contexto); distinguir hechos de hipótesis. Formular una metáfora visual vinculada a la tarea, no una mascota obligatoria.
+2. Comparar dos direcciones realmente distintas en composición, color, geometría, tipografía y material; elegir por adecuación y restricciones, no por gusto arbitrario. No pedir aprobación rutinaria si existe libertad delegada.
+3. Definir firma propia: motivo geométrico, relación cromática, ritmo tipográfico, dirección de luz y lenguaje de iconos. Mantener roles semánticos y contrastes independientes de la firma.
+4. Componer por propósito: portada narrativa con espacio negativo, exploración por mosaico cuando útil, operación mediante superficies estables, lectura editorial sin tarjetas innecesarias. Variar escala y ritmo sin sacrificar orden de lectura.
+5. Para recursos originales definir una familia con cámara, escala, materiales, iluminación, silueta y encuadre comunes; separar fondo, protagonista y decoración cuando el medio lo permita. Aplicar E para descubrimiento de capacidad y validación de archivos; no afirmar generación sin salida real.
+6. Contrastar la superficie representativa con contrato y CQ01–CQ09 pertinentes. Si parece intercambiable con otro producto, identificar qué rasgo propio falta y corregirlo sin añadir decoración arbitraria.
+
+### Direcciones de ejemplo (hipótesis, no paletas obligatorias)
+| Dirección | Lenguaje | Contexto posible |
+|---|---|---|
+| Prisma urbano | Cian profundo, ámbar, geometría modular y escenas conectadas | Servicios y comercio |
+| Órbita mineral | Jade, cobre, planos sólidos y relieves precisos | Gestión y operaciones |
+| Aurora editorial | Índigo, coral, composición asimétrica y tipografía protagonista | Contenido y promoción |
+| Luz cinética | Azul eléctrico, acento lima, formas direccionales y feedback breve | Movilidad y herramientas rápidas |
+| Cristal botánico | Verdes, tonos miel, formas orgánicas y luz difusa | Bienestar o naturaleza |
+No asignar estilo por sector automáticamente. Cada dirección admite claro/oscuro y perfiles de coste; no implica conformidad de contraste ni rendimiento. Mantener colores de alarma y autoridad intactos. Registrar alternativa descartada y decisión en contrato existente; no crear catálogos por proyecto ni copiar recursos de referencia.

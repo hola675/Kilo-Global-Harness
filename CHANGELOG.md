@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.194.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.195.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -700,3 +700,6 @@ Frontend-engineering y design-system 0.5.0; referencia plataforma 0.2.0: arquite
 
 ## F08 — Crystal Quality Intelligence
 Visual-ui-review 0.5.0, evidencia visual 0.2.0, Veritas 0.2.1: CQ01–CQ09, puertas por criterio y revalidación independiente. Manifiesto 0.145.0, F08 0.48.0, frontend 0.17.0. Delta documental, runtime NOT_RUN, independiente pendiente.
+
+## F08 — Crystal Creative Intelligence
+Design-system 0.6.0, design-intelligence 0.2.0, Lumen 0.3.2: firma visual propia, alternativas, composición y familias de assets. Manifiesto 0.146.0, F08 0.49.0, frontend 0.18.0. Delta documental, runtime NOT_RUN, independiente pendiente.

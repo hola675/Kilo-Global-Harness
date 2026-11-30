@@ -2,7 +2,7 @@
 name: design-system
 description: "Define o evoluciona sistemas visuales, tokens, familias de componentes, identidad de marca y dirección artística: color, tipografía, assets, materiales, iluminación, profundidad, estados y variantes Crystal World cuando pertinente. Usar para interfaces nuevas o cambios materiales de lenguaje visual compartido. No cargar para ajustar un margen aislado, cambiar texto sin impacto visual o imponer una marca/estética sobre un sistema vigente fuera de alcance."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-29"
 ---
 
@@ -34,3 +34,6 @@ Para identidad nueva o rediseño autorizado, adoptar Mundo de Cristal como direc
 
 ## Handoff a ingeniería
 Entregar roles semánticos y variantes por tema/material/perfil, anatomía y estados de componentes, dirección de luz y recursos, restricciones de plataforma y criterios observables. Para implementación consultar frontend-engineering cuando pertinente; no convertir la gramática artística en CSS obligatorio ni duplicar el contrato técnico. El presupuesto se fija por producto y la aceptación visual requiere evidencia renderizada.
+
+## Creatividad contextual
+En creación original autorizada, aplicar Crystal Creative Intelligence en la sección G de design-intelligence cuando falte dirección. Definir firma propia y comparar alternativas materialmente distintas; conservar identidad entre temas y perfiles. No exigir mascotas, paletas fijas ni recursos generados. Evaluar diferenciación con evidencia del contrato, no puntuación estética automática.
