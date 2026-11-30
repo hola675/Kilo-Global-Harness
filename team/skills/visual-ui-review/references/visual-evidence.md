@@ -1,5 +1,5 @@
 # Evidencia visual, comparación y gravedad
-Versión del archivo: 0.1.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Referencia de visual-ui-review. Las capturas son evidencia de representación en condiciones concretas; no de interacción, autorización, accesibilidad completa ni rendimiento.
 
@@ -31,3 +31,22 @@ Para visual regression estabilizar datos, fuentes, animaciones y estado de forma
 Gravedad: bloqueante si impide tarea crítica o causa riesgo material comprobado; alta si barrera material importante sin alternativa adecuada; media si degrada uso, identidad aprobada o mantenibilidad con alternativa; baja para acabado local; recomendación para preferencia no contractual. Ajustar según contexto y frecuencia. Un hallazgo hipotético no es FAIL funcional. Ejemplo propio: tarjeta cristal con texto claro sobre reflejo claro es riesgo si solo hay diseño, defecto de contraste si medición efectiva incumple criterio aplicable; verificar fondo opaco o cambio de texto, no eliminar toda identidad cromática.
 
 Fuentes consultadas 2026-11-28: [Playwright visual comparisons](https://playwright.dev/docs/test-snapshots), [Playwright best practices](https://playwright.dev/docs/best-practices), [Nielsen heurísticas](https://www.nngroup.com/articles/ten-usability-heuristics/) revisadas 2024-01-30, [WAI Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Heurísticas no son norma ni evidencia de usuario. Rúbrica y ejemplo propios.
+
+
+## Crystal Quality Intelligence — protocolo 0.1.0
+Aplicar únicamente dimensiones pertinentes al contrato aprobado. No exigir estética Crystal World a marca ajena ni penalizar superficies sólidas funcionales.
+
+| ID | Dimensión | Señal de defecto a contrastar | Evidencia mínima |
+|---|---|---|---|
+| CQ01 | Identidad | Plantilla indiferenciada, acentos sin jerarquía o marca inconsistente | Brief y render contextual |
+| CQ02 | Composición | Protagonistas competidores, ritmo roto, solapamiento o espacio negativo insuficiente | Captura representativa y geometría si necesaria |
+| CQ03 | Color y lectura | Reflejo sobre texto, estados confundibles, contraste insuficiente | Pares compuestos medidos y estados |
+| CQ04 | Tipografía | Jerarquía ambigua, truncado, cifras difíciles de comparar | Render con contenido realista, zoom y fuente efectiva |
+| CQ05 | Material y luz | Sombras contradictorias, halo excesivo, blur indiscriminado, falta de separación | Render por tema/material pertinente |
+| CQ06 | Assets | Perspectiva incongruente, recorte, halo alfa, icono irreconocible | Recurso real y composición en fondos pertinentes; procedencia aparte |
+| CQ07 | Interacción | Foco oculto, estado incierto presentado como éxito, duplicación de efecto | Recorrido autorizado y evidencia de estado/efecto |
+| CQ08 | Adaptación | Controles cortados, dependencia de hover, pérdida de función en Lite | Viewports, entrada y fallback representativos |
+| CQ09 | Motion y coste | Animación que bloquea tarea, movimiento no reducible, efectos fuera de presupuesto | Interacción, preferencias y medición en entorno objetivo |
+
+### Decisión y corrección
+Registrar por criterio: revisión exacta, aplicabilidad, contrato, entorno, evidencia, observado, esperado, impacto, gravedad y estado PASS/FAIL/NOT_VERIFIED/NOT_RUN/BLOCKED o N/A justificado. Riesgo inferido no es defecto observado; recomendación estética no es FAIL sin contrato. No agregar puntuaciones para compensar fallos. Fallo material funcional, seguridad o accesibilidad bloquea aceptación; fallo material visual contractual bloquea aceptación visual. Criterio obligatorio sin evidencia impide declarar aceptación completa. Code resuelve discrepancias y asigna corrección mínima; Veritas revalida delta y regresiones pertinentes sin alterar objeto, pruebas ni baseline. No crear capturas ficticias ni exigir herramientas nuevas.

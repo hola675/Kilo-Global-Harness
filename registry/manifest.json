@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.144.0",
+    "version": "0.145.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.47.0",
+    "version": "0.48.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.16.0",
+      "version": "0.17.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4189,7 +4189,7 @@
             "B10"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.4.0",
+          "version": "0.5.0",
           "path": "team/skills/visual-ui-review/SKILL.md",
           "references": [
             "team/skills/visual-ui-review/references/visual-evidence.md"
@@ -4597,6 +4597,15 @@
         "version": "0.1.0",
         "reference": "team/skills/frontend-engineering/references/platform-and-components.md",
         "referenceVersion": "0.2.0",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "crystalQualityIntelligence": {
+        "version": "0.1.0",
+        "reference": "team/skills/visual-ui-review/references/visual-evidence.md",
+        "referenceVersion": "0.2.0",
+        "agentVersion": "0.2.1",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"
