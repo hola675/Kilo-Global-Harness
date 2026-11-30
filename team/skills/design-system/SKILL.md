@@ -2,7 +2,7 @@
 name: design-system
 description: "Define o evoluciona sistemas visuales, tokens, familias de componentes, identidad de marca y dirección artística: color, tipografía, assets, materiales, iluminación, profundidad, estados y variantes Crystal World cuando pertinente. Usar para interfaces nuevas o cambios materiales de lenguaje visual compartido. No cargar para ajustar un margen aislado, cambiar texto sin impacto visual o imponer una marca/estética sobre un sistema vigente fuera de alcance."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-29"
 ---
 
@@ -28,3 +28,6 @@ Fijar antes del código un contrato visual verificable: concepto propio del prod
 ## 3. Verificar y entregar
 - Comprobar contraste efectivo sobre todos los fondos relevantes, foco, semántica, lectura, estados, tamaños, zoom/reflow, tema y variantes pertinentes. No prometer conformidad integral por una paleta o captura. Medir impacto de filtros, animaciones, assets y fuentes en objetivo representativo si material; sin prueba, declarar límite. No cambiar estados de alarma, autoridad ni interlocks por estética.
 - Entregar decisiones de marca y estilo, inventario de tokens/componentes afectados, variantes y ejemplos representativos cuando autorizados, criterios y evidencia, alternativas descartadas, limitaciones y dependencia de revisión. No crear biblioteca global, copiar assets de terceros ni cambiar todas las pantallas por una necesidad local. Si el sistema existente ya satisface, reutilizar. Code conserva aceptación; Veritas/Bastión contrastan objeto estable según riesgo.
+
+## Dirección artística transversal
+Para identidad nueva o rediseño autorizado, adoptar Mundo de Cristal como dirección preferente: consultar references/crystal-world.md para gramática World/Depth; decidir escena, material Focal/Quiet/Solid Readable, capas, luz, color, tipografía y assets antes de implementar. Mantener marca propia, contenido funcional separado de arte y perfiles de coste independientes. No cargar todas las referencias por rutina.
