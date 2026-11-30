@@ -1,8 +1,8 @@
 ---
 name: code-review
-description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, fiabilidad, arquitectura de garantías de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
+description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, fiabilidad y gobernanza de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   last_modified: "2026-11-30"
 ---
 
@@ -34,3 +34,6 @@ Consultar sección B de review-intelligence cuando la revisión técnica de una 
 
 ## 8. Reliability & Acceptance Intelligence
 Consultar sección C de review-intelligence para aceptación material de fiabilidad, continuidad, recuperación o distribución. Fijar garantías, revisión/artefacto, entorno, perfil de carga y fallos, criterios y evidencia por dimensión. Distinguir prueba de carga, estrés, resistencia, recuperación y aceptación; test-automation diseña oráculos y Forja mide/valida entorno con herramientas autorizadas. Verificar efectos, integridad, errores, límites y recuperación, no solo disponibilidad aparente. No inventar SLO/RTO/RPO, garantías industriales ni aceptación total; Code decide y asigna correcciones. No ejecutar pruebas destructivas, alterar objeto, pruebas o marcador, ni publicar por consultar esta referencia.
+
+## 9. Quality Governance Engineering
+Consultar sección D de review-intelligence cuando exista auditoría material de garantías, puertas, evidencia, deuda de calidad o evaluación de agentes/habilidades. Contrastar alcance, revisión, independencia, criterios, resultados y trazabilidad; distinguir auditoría de calidad, validación de cambio y aceptación de release. focused-testing mantiene el protocolo canónico de quality-baseline y selección; no duplicar registro ni reinterpretar su esquema. Veritas devuelve hallazgos y propuestas a Code, no edita objeto, pruebas, marcador, gates ni resultados. No declarar aceptación independiente sin identidad y evidencia reales ni suplir revisor ausente.
