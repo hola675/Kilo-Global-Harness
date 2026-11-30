@@ -1,5 +1,5 @@
 # Bastión Security Intelligence — amenazas y fronteras
-Versión del archivo: 0.9.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.10.0 | Última modificación: 2026-11-30
 
 Referencia propia de threat-modeling. Procedimiento defensivo, no escáner ni permiso de prueba activa.
 | ID | Contexto | Garantía que contrastar |
@@ -302,3 +302,55 @@ Seleccionar oráculos pertinentes dentro de QS06/QS07/QS09 y QS08; no nueva suit
 - NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (2006): https://csrc.nist.gov/pubs/sp/800/86/final
 
 Referencias identificadas y contrastadas el 2026-11-30 en fichas oficiales. SP 800-86 es orientación histórica, no prueba de vigencia de técnicas específicas en plataformas actuales. Confirmar requisitos, edición y aplicabilidad cuando se utilicen. No autorizar adquisición forense, explotación, tratamiento de datos reales, notificación externa ni operación de infraestructura por consultar esta referencia.
+
+## I. Security Governance Engineering
+Especialización documental 0.1.0. Aplicar BS01–BS10 y QS06–QS09 según riesgo; QS10 compartido únicamente según contrato vigente. No crear un SGSI, registro de riesgos paralelo, nuevo gate, comité, motor de políticas o herramienta por consultar la referencia.
+
+### I1. Gobierno, alcance y responsabilidad
+Identificar misión y objetivo del producto, entorno, activos, partes interesadas, autoridad, requisitos, riesgos y propietarios de controles. Distinguir decisión de producto, requisito de seguridad, obligación legal/contractual confirmada, recomendación y preferencia. Code coordina y acepta dentro de autoridad; operador/propietario competente decide apetito, tolerancia y tratamiento cuando corresponda, sin delegar automáticamente obligaciones legales o seguridad física. Atlas traduce garantías a arquitectura, constructores implementan, Forja opera, Prisma protege gobierno de datos, Bastión revisa seguridad, Veritas aceptación general, Faro contrasta fuentes y licencias. No equiparar dictamen técnico con autorización, aprobación contractual o certificación. No inventar organización, responsable legal, presupuesto, política o requisito ausente; escalar brecha material.
+
+### I2. Marcos y selección proporcional
+NIST CSF 2.0 organiza resultados mediante Govern, Identify, Protect, Detect, Respond y Recover; usar perfiles actuales/objetivo y resultados pertinentes cuando ayuden a priorizar. Tiers caracterizan rigor de prácticas de gobierno/gestión de riesgos, no certificación o puntuación universal de madurez. ISO/IEC 27001:2022 establece requisitos para un SGSI e ISO/IEC 27002:2022 orienta controles; distinguir alcance organizacional, evaluación de riesgos, selección de controles y declaración de aplicabilidad cuando exista obligación. Consultar texto autorizado, edición y enmiendas aplicables antes de afirmar requisitos concretos; la ficha pública no sustituye norma completa. OWASP SAMM organiza prácticas en gobierno, diseño, implementación, verificación y operaciones; utilizar modelo y versión identificados, evidencia de actividad y objetivo realista, sin inventar nivel o promedio. NIST SSDF 1.1 (SP 800-218 final) orienta preparación de organización, protección del software, producción segura y respuesta a vulnerabilidades; SSDF 1.2 (SP 800-218 Rev. 1 IPD) es borrador en la fecha de esta revisión, no reemplaza automáticamente la edición final. Mapear resultados y garantías comunes una vez; no imponer varios checklists equivalentes ni afirmar equivalencia normativa. Elegir solo referencias pertinentes y documentar aplicabilidad y límites.
+
+### I3. Riesgos, controles y excepciones
+Vincular riesgo a activo, frontera, condición, consecuencia, control existente, exposición, incertidumbre, propietario y criterio verificable. Distinguir riesgo inherente, actual bajo controles y residual tras tratamiento; priorizar por impacto y condiciones demostradas, no inventar números ni fórmulas. Comparar evitar, mitigar, compartir/transferir o aceptar según autoridad y contexto; transferencia contractual no elimina responsabilidad ni riesgo operativo. Para excepción permitida registrar alcance exacto, motivo, alternativa evaluada, control compensatorio, riesgo residual, aprobador competente, vigencia, disparador de revisión y condición de cierre. No usar excepción para dispensar obligación no renunciable, ampliar permiso, ocultar hallazgo o convertir FAIL/NOT_RUN en PASS. Si falta autoridad, evidencia o límite, mantener pendiente/BLOCKED según impacto. Usar registro existente autorizado o retorno focalizado a Code; no crear base de riesgos obligatoria ni exportar datos sensibles.
+
+### I4. Seguridad durante el desarrollo y puertas de aceptación
+Vincular requisitos y amenazas desde diseño con implementación, verificación, entrega, operación y mantenimiento. Seleccionar garantías de identidad, privacidad, aislamiento, procedencia, integridad, resiliencia o seguridad industrial según delta; conservar evidencia previa válida y revalidar fronteras afectadas. Una puerta vigente debe identificar objeto/revisión, criterio, evidencia necesaria, responsable e independencia; no inventar nuevas puertas por consulta ni alterar existentes. Distinguir decisión de diseño, comprobación estática, prueba ejecutada, revisión independiente, aceptación de riesgo y autorización de publicación/instalación. Si una puerta obligatoria no se satisface, mantener bloqueo de la entrega afectada; continuar unidades independientes seguras. No aprobar por build verde, firma, ausencia de alertas, documentación, promedio de pruebas o presencia de marcador. No rebajar controles de seguridad para obtener aceptación. secure-development gobierna construcción y focused-testing selección/evidencia de calidad; Bastión no modifica pruebas, gates, configuración ni quality-baseline.
+
+### I5. Auditoría, trazabilidad e independencia
+Para evaluación material fijar identidad y alcance del objeto estable, requisito/fuente exactos, evidencia necesaria, método, propietario, revisión y límites. Distinguir autor, revisor, aprobador y operador; un informe de autoinspección no es revisión independiente, y mismo modelo/sesiones distintas no prueban independencia de errores. Si perfil nativo o capacidad independiente exigida no está disponible, declarar BLOCKED de la puerta afectada sin reemplazo silencioso. Registrar resultado por garantía: PASS estático acotado, FAIL, BLOCKED, NOT_RUN o NOT_VERIFIED; no trasladar evidencia histórica a revisión nueva sin validar impacto. Vincular hallazgo con ubicación, condición, impacto y corrección mínima; no duplicar informes de Veritas ni divulgar secretos. Auditoría de controles no es certificación ISO ni evaluación legal; identificar alcance y organismo/autoridad competente cuando certificación sea requisito. No abrir accesos o intervenir producción por auditoría.
+
+### I6. Madurez, indicadores y mejora continua
+Partir de evidencia de prácticas actuales, garantías y brechas; definir objetivo proporcional al producto y capacidad operativa, no a una puntuación deseada. Indicadores opcionales solo si existen datos válidos: cobertura de garantías relevantes, exposición pendiente, antigüedad de hallazgos por prioridad, tiempo de remediación/recuperación con intervalos definidos, excepciones vencidas y reincidencia. Cada indicador requiere denominador/población, período, fuente, propietario y limitaciones; sin datos no asignar cero, nivel ni tendencia. No usar número de vulnerabilidades o pruebas como medida aislada de seguridad ni penalizar detección honesta. Seleccionar mejoras por reducción de riesgo, factibilidad, dependencias y efecto verificable; considerar restricciones offline, hardware legado, industria, privacidad y capacidad del equipo. Retroalimentar aprendizaje existente solo por proceso autorizado; no editar automáticamente política, skill o marcador ni introducir auditoría repetitiva.
+
+### I7. Aplicación contextual y entrega
+Para proyectos web, desktop, Android, ERP, local-first, agentes o IT/OT seleccionar garantías reales y controles acordados; no extrapolar requisitos de cloud/web a entornos industriales aislados. Ante obligaciones de datos, seguridad física o regulación sectorial confirmar jurisdicción, producto, rol, alcance, versión y autoridad; consultar experto cuando sea material. No afirmar cumplimiento por mapear controles ni recomendar incumplir obligación por coste. Entregar a Code resultado focalizado: requisito y fuente, aplicabilidad, riesgo, control y dueño, evidencia sanitizada, dictamen, límite, tratamiento, autoridad y vigencia cuando aplique. Reutilizar contrato y registro autorizados; no imponer informe, inventario o reunión universal. Para dependencia/procedencia usar dependency-audit; para incidentes sección H; para selección de pruebas focused-testing; para aceptación general Veritas. Code coordina resolución y conserva separación de escritor/revisor.
+
+### I8. Oráculos defensivos (conceptuales; fixtures futuros autorizados)
+| ID | Garantía observable |
+|---|---|
+| SGE01 | Requisito y marco se vinculan a edición, fuente, alcance y aplicabilidad confirmada. |
+| SGE02 | Riesgo material identifica activo, condición, impacto, control y dueño sin puntuación inventada. |
+| SGE03 | Selección proporcional reutiliza garantías comunes sin imponer marcos completos. |
+| SGE04 | Excepción permitida exige autoridad, alcance, compensación, vigencia y revisión. |
+| SGE05 | Obligación no dispensable o permiso denegado no se convierte en excepción aprobada. |
+| SGE06 | Puerta de seguridad incumplida bloquea entrega afectada, no trabajo independiente seguro. |
+| SGE07 | Evidencia distingue inspección, ejecución, revisión y aceptación para objeto exacto. |
+| SGE08 | Autor no se autocertifica y ausencia de revisor requerido se declara BLOCKED. |
+| SGE09 | Cambio material invalida garantías afectadas sin descartar evidencia independiente vigente. |
+| SGE10 | Indicador o madurez sin población/fuente suficiente se declara desconocido, no cero. |
+| SGE11 | Auditoría no afirma conformidad/certificación sin alcance, requisitos y autoridad verificables. |
+| SGE12 | Mejora tiene riesgo, propietario y criterio verificable sin alterar políticas automáticamente. |
+
+Reutilizar estos oráculos dentro de QS06–QS09 y QS10 según contrato; no añadir casos ni atribuir ejecución. Registrar identidad, requisito, condición, evidencia, resultado, propietario, limitación y decisión autorizada. Mantener separación entre dictamen de Bastión, aceptación de Code y autorización del operador. No sustituir QS16 ni ampliar obligaciones de Veritas. Solo fixtures sintéticos aislados y autorizados; no manipular registros, puertas o políticas para obtener un resultado favorable.
+
+### I9. Referencias primarias y alcance
+- NIST CSF 2.0 (2024): https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
+- ISO/IEC 27001:2022, ficha oficial: https://www.iso.org/standard/27001
+- ISO/IEC 27002:2022, ficha oficial: https://www.iso.org/standard/75652.html
+- OWASP SAMM, modelo: https://owaspsamm.org/model/
+- NIST SP 800-218, SSDF 1.1 final (2022): https://csrc.nist.gov/pubs/sp/800/218/final
+- NIST SP 800-218 Rev. 1, SSDF 1.2 initial public draft: https://csrc.nist.gov/pubs/sp/800/218/r1/ipd
+
+Fuentes oficiales contrastadas el 2026-11-30 mediante fichas públicas; no se ha consultado texto completo de normas ISO de acceso restringido. Confirmar edición, enmiendas, estado final/borrador, requisitos y alcance al aplicar. No afirmar cumplimiento, nivel de madurez, certificación, crear herramientas o cambiar permisos por consultar esta referencia.

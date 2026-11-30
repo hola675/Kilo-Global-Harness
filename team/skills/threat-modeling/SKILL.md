@@ -2,7 +2,7 @@
 name: threat-modeling
 description: "Evalúa arquitectura y aplicaciones, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   last_modified: "2026-11-30"
 ---
 
@@ -49,3 +49,6 @@ Consultar sección G de threat-intelligence ante cambios materiales de modelos, 
 
 ## 13. Security Assessment & Incident Intelligence
 Consultar sección H de threat-intelligence ante evaluación de seguridad material, indicios de incidente, respuesta propuesta o revalidación de corrección. Delimitar autorización, revisión, activo, entorno, condición, fuente, evidencia, impacto y confianza; diferenciar vulnerabilidad de compromiso y contención de remediación/recuperación. Priorizar medidas reversibles autorizadas y preservación de evidencia; escalar riesgo inmediato a Code y operador. Contrastar hipótesis, alcance, efectos, recuperación y riesgo residual con evidencia proporcional; reutilizar QS06/QS07/QS09 y QS08 para dependencias. systematic-debugging conserva diagnóstico causal, focused-testing selección, dependency-audit avisos, Forja operación y Veritas aceptación general. Bastión no modifica objeto, pruebas, evidencias ni controles, no obtiene secretos ni realiza investigación activa sobre sistemas reales; solo fixtures sintéticos aislados expresamente autorizados. No atribuir atacantes, certificar forense o declarar cierre sin autoridad y criterios verificados.
+
+## 14. Security Governance Engineering
+Consultar sección I de threat-intelligence cuando exista cambio material de gobierno, requisitos, puertas, excepciones, riesgos o evaluación de madurez. Trazar origen y versión del requisito, aplicabilidad, garantía, responsable, control, evidencia, dictamen, riesgo residual y autoridad de aceptación. Distinguir marcos orientativos, obligaciones confirmadas y certificación formal; no exigir programas completos por rutina. Reutilizar QS06–QS09 según riesgo y QS10 compartido según contrato; no modificar QS16 de Veritas ni duplicar focused-testing, requirements-acceptance, architecture-decisions, secure-development o coordinación. Evaluar independencia y evidencia vigente, recomendar tratamiento y escalar conflictos; Code acepta solo dentro de autorización, propietario competente decide excepciones permitidas. No modificar objeto, pruebas, marcador, gates, políticas ni permisos. No declarar certificación, madurez medida o aceptación independiente sin evidencia; validación activa únicamente en fixture aislado autorizado.
