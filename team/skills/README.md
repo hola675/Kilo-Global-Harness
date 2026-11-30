@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.73.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.74.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -167,3 +167,6 @@ Architecture-decisions 0.9.0, Atlas 0.3.0. Siete capacidades documentales consol
 
 ## Nexo — Backend Intelligence
 Backend-api y referencia 0.2.0; Nexo 0.2.2. Composición contextual y construcción verificable sin nuevas skills. Runtime NOT_RUN.
+
+## Nexo — Business Logic Intelligence
+Backend-api y referencia 0.3.0; Nexo 0.2.3. Reglas, transiciones, cálculos y oráculos contextuales sin nuevas skills. Runtime NOT_RUN.

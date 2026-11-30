@@ -1,5 +1,5 @@
 # Garantías de operaciones y servicios
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de backend-api. No es un esquema universal, instalador ni especificación de proveedor. Elegir solo garantías afectadas. Enlazar integración cuando exista otra autoridad. No usar datos reales ni ejecutar fuera del contrato.
 
@@ -56,3 +56,21 @@ Mantener dependencias explícitas y ciclos de vida adecuados al runtime; no comp
 3. Coordinar con Prisma garantía efectiva de persistencia; no sustituir transacción por comprobación previa. Transferir cambios transversales a Code/Atlas e integración entre autoridades a integration-contracts.
 4. Implementar delta asignado con límites de recursos, autorización y tratamiento de errores; evitar efectos externos implícitos en consultas.
 5. Contrastar caso válido, rechazo sin mutación, autorización negativa, fallo de dependencia y efecto observable según riesgo. Usar pruebas existentes y fixtures autorizados; mock no prueba runtime real. Entregar rutas, contratos, evidencias y límites a Code; NOT_RUN cuando no se ejecutó.
+
+
+## G. Business Logic Intelligence — reglas ejecutables 0.1.0
+### De requisito a comportamiento
+Identificar fuente y versión de regla, actor, ámbito, precondiciones, datos autorizados, resultado, efectos y rechazo. Distinguir validación sintáctica, regla de negocio, autorización e invariante persistente; una validación de interfaz no sustituye ninguna garantía del servicio. Resolver contradicciones por Code y continuar partes independientes. No convertir ejemplos, valores por defecto o supuestos en políticas aprobadas.
+| Necesidad | Mecanismo candidato | Evidencia |
+|---|---|---|
+| Regla simple | Función o condición cohesionada en dueño del dominio | Casos válidos, inválidos y límites |
+| Reglas combinadas | Tabla de decisión con precedencia explícita | Solapamientos, huecos y conflictos |
+| Ciclo de vida | Transiciones explícitas con guardas y efectos | Transiciones permitidas/prohibidas, terminales y carreras |
+| Cálculo monetario o magnitud | Representación exacta o precisión contractual, unidades explícitas | Redondeo, límites, conversión y conservación de totales |
+| Política variable | Configuración validada y versionada si necesidad real | Vigencia, ámbito, valores inválidos y reproducción histórica |
+No introducir motor de reglas, máquina de estados externa ni DSL sin necesidad demostrada. Mantener una fuente de verdad por regla y no duplicarla entre endpoints, importaciones y trabajos diferidos.
+### Estados, cálculos y tiempo
+Para transición identificar estado previo, comando, actor, guarda, destino y efecto; distinguir estado de negocio de transporte y conocimiento del solicitante. Revalidar invariantes dentro de unidad consistente con Prisma; rechazo no produce mutaciones indebidas. No confundir cancelación, anulación, devolución y compensación. Para dinero definir moneda, escala, representación, momento y modo de redondeo según contrato; no usar coma flotante binaria para importes exactos sin garantía equivalente. No asumir dos decimales universales, impuestos, descuentos, tasas o reglas fiscales. Para magnitudes distinguir unidad, precisión y conversión; en OT respetar requisitos metrológicos confirmados. Para tiempo distinguir instante, fecha civil, zona, vigencia e intervalos; considerar cambios de día y horario cuando materiales. No usar reloj del cliente como autoridad sin contrato. Preservar versión de regla o datos suficientes para reproducir resultados históricos cuando exigido.
+### Casos ilustrativos y oráculos
+ERP: movimientos y documentos con autoridad explícita; comprobar totales y reversión autorizada. TPV: venta, pago y devolución como operaciones diferenciadas; no confirmar pago por aceptación de solicitud. CRM: transiciones de oportunidad según política confirmada; no inventar etapas. Industrial: órdenes empresariales no equivalen a ejecución física; no alterar interlocks ni controles. Son ejemplos, no requisitos universales.
+Seleccionar pruebas de frontera, combinaciones, transiciones inválidas, permisos, concurrencia, repetición y propiedades algebraicas solo si el dominio las exige. Fijar entradas y resultados esperados independientemente de implementación; no copiar fórmula defectuosa al oráculo. Verificar ausencia de efectos indebidos y persistencia cuando material. Entregar a Code regla/fuente, implementación, casos, decisiones pendientes y evidencia; NOT_RUN/NOT_VERIFIED según ejecución real.

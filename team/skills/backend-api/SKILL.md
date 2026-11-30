@@ -2,7 +2,7 @@
 name: backend-api
 description: "Diseña, implementa y diagnostica servicios de dominio, casos de uso y APIs: contratos de comandos y consultas, validación de negocio, autorización de objeto/ámbito, transacciones, idempotencia, errores, resultados inciertos y rendimiento. Usar cuando se modifica lógica de negocio o una interfaz de servicio con efectos o consumidores; también para comandos locales sin HTTP. No cargar para selección arquitectónica transversal, esquema/migración aislados, interfaz visual, infraestructura o integración contractual entre sistemas sin implementación de servicio."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-29"
 ---
 
@@ -32,3 +32,6 @@ Entregar contrato/delta, reglas y autoridad, decisión técnica, efectos esperad
 
 ## 6. Backend Intelligence — construcción contextual
 Ante un servicio nuevo o una modificación estructural asignada, consultar la sección F de operation-guarantees para seleccionar composición interna, límites de ejecución y adaptación al stack. Mantener fronteras aprobadas por Atlas y contratos de Prisma; no convertir una decisión local en cambio transversal. Para ajustes ordinarios seguir convenciones existentes. Verificar efectos y rutas de fallo antes de declarar implementación completa.
+
+## 7. Business Logic Intelligence — reglas ejecutables
+Cuando el caso de uso incluya reglas materiales, cálculos o transiciones, consultar la sección G de operation-guarantees. Convertir requisitos confirmados en reglas verificables con autoridad, precondiciones, invariantes y efectos; preservar precisión y semántica temporal. Atlas delimita dominio, Prisma garantías persistentes y Code resuelve ambigüedades. No inventar reglas ni imponer motor de reglas.
