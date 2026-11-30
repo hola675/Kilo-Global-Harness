@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.151.0",
+    "version": "0.152.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.54.0",
+    "version": "0.55.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4747,7 +4747,7 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
       "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
@@ -4886,6 +4886,14 @@
         "runtime": "NOT_RUN",
         "comparison": "NOT_RUN",
         "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
+      },
+      "architectureIntelligence": {
+        "version": "0.1.0",
+        "skillVersion": "0.4.0",
+        "agentVersion": "0.2.1",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
       }
     },
     "specializationEvaluationDecision": {

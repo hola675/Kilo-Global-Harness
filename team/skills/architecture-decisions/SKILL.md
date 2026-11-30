@@ -2,8 +2,8 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.3.0"
-  last_modified: "2026-11-28"
+  version: "0.4.0"
+  last_modified: "2026-11-29"
 ---
 
 # Arquitectura suficiente, verificable y evolutiva
@@ -39,3 +39,23 @@ Ejemplo: ERP local con pocas instalaciones y conectividad intermitente. No escog
 
 ## 6. Integración incremental con el equipo
 Separar decisiones abiertas de contratos parciales estables: identificar versión, invariantes, consumidores, condiciones de validez y límites de la parte entregada. Code puede aceptar esa parte para trabajo independiente sin aceptar toda la arquitectura. Si cambia una condición de validez, identificar interfaces y evidencia afectadas antes de continuar; no imponer espera global.
+
+
+## 7. Architecture Intelligence — selección estructural 0.1.0
+Aplicar ante una decisión material de estructura; no sustituye el método anterior ni exige un catálogo nuevo. Separar cuatro ejes combinables: organización lógica (módulos/capas), dirección de dependencias (puertos/adaptadores), topología de ejecución (proceso único/distribuido) y propiedad/consistencia de datos. No tratar estos ejes como arquitecturas mutuamente excluyentes.
+| Señal comprobable | Alternativa a evaluar | Coste o límite |
+|---|---|---|
+| Dominio sencillo y equipo pequeño | Módulos cohesionados en proceso único | Evitar capas sin responsabilidad |
+| Reglas complejas con infraestructura variable | Núcleo de dominio y adaptadores en fronteras reales | Indirección, contratos y pruebas adicionales |
+| Funciones con cambios y vocabularios distintos | Módulos por capacidad de negocio | Evitar dependencias circulares y duplicar autoridad |
+| Necesidad demostrada de aislamiento o despliegue independiente | Separación de procesos/servicios | Red, fallos parciales, observabilidad, consistencia y operación |
+| Trabajo diferido con desacoplamiento temporal necesario | Cola/eventos con identidad y recuperación | Orden, duplicados, persistencia y evolución |
+| Equipo desconectado o hardware industrial | Autoridad local y adaptadores de dispositivo | Compatibilidad, recuperación, seguridad y sincronización solo si requerida |
+### Procedimiento discriminante
+1. Identificar decisiones vinculantes, restricciones excluyentes y escenario de calidad dominante. Trazar una operación crítica de entrada a efecto confirmado, incluyendo dueño de datos, frontera de confianza y fallo relevante.
+2. Comparar conservar, reorganizar internamente o separar ejecución solo cuando viables. Evaluar coste de cambio, operación y reversibilidad con evidencia equivalente; no usar puntuaciones ficticias. Identificar el argumento más fuerte contra la opción elegida.
+3. Definir mapa mínimo de módulos: responsabilidad, interfaz pública, dependencia permitida, autoridad y criterio de cambio. Distinguir dependencia de compilación, ejecución y datos. Un diagrama no demuestra aislamiento ni cumplimiento.
+4. Proponer una comprobación discriminante: inspección de dependencias reales, contrato productor/consumidor, escenario de fallo o medición representativa según incertidumbre. No instalar herramientas ni crear PoC por rutina. Marcar NOT_VERIFIED si falta evidencia.
+5. Entregar a Code decisión, alternativa, límites, consecuencias, criterio de reconsideración y transición; señalar partes estables que permiten trabajo independiente. Si existe frontera entre autoridades consultar integration-contracts cuando pertinente, sin duplicar su procedimiento.
+### Criterios negativos
+No aprobar distribución solo por crecimiento hipotético, acceso directo a datos privados de otro módulo, dependencia circular sin justificación, doble autoridad de escritura ni garantías de recuperación inferidas de un patrón. No confundir modularidad con cantidad de carpetas. Preservar restricciones industriales, operación local y canales autorizados; no modificar controles físicos ni interlocks. Esta sección es conocimiento original documental, no certificación de arquitectura o rendimiento.
