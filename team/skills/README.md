@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.82.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.83.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -194,3 +194,6 @@ Database-modeling y referencia 0.2.0; Prisma 0.2.1. Arquitectura de persistencia
 
 ## Prisma — Database Engineering
 Database-modeling y referencia 0.3.0; Prisma 0.2.2. Garantías efectivas del motor y diagnóstico contextual sin nuevas skills. Runtime NOT_RUN.
+
+## Prisma — Data Modeling Intelligence
+Database-modeling y referencia 0.4.0; Prisma 0.2.3. Modelado contextual y garantías de representación sin nuevas skills. Runtime NOT_RUN.

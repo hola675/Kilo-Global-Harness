@@ -1,5 +1,5 @@
 # Prisma Data Intelligence — selección de persistencia y garantías
-Versión del archivo: 0.3.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.4.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de database-modeling, no instalador, motor ejecutable, política ni autorización. La selección de motor material corresponde a Atlas/Code con Prisma. Elegir fichas por invariantes, autoridad, acceso, motor/versión real, concurrencia, tamaño y coste. Comparar conservar frente a alternativa viable; no inventar benchmarks ni seleccionar por popularidad.
 
@@ -59,3 +59,24 @@ Registrar motor y versión realmente cargados, driver/binding/ORM y versiones, p
 Con Nexo definir invariante y frontera; comprobar restricciones, aislamiento y mecanismo atómico efectivo. Distinguir espera por conexión, bloqueo, deadlock, conflicto de serialización, fallo de disco y pérdida de conexión. Clasificar errores mediante códigos reales del driver, no texto localizado; retry acotado de unidad completa solo ante aborto confirmado y semántica segura. Ante commit desconocido reconciliar identidad durable. Mantener transacciones breves y orden coherente de adquisición cuando aplique. En SQLite distinguir contención BUSY de LOCKED según causa y binding; en PostgreSQL no reutilizar transacción abortada sin recuperación válida. No forzar desbloqueo, terminar sesiones ni reparar archivos activos por defecto.
 ### Operación y evidencia
 Evaluar espacio libre, crecimiento de journal/WAL, mantenimiento y checkpoints, estadísticas y capacidad de conexiones según motor; no ejecutar VACUUM, REINDEX, CHECKPOINT, ALTER ni cambios de configuración por rutina. Forja posee operación autorizada y data-migrations recuperación/migración; Prisma entrega diagnóstico, delta y efectos esperados. Usar fixtures ficticios y motor representativo para comprobar conexiones nuevas, restricciones, dos escritores, rollback, fallo de conexión, reinicio y limpieza de sesión según alcance. Registrar versión/configuración no sensible, oráculo, resultado y límites; no acreditar durabilidad por base en memoria ni por lectura de configuración. NOT_RUN/NOT_VERIFIED cuando corresponda.
+
+
+## F. Data Modeling Intelligence — significado y estructura 0.1.0
+### Niveles y procedimiento
+1. Conceptual: identificar hechos, entidades, relaciones, vocabulario, autoridad y ciclo de vida desde contratos aprobados; distinguir evento, estado y proyección. Confirmar con Nexo las reglas y excepciones, sin inventar cardinalidades.
+2. Lógico: declarar identidad estable, claves candidatas, dependencias funcionales, cardinalidad mínima/máxima en ambos sentidos, obligatoriedad, unicidad por ámbito y semántica de eliminación. Distinguir identidad externa mutable de identidad interna; una clave sustituta no elimina unicidad de negocio.
+3. Físico: traducir al motor efectivo tipos, restricciones, referencias, índices justificados y transacciones; documentar invariantes no expresables declarativamente y mecanismo atómico alternativo. No confundir diagrama o validación ORM con garantía persistente.
+### Selección de estructuras
+| Situación | Candidato | Contraste |
+|---|---|---|
+| Hecho con dependencia parcial o transitiva | Normalización 1FN–3FN/BCNF según necesidad | Evitar anomalías; verificar descomposición sin pérdida y preservación de dependencias |
+| Relación muchos a muchos | Entidad asociativa con identidad/unicidad y atributos propios | No duplicar vínculo; respetar ámbito y vigencia |
+| Relación opcional o exclusiva | Nulabilidad y restricciones explícitas | Distinguir desconocido, no aplicable y ausente cuando el dominio lo requiera |
+| Jerarquía | Adyacencia, ruta o cierre según consultas y cambios | Ciclos, profundidad, movimiento y coste de actualización |
+| Variantes de entidad | Tabla única, tablas relacionadas o documento validado | Restricciones de subtipo y consultas; evitar EAV/JSON opaco sin justificación |
+| Lectura derivada costosa | Proyección o desnormalización controlada | Fuente, actualización, frescura y reconstrucción |
+No normalizar por dogma ni desnormalizar por rendimiento supuesto. Evitar referencias polimórficas sin integridad equivalente; elegir cascadas solo según propiedad y ciclo de vida aprobados.
+### Temporalidad, exactitud y evolución
+Distinguir tiempo del hecho, vigencia de negocio y registro en sistema; usar intervalos con límites explícitos y reglas de solapamiento si aplican. Historial, snapshots o modelo bitemporal solo cuando requisitos de auditoría o reconstrucción lo exijan; no convertir todo en event sourcing. Conservar unidad, moneda, precisión, redondeo, zona horaria y semántica de nulos según contrato. Para importes exactos usar representación exacta soportada, verificar rango y conversiones; no inventar escalas. En cambios de representación identificar consumidores, compatibilidad y transformación reversible o recuperación; delegar migración a data-migrations. Para réplicas coordinar identidad y conflictos con local-first-sync.
+### Evidencia y transferencia
+Entregar modelo o delta proporcional, diccionario de campos, claves/relaciones, autoridad, invariantes, ejemplos válidos y contraejemplos. Verificar con fixtures ficticios: duplicado de clave natural, referencia huérfana, relación cruzada de ámbito, cardinalidad, nulo, cascada, intervalo solapado, precisión y reconstrucción de proyección cuando pertinentes. Probar restricciones en motor real autorizado; no certificar por ERD o revisión estática. Nexo valida significado, Atlas fronteras, Prisma representación, Veritas/Bastión contraste independiente mediante Code. Registrar NOT_RUN/NOT_VERIFIED según evidencia.
