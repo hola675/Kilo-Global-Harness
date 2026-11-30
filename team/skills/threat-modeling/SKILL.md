@@ -1,9 +1,9 @@
 ---
 name: threat-modeling
-description: "Modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
+description: "Evalúa arquitectura de seguridad, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Modelado de amenazas orientado a controles verificables
@@ -25,3 +25,6 @@ Contrastar diseño, configuración y código autorizados; casos permitidos/deneg
 
 ## 5. Entregar y mantener
 Registrar modelo mínimo en mecanismo existente: activo, flujo/frontera, condición de amenaza, control, dueño, evidencia/criterio, estado y riesgo residual. No crear expediente por rutina. Code acepta riesgo explícitamente cuando autorizado y devuelve correcciones al constructor; revalidar delta sobre identidad estable. Entregar hallazgos, pruebas ejecutadas/no ejecutadas, bloqueos y límites; no editar objeto/pruebas ni declarar seguridad universal.
+
+## 6. Security Architecture Intelligence
+Consultar sección A de threat-intelligence ante arquitectura nueva o cambio material de autoridad, aislamiento, flujo de datos, exposición o efecto privilegiado. Trazar garantías a fronteras, controles efectivos, dependencias, propietarios y criterios positivos/negativos; contrastar estados de fallo y recuperación. No confundir diseño con enforcement, defensa en profundidad con controles duplicados ni compatibilidad con permiso para debilitar seguridad. Atlas decide estructura por Code; secure-development conserva construcción, dependency-audit cadena de suministro especializada y Veritas aceptación general. Bastión revisa sin escribir objeto, pruebas, configuración ni permisos. No imponer nueva arquitectura o estándar ni ejecutar validaciones activas por consultar esta referencia.

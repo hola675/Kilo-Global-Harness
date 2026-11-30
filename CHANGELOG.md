@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.248.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.249.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -862,3 +862,6 @@ Especialización documental 0.1.0; Veritas 0.2.11, code-review y referencia 0.5.
 
 ## F08 — consolidación Veritas Quality Intelligence
 Veritas 0.3.0, test-automation 0.7.1, code-review 0.5.0, candidato Veritas 0.11.0, familia calidad/seguridad 0.12.0, contrato 0.2.0, catálogo 0.113.0, F08 0.102.0 y manifiesto 0.199.0. Diez especializaciones documentales consolidadas; selección contextual centralizada, límites del revisor aclarados, QS11–QS16 añadidos sin alterar QS06–QS09; historial de revisión no acredita revisión actual. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Bastión: Security Architecture Intelligence
+Especialización documental 0.1.0; Bastión 0.3.1, threat-modeling y referencia 0.2.0, candidato Bastión 0.1.0, familia calidad/seguridad 0.13.0, catálogo 0.114.0, F08 0.103.0, manifiesto 0.200.0. Veritas consolidado preservado, permisos y secure-development intactos. Sin instalación, runtime ni revisión independiente.
