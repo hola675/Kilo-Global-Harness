@@ -2,7 +2,7 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   last_modified: "2026-11-29"
 ---
 
@@ -109,3 +109,21 @@ Definir base identificable y contratos de caracterización; elegir corte pequeñ
 Por incremento fijar precondiciones, resultado observable, umbral de detenerse acordado, recuperación y dueño. Distinguir reversión de código/configuración, recuperación de datos y compensación de efectos externos. Antes de corte irreversible exigir autorización y evidencia de restauración o recuperación hacia delante según contrato. Un respaldo no prueba restauración; no realizar migraciones ni ensayos destructivos sobre producción. Coordinar con Code tareas independientes y congelar únicamente contratos afectados.
 ### Retirada y cierre
 Inventariar consumidores, referencias estáticas y dinámicas, rutas de carga, scripts de instalación, empaquetado y documentación pertinentes antes de retirar legado. Ausencia de import directo no demuestra desuso. Preservar datos e historial según política; no borrar por antigüedad ni ampliar alcance de limpieza. Entregar evidencia de compatibilidad, regresión y retirada o pendientes explícitos. Sin ejecución representativa registrar NOT_RUN/NOT_VERIFIED; no declarar deuda eliminada, paridad ni migración completada por diseño.
+
+
+## 11. Resilience Intelligence — continuidad y recuperación 0.1.0
+Activar cuando interrupciones, recursos limitados o dependencias indisponibles condicionen arquitectura. No duplicar semántica de reintentos y conciliación de integration-contracts, garantías de backend-api, persistencia de Prisma ni ejecución operativa de Forja.
+### Modelo de continuidad
+Identificar funciones esenciales, autoridad, dependencias críticas, dominios de fallo, efectos irreversibles y estado seguro. Distinguir disponibilidad, durabilidad, integridad, recuperabilidad y seguridad física; una no demuestra otra. Definir escenarios y objetivos RTO/RPO solo con requisitos aprobados o propuestas explícitas; no prometer pérdida cero. Priorizar invariantes sobre disponibilidad de escrituras cuando entren en conflicto.
+| Escenario | Decisión arquitectónica a contrastar | Oráculo |
+|---|---|---|
+| Corte eléctrico o terminación abrupta | Persistencia y reinicio consistente; distinguir commit de caché | Operaciones confirmadas recuperables según contrato; pendientes identificables |
+| Red ausente/intermitente | Operación local autorizada, cola durable solo si necesaria, modo degradado | Funciones permitidas disponibles; no éxito remoto ficticio |
+| Dependencia lenta o caída | Presupuestos de tiempo, aislamiento y límites de concurrencia | Fallo acotado sin saturación en cascada |
+| Memoria, disco o CPU agotados | Límites, presión inversa, admisión y reserva operativa según evidencia | Rechazo explícito, sin corrupción ni colas ilimitadas |
+| Corrupción o pérdida de almacenamiento | Copias, restauración y verificación según objetivos | Restauración representativa y comprobación de invariantes |
+| Reinicio tras actualización | Compatibilidad y recuperación por fase | Datos y consumidores compatibles o recuperación autorizada |
+### Degradación y recuperación
+Definir estados normal/degradado/no disponible/recuperación según necesidad, condiciones de entrada/salida, funciones permitidas y bloqueadas, autoridad y señal al usuario. No confundir offline con permiso para ejecutar cualquier efecto. No acumular pendientes sin límites ni descartar operaciones confirmadas por presión. Tras reinicio recuperar identidad y estado durable antes de reanudar efectos; conciliar incertidumbres por operación. Evitar tormentas de reintentos y recuperación simultánea sin control. Redundancia, failover y replicación requieren evaluar fallos correlacionados, autoridad y riesgo de split-brain; no imponer alta disponibilidad ni inferirla de duplicar procesos.
+### Evidencia y transferencia
+Por escenario registrar estímulo, condición inicial, invariante, respuesta, criterio observable, recuperación y dueño. Diferenciar revisión estática, simulación y prueba representativa; no ejecutar inyección de fallos, cortes eléctricos, saturación o restauraciones destructivas en producción. Code asigna a Nexo comportamiento, Prisma durabilidad/restauración, Forja operación y recursos, Lumen estados visibles, Bastión riesgos y Veritas contraste independiente. En OT preservar controles físicos e interlocks y escalar estado seguro al responsable autorizado; no diseñar maniobras físicas por inferencia. Entregar decisiones y pendientes selectivos; NOT_RUN cuando no se ejecutó y NOT_VERIFIED para garantías sin evidencia.

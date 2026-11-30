@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.156.0",
+    "version": "0.157.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.59.0",
+    "version": "0.60.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4747,7 +4747,7 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.8.0",
+      "version": "0.9.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
       "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
@@ -4783,7 +4783,7 @@
           "independentReview": "PENDING_CURRENT_REVISION"
         }
       ],
-      "commonSkill": "architecture-decisions 0.7.0 current; 0.2.0 historical baseline; current revision not independently reviewed",
+      "commonSkill": "architecture-decisions 0.8.0 current; 0.2.0 historical baseline; current revision not independently reviewed",
       "mission": "one synthetic reservation/order service; local command interface and integration boundary with simulated durable authority, no real data or external services; exact stack/fixture subject to preflight",
       "cases": [
         {
@@ -4927,6 +4927,14 @@
         "referenceVersion": "0.2.0",
         "atlasVersion": "0.2.5",
         "nexoVersion": "0.2.1",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "resilienceIntelligence": {
+        "version": "0.1.0",
+        "skillVersion": "0.8.0",
+        "agentVersion": "0.2.6",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"
