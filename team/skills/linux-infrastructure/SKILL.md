@@ -2,7 +2,7 @@
 name: linux-infrastructure
 description: "Diseña y diagnostica operaciones Linux: distribución, servicios, permisos, almacenamiento, redes, logs, dependencias, configuración y recuperación. Usar para scripts, configuración y fallos operativos en Linux/hosts/contenedores autorizados. No cargar para Windows, lógica de aplicación, pipelines CI genéricos, modelado de datos ni cambios de infraestructura sin alcance."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-30"
 ---
 
@@ -31,3 +31,6 @@ Consultar sección A de linux-operations ante decisiones materiales de plataform
 
 ## 7. Linux Systems Engineering — servicios y estado operativo
 Consultar sección B de linux-operations para cambios materiales de servicios, almacenamiento, identidad, aislamiento o scripts POSIX/Bash. Fijar init y configuración efectiva, grafo de dependencias, identidad y límites, datos persistentes y salud funcional. Validar precondiciones, configuración, efectos y recuperación; distinguir orden de arranque de disponibilidad, consumo de presión y reinicio de reparación. En sistemas industriales respetar operación local y límites OT. No sustituir arquitectura, consistencia de datos ni revisión independiente.
+
+## 8. Network & Connectivity Intelligence
+Consultar sección C de linux-operations para diagnóstico de red Linux, namespaces, rutas, resolución, proxy y servicios. Identificar proceso, destino y ruta efectiva; probar por capas con herramientas disponibles y autorización. Distinguir acceso local, tránsito, NAT, DNS y aplicación; no inferir conectividad de un ping ni modificar reglas para forzar éxito. Preservar políticas de red y límites OT.

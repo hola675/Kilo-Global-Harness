@@ -1,5 +1,5 @@
 # Operación Linux — capas de diagnóstico y cambio
-Versión del archivo: 0.3.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.4.0 | Última modificación: 2026-11-30
 
 Referencia propia de linux-infrastructure. No script ni autorización. Herramientas dependen de distro, versión y permisos; consultar documentación primaria correspondiente.
 | Situación | Evidencia y decisión |
@@ -39,3 +39,14 @@ Fijar POSIX sh o Bash y versión; usar sintaxis soportada, argumentos separados,
 
 ### Oráculos y entrega
 Probar en fixture autorizado configuración inválida, dependencia no disponible, servicio activo sin readiness, identidad sin permiso, límite de recursos, espacio/inodos agotados simulados, reinicio durante operación y retorno de configuración según impacto. Verificar salud mediante objetivo funcional acotado y autorizado, estado persistente, logs sanitizados y ausencia de efectos duplicados. Registrar entorno, comandos, códigos, archivos/hashes, límites y recuperación; distinguir prueba estática, simulación y ejecución real. NOT_RUN/BLOCKED si falta acceso, fixture o permiso; no reiniciar servicios ni instalar paquetes por consultar esta referencia.
+
+## C. Network & Connectivity Intelligence — red Linux 0.1.0
+
+### Contrato y diagnóstico por capas
+Fijar proceso/UID, namespace, destino autorizado, protocolo, familia IPv4/IPv6, intervalo, expectativa y restricciones. Identificar interfaz, enlace, direcciones, prefijo, gateway, ruta efectiva y reglas de selección; no deducir ruta de la tabla principal si hay routing por políticas. Separar asignación DHCP/estática de conectividad, ruta de retorno de salida y MTU de pérdida general. Inspección según herramientas presentes: ip link/address/route get/rule, ss, resolvectl o mecanismo de resolución efectivo; no asumir systemd-resolved, NetworkManager, privilegios o acceso a namespace. DNS: distinguir resolución por aplicación, sistema, proxy y túnel; comparar A/AAAA, split DNS y caché cuando pertinente, sin cambiar resolver por defecto. Transporte: distinguir timeout, rechazo y fallo de negociación; ICMP bloqueado no demuestra indisponibilidad TCP. TLS: validar nombre, reloj, cadena y CA efectiva; no desactivar verificación. Confirmar protocolo y respuesta esperada en el proceso afectado, no solo en curl de otro entorno.
+
+### Proxy, túneles y redes compartidas
+Inventariar configuración efectiva por proceso (variables, no_proxy, cliente, servicio), proxy HTTP CONNECT o SOCKS5, resolución local/remota según cliente, VPN/TUN, rutas superpuestas y DNS dividido. No mostrar credenciales, no convertir acceso directo en bypass de controles; pruebas directas o por proxy solo si ambas rutas están aprobadas. Para cliente compartido distinguir DHCP, gateway, DNS, forwarding, firewall, NAT y ruta de retorno; identificar backend efectivo nftables/iptables u otro sin asumir equivalencia. Diferenciar conectividad del host y del cliente. Capturas acotadas por interfaz/flujo solo con permiso específico y sanitización; evitar payloads, credenciales y tráfico ajeno. En OT, no escanear redes ni probar actuadores; usar destinos y pruebas pasivas o funcionales expresamente aprobados.
+
+### Corrección y oráculos
+Elegir hipótesis y prueba discriminante de menor impacto; comparar línea base y estado final. Registrar ruta, resolución, conexión, TLS y respuesta funcional por contexto; no confundir disponibilidad del proxy con acceso al servicio. Cambios de rutas, DNS, forwarding, NAT, firewall, certificados y VPN requieren plan, autorización, retorno y verificación de no regresión; preservar acceso administrativo y políticas. Casos: DNS válido sin ruta, puerto abierto sin aplicación, IPv6/IPv4 divergentes, proxy activo con destino inaccesible, cliente sin retorno, TLS rechazado y pérdida intermitente. Usar fixtures autorizados; no generar tráfico de carga ni manipular infraestructura por consultar esta referencia. NOT_RUN/BLOCKED cuando falte capacidad.

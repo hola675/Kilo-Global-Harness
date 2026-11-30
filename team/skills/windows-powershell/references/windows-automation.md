@@ -1,5 +1,5 @@
 # Windows: compatibilidad, diagnóstico y propiedad
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-30
 
 Referencia propia, no instalador ni permiso. Seleccionar solo escenarios pertinentes.
 | Contexto | Control |
@@ -28,3 +28,14 @@ Usar exclusión de concurrencia apropiada al recurso, staging y reemplazo atómi
 
 ### Oráculos y entrega
 Probar parser y ejecución en versión objetivo, CMD con espacios/Unicode/metacaracteres, usuario sin privilegios, entrada inválida, código nativo inesperado, simulación sin efectos, aplicación repetida, drift, enlace fuera de raíz, interrupción entre intención y efecto y restauración según alcance. Comparar estado real anterior/posterior, hashes y objetivo funcional; no acreditar ejecución por mensajes. Usar fixtures descartables autorizados; no tocar servicios, registro, red o instalación real sin permiso específico. Entregar versión, modos, códigos, archivos, evidencia, recuperación y NOT_RUN/BLOCKED cuando falte host o autorización.
+
+## B. Network & Connectivity Intelligence — red Windows 0.1.0
+
+### Identidad y capas
+Fijar proceso, usuario, destino autorizado, protocolo, familia IP y expectativa. Inspeccionar adaptadores físicos/virtuales, dirección/prefijo, DHCP, gateway, métricas y ruta efectiva; usar Get-NetIPConfiguration, Get-NetRoute, Find-NetRoute o equivalentes disponibles según versión, sin asumir módulos. Comparar resolución efectiva (DNS del adaptador, políticas, caché y cliente) y transporte; Resolve-DnsName/Test-NetConnection aportan evidencia parcial, no prueban respuesta de aplicación. Distinguir IPv4/IPv6, ruta de retorno, MTU y pérdida; ping bloqueado no prueba fallo TCP. TLS: verificar nombre, reloj, cadena, almacén de CA del cliente y error concreto; no relajar controles.
+
+### Proxy, VPN y conectividad compartida
+Distinguir WinHTTP, configuración de proxy del usuario/PAC, variables de entorno, reglas por aplicación (p. ej. Proxifier) y configuración propia del runtime. Si existen OneTunnel/Xray u otros, identificar proceso, listener, protocolo HTTP/SOCKS5, adaptador TUN, ruta efectiva y resolución local/remota según cliente; un listener abierto no prueba salida del túnel. Probar desde el proceso afectado por la ruta aprobada; no eludir proxy corporativo ni exponer credenciales. Para ICS/hotspot/USB, identificar interfaz origen y cliente, dirección, DHCP, gateway, DNS, reenvío, NAT, firewall y retorno; no asumir que reglas de proxy por proceso cubren tráfico reenviado. Verificar cliente real, no solo host. No reinstalar adaptadores, resetear red, alterar métricas o reiniciar servicios por rutina.
+
+### Corrección y evidencia
+Registrar hipótesis, prueba de menor impacto y evidencia por capa; comprobar puerto, TLS y respuesta de aplicación con cliente equivalente. Capturas o trazas (p. ej. pktmon si disponible) solo con autorización, filtro, duración y sanitización; no recoger tráfico ajeno o secretos. Antes de mutar rutas, DNS, proxy, ICS, VPN, firewall o certificados, documentar configuración previa, ámbito, propietario, impacto y retorno, con autorización específica y preservación de acceso administrativo. Casos negativos: DNS correcto sin transporte, SOCKS activo sin destino, host online/cliente offline, split DNS, TLS rechazado, proxy de sistema distinto del proceso y retorno ausente. Comparar línea base y objetivo funcional en host/cliente pertinentes; NOT_RUN/BLOCKED si falta acceso o herramienta. No cambiar configuración ni ejecutar pruebas de carga por leer esta referencia.

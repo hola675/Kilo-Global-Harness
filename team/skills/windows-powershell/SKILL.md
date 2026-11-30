@@ -1,8 +1,8 @@
 ---
 name: windows-powershell
-description: "Diseña, revisa y diagnostica automatización Windows, CMD y PowerShell: versiones 5.1/7, rutas, procesos, errores, códigos nativos, permisos, instalación, inventario, simulación y recuperación selectiva. Usar para scripts o diagnóstico Windows con impacto operativo. No cargar para lógica de aplicación, CI genérico, Linux, ni cambios de red o sistema no autorizados."
+description: "Diseña, revisa y diagnostica automatización y conectividad Windows, CMD y PowerShell: versiones 5.1/7, rutas, procesos, errores, códigos nativos, permisos, instalación, inventario, simulación y recuperación selectiva. Usar para scripts o diagnóstico Windows con impacto operativo. No cargar para lógica de aplicación, CI genérico, Linux, ni cambios de red o sistema no autorizados."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-30"
 ---
 
@@ -28,3 +28,6 @@ Validar parser en versión objetivo, ejecución autorizada, entradas inválidas,
 
 ## 6. Windows Automation Intelligence
 Consultar sección A de windows-automation para scripts de mantenimiento, instalación y recuperación con efectos materiales. Fijar contrato de shell, preflight, inventario de propiedad, plan determinista, journal de efectos y postcondiciones. Distinguir recuperación compensatoria de atomicidad real; no prometer rollback de efectos irreversibles. Validar compatibilidad en el host objetivo y conservar modo diagnóstico sin mutaciones. No ampliar permisos ni instalar dependencias por defecto.
+
+## 7. Network & Connectivity Intelligence
+Consultar sección B de windows-automation para conectividad Windows, proxy por proceso, VPN/TUN, ICS y clientes compartidos. Identificar ruta y resolución efectivas, distinguir WinHTTP, configuración de usuario y reglas de aplicaciones; comprobar transporte, TLS y objetivo funcional. No asumir que proxy del host se propaga al cliente. No cambiar red, seguridad, certificados ni servicios sin autorización específica y retorno verificable.
