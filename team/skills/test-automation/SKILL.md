@@ -1,8 +1,8 @@
 ---
 name: test-automation
-description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
+description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness, regresiones y compatibilidad. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   last_modified: "2026-11-30"
 ---
 
@@ -40,3 +40,6 @@ Consultar sección D de test-intelligence para recorridos materiales de usuario 
 
 ## 10. Regression Testing Engineering
 Consultar sección E de test-intelligence ante diseño o revisión material de una prueba de regresión, reproducción de un defecto o insuficiencia de su oráculo. Fijar identidad de base/candidato, contrato, condiciones comparables y efecto esperado; discriminar causa, conservar regresiones únicas y comprobar corrección sin debilitar aserciones. focused-testing conserva selección por impacto, equivalencia, reutilización y quality-baseline; no duplicar su política ni modificar marcador como revisor. Code asigna al constructor y autoriza ejecución; Veritas mantiene independencia. No revertir cambios, modificar ramas ni ejecutar pruebas sobre producción por leer esta referencia.
+
+## 11. Compatibility Testing Engineering
+Consultar sección F de test-intelligence para garantías materiales de compatibilidad de plataformas, motores de render, versiones de API, consumidores, esquemas, instalaciones y actualizaciones. Definir matriz de soporte aprobado, perfiles representativos y evidencia por combinación y capa; probar fronteras, fallback y conservación de garantías según riesgo. No extrapolar de emulación, build, mock, motor moderno o plataforma distinta. Forja valida entorno, Lumen adaptación, Nexo contratos y Prisma datos; Code asigna escritor y autoriza ejecución, Veritas conserva independencia. No instalar, actualizar, cambiar configuración ni ejecutar dispositivos o servicios reales por leer esta referencia.
