@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.198.0",
+    "version": "0.199.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.101.0",
+    "version": "0.102.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5690,19 +5690,19 @@
       }
     },
     "qualitySecurityCandidate": {
-      "version": "0.11.0",
+      "version": "0.12.0",
       "last_modified": "2026-11-30",
       "baseRevision": "d8c717bb13b8d4df4de8ecec71ea1eb7cc8094d7",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
       "contract": {
         "path": "tests/F08-QUALITY-SECURITY.md",
-        "version": "0.1.0"
+        "version": "0.2.0"
       },
       "skills": [
         {
           "id": "test-automation",
           "owner": "Veritas",
-          "version": "0.7.0",
+          "version": "0.7.1",
           "path": "team/skills/test-automation/SKILL.md",
           "references": [
             "team/skills/test-automation/references/test-intelligence.md"
@@ -5799,6 +5799,30 @@
         {
           "id": "QS10",
           "status": "NOT_RUN"
+        },
+        {
+          "id": "QS11",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS12",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS13",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS14",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS15",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "QS16",
+          "status": "NOT_RUN"
         }
       ],
       "directReview": {
@@ -5847,9 +5871,10 @@
           "no automatic dependency updates or external scan",
           "no quality-baseline policy change in specialization; deferred common review retained"
         ],
-        "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
+        "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance",
+        "scope": "HISTORICAL_ORIGINAL_CANDIDATE_ONLY_NOT_CURRENT_REVISION"
       },
-      "review": "HISTORICAL_AUTHOR_REVIEW_CURRENT_REVISION_PENDING",
+      "review": "HISTORICAL_AUTHOR_REVIEW_CURRENT_REVISION_INDEPENDENT_PENDING",
       "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
       "nativeLoad": "NOT_RUN",
       "application": "NOT_RUN",
@@ -5857,15 +5882,17 @@
       "comparison": "NOT_RUN",
       "installable": false,
       "veritasCandidate": {
-        "version": "0.10.0",
+        "version": "0.11.0",
         "last_modified": "2026-11-30",
-        "status": "DOCUMENTARY_SPECIALIZATIONS_COMPLETE_CONSOLIDATION_PENDING",
+        "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
         "documentarySpecializations": {
           "planned": 10,
           "documented": 10,
           "scope": "TWO_ORIGINAL_SKILLS_PLUS_EXISTING_CONTEXTUAL_SKILLS_WHEN_APPLICABLE",
           "independentReview": "PENDING",
-          "status": "DOCUMENTED_CONSOLIDATION_PENDING"
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+          "runtime": "NOT_RUN",
+          "installable": false
         },
         "qualityArchitectureIntelligence": {
           "version": "0.1.0",
@@ -5961,6 +5988,42 @@
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"
+        },
+        "consolidation": {
+          "version": "0.1.0",
+          "agentVersion": "0.3.0",
+          "knowledgeVersion": "0.2.0",
+          "baseRevision": "030b581e965d2ce8bd8cbdf702c92f0be5a06d04",
+          "skills": [
+            {
+              "id": "test-automation",
+              "version": "0.7.1",
+              "referenceVersion": "0.7.0",
+              "specializedSections": 6
+            },
+            {
+              "id": "code-review",
+              "version": "0.5.0",
+              "referenceVersion": "0.5.0",
+              "specializedSections": 4
+            }
+          ],
+          "contract": {
+            "path": "tests/F08-QUALITY-SECURITY.md",
+            "version": "0.2.0",
+            "addedCases": [
+              "QS11",
+              "QS12",
+              "QS13",
+              "QS14",
+              "QS15",
+              "QS16"
+            ],
+            "status": "NOT_RUN"
+          },
+          "review": "AUTHOR_DOCUMENTARY_CONSOLIDATION_INDEPENDENT_PENDING",
+          "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+          "installable": false
         }
       }
     },
