@@ -2,7 +2,7 @@
 name: threat-modeling
 description: "Evalúa arquitectura y aplicaciones, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   last_modified: "2026-11-30"
 ---
 
@@ -46,3 +46,6 @@ Consultar sección F de threat-intelligence ante cambios materiales en host, ser
 
 ## 12. AI & Agent Security Intelligence
 Consultar sección G de threat-intelligence ante cambios materiales de modelos, instrucciones, datos externos, memoria/RAG, delegación, herramientas o autonomía. Trazar identidad, autoridad, procedencia, ámbito, recurso, destino, efecto y evidencia; separar contenido no confiable de instrucciones autorizadas y capacidad declarada de permiso y ejecución efectivos. Evaluar límites de contexto y recuperación, efectos sensibles, aislamiento entre tareas/proyectos, validación de salidas y contención de fallos; mantener autonomía dentro de contrato. Reutilizar QS06/QS07/QS09 y QS08 para procedencia, sin duplicar skills de coordinación, tool-mcp-discovery, secure-development ni dependency-audit. Bastión no modifica objeto, pruebas, políticas, memoria ni permisos; comprobación activa solo en fixtures sintéticos aislados específicamente autorizados, sin ataques operativos, credenciales reales ni servicios externos. Code asigna escritor y aceptación; Veritas conserva aceptación general.
+
+## 13. Security Assessment & Incident Intelligence
+Consultar sección H de threat-intelligence ante evaluación de seguridad material, indicios de incidente, respuesta propuesta o revalidación de corrección. Delimitar autorización, revisión, activo, entorno, condición, fuente, evidencia, impacto y confianza; diferenciar vulnerabilidad de compromiso y contención de remediación/recuperación. Priorizar medidas reversibles autorizadas y preservación de evidencia; escalar riesgo inmediato a Code y operador. Contrastar hipótesis, alcance, efectos, recuperación y riesgo residual con evidencia proporcional; reutilizar QS06/QS07/QS09 y QS08 para dependencias. systematic-debugging conserva diagnóstico causal, focused-testing selección, dependency-audit avisos, Forja operación y Veritas aceptación general. Bastión no modifica objeto, pruebas, evidencias ni controles, no obtiene secretos ni realiza investigación activa sobre sistemas reales; solo fixtures sintéticos aislados expresamente autorizados. No atribuir atacantes, certificar forense o declarar cierre sin autoridad y criterios verificados.

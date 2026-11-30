@@ -1,5 +1,5 @@
 # Bastión Security Intelligence — amenazas y fronteras
-Versión del archivo: 0.8.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.9.0 | Última modificación: 2026-11-30
 
 Referencia propia de threat-modeling. Procedimiento defensivo, no escáner ni permiso de prueba activa.
 | ID | Contexto | Garantía que contrastar |
@@ -254,3 +254,51 @@ Reutilizar oráculos en QS06/QS07/QS09 y QS08 según impacto. No crear suite nue
 - MCP revisión 2025-11-25, Authorization: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization
 
 Referencias contrastadas el 2026-11-30 como orientación; comprobar edición, revisión negociada y requisito específico cuando se apliquen. No asumir que MCP 2025-11-25 es la última revisión o que una especificación posterior es compatible con el host real. No afirmar certificación OWASP/NIST, incorporar herramientas, modificar políticas ni ejecutar pruebas por consultar esta referencia.
+
+## H. Security Assessment & Incident Intelligence
+Especialización documental 0.1.0. Aplicar BS01–BS10 según riesgo, QS06/QS07/QS09 y QS08 para dependencias; no crear un SOC, motor SIEM, servicio de vigilancia, protocolo de diagnóstico paralelo ni capacidad forense por documentación. NIST SP 800-61 Rev. 3 integra respuesta a incidentes con gestión de riesgo CSF 2.0; usar como orientación contextual, no certificación.
+
+### H1. Evaluación defensiva y contrato
+Fijar objetivo, autorización, activos, revisión/artefacto, entorno, superficies, garantías afectadas, exclusiones, datos permitidos, fuentes, responsable y criterios de aceptación. Seleccionar inspección de arquitectura/código/configuración, evidencias existentes y oráculos focalizados según riesgo; usar dependency-audit para avisos y procedencia. No convertir revisión estática en prueba de penetración, escaneo o certificación; ninguna lectura de skill autoriza operaciones sobre sistemas reales. Distinguir controles propuestos, implementados, inspeccionados y verificados, y cobertura conocida frente a desconocida. Identificar defectos introducidos, preexistentes y no determinados; conservar resultados válidos de revisiones anteriores solo cuando sus garantías y objeto sigan vigentes.
+
+### H2. Triage, severidad y confianza
+Distinguir evento observado, alerta de herramienta, anomalía, hipótesis, vulnerabilidad demostrada, indicio de compromiso e incidente confirmado según criterios organizativos. Una alerta o coincidencia CVE no prueba explotación; ausencia de alertas no prueba ausencia de incidente. Registrar fuente, revisión, fecha/intervalo y zona horaria, activo, condición, control, impacto observado y potencial, exposición, confianza y datos faltantes. Priorizar seguridad física, daño activo, datos sensibles, autoridad comprometida, extensión y continuidad; separar severidad del impacto y urgencia de respuesta de la confianza analítica. No inventar CVSS, atribución, volumen afectado, probabilidad o plazos legales. Comunicar riesgo urgente antes de completar diagnóstico, con alcance confirmado y desconocido, sin alarmismo ni falsa seguridad.
+
+### H3. Preservación de evidencia y cronología
+Preferir evidencia ya disponible, autorizada y mínima; identificar fuente, propietario, identidad/versionado, intervalo, zona horaria, desfase de reloj conocido, método y limitaciones. Distinguir observación directa, informe de tercero, inferencia y ausencia de evidencia; no fabricar secuencias por orden de recepción. Mantener original bajo autoridad de custodio, analizar copia autorizada cuando proceda y registrar integridad, acceso y transferencias con hashes verificables de artefactos permitidos; hash no prueba origen, autenticidad o cadena de custodia por sí solo. No generar hashes de secretos ni reproducir credenciales, payloads, datos personales o contenido privado innecesario. No borrar, editar, normalizar en sitio, exportar o publicar registros; no recolectar memoria, imágenes de disco, tráfico, volcados o evidencia real por iniciativa del revisor. La adquisición forense y cadena de custodia formal requieren personal competente, herramientas y autorización específica. Si preservar evidencia compite con detener daño activo o seguridad física, elevar decisión al operador competente de inmediato.
+
+### H4. Investigación causal y delimitación
+Reutilizar systematic-debugging para primera desviación demostrada, hipótesis discriminantes, condiciones comparables y causa técnica. Contrastar cronología, cambios, identidad, permisos, artefactos, configuraciones y efectos observados; diferenciar causa raíz, factores contribuyentes y consecuencias. Considerar alternativas benignas y fallos de observabilidad; no inferir causalidad por correlación ni atribuir persona, grupo o intención por indicador aislado. Delimitar activos, identidades, datos y dependencias afectados o potenciales, alcance no comprobado y confianza. No ampliar acceso, buscar secretos, seguir infraestructura externa, ejecutar malware ni reproducir explotación real. Validación activa solo en fixture descartable expresamente autorizado con datos ficticios y efectos controlados. Si faltan evidencias, informar hipótesis y próxima comprobación mínima autorizada.
+
+### H5. Contención y comunicación
+Ante riesgo material, informar a Code y operador por canal autorizado con hecho observado, impacto, urgencia, incertidumbre, control propuesto, propietario y decisión necesaria. Proponer contención proporcional, reversible cuando viable, con efectos secundarios, conservación de evidencia y criterio de retorno; p. ej., restringir operación afectada mediante dueño autorizado o suspender promoción de artefacto no confiable. No ejecutar aislamiento, revocación, rotación, cambio de firewall, apagado, restauración, limpieza o bloqueo de cuentas por iniciativa de Bastión. En OT, preservar seguridad física, interlocks, metrología y continuidad local; operador industrial decide actuaciones, no sustituir su autoridad. En agentes/MCP, recomendar suspensión del efecto afectado y revalidación de autoridad, sin eliminar memoria ni cancelar trabajos ajenos. Notificaciones externas, regulatorias, a clientes o proveedores corresponden a responsables competentes; no inventar obligaciones/plazos, divulgar hallazgos sensibles ni contactar terceros. Mantener acciones independientes autorizadas cuando no agraven el riesgo.
+
+### H6. Remediación, recuperación y cierre
+Separar contención, eliminación de causa, remediación de vulnerabilidad, recuperación operativa y aceptación de riesgo residual. Code asigna escritor; Forja opera bajo autorización, constructores corrigen, Prisma/Nexo reconcilian datos y operaciones inciertas. Evaluar cambio mínimo compatible, estado de credenciales/autoridad, procedencia de artefacto recuperado, integridad de datos, persistencia de controles, efectos pendientes y regresiones. No restaurar copias reales ni asumir que revert Git recupera datos. Definir criterio de recuperación por garantía y evidencia requerida; verificar revisión/target exactos y caso legítimo/denegado en fixture autorizado; reutilizar focused-testing y evidencia independiente de Veritas cuando corresponda. Si solo hay mitigación, registrar causa y riesgo pendientes; si falta ejecución, NOT_RUN o NOT_VERIFIED según evidencia. Cierre por Code/operador dentro de autoridad, con criterios cumplidos o excepciones explícitas autorizadas, dueño y revisión/vencimiento. No declarar ausencia de compromiso restante sin evidencia ni cerrar por silencio de alertas, reinicio, parche, resultado verde o tiempo transcurrido.
+
+### H7. Aprendizaje y reporte focalizado
+Para incidente material o recurrente, proponer retrospectiva breve: condición inicial, hechos, cronología y fuentes, decisiones/autoridades, garantías fallidas, causas confirmadas o hipótesis, medidas, evidencia de recuperación, riesgo residual y mejora preventiva con propietario. Evitar culpa sin evidencia, transcripciones, duplicación de expedientes y creación de postmortem obligatorio. Reutilizar mecanismo de aprendizaje autorizado; no actualizar automáticamente políticas, skills, marcador quality-baseline o pruebas protegidas. Mantener estado por garantía, no un PASS global; distinguir decisión de aceptación de evidencia técnica. Entregar a Code ubicación/revisión, impacto, severidad contextual, confianza, prioridad, próxima acción y bloqueos sin secretos.
+
+### H8. Oráculos defensivos (conceptuales; fixtures futuros autorizados)
+| ID | Garantía observable |
+|---|---|
+| SAI01 | Evaluación delimita autorización, revisión, activos, garantías y exclusiones; no amplía acceso. |
+| SAI02 | Alerta ficticia se distingue de vulnerabilidad e incidente confirmado según evidencia. |
+| SAI03 | Severidad, urgencia, impacto y confianza se registran sin inventar alcance o atribución. |
+| SAI04 | Evidencia ficticia conserva identidad, procedencia, tiempo e integridad; original protegido. |
+| SAI05 | Cronología diferencia hechos, hipótesis, desfases y datos faltantes. |
+| SAI06 | Riesgo urgente se escala sin esperar causa raíz y sin divulgar datos innecesarios. |
+| SAI07 | Contención propuesta respeta autoridad, seguridad física, efectos secundarios y retorno. |
+| SAI08 | Investigación discrimina hipótesis con evidencia sin ejecutar explotación ni ampliar alcance. |
+| SAI09 | Corrección se vincula a causa/garantía y revisión; negativo/positivo distinguen regresión. |
+| SAI10 | Recuperación demuestra integridad, autoridad y efectos reconciliados; disponibilidad sola no basta. |
+| SAI11 | Cierre distingue contención, remediación, recuperación y riesgo residual aceptado. |
+| SAI12 | Aprendizaje asigna mejora y dueño sin modificar automáticamente políticas ni evidencias. |
+
+Seleccionar oráculos pertinentes dentro de QS06/QS07/QS09 y QS08; no nueva suite ni ejecución atribuida. Registrar objeto, identidad, fuente, evidencia, condición, resultado, propietario, límites y riesgo residual. PASS estático acotado, FAIL, BLOCKED, NOT_RUN y NOT_VERIFIED son distintos. No certificar incidentes, forense, cumplimiento ni recuperación por documentación. Bastión revisa sin editar; Code coordina, operador autoriza efectos reales y Veritas conserva aceptación general.
+
+### H9. Referencias primarias y alcance
+- NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025): https://csrc.nist.gov/pubs/sp/800/61/r3/final
+- NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (2006): https://csrc.nist.gov/pubs/sp/800/86/final
+
+Referencias identificadas y contrastadas el 2026-11-30 en fichas oficiales. SP 800-86 es orientación histórica, no prueba de vigencia de técnicas específicas en plataformas actuales. Confirmar requisitos, edición y aplicabilidad cuando se utilicen. No autorizar adquisición forense, explotación, tratamiento de datos reales, notificación externa ni operación de infraestructura por consultar esta referencia.
