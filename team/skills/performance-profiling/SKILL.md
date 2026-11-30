@@ -1,8 +1,8 @@
 ---
 name: performance-profiling
-description: "Diagnostica y optimiza rendimiento con evidencia: latencia, throughput, CPU, memoria, I/O, red, render, arranque y recursos limitados. Usar ante problema medible, regresión o presupuesto de rendimiento material o diagnóstico de observabilidad asociado; fija baseline, perfiles, hipótesis, cambio focalizado y medición comparable. No cargar para optimización especulativa, error funcional sin impacto medido, diseño visual aislado ni introducir telemetría por defecto."
+description: "Diagnostica y optimiza rendimiento con evidencia: latencia, throughput, CPU, memoria, I/O, red, render, arranque y recursos limitados. Usar ante síntoma medible, regresión, presupuesto de rendimiento o diagnóstico de observabilidad asociado; fija baseline, perfiles, hipótesis, cambio focalizado y medición comparable. No cargar para optimización especulativa, error funcional sin hipótesis de rendimiento, diseño visual aislado ni introducir telemetría por defecto."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   last_modified: "2026-11-30"
 ---
 

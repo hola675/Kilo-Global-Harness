@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.187.0",
+    "version": "0.188.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.90.0",
+    "version": "0.91.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5333,13 +5333,13 @@
       }
     },
     "platformCandidate": {
-      "version": "0.11.0",
+      "version": "0.12.0",
       "last_modified": "2026-11-30",
       "baseRevision": "a453fc68e380d445a873dbe4fdfa026924f6bf86",
-      "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+      "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
       "contract": {
         "path": "tests/F08-PLATFORM.md",
-        "version": "0.1.0"
+        "version": "0.2.0"
       },
       "skills": [
         {
@@ -5350,7 +5350,7 @@
           "references": [
             "team/skills/desktop-tauri/references/native-platforms.md"
           ],
-          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
           "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         },
@@ -5362,7 +5362,7 @@
           "references": [
             "team/skills/windows-powershell/references/windows-automation.md"
           ],
-          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
           "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         },
@@ -5374,7 +5374,7 @@
           "references": [
             "team/skills/linux-infrastructure/references/linux-operations.md"
           ],
-          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
           "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         },
@@ -5386,27 +5386,27 @@
           "references": [
             "team/skills/devops-ci/references/delivery-intelligence.md"
           ],
-          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
           "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         },
         {
           "id": "performance-profiling",
           "owner": "Forja",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "path": "team/skills/performance-profiling/SKILL.md",
           "references": [
             "team/skills/performance-profiling/references/performance-intelligence.md"
           ],
-          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
           "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         }
       ],
       "knowledge": {
         "name": "Forja Platform Intelligence",
-        "version": "0.1.0",
-        "mode": "five original conditional references; 40 contextual scenarios, no runtime or search engine",
+        "version": "0.2.0",
+        "mode": "five original conditional references; original 40 contextual scenarios plus ten documentary specializations in thirteen reference sections; no runtime or search engine",
         "newAgent": false,
         "newSkillBeyondPlanned": false
       },
@@ -5450,6 +5450,22 @@
         },
         {
           "id": "PL10",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL11",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL12",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL13",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "PL14",
           "status": "NOT_RUN"
         }
       ],
@@ -5509,7 +5525,7 @@
         ],
         "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance"
       },
-      "review": "HISTORICAL_AUTHOR_REVIEW_CURRENT_REVISION_PENDING",
+      "review": "AUTHOR_DOCUMENTARY_CONSOLIDATION_INDEPENDENT_PENDING",
       "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
       "nativeLoad": "NOT_RUN",
       "application": "NOT_RUN",
@@ -5640,8 +5656,37 @@
         "planned": 10,
         "documented": 10,
         "scope": "FIVE_ORIGINAL_SKILLS",
-        "status": "DOCUMENTED_CONSOLIDATION_PENDING",
-        "independentReview": "PENDING"
+        "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "consolidation": {
+        "version": "0.1.0",
+        "reviewedRevision": "59ba60481e1b99d311f3544252664542f9cc3b5e",
+        "reviewer": "assistant (author; not independent)",
+        "status": "AUTHOR_DOCUMENTARY_CONSOLIDATION",
+        "findings": [
+          "agent duplicated operational constraints across ten sections; compact contextual selection and explicit native invocation evidence",
+          "performance-profiling activation excluded functional symptoms before measurement; clarify hypothesis-based activation",
+          "PL01–PL10 lacked explicit expanded coverage of network, release update, resilience and cross-specialist coordination",
+          "historical directReview checks describe initial 0.1.0 revisions, not current skills"
+        ],
+        "agentVersion": "0.3.0",
+        "skillVersions": {
+          "desktop-tauri": "0.3.0",
+          "windows-powershell": "0.3.0",
+          "linux-infrastructure": "0.5.0",
+          "devops-ci": "0.5.0",
+          "performance-profiling": "0.2.1"
+        },
+        "referenceSections": 13,
+        "contractVersion": "0.2.0",
+        "cases": 14,
+        "priorDirectReviewScope": "HISTORICAL_INITIAL_REVISION_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
       }
     },
     "qualitySecurityCandidate": {
