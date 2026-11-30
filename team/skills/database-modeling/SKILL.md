@@ -2,7 +2,7 @@
 name: database-modeling
 description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   last_modified: "2026-11-30"
 ---
 
@@ -44,3 +44,6 @@ Consultar sección H de modeling-intelligence ante riesgos materiales de pérdid
 
 ## 11. Data Security Engineering — protección de persistencia
 Consultar sección I de modeling-intelligence ante cambios materiales de acceso, aislamiento, cifrado, datos sensibles o exposición de copias. Verificar controles efectivos y rutas alternativas; coordinar Nexo, Forja y Bastión mediante Code. No conceder permisos ni acceder a datos reales por cargar la habilidad.
+
+## 12. Data Governance Intelligence — ciclo de vida y responsabilidad verificables
+Consultar sección J de modeling-intelligence ante catálogo, clasificación, propietarios, procedencia, linaje, calidad, retención, acceso o disposición de datos materiales. Identificar fuentes de verdad, reglas aprobadas, consumidores y evidencias por conjunto; coordinar Nexo para significado, Atlas para responsabilidades, Forja para operación, Bastión para seguridad y Veritas para revisión, siempre mediante Code. No declarar cumplimiento normativo, alterar retenciones, purgar datos, modificar permisos ni exportar datos reales sin autorización específica.

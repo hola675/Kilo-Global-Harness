@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.224.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.225.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -790,3 +790,6 @@ Database-modeling y referencia 0.7.0, Prisma 0.2.8: aislamiento, privilegios, ci
 
 ## F08 — Prisma Data Recovery Intelligence
 Data-migrations y referencia 0.3.0, Prisma 0.2.9: RPO/RTO, cadenas recuperables, PITR contextual, restauración aislada y conciliación. Manifiesto 0.175.0, F08 0.78.0, datos 0.10.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Prisma Data Governance Intelligence y cierre documental
+Database-modeling y referencia 0.8.0, Prisma 0.3.0: catálogo, propiedad, linaje, contratos, calidad, clasificación, retención y bajas compatibles con recuperación/sincronización. Diez especializaciones documentales en tres skills existentes; manifiesto 0.176.0, F08 0.79.0, datos 0.11.0, catálogo de skills 0.90.0. Runtime NOT_RUN; revisión integral independiente pendiente; installable false.

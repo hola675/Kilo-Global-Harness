@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.175.0",
+    "version": "0.176.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.78.0",
+    "version": "0.79.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5061,7 +5061,7 @@
       "operatorAcceptance": "operator authorized method, not a blanket acceptance of unreviewed content"
     },
     "dataCandidate": {
-      "version": "0.10.0",
+      "version": "0.11.0",
       "last_modified": "2026-11-30",
       "baseRevision": "e39d2e3a3d0b03c2833d09e4636c31639c302443",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5073,7 +5073,7 @@
         {
           "id": "database-modeling",
           "owner": "Prisma",
-          "version": "0.7.0",
+          "version": "0.8.0",
           "path": "team/skills/database-modeling/SKILL.md",
           "references": [
             "team/skills/database-modeling/references/modeling-intelligence.md"
@@ -5284,6 +5284,24 @@
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"
+      },
+      "dataGovernanceIntelligence": {
+        "version": "0.1.0",
+        "skillVersion": "0.8.0",
+        "referenceVersion": "0.8.0",
+        "agentVersion": "0.3.0",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "documentarySpecializations": {
+        "planned": 10,
+        "documented": 10,
+        "scope": "THREE_ORIGINAL_SKILLS",
+        "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
       }
     },
     "platformCandidate": {
