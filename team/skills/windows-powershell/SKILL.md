@@ -2,8 +2,8 @@
 name: windows-powershell
 description: "Diseña, revisa y diagnostica automatización Windows, CMD y PowerShell: versiones 5.1/7, rutas, procesos, errores, códigos nativos, permisos, instalación, inventario, simulación y recuperación selectiva. Usar para scripts o diagnóstico Windows con impacto operativo. No cargar para lógica de aplicación, CI genérico, Linux, ni cambios de red o sistema no autorizados."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Windows y automatización PowerShell verificable
@@ -25,3 +25,6 @@ Para red separar proceso, interfaz/ruta, DNS, puerto, proxy (sistema, aplicació
 
 ## 5. Verificar y entregar
 Validar parser en versión objetivo, ejecución autorizada, entradas inválidas, código de salida, simulación sin efectos, reejecución y fallo parcial/recuperación según riesgo. No declarar compatibilidad 5.1 por parser 7, ni efecto por Write-Host. Informar archivos, versión, acciones, pre/post evidencias y límites; no ejecutar producción o elevación sin permiso específico. Code acepta, revisión independiente posterior.
+
+## 6. Windows Automation Intelligence
+Consultar sección A de windows-automation para scripts de mantenimiento, instalación y recuperación con efectos materiales. Fijar contrato de shell, preflight, inventario de propiedad, plan determinista, journal de efectos y postcondiciones. Distinguir recuperación compensatoria de atomicidad real; no prometer rollback de efectos irreversibles. Validar compatibilidad en el host objetivo y conservar modo diagnóstico sin mutaciones. No ampliar permisos ni instalar dependencias por defecto.

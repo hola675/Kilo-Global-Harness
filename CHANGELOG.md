@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.228.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.229.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -802,3 +802,6 @@ Especialización documental 0.1.0; Forja 0.2.1, linux-infrastructure y referenci
 
 ## F08 — Forja: Native Desktop Engineering
 Especialización documental 0.1.0; Forja 0.2.2, desktop-tauri y referencia 0.2.0, familia plataforma 0.3.0, catálogo 0.93.0, F08 0.82.0, manifiesto 0.179.0. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Forja: Windows Automation Intelligence
+Especialización documental 0.1.0; Forja 0.2.3, windows-powershell y referencia 0.2.0, familia plataforma 0.4.0, catálogo 0.94.0, F08 0.83.0, manifiesto 0.180.0. Sin instalación, runtime ni revisión independiente.
