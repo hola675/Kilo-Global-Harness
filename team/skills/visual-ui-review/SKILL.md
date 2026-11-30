@@ -2,7 +2,7 @@
 name: visual-ui-review
 description: "Inspecciona interfaces renderizadas y fidelidad visual: composición, jerarquía, color, tipografía, assets, materiales, estados, responsive, contraste y regresiones. Usar para revisión material de UI o comparación con diseño aprobado; distinguir autoinspección de evaluación independiente. No cargar para cambios internos sin interfaz ni certificar interacción, rendimiento o accesibilidad completa mediante capturas."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-29"
 ---
 
@@ -28,3 +28,6 @@ En rediseño o UI nueva, contrastar el brief/contrato visual y la fuente canóni
 - Cada hallazgo: objeto/estado/entorno, criterio, observado/esperado, impacto, gravedad y evidencia, alcance de corrección propuesto; distinguir regresión, defecto previo, diferencia válida, incertidumbre y recomendación. Priorizar bloqueo de tarea y seguridad, luego barreras/materialidad y acabado; no asignar gravedad alta por gusto.
 - Para comparación automatizada usar baseline aprobado y condiciones equivalentes; no aceptar primer snapshot como diseño válido ni actualizar referencia para silenciar diferencia. Variaciones de plataforma, fuente o datos requieren explicación; no esconder contenido relevante ni relajar tolerancia para obtener verde. Reutilizar herramientas existentes autorizadas.
 - Entregar hallazgos sin duplicados, riesgos residuales y estado por criterio; si no hay defecto material, explicitar qué se inspeccionó. Veritas devuelve correcciones a Code y comprueba delta estable después; no edita objeto ni pruebas. Sin evidencia suficiente, NOT_RUN/BLOCKED/NOT_VERIFIED por alcance.
+
+## Evidencia Mundo de Cristal
+Cuando sea dirección aprobada, contrastar volumen, bisel, luz y perspectiva, composición narrativa, separación arte/contenido, coherencia cromática y tipográfica, material por función, alfa/halos y recorte, variantes y fallback. Diferenciar defecto contractual de preferencia; sin render no certificar acabado.
