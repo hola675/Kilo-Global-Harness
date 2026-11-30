@@ -1,9 +1,9 @@
 ---
 name: performance-profiling
-description: "Diagnostica y optimiza rendimiento con evidencia: latencia, throughput, CPU, memoria, I/O, red, render, arranque y recursos limitados. Usar ante problema medible, regresión o presupuesto de rendimiento material; fija baseline, perfiles, hipótesis, cambio focalizado y medición comparable. No cargar para optimización especulativa, error funcional sin impacto medido, diseño visual aislado ni introducir telemetría por defecto."
+description: "Diagnostica y optimiza rendimiento con evidencia: latencia, throughput, CPU, memoria, I/O, red, render, arranque y recursos limitados. Usar ante problema medible, regresión o presupuesto de rendimiento material o diagnóstico de observabilidad asociado; fija baseline, perfiles, hipótesis, cambio focalizado y medición comparable. No cargar para optimización especulativa, error funcional sin impacto medido, diseño visual aislado ni introducir telemetría por defecto."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Rendimiento: medir, aislar y verificar
@@ -25,3 +25,6 @@ Medir antes/después en condiciones equivalentes, misma operación y carga repre
 
 ## 5. Verificar y entregar
 Entregar hipótesis, método, versiones, condiciones y medidas reales, perfiles sanitizados/referencias, causa y cambio, comparación y regresiones, límites y siguientes pasos. Si no hay profiler o capacidad de ejecución, dar diagnóstico condicionado y plan, NOT_RUN/NOT_VERIFIED. No declarar causa ni ganancia por inspección estática. Evitar telemetría persistente por defecto; revisión independiente posterior.
+
+## 6. Performance & Observability Intelligence
+Consultar sección A de performance-intelligence para presupuestos, instrumentación, profiling, benchmarking y análisis de regresión materiales. Definir operación y carga representativas, unidades, muestra, baseline, presupuesto acordado y frontera de instrumentación. Elegir herramienta disponible por hipótesis, correlacionar recursos y latencia, medir antes/después y verificar garantías funcionales. Diferenciar medición local, trazas temporales y telemetría persistente; no imponer agente, proveedor, dashboard o exportación. Delegar correcciones por Code al propietario correspondiente y preservar revisión independiente.

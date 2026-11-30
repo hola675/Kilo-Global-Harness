@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.234.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.235.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -820,3 +820,6 @@ Especialización documental 0.1.0; Forja 0.2.7, devops-ci y referencia 0.3.0, fa
 
 ## F08 — Forja: Release & Distribution Engineering
 Especialización documental 0.1.0; Forja 0.2.8, devops-ci y referencia 0.4.0, desktop-tauri y referencia 0.3.0, familia plataforma 0.9.0, catálogo 0.99.0, F08 0.88.0, manifiesto 0.185.0. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Forja: Performance & Observability Intelligence
+Especialización documental 0.1.0; Forja 0.2.9, performance-profiling y referencia 0.2.0, familia plataforma 0.10.0, catálogo 0.100.0, F08 0.89.0, manifiesto 0.186.0. Sin instalación, runtime ni revisión independiente.
