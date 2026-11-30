@@ -2,8 +2,8 @@
 name: backend-api
 description: "Diseña, implementa y diagnostica servicios de dominio, casos de uso y APIs: contratos de comandos y consultas, validación de negocio, autorización de objeto/ámbito, transacciones, idempotencia, errores, resultados inciertos y rendimiento. Usar cuando se modifica lógica de negocio o una interfaz de servicio con efectos o consumidores; también para comandos locales sin HTTP. No cargar para selección arquitectónica transversal, esquema/migración aislados, interfaz visual, infraestructura o integración contractual entre sistemas sin implementación de servicio."
 metadata:
-  version: "0.1.1"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-29"
 ---
 
 # Ingeniería de servicios y operaciones de negocio
@@ -29,3 +29,6 @@ Medir antes de optimizar. Inspeccionar consultas, N+1, trabajo repetido, límite
 ## 5. Verificar y entregar
 Elegir comprobaciones relevantes según efecto: caso válido, inválido y no autorizado sin mutación, acceso cruzado, duplicado misma intención, conflicto de intención, pérdida de respuesta, recuperación y efectos persistidos; si concurrencia o reinicio material, ejecutar únicamente en entorno descartable autorizado con almacenamiento representativo o indicar NOT_RUN/NOT_VERIFIED. Verificar compatibilidad del consumidor afectado; mock no prueba proveedor real. Reutilizar pruebas existentes, separar inspección estática, ejecución y garantías no demostradas. No escribir fuera de alcance ni modificar una prueba protegida para obtener PASS.
 Entregar contrato/delta, reglas y autoridad, decisión técnica, efectos esperados/observados, rutas y pruebas reales, pendientes, riesgos y handoff a Code. Incluir evidencia de referencia consultada cuando pertinente. No auto-certificar aceptación ni atribuir éxito externo por una respuesta de simulación.
+
+## 6. Backend Intelligence — construcción contextual
+Ante un servicio nuevo o una modificación estructural asignada, consultar la sección F de operation-guarantees para seleccionar composición interna, límites de ejecución y adaptación al stack. Mantener fronteras aprobadas por Atlas y contratos de Prisma; no convertir una decisión local en cambio transversal. Para ajustes ordinarios seguir convenciones existentes. Verificar efectos y rutas de fallo antes de declarar implementación completa.

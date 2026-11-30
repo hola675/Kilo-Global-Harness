@@ -1,5 +1,5 @@
 # Garantías de operaciones y servicios
-Versión del archivo: 0.1.1 | Última modificación: 2026-11-28
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de backend-api. No es un esquema universal, instalador ni especificación de proveedor. Elegir solo garantías afectadas. Enlazar integración cuando exista otra autoridad. No usar datos reales ni ejecutar fuera del contrato.
 
@@ -37,3 +37,22 @@ Para HTTP mapear según RFC 9110 y contrato real; no aplicar códigos HTTP a otr
 
 ## E. Oráculos focalizados para servicio ficticio
 Preparar entradas y estado esperado antes de ejecución: actor A autorizado, B no autorizado al objeto, ámbitos separados; misma identidad y contenido, misma identidad con cambio material, pérdida de respuesta tras commit, segunda operación pendiente. Consultar conteo/estado y efectos, no solo retorno. Para calibrar un oráculo completo usar una variante deliberadamente defectuosa aislada (p.ej. identidad sin ámbito o registro pendiente único que se sobrescribe), nunca sobre el producto ni editando pruebas protegidas. Si almacenamiento es en memoria o un fake, persistencia/reinicio/atomicidad real quedan NOT_VERIFIED; si ejecución serial, carreras NOT_RUN. No inferir seguridad integral, rendimiento o proveedor real. Reportar prueba, medio, versión, entradas ficticias y efecto observado.
+
+
+## F. Backend Intelligence — composición de servicios 0.1.0
+Partir del caso de uso y contrato aprobado, no de un framework. Identificar entrada, contexto autorizado, reglas, unidad de consistencia, dependencias, resultado y efectos. Inspeccionar rutas reales y convenciones antes de introducir abstracciones.
+| Contexto | Composición candidata | Límite |
+|---|---|---|
+| CRUD sencillo | Función o servicio cohesionado con acceso a datos existente | No crear capas de paso ni repositorios genéricos |
+| Dominio complejo | Caso de uso coordinador y reglas de dominio con dueño explícito | No duplicar reglas en controlador, ORM o cliente |
+| Aplicación local/desktop | Comandos tipados y adaptadores locales cuando necesarios | No introducir servidor HTTP ni red por defecto |
+| API multiusuario | Adaptador de transporte, contexto autorizado y servicio | No confiar en identidad o ámbito suministrado por cliente |
+| Trabajo diferido | Entrada validada, identidad estable, ejecutor y estado consultable | No crear cola ni worker si ejecución directa satisface contrato |
+| Proveedor externo | Adaptador acotado y traducción de errores/semántica | No inventar API ni ocultar resultado incierto |
+Mantener dependencias explícitas y ciclos de vida adecuados al runtime; no compartir estado mutable entre solicitudes sin garantía de aislamiento. Evitar I/O oculto en reglas puras cuando dificulte pruebas; no exigir pureza universal. Separar configuración de secretos y validar configuración imprescindible sin registrar valores sensibles. Definir dueño de apertura/cierre de recursos, cancelación y límites según stack real. Usar technology-adaptation si identidad o compatibilidad material incierta; no instalar ni migrar por reconocimiento.
+### Recorrido de implementación
+1. Localizar entrada y consumidores, seguir flujo hasta efecto, identificar rutas de error y contrato vigente.
+2. Elegir mínima composición compatible; preservar comportamiento ajeno. Separar traducción de transporte, coordinación y reglas cuando exista responsabilidad diferenciada.
+3. Coordinar con Prisma garantía efectiva de persistencia; no sustituir transacción por comprobación previa. Transferir cambios transversales a Code/Atlas e integración entre autoridades a integration-contracts.
+4. Implementar delta asignado con límites de recursos, autorización y tratamiento de errores; evitar efectos externos implícitos en consultas.
+5. Contrastar caso válido, rechazo sin mutación, autorización negativa, fallo de dependencia y efecto observable según riesgo. Usar pruebas existentes y fixtures autorizados; mock no prueba runtime real. Entregar rutas, contratos, evidencias y límites a Code; NOT_RUN cuando no se ejecutó.
