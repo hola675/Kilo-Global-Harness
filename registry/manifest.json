@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.190.0",
+    "version": "0.191.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.93.0",
+    "version": "0.94.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5690,7 +5690,7 @@
       }
     },
     "qualitySecurityCandidate": {
-      "version": "0.3.0",
+      "version": "0.4.0",
       "last_modified": "2026-11-30",
       "baseRevision": "d8c717bb13b8d4df4de8ecec71ea1eb7cc8094d7",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5702,7 +5702,7 @@
         {
           "id": "test-automation",
           "owner": "Veritas",
-          "version": "0.2.0",
+          "version": "0.3.0",
           "path": "team/skills/test-automation/SKILL.md",
           "references": [
             "team/skills/test-automation/references/test-intelligence.md"
@@ -5857,12 +5857,12 @@
       "comparison": "NOT_RUN",
       "installable": false,
       "veritasCandidate": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "last_modified": "2026-11-30",
         "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
         "documentarySpecializations": {
           "planned": 10,
-          "documented": 2,
+          "documented": 3,
           "scope": "TWO_ORIGINAL_SKILLS_PLUS_EXISTING_CONTEXTUAL_SKILLS_WHEN_APPLICABLE",
           "independentReview": "PENDING"
         },
@@ -5881,6 +5881,15 @@
           "skillVersion": "0.2.0",
           "referenceVersion": "0.2.0",
           "agentVersion": "0.2.3",
+          "status": "DOCUMENTARY_ONLY",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
+        },
+        "unitTestingIntelligence": {
+          "version": "0.1.0",
+          "skillVersion": "0.3.0",
+          "referenceVersion": "0.3.0",
+          "agentVersion": "0.2.4",
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"

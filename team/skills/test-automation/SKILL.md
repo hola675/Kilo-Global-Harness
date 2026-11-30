@@ -2,7 +2,7 @@
 name: test-automation
 description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-30"
 ---
 
@@ -28,3 +28,6 @@ Comprobar descubrimiento, casos seleccionados/ejecutados/omitidos, resultado y e
 
 ## 6. Test Strategy Engineering
 Consultar sección A de test-intelligence cuando se necesite diseñar una estrategia material de pruebas. Mapear garantías, riesgos, fronteras, escenarios, oráculos, fixtures, niveles y requisitos de entorno. Comparar motores existentes según capacidad real de observación, sensibilidad, aislamiento, compatibilidad y coste; no imponer un framework ni una pirámide porcentual. focused-testing conserva la autoridad sobre selección por impacto, optimización, equivalencia y línea base; no duplicar su política. Veritas diseña y verifica sin escribir; Code asigna al constructor y autoriza ejecución, Forja evalúa viabilidad operativa cuando corresponda.
+
+## 7. Unit Testing Intelligence
+Consultar sección B de test-intelligence para pruebas unitarias materiales. Diseñar por comportamiento observable y contratos, con entradas válidas, límites, negativas y propiedades pertinentes; aislar dependencias sin simular la garantía bajo prueba. Validar aserciones, excepciones, asincronía, determinismo y sensibilidad; evitar acoplamiento a métodos privados y mocks que solo repiten implementación. Seleccionar runner compatible existente y no imponer cobertura, framework ni TDD. Veritas no modifica código o pruebas; el constructor autorizado implementa y Code acepta. focused-testing conserva selección y equivalencia de casos.
