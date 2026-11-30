@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.174.0",
+    "version": "0.175.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.77.0",
+    "version": "0.78.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5061,8 +5061,8 @@
       "operatorAcceptance": "operator authorized method, not a blanket acceptance of unreviewed content"
     },
     "dataCandidate": {
-      "version": "0.9.0",
-      "last_modified": "2026-11-29",
+      "version": "0.10.0",
+      "last_modified": "2026-11-30",
       "baseRevision": "e39d2e3a3d0b03c2833d09e4636c31639c302443",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
       "contract": {
@@ -5085,7 +5085,7 @@
         {
           "id": "data-migrations",
           "owner": "Prisma",
-          "version": "0.2.0",
+          "version": "0.3.0",
           "path": "team/skills/data-migrations/SKILL.md",
           "references": [
             "team/skills/data-migrations/references/migration-recovery.md"
@@ -5272,6 +5272,15 @@
         "skillVersion": "0.7.0",
         "referenceVersion": "0.7.0",
         "agentVersion": "0.2.8",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "dataRecoveryIntelligence": {
+        "version": "0.1.0",
+        "skillVersion": "0.3.0",
+        "referenceVersion": "0.3.0",
+        "agentVersion": "0.2.9",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"

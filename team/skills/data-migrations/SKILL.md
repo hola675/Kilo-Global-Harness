@@ -2,8 +2,8 @@
 name: data-migrations
 description: "Diseña y ejecuta dentro de alcance autorizado migraciones de esquemas y datos, importaciones, backfills, compatibilidad entre versiones, verificaciones de equivalencia y estrategias de recuperación/restauración. Usar ante cambio material de formato, esquema, motor, datos existentes o necesidad de demostrar recuperación. No cargar para modelado nuevo sin transformación, consulta aislada, operación de infraestructura rutinaria o sincronización continua entre réplicas."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-29"
+  version: "0.3.0"
+  last_modified: "2026-11-30"
 ---
 
 # Migraciones, transformación y recuperación verificables
@@ -31,3 +31,6 @@ Registrar plan/versión, precondiciones, archivos, compatibilidad, transformaci�
 
 ## 6. Migration Intelligence — evolución verificable
 Consultar sección E de migration-recovery para historial, compatibilidad, exclusión de ejecutores, barreras de corte y recuperación. Seleccionar mecanismo según motor y herramienta efectivos; verificar identidad del plan, drift y progreso durable. No ejecutar migraciones por cargar esta habilidad ni modificar historial aplicado.
+
+## 7. Data Recovery Intelligence — recuperabilidad y continuidad
+Consultar sección F de migration-recovery ante diseño material de respaldo, recuperación puntual, corrupción o continuidad de datos. Definir objetivos aprobados, cadena recuperable, destino aislado, conciliación y evidencia de restauración. Coordinar Forja, Nexo y Atlas mediante Code; no ejecutar reparación, restauración ni cambio de autoridad sin autorización específica.

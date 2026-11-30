@@ -1,5 +1,5 @@
 # Migración segura, importación y recuperación
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-30
 
 Referencia de data-migrations. No es autorización de acceso, ejecución, restauración, instalación o cambio destructivo. Recuperar primero herramienta e historial reales; no imponer un ORM, Ariga Atlas ni scripts propios.
 
@@ -44,3 +44,25 @@ SQLite: comprobar versión y soporte ALTER TABLE; si reconstrucción es necesari
 Definir estados y evidencia de cada barrera: preflight, expansión, transformación, validación, cambio de autoridad, contracción y cierre; omitir etapas innecesarias con justificación. Checkpoint ligado a efecto confirmado o replay seguro; detectar commit desconocido mediante identidad durable antes de repetir. Verificar cambios concurrentes y registros rechazados; no perder escrituras durante corte. Definir condiciones de parada, presupuesto de espacio/tiempo aprobado y responsable de decisión. Separar rollback transaccional, retorno de aplicación compatible, restauración y recuperación hacia delante; no revertir esquema incompatible con escrituras nuevas. Contracción destructiva requiere autorización específica y evidencia de retirada de consumidores.
 ### Oráculos y entrega
 En entorno descartable autorizado, probar instalación limpia y actualización desde versiones soportadas, repetición, interrupción antes/después de checkpoint, dos ejecutores, drift, falta de espacio simulada de forma segura, consumidor antiguo/nuevo, equivalencia por clave y recuperación según riesgo. Verificar esquema efectivo, datos, restricciones y efectos; no equiparar dry-run con ejecución. Registrar plan, versiones, hashes disponibles, barreras, resultado y límites. Prisma diseña e implementa delta; Nexo confirma significado; Atlas transición; Forja opera bajo autorización; Code acepta y asigna revisión independiente a Veritas/Bastión. NOT_RUN/NOT_VERIFIED cuando falte evidencia.
+
+## F. Data Recovery Intelligence — recuperabilidad y continuidad 0.1.0
+### Objetivos y cobertura
+Distinguir RPO (pérdida temporal máxima tolerada) y RTO (tiempo objetivo de recuperación del servicio); obtener ambos de responsables autorizados por conjunto de datos y escenario. Inventariar autoridad, dependencias, esquema, versiones, archivos externos, claves recuperables, colas, auditoría y configuración necesaria. Una réplica, snapshot, checksum o respaldo exitoso no acredita restauración. Evaluar copias independientes, aislamiento frente a borrado o ransomware, cifrado, retención y capacidad según riesgo; 3-2-1 es candidato, no obligación universal. No inventar objetivos ni modificar políticas operativas.
+| Escenario | Mecanismo candidato | Evidencia discriminante |
+|---|---|---|
+| Cierre inesperado o pérdida eléctrica | Recuperación nativa del journal/WAL y reconciliación | Reinicio, integridad, efectos confirmados y pendientes |
+| Borrado lógico o migración fallida | Copia consistente, PITR si soportado o corrección hacia delante | Punto objetivo, pérdida y escrituras posteriores |
+| Fallo de disco o dispositivo | Restauración desde copia independiente | Cadena completa, claves, compatibilidad y uso funcional |
+| Corrupción sospechada | Preservación de evidencia y diagnóstico soportado en copia autorizada | Alcance físico y semántico, sin alterar original |
+| Pérdida de réplica | Rebootstrap y conciliación con autoridad | Pendientes conservados, ausencia de efectos duplicados |
+| Incidente de seguridad | Copia aislada conocida y evaluación de confianza | Revisión de Bastión y autorización de retorno |
+### Cadena y compatibilidad
+Identificar respaldo completo, incremental/diferencial o lógico/físico según herramienta, dependencias y orden; verificar manifiesto, identidad, integridad, acceso, claves y continuidad de logs. PITR requiere base compatible y secuencia continua de registros hasta objetivo inequívoco; verificar zona horaria, timeline/posición y límites del motor. PostgreSQL: distinguir respaldo lógico de base física con archivo WAL para PITR; comprobar versión y cadena real. SQLite: usar mecanismo consistente soportado para base activa; WAL local no constituye archivo PITR general. No copiar solo archivo principal activo ni separar journal arbitrariamente. Verificar configuración de durabilidad, filesystem y almacenamiento; no prometer resistencia a cortes por WAL o por prueba en memoria. Otros motores requieren documentación de versión efectiva. No imponer herramientas ni alterar configuración.
+### Procedimiento y retorno
+1. Clasificar incidente, alcance, última autoridad conocida y operaciones inciertas; elevar contención a Code/Forja. Preservar original y evidencia no sensible; no ejecutar reparación destructiva ni escribir sobre fuente sospechosa.
+2. Seleccionar punto y cadena recuperable, estimar pérdida y dependencias con supuestos explícitos; obtener autorización de destino y acceso. Restaurar solo en entorno aislado autorizado, sin activar consumidores, envíos ni tareas que produzcan efectos externos.
+3. Verificar estructura, restricciones, identidad, totales, unidades, relaciones, historial, permisos y uso funcional; contrastar integridad empresarial con Nexo. Un checksum correcto no acredita significado.
+4. Conciliar escrituras posteriores, operaciones inciertas y réplicas; evitar doble autoridad y reenvío de efectos. Definir barrera de retorno, criterio de parada y alternativa si falla; Forja opera y Code autoriza cambio de autoridad.
+5. Registrar punto realmente recuperado, pérdida observada, tiempo de recuperación extremo a extremo y dependencias; comparar con RPO/RTO solo en prueba representativa. No declarar recuperación productiva por simulacro.
+### Oráculos y entrega
+Seleccionar fixtures ficticios autorizados: copia incompleta, log faltante, clave no disponible, versión incompatible, interrupción durante restauración, pérdida eléctrica simulada de forma segura, corrupción de copia descartable, operaciones posteriores y réplica atrasada. Comprobar rechazo seguro, conservación del origen, restauración funcional y conciliación; no provocar fallos sobre equipos o datos reales. Entregar inventario, cadena, punto objetivo, procedimiento, barreras, resultados, tiempos/pérdidas observados y riesgos. Prisma diseña garantías de datos; Forja opera respaldos y recuperación autorizada; Nexo valida efectos; Atlas continuidad y autoridad; Bastión/Veritas revisan independientemente mediante Code. NOT_RUN/NOT_VERIFIED cuando falte evidencia.
