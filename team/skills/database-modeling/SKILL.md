@@ -1,8 +1,8 @@
 ---
 name: database-modeling
-description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
+description: "Diseña modelos, restricciones, consultas, índices y transacciones; protege integridad, seguridad y gobierno de persistencia. Usar ante cambios materiales de esquema, acceso, garantías, catálogo, linaje, calidad o retención. No cargar para reglas de negocio sin persistencia, arquitectura transversal aislada, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.8.0"
+  version: "0.8.1"
   last_modified: "2026-11-30"
 ---
 
