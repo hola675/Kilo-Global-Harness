@@ -2,8 +2,8 @@
 name: ux-product-design
 description: "Diseña y mejora recorridos de producto, navegación, formularios y flujos de trabajo: tareas reales, jerarquía de información, estados, decisiones, prevención de errores y recuperación accesible. Usar al definir o cambiar materialmente cómo una persona cumple un objetivo en una interfaz. No cargar para ajustes de estilo aislados, corrección textual sin efecto de interacción, requisitos sin diseño de flujo ni cambios internos sin impacto de usuario."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-28"
+  version: "0.3.0"
+  last_modified: "2026-11-29"
 ---
 
 # Diseño de producto orientado a tareas
@@ -35,3 +35,6 @@ Diseña los estados realmente alcanzables: inicial, vacío, carga, edición, val
 - Formula tareas representativas y observaciones concretas: completar, corregir, regresar, distinguir resultado y recuperar sin perder datos autorizados. Para cada riesgo material verifica alternativas válidas y negativas; revisa estados y rutas de salida antes de pulir presentación. Criterios de accesibilidad y diseño visual no se sustituyen por esta skill; usa procedimientos pertinentes si disponibles, sin cadena obligatoria.
 - Evalúa lo construido con herramientas y entorno autorizados. La inspección heurística genera hipótesis, no resultados de usuarios; prototipo no acredita persistencia ni integración. Si se autoriza investigación con personas, usa tareas neutrales, consentimiento y datos ficticios o debidamente protegidos; registra observación y limitación sin inventar participantes. No recopiles información personal por defecto.
 - Para misión de diseño devuelve flujo/diagrama o contrato breve, estados y acciones, decisiones y supuestos, criterios observables, dependencias y límites. Para cambio de implementación dentro de alcance entrega el incremento, no solo el diseño. Distingue revisión propia de independiente; conserva identidad del objeto para Veritas/Bastión cuando el riesgo lo requiera. Reporta qué se observó, qué no se probó y qué bloquea aceptación; no certifiques toda la experiencia por una captura, build o prueba parcial.
+
+## Experiencia Mundo de Cristal
+Usar narrativa visual para orientar y explicar tareas cuando el contrato lo permita; protagonista y espacio negativo apoyan jerarquía, no sustituyen acciones ni información. Seleccionar densidad y material por frecuencia, criticidad e intención; formularios y operaciones repetidas priorizan lectura estable. No exigir ilustraciones en cada vista ni cambiar flujo por decoración.
