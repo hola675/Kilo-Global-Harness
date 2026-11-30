@@ -2,7 +2,7 @@
 name: database-modeling
 description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-29"
 ---
 
@@ -38,3 +38,6 @@ Consultar sección F de modeling-intelligence ante entidades, relaciones, identi
 
 ## 9. Query Optimization Intelligence — consultas e índices verificables
 Consultar sección G de modeling-intelligence ante consultas costosas, planes deficientes o cambios materiales de índices. Preservar semántica, ámbito y orden contractual; comparar planes y mediciones representativas, incluido coste de escritura. Coordinar Nexo para latencia extremo a extremo y Forja para recursos mediante Code. No imponer índices, hints, caché ni mantenimiento sin evidencia y autorización.
+
+## 10. Data Integrity Engineering — invariantes persistentes
+Consultar sección H de modeling-intelligence ante riesgos materiales de pérdida, duplicación, corrupción o inconsistencia. Traducir invariantes aprobadas a garantías efectivas del motor y comprobar rutas alternativas y carreras. Coordinar Nexo para significado y transacciones, Forja para recuperación operativa y Bastión/Veritas para contraste independiente mediante Code. No reparar ni eliminar datos sin autorización.

@@ -1,5 +1,5 @@
 # Prisma Data Intelligence — selección de persistencia y garantías
-Versión del archivo: 0.5.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.6.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de database-modeling, no instalador, motor ejecutable, política ni autorización. La selección de motor material corresponde a Atlas/Code con Prisma. Elegir fichas por invariantes, autoridad, acceso, motor/versión real, concurrencia, tamaño y coste. Comparar conservar frente a alternativa viable; no inventar benchmarks ni seleccionar por popularidad.
 
@@ -100,3 +100,24 @@ No asumir que CTE se materializa o se integra al plan en todos los motores/versi
 Evaluar índices redundantes, tamaño, amplificación de escritura, mantenimiento, bloqueo durante creación y compatibilidad con motor/versión. No eliminar índices únicos o usados por restricciones por aparente baja frecuencia; comprobar consumidores y ventanas de observación. En SQLite revisar EXPLAIN QUERY PLAN y comportamiento del binding; en PostgreSQL revisar estimaciones, buffers y estadísticas si disponibles y autorizados; no extrapolar planes entre motores. Particiones, materialización, hints o cambios de estadísticas solo con necesidad demostrada. Transferir cambios de esquema a data-migrations; Forja opera mantenimiento autorizado.
 ### Evidencia y aceptación
 Comparar antes/después con misma versión, configuración, datos ficticios representativos, parámetros, carga, estado frío/caliente y número de muestras. Medir latencia/distribución, filas, consultas, I/O, memoria, espacio y coste de escritura según objetivo; registrar regresiones. Verificar equivalencia de resultados incluyendo multiplicidad, nulos, precisión, orden contractual, paginación y aislamiento de ámbito; usar casos de sesgo, empates, ausencia y cardinalidad alta. No afirmar mejora por plan estimado ni por fixture pequeño. Prisma entrega consulta/delta, plan, mediciones y límites; Nexo verifica servicio, Forja entorno, Veritas/Bastión revisión independiente vía Code. NOT_RUN/NOT_VERIFIED cuando falte ejecución o evidencia.
+
+
+## H. Data Integrity Engineering — invariantes persistentes 0.1.0
+### Contrato y mecanismos
+Para cada invariante material registrar identidad, autoridad, ámbito, condición válida, momento de cumplimiento (sentencia o commit), mecanismo efectivo, rutas de escritura y contraejemplo. Distinguir integridad física, estructural, referencial, semántica y consistencia entre sistemas; ACID no garantiza reglas que no estén implementadas. Nexo confirma significado; Prisma materializa garantías según motor.
+| Riesgo | Mecanismo candidato | Oráculo |
+|---|---|---|
+| Duplicado empresarial | Clave única por identidad y ámbito; semántica explícita de NULL | Dos escritores concurrentes no crean dos hechos |
+| Referencia inválida o cruzada | FK efectiva, clave compuesta de ámbito cuando corresponda | Rechazo de huérfano y relación ajena |
+| Valor inválido | Tipo, NOT NULL, CHECK o mecanismo equivalente | Rechazo de límites y ausencia no permitida |
+| Saldo o inventario inconsistente | Mutación condicional atómica o aislamiento suficiente | Carreras preservan invariante aprobada |
+| Operación repetida | Registro durable de identidad y efecto en frontera acordada | Mismo intento no duplica efecto; payload conflictivo se rechaza |
+| Total o proyección divergente | Fuente de verdad y actualización/reconstrucción definida | Comparación con cálculo independiente |
+| Corrupción física | Diagnóstico soportado y recuperación autorizada | Integridad estructural y semántica verificadas tras restauración |
+No asumir que CHECK rechaza NULL, que UNIQUE trata NULL igual en todos los motores, ni que una FK está habilitada en todas las conexiones. Verificar restricciones diferidas, acciones referenciales y rutas de importación, IPC, tareas, migraciones y acceso directo autorizado. No usar triggers por defecto; si son necesarios documentar efectos, orden, recursión y compatibilidad.
+### Exactitud y conciliación
+Para dinero, cantidades y mediciones conservar unidad, escala, rango y redondeo aprobados; comprobar conversiones, overflow y agregaciones. No usar tolerancia arbitraria para ocultar diferencias. Distinguir duplicado de identidad de similitud de atributos; no fusionar registros por coincidencia aproximada sin política y autorización. Para importaciones evaluar staging, rechazos identificables, procedencia y repetición segura. Comparar claves, valores y totales por ámbito; conteos o checksums aislados no prueban equivalencia semántica. Preservar todas las operaciones inciertas y reconciliar con autoridad antes de reemitir efectos.
+### Diagnóstico y recuperación
+Ante inconsistencia distinguir defecto lógico, fallo de almacenamiento, migración incompleta y divergencia de réplica. Preservar evidencia no sensible, identificar alcance y proponer contención a Code; no modificar datos originales, desactivar restricciones, borrar duplicados, ejecutar reparación ni restaurar producción sin autorización específica. Preparar delta reversible o recuperación aprobada con data-migrations/Forja; validar respaldo y restauración en entorno separado cuando autorizado. No confundir diagnóstico físico exitoso con corrección empresarial.
+### Evidencia
+Usar fixtures ficticios y motor/configuración representativos autorizados: nulos, límites, referencias, ámbitos cruzados, duplicados concurrentes, rollback, commit desconocido, reinicio, importación parcial, precisión y reconstrucción según riesgo. Verificar estado final y efectos, no solo código de error; contrastar rutas alternativas y restricciones reales. Registrar versión, configuración no sensible, invariante, oráculo, resultado y riesgo residual. Prisma entrega garantías persistentes, Nexo reglas y efectos, Forja recuperación, Bastión/Veritas contraste independiente por Code. NOT_RUN/NOT_VERIFIED cuando falte evidencia.
