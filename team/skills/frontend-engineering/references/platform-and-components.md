@@ -1,5 +1,5 @@
 # Plataforma, componentes y rendimiento
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-29
 
 Referencia contextual de frontend-engineering. No es lista de migraciones ni versiones obligatorias. Consultar documentación oficial de versión efectiva si una diferencia es material; distinguir entorno declarado, resuelto y observado.
 
@@ -37,3 +37,21 @@ Construir primero fondo sólido, borde, texto y foco; añadir gradiente y sombra
 Mantener una implementación semántica por componente; variar tokens, no duplicar handlers ni formularios por tema. Para web/SPA usar HTML nativo; para Tauri comprobar WebView real e IPC; para Android nativo adaptar a componentes y recursos de plataforma, sin trasladar CSS literalmente. En pantallas táctiles priorizar objetivos adecuados, feedback sin hover y navegación recuperable. En Chromium antiguo usar layout flex o bloque comprobado antes de mejoras; no inferir soporte por versión Android. Sin red, evitar fuentes y assets remotos obligatorios.
 ### Presupuesto y aceptación
 Definir límites por proyecto para bytes iniciales, imágenes, memoria, arranque y latencia de interacción; registrar dispositivo, motor, datos, condiciones y método. Comparar baseline sólido con variante enriquecida; reducir primero efectos decorativos si incumple presupuesto. No inventar umbrales universales ni métricas. Revisar temas, perfiles, foco, contraste compuesto, reflow, estados negativos y fallback sin filtros; sin ejecución marcar NOT_RUN. Rechazar estética genérica mediante evidencia del contrato (identidad, jerarquía, luz, material y composición), no por cantidad de efectos. Una corrección local no obliga a rediseñar.
+
+
+## Crystal Adaptive Intelligence — protocolo 0.1.0
+Aplicar cuando la diversidad de destinos sea material. No imponer selector de perfiles ni monitor continuo por rutina.
+| Eje | Evidencia y decisión |
+|---|---|
+| Espacio | Viewport/contenedor, zoom, texto largo y orientación; layout flexible y reflow, no detección por marca de dispositivo |
+| Entrada | Teclado, táctil, puntero y tecnologías asistivas; capacidades pueden coexistir y cambiar |
+| Motor | Versión efectiva y detección de propiedades/API; fallback literal y funcional antes de enriquecimiento |
+| Coste | Presupuesto y medición representativa de arranque, memoria, render y latencia; no inferir GPU/RAM por ancho de pantalla |
+| Preferencias | Tema, movimiento reducido, colores forzados cuando soportados y elección explícita; no anular accesibilidad por perfil |
+| Conectividad | Estado observado de operaciones y recursos; online no prueba servicio disponible, offline no autoriza cola ni persistencia |
+
+### Resolución de perfiles
+Lite: base sólida con identidad, semántica y acciones completas; Professional: enriquecimiento contenido con soporte y presupuesto; Premium: efectos focales y recursos ricos solo en zonas elegibles y con coste aceptable. Perfil es independiente de tema y material. La elección explícita se respeta dentro de límites de soporte, accesibilidad y seguridad; si no hay evidencia suficiente usar base conservadora. Aplicar preferencias de accesibilidad por encima de efectos decorativos. No usar fingerprinting, benchmarks invasivos, user-agent como única señal, ni APIs de memoria/red como garantía. No exigir selección automática: configuración fija por destino es válida. Si hay adaptación dinámica autorizada, evitar oscilaciones y cambios durante operaciones críticas; preservar foco, entradas, selección y estado de negocio. Persistir preferencia únicamente mediante mecanismo aprobado y aislado, sin datos sensibles.
+
+### Destinos y evidencia
+Para escritorio Tauri comprobar motor WebView y ventana real; para Android comprobar motor o toolkit real, densidad y entrada; para TPV de recursos limitados evaluar arranque, teclado/táctil y latencia de operación; para web probar layout y recursos responsivos. No trasladar APIs entre plataformas. Verificar base sin filtros, perfil enriquecido, cambio de tamaño/tema/preferencia, contenido largo y fallo de recurso cuando pertinentes. Si existe cambio dinámico, comprobar operación pendiente durante transición y recuperación. Registrar revisión, destino, configuración, método y resultado; no inventar mediciones. Sin dispositivo/renderer marcar NOT_VERIFIED o NOT_RUN. Reducir decoración antes de información o funcionalidad.

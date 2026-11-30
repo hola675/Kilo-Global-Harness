@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.148.0",
+    "version": "0.149.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.51.0",
+    "version": "0.52.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.20.0",
+      "version": "0.21.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4106,7 +4106,7 @@
             "B09"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.5.0",
+          "version": "0.6.0",
           "path": "team/skills/frontend-engineering/SKILL.md",
           "references": [
             "team/skills/frontend-engineering/references/platform-and-components.md"
@@ -4161,16 +4161,16 @@
             "B10"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.2.0",
+          "version": "0.3.0",
           "path": "team/skills/accessibility/SKILL.md",
           "references": [
             "team/skills/accessibility/references/accessible-interaction.md"
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_AND_PRACTITIONER_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "DOCUMENTARY_FAVORABLE_REPORTED",
+          "independentReview": "PENDING_CURRENT_REVISION",
           "necessity": "detailed accessible interaction and criterion-specific evidence beyond Lumen/design and generic focused-testing; hypothesis not proven; compare no-change/reference-only",
-          "directedEvaluation": "NATIVE_LOAD_AND_APPLICATION_REPORTED; OPERATOR_RENDER_LIMITED"
+          "directedEvaluation": "NOT_RUN_CURRENT_REVISION"
         },
         {
           "id": "visual-ui-review",
@@ -4632,6 +4632,14 @@
         "version": "0.1.0",
         "reference": "team/skills/ux-product-design/references/interaction-contract.md",
         "referenceVersion": "0.2.0",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "crystalAdaptiveIntelligence": {
+        "version": "0.1.0",
+        "reference": "team/skills/frontend-engineering/references/platform-and-components.md",
+        "referenceVersion": "0.3.0",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"

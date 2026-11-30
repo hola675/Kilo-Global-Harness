@@ -2,7 +2,7 @@
 name: frontend-engineering
 description: "Construye, refactoriza y optimiza interfaces web o WebView en su stack real: HTML semántico, CSS moderno compatible, componentes, estado, contratos de datos, TypeScript cuando aplique, assets y rendimiento. Usar al implementar cambios materiales de frontend o corregir compatibilidad. No cargar para diseño conceptual sin código, edición textual, backend aislado o migraciones de stack no autorizadas."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-29"
 ---
 
@@ -40,3 +40,6 @@ Traducir contrato visual a componentes canónicos y tokens del proyecto, capas d
 
 ## Crystal Engineering
 Para implementación material de Crystal World consultar la sección Crystal Engineering de [plataforma y componentes](references/platform-and-components.md). Entregar mapa de tokens, componente canónico, fallback y evidencia por plataforma cuando corresponda; conservar comportamiento y autoridad entre variantes. No crear una biblioteca global ni añadir dependencias sin autorización.
+
+## Crystal Adaptive Intelligence
+Cuando existan destinos heterogéneos o restricciones materiales, aplicar el protocolo adaptativo de plataforma y componentes. Separar tema, material, perfil de coste, entrada y preferencias; iniciar con base funcional y enriquecer según soporte y presupuesto. No inferir potencia por viewport ni degradar funciones o accesibilidad. No introducir detección invasiva ni cambios automáticos sin necesidad demostrada.

@@ -2,8 +2,8 @@
 name: accessibility
 description: "Diseña y verifica accesibilidad de interfaces: semántica, nombre y estado accesible, teclado, foco, contraste real, lectura, formularios, tamaño, movimiento y alternativas. Usar al construir o revisar interacción compleja, cambios de semántica, color, contenido o layout con impacto inclusivo. No cargar para cambios sin impacto de accesibilidad ni declarar conformidad integral por una inspección parcial."
 metadata:
-  version: "0.2.0"
-  last_modified: "2026-11-28"
+  version: "0.3.0"
+  last_modified: "2026-11-29"
 ---
 
 # Accesibilidad integrada y verificable
@@ -28,3 +28,6 @@ Para un sistema expresivo, convertir cada decisión material en comprobación: t
 - Combinar inspección de código/árbol accesible, interacción manual, medición de contraste y automatización existente. Probar teclado y foco en estados alcanzables; comprobar lector de pantalla real autorizado cuando criterio dependa de anuncio/semántica efectiva. Árbol o simulación no demuestra comportamiento de todos los lectores; captura no prueba interacción. No instalar escáner ni navegador por rutina.
 - Registrar criterio exacto y aplicabilidad, objeto/versión, entorno, pasos, observado/esperado, impacto, evidencia y límite; diferenciar incumplimiento, hipótesis y recomendación. Veritas no modifica pruebas/objeto ni aprueba su propia corrección. Revalidar delta y regresiones pertinentes sin repetir auditoría completa.
 - Si falta acceso o herramienta, revisión estática limitada y pruebas afectadas NOT_RUN/BLOCKED/NOT_VERIFIED según corresponda. No eludir deny. Para afirmación formal definir alcance, requisitos, páginas/procesos completos y evidencia suficiente con responsable autorizado; cero alertas no certifica conformidad.
+
+## Accesibilidad adaptativa
+En cambios de perfil, tema, tamaño o entrada, comprobar conservación de foco, orden de lectura, nombres, estados y acciones. Movimiento reducido y colores forzados cuando soportados prevalecen sobre efectos decorativos; no ocultar indicadores esenciales. No inferir discapacidad ni forzar un perfil por dispositivo. Verificar zoom/reflow y alternativas de entrada según plataforma; sin prueba registrar límite. La selección de perfiles y presupuesto corresponde a frontend-engineering, no a esta skill.
