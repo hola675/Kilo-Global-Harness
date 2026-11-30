@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.172.0",
+    "version": "0.173.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.75.0",
+    "version": "0.76.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5061,7 +5061,7 @@
       "operatorAcceptance": "operator authorized method, not a blanket acceptance of unreviewed content"
     },
     "dataCandidate": {
-      "version": "0.7.0",
+      "version": "0.8.0",
       "last_modified": "2026-11-29",
       "baseRevision": "e39d2e3a3d0b03c2833d09e4636c31639c302443",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5097,13 +5097,13 @@
         {
           "id": "local-first-sync",
           "owner": "Prisma",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "path": "team/skills/local-first-sync/SKILL.md",
           "references": [
             "team/skills/local-first-sync/references/sync-intelligence.md"
           ],
-          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
-          "independentReview": "PENDING",
+          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         }
       ],
@@ -5254,6 +5254,15 @@
         "skillVersion": "0.2.0",
         "referenceVersion": "0.2.0",
         "agentVersion": "0.2.6",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "dataSynchronizationIntelligence": {
+        "version": "0.1.0",
+        "skillVersion": "0.2.0",
+        "referenceVersion": "0.2.0",
+        "agentVersion": "0.2.7",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"

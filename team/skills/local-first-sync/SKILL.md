@@ -2,8 +2,8 @@
 name: local-first-sync
 description: "Diseña e implementa persistencia local-first y sincronización entre réplicas: operación sin red, autoridad por dato/operación, cola durable, identidad, causalidad, deduplicación, confirmación, conflictos, borrados, reanudación y recuperación. Usar cuando el producto exige trabajo offline con intercambio posterior o modifica garantías de sincronización. No cargar para persistencia local sin réplicas, caché de lectura simple sin edición offline, integración síncrona aislada, diseño visual o migración puntual."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-29"
 ---
 
 # Local-first: operar, sincronizar y reconciliar
@@ -26,3 +26,6 @@ Para desconexión prolongada, pérdida de cursor, reinicio, cambio de esquema o 
 
 ## 5. Verificar y entregar
 Entregar matriz de capacidad offline, autoridad, identidad, estados y transiciones, almacenamiento/cola y cursor, conflictos, reautorización y recuperación, decisiones y evidencia. Seleccionar pruebas autorizadas de desconexión, respuesta perdida tras commit, duplicado, orden, dos cambios concurrentes, borrado/edición, revocación y reinicio según impacto; comprobar estado final de réplicas, efectos de negocio y pendientes, no solo mensajes. Diferenciar convergencia, preservación de invariantes y ausencia de pérdida; fake/memoria no acredita durabilidad o red real. Reportar pruebas ejecutadas/no ejecutadas, límites, riesgos y handoff a Code. No auto-certificar ni activar servicios/sync real por leer esta skill.
+
+## 6. Data Synchronization Intelligence — protocolos y recuperación
+Consultar sección E de sync-intelligence ante cambios materiales de captura, transporte, bootstrap, progreso, causalidad o recuperación de réplicas. Seleccionar mecanismo según autoridad, invariantes y recursos; preservar pendientes, reautorizar y verificar efectos. Coordinar Nexo, Atlas, Lumen y Forja mediante Code; no activar servicios ni replicación real por cargar la habilidad.
