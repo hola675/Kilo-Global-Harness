@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.107.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.108.0 | Última modificación: 2026-11-30
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -269,3 +269,6 @@ Especialización 0.1.0 en test-automation 0.4.0 y Veritas 0.2.5: fronteras reale
 
 ## Veritas — End-to-End Testing Intelligence
 Especialización 0.1.0 en test-automation 0.5.0 y Veritas 0.2.6: recorridos, motores/targets reales, selectores, roles, efectos, recuperación y evidencia sanitizada. visual-ui-review, accessibility y focused-testing conservan sus ámbitos; constructor autorizado escribe. Revisión independiente pendiente; runtime NOT_RUN; no instalable.
+
+## Veritas — Regression Testing Engineering
+Especialización 0.1.0 en test-automation 0.6.0 y Veritas 0.2.7: identidad base/candidato, clasificación, reproducción, sensibilidad, regresiones por dimensión y revalidación. focused-testing conserva selección por impacto, equivalencia, reutilización y línea base; constructor autorizado escribe. Revisión independiente pendiente; runtime NOT_RUN; no instalable.

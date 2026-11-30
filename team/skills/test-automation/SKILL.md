@@ -2,7 +2,7 @@
 name: test-automation
 description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-30"
 ---
 
@@ -37,3 +37,6 @@ Consultar sección C de test-intelligence para diseño o revisión material de p
 
 ## 9. End-to-End Testing Intelligence
 Consultar sección D de test-intelligence para recorridos materiales de usuario en web, escritorio o móvil. Fijar recorrido y efecto verificable, target real, roles, fixtures, selectores semánticos y sincronización observable. Separar resultado visual, interacción, persistencia y acceso efectivo; no extrapolar navegador a WebView o dispositivo. Conservar evidencia de fallos y trazas sanitizadas; usar visual-ui-review/accessibility solo si la garantía especializada lo requiere, focused-testing para selección y equivalencia. Veritas evalúa sin escribir; Code autoriza ejecución y asigna constructor. No activar servicios, instalar motores o realizar operaciones reales por consultar esta referencia.
+
+## 10. Regression Testing Engineering
+Consultar sección E de test-intelligence ante diseño o revisión material de una prueba de regresión, reproducción de un defecto o insuficiencia de su oráculo. Fijar identidad de base/candidato, contrato, condiciones comparables y efecto esperado; discriminar causa, conservar regresiones únicas y comprobar corrección sin debilitar aserciones. focused-testing conserva selección por impacto, equivalencia, reutilización y quality-baseline; no duplicar su política ni modificar marcador como revisor. Code asigna al constructor y autoriza ejecución; Veritas mantiene independencia. No revertir cambios, modificar ramas ni ejecutar pruebas sobre producción por leer esta referencia.
