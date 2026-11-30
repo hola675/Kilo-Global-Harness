@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.222.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.223.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -784,3 +784,6 @@ Data-migrations y referencia 0.2.0, Prisma 0.2.6: historial, drift, compatibilid
 
 ## F08 — Prisma Data Synchronization Intelligence
 Local-first-sync y referencia 0.2.0, Prisma 0.2.7: protocolos, CDC contextual, bootstrap, causalidad, progreso y recuperación. Manifiesto 0.173.0, F08 0.76.0, datos 0.8.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Prisma Data Security Engineering
+Database-modeling y referencia 0.7.0, Prisma 0.2.8: aislamiento, privilegios, cifrado contextual, copias, minimización y auditoría. Manifiesto 0.174.0, F08 0.77.0, datos 0.9.0. Runtime NOT_RUN, revisión pendiente.

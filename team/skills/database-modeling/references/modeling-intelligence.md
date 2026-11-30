@@ -1,5 +1,5 @@
 # Prisma Data Intelligence — selección de persistencia y garantías
-Versión del archivo: 0.6.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.7.0 | Última modificación: 2026-11-30
 
 Referencia propia bajo demanda de database-modeling, no instalador, motor ejecutable, política ni autorización. La selección de motor material corresponde a Atlas/Code con Prisma. Elegir fichas por invariantes, autoridad, acceso, motor/versión real, concurrencia, tamaño y coste. Comparar conservar frente a alternativa viable; no inventar benchmarks ni seleccionar por popularidad.
 
@@ -121,3 +121,21 @@ Para dinero, cantidades y mediciones conservar unidad, escala, rango y redondeo 
 Ante inconsistencia distinguir defecto lógico, fallo de almacenamiento, migración incompleta y divergencia de réplica. Preservar evidencia no sensible, identificar alcance y proponer contención a Code; no modificar datos originales, desactivar restricciones, borrar duplicados, ejecutar reparación ni restaurar producción sin autorización específica. Preparar delta reversible o recuperación aprobada con data-migrations/Forja; validar respaldo y restauración en entorno separado cuando autorizado. No confundir diagnóstico físico exitoso con corrección empresarial.
 ### Evidencia
 Usar fixtures ficticios y motor/configuración representativos autorizados: nulos, límites, referencias, ámbitos cruzados, duplicados concurrentes, rollback, commit desconocido, reinicio, importación parcial, precisión y reconstrucción según riesgo. Verificar estado final y efectos, no solo código de error; contrastar rutas alternativas y restricciones reales. Registrar versión, configuración no sensible, invariante, oráculo, resultado y riesgo residual. Prisma entrega garantías persistentes, Nexo reglas y efectos, Forja recuperación, Bastión/Veritas contraste independiente por Code. NOT_RUN/NOT_VERIFIED cuando falte evidencia.
+
+## I. Data Security Engineering — protección de persistencia 0.1.0
+### Inventario y fronteras
+Identificar clasificación aprobada, autoridad, ámbito, finalidad, actores, rutas de lectura/escritura y copias: tablas, índices, WAL/journal, temporales, cachés, réplicas, exportaciones, respaldos, logs y fixtures. Minimizar campos y retención conforme política aprobada; no inventar obligaciones legales ni plazos. Distinguir seudonimización reversible, anonimización evaluada frente a reidentificación y enmascaramiento de presentación; no declarar anonimato por quitar nombres.
+### Controles por riesgo
+| Riesgo | Mecanismo candidato | Evidencia |
+|---|---|---|
+| Acceso entre empresas | Ámbito verificado, consultas acotadas, claves de ámbito y RLS si soportado | Pruebas negativas de lectura/escritura, joins y exportación |
+| Privilegios excesivos | Roles separados de aplicación, lectura, migración y operación; mínimo privilegio | Permisos efectivos, denegación de DDL para rol ordinario |
+| Inyección | Parámetros para valores y allowlist para identificadores dinámicos | Entradas ficticias adversas sin alterar estructura |
+| Exposición de archivos locales | Permisos del SO, ubicación privada y cifrado según amenaza | Acceso denegado a identidad no autorizada |
+| Exposición en tránsito | TLS con validación de identidad y certificados según canal | Configuración y prueba autorizada de rechazo |
+| Robo de copia o respaldo | Cifrado autenticado cuando corresponda, gestión de claves separada y acceso restringido | Cobertura de copias, recuperación autorizada y ausencia de claves en artefactos |
+| Exposición secundaria | Proyección mínima, redacción, datos sintéticos y control de exportaciones | Ausencia de campos sensibles en logs, errores y fixtures |
+### Aislamiento y criptografía
+Nexo define autorización de negocio; Prisma aplica defensa en profundidad persistente sin confiar en tenant suministrado por cliente. Verificar roles efectivos, propietarios, cuentas privilegiadas y bypass de RLS según motor; no asumir RLS protege superusuarios ni todos los propietarios. Revisar contexto de sesión y limpieza de pool, tareas, vistas, funciones, importaciones y rutas administrativas. SQLite no ofrece por defecto aislamiento por roles ni cifrado integral del archivo: evaluar controles del SO y solución compatible solo si aprobada. Distinguir cifrado de disco, archivo/base y campo, amenazas cubiertas y datos en uso; no diseñar criptografía propia. Usar bibliotecas soportadas, gestión de claves aprobada, rotación y recuperación sin guardar secretos junto a copias ni en repositorio. No cambiar certificados, claves, permisos o configuración real sin autorización.
+### Auditoría, retención y evidencia
+Registrar actor verificado, ámbito, acción, identidad de recurso, resultado y correlación según política; restringir acceso y modificación de auditoría, evitar payloads sensibles y secretos. Coordinar borrado/retención de réplicas y respaldos con local-first-sync y data-migrations; no prometer borrado inmediato de copias offline ni ejecutar purgas. Probar en entorno ficticio autorizado aislamiento cruzado, roles, sesión reutilizada, consultas parametrizadas, exportaciones, revocación, protección de copias y recuperación de claves según riesgo. No realizar ataques ni inspección de secretos reales. Registrar motor, versión, controles, oráculos, resultados y límites sin material sensible. Prisma implementa controles persistentes, Nexo autorización, Forja operación y claves según contrato, Bastión revisa independientemente, Code acepta. NOT_RUN/NOT_VERIFIED cuando falte evidencia.

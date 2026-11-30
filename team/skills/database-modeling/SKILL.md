@@ -2,8 +2,8 @@
 name: database-modeling
 description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.6.0"
-  last_modified: "2026-11-29"
+  version: "0.7.0"
+  last_modified: "2026-11-30"
 ---
 
 # Modelado y persistencia con integridad
@@ -41,3 +41,6 @@ Consultar sección G de modeling-intelligence ante consultas costosas, planes de
 
 ## 10. Data Integrity Engineering — invariantes persistentes
 Consultar sección H de modeling-intelligence ante riesgos materiales de pérdida, duplicación, corrupción o inconsistencia. Traducir invariantes aprobadas a garantías efectivas del motor y comprobar rutas alternativas y carreras. Coordinar Nexo para significado y transacciones, Forja para recuperación operativa y Bastión/Veritas para contraste independiente mediante Code. No reparar ni eliminar datos sin autorización.
+
+## 11. Data Security Engineering — protección de persistencia
+Consultar sección I de modeling-intelligence ante cambios materiales de acceso, aislamiento, cifrado, datos sensibles o exposición de copias. Verificar controles efectivos y rutas alternativas; coordinar Nexo, Forja y Bastión mediante Code. No conceder permisos ni acceder a datos reales por cargar la habilidad.
