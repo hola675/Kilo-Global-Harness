@@ -2,7 +2,7 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   last_modified: "2026-11-29"
 ---
 
@@ -127,3 +127,15 @@ Identificar funciones esenciales, autoridad, dependencias críticas, dominios de
 Definir estados normal/degradado/no disponible/recuperación según necesidad, condiciones de entrada/salida, funciones permitidas y bloqueadas, autoridad y señal al usuario. No confundir offline con permiso para ejecutar cualquier efecto. No acumular pendientes sin límites ni descartar operaciones confirmadas por presión. Tras reinicio recuperar identidad y estado durable antes de reanudar efectos; conciliar incertidumbres por operación. Evitar tormentas de reintentos y recuperación simultánea sin control. Redundancia, failover y replicación requieren evaluar fallos correlacionados, autoridad y riesgo de split-brain; no imponer alta disponibilidad ni inferirla de duplicar procesos.
 ### Evidencia y transferencia
 Por escenario registrar estímulo, condición inicial, invariante, respuesta, criterio observable, recuperación y dueño. Diferenciar revisión estática, simulación y prueba representativa; no ejecutar inyección de fallos, cortes eléctricos, saturación o restauraciones destructivas en producción. Code asigna a Nexo comportamiento, Prisma durabilidad/restauración, Forja operación y recursos, Lumen estados visibles, Bastión riesgos y Veritas contraste independiente. En OT preservar controles físicos e interlocks y escalar estado seguro al responsable autorizado; no diseñar maniobras físicas por inferencia. Entregar decisiones y pendientes selectivos; NOT_RUN cuando no se ejecutó y NOT_VERIFIED para garantías sin evidencia.
+
+
+## 12. Architecture Governance — coherencia y evolución de decisiones 0.1.0
+Complementa las secciones 5 y 6; no crea un órgano de aprobación ni sustituye team-routing, team-task-contract, team-coordination o team-context-recovery. Code decide y acepta dentro de autorización; Atlas recomienda y contrasta coherencia, no despacha especialistas ni certifica su propio diseño.
+### Decisiones y trazabilidad proporcional
+Usar el mecanismo existente de decisiones. Para decisión material identificar referencia estable, estado (propuesta/aceptada/rechazada/sustituida), autoridad de aceptación, requisito e invariante afectados, alternativas, consecuencias, contratos/versiones, evidencia, incertidumbre y señal de reconsideración. Vincular sustituciones sin reescribir historial; no exigir ADR para ajustes locales. Una decisión aceptada no prueba implementación ni autoriza acciones fuera de alcance.
+### Control de desviaciones
+Comparar diseño vigente con dependencias reales, interfaces, propiedad de datos, topología y configuración pertinentes. Clasificar hallazgo como incumplimiento de restricción, desviación material, excepción autorizada o diferencia local sin impacto. Identificar evidencia y consumidor afectado; no inferir violación por nombre de carpeta. Proponer corrección mínima o nueva decisión justificada. Una excepción requiere aceptación por autoridad competente, alcance, riesgo, condición de retirada o revisión; no puede anular seguridad, autorización ni invariantes obligatorios. No introducir herramientas de fitness functions por defecto; aprovechar comprobaciones existentes cuando discriminantes y autorizadas.
+### Handoff transversal
+Atlas entrega límites, contratos estables y preguntas abiertas; Nexo concreta semántica y efectos; Prisma autoridad persistente y migración; Lumen interacción y estados; Forja plataforma y operación; Faro fuentes; Ágora comunicación; Bastión y Veritas contraste independiente. Code asigna, resuelve conflictos y acepta. Si cambia un contrato, identificar consumidores y evidencia invalidada; bloquear solo trabajo dependiente y permitir continuidad de lo independiente por mecanismos comunes. No duplicar tablero, expedientes ni protocolos de coordinación.
+### Selección contextual de capacidades
+Consultar solo secciones pertinentes: 7 estructura, 8 dominio, 9 tecnología, 10 evolución, 11 resiliencia, 12 gobierno; para frontera material usar integration-contracts y referencia vigente. No exigir carga de todas las habilidades ni generar documentación ceremonial. Registrar carga real, decisión aplicada, evidencia y límites cuando el contrato lo exija. Cierre documental no equivale a evaluación nativa, certificación ni instalación; conservar NOT_RUN y revisión pendiente.

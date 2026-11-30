@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.206.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.207.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -736,3 +736,6 @@ Integration-contracts y referencia 0.2.0, Atlas 0.2.5, Nexo 0.2.1: selección de
 
 ## F08 — Atlas Resilience Intelligence
 Architecture-decisions 0.8.0 y Atlas 0.2.6: continuidad, dominios de fallo, degradación, recuperación y oráculos. Manifiesto 0.157.0, F08 0.60.0, arquitectura/backend 0.9.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Atlas Architecture Governance y consolidación
+Architecture-decisions 0.9.0 y Atlas 0.3.0: gobierno proporcional, desviaciones, handoff y selección contextual. Siete capacidades documentales consolidadas; manifiesto 0.158.0, F08 0.61.0, arquitectura/backend 0.10.0. Runtime NOT_RUN, revisión pendiente, no instalable.
