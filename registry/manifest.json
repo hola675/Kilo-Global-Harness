@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.155.0",
+    "version": "0.156.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.58.0",
+    "version": "0.59.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4747,7 +4747,7 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.7.0",
+      "version": "0.8.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
       "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
@@ -4772,15 +4772,15 @@
         {
           "id": "integration-contracts",
           "owner": "Atlas / Nexo",
-          "version": "0.1.1",
+          "version": "0.2.0",
           "path": "team/skills/integration-contracts/SKILL.md",
           "references": [
             "team/skills/integration-contracts/references/architecture-integration-intelligence.md"
           ],
-          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
+          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
           "evaluation": "NOT_RUN",
           "necessity": "Cross-authority semantics, failure/recovery and evolution beyond generic architecture and local service logic; hypothesis, not proof",
-          "independentReview": "PENDING"
+          "independentReview": "PENDING_CURRENT_REVISION"
         }
       ],
       "commonSkill": "architecture-decisions 0.7.0 current; 0.2.0 historical baseline; current revision not independently reviewed",
@@ -4917,6 +4917,16 @@
         "version": "0.1.0",
         "skillVersion": "0.7.0",
         "agentVersion": "0.2.4",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "integrationIntelligence": {
+        "version": "0.1.0",
+        "skillVersion": "0.2.0",
+        "referenceVersion": "0.2.0",
+        "atlasVersion": "0.2.5",
+        "nexoVersion": "0.2.1",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"

@@ -1,5 +1,5 @@
 # Atlas–Nexo Architecture & Integration Intelligence
-Versión del archivo: 0.1.1 | Última modificación: 2026-11-28
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Catálogo original consultable de integration-contracts, no skill autónoma, motor ejecutable, política ni autorización. Para arquitectura sin frontera de integración, architecture-decisions sigue siendo suficiente; esta referencia se consulta si el problema incluye una frontera. No copiar corpus ni elegir framework automáticamente.
 
@@ -42,3 +42,21 @@ Contratos de consumidor: capturar expectativas relevantes y contrastarlas contra
 
 ## E. Handoff y límites
 Atlas entrega decisión y fronteras, Nexo contrato y comportamiento, Prisma garantías de almacenamiento, Code asigna tareas y acepta, Veritas/Bastión evalúan independientemente. En una evaluación integrada, preservar salida de cada rol y separar identidad, carga, aplicación, resultado y evidencia. Los catálogos no son aprobación de arquitectura, código o runtime. Preparación/actualización de skills o inventario exclusivamente por operador/preparador con autorización explícita y fuera de la misión. Durante evaluación todos esos archivos y oráculos protegidos son solo lectura; reportar brechas sin eludir límites. No instalar infraestructura o herramientas por leer esta referencia.
+
+
+## F. Integration Intelligence — selección de canal 0.1.0
+| Canal | Señal favorable | Garantía que debe contrastarse |
+|---|---|---|
+| Llamada interna | Misma autoridad y proceso | Contrato y unidad de consistencia |
+| IPC local | Frontera de proceso o privilegio | Validación, identidad del invocador y permisos |
+| HTTP/REST o RPC | Solicitud/respuesta entre procesos | Semántica, plazo, cancelación y resultado incierto |
+| Webhook | Notificación externa | Autenticidad, replay, duplicados y consulta de autoridad |
+| Mensajería/eventos | Desacoplamiento temporal necesario | Persistencia, entrega, orden, presión y deduplicación |
+| Archivo/lote | Intercambio diferido o legado | Formato, integridad, publicación completa y reimportación segura |
+| BD de intercambio | Canal explícitamente autorizado | Roles mínimos, propiedad de filas/estados, transacciones y conciliación |
+| Adaptador industrial | Hardware/protocolo confirmado | Compatibilidad, unidades, calidad del dato, aislamiento y límites operativos |
+No elegir transporte por moda; comparar alternativas viables con restricciones de latencia, conectividad, seguridad, coste y mantenimiento. No asumir que protocolo industrial, API o BD permite acceso físico o escritura. Forja verifica entorno, Bastión frontera de confianza y Prisma persistencia. No sustituir canales expresamente aprobados.
+## G. Identidad, entrega y conciliación
+Definir identidad de operación, mensaje y correlación con ámbito y duración; conservar cada operación incierta de forma independiente o impedir nuevas operaciones incompatibles hasta resolverla. Una nueva incertidumbre no sobrescribe la anterior. Para clave repetida con payload incompatible, rechazar conflicto sin ejecutar efecto; para payload equivalente, recuperar estado/resultado según autoridad y autorización. Si vence retención y no puede probarse ausencia de efecto, no reintentar automáticamente. Separar recepción, aceptación, persistencia, ejecución y confirmación; ACK, HTTP 2xx o escritura de una orden no prueban efecto remoto. Definir consulta/reconciliación, dueño, transición válida y comportamiento ante autoridad indisponible. No prometer exactly-once. En sincronización requerida, identificar autoridad por entidad/campo, versión, conflictos, borrados y recuperación; transferir diseño de persistencia a Prisma. No asumir last-write-wins como regla universal.
+## H. Contraste discriminante y entrega
+Seleccionar casos según frontera: dos operaciones inciertas independientes; duplicado concurrente; misma clave con contenido distinto; pérdida de respuesta tras efecto; caída antes/después de persistir; evento tardío; versión incompatible; autorización negativa; reimportación parcial. Por caso indicar precondición, estímulo, efecto esperado y fuente de verdad, ausencia de efectos indebidos y límite de evidencia. No confundir prueba de transporte con efecto persistido. Para integración industrial usar simulación aislada autorizada o evidencia documental; no intervenir equipos, interlocks ni producción. Entregar a Code canal, contrato versionado, autoridades, mapa de errores, recuperación, compatibilidad y comprobaciones pendientes. Sin ejecución representativa NOT_RUN/NOT_VERIFIED.

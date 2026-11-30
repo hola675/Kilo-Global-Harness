@@ -2,8 +2,8 @@
 name: integration-contracts
 description: "Diseña y evoluciona contratos entre módulos o sistemas: autoridad y propiedad de datos, interfaz y semántica, versiones, mapeos, API/IPC/mensajería/archivos/BD de integración, orden, duplicados, fallos parciales, reconciliación y coexistencia. Usar ante una frontera nueva o un cambio material de comunicación, consistencia o compatibilidad entre productores/consumidores. No cargar para una función interna sin frontera, ajustes de transporte sin impacto contractual, migración de esquema aislada, infraestructura ni arquitectura global sin integración."
 metadata:
-  version: "0.1.1"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-29"
 ---
 
 # Contratos e integración con autoridad explícita
@@ -28,3 +28,6 @@ Identificar consumidores existentes y versiones, compatibilidad estructural y se
 
 ## 5. Verificar y transferir
 Entregar a Code contrato mínimo (frontera, autoridad, versiones, permisos, semántica y estados, efectos, fallos, recuperación y transición), decisión/alternativas pertinentes, rutas y responsables. Definir comprobaciones: consumidor antiguo/nuevo, mapeos y rechazo, aislamiento, duplicado, pérdida de respuesta, entrega repetida/desordenada si relevante, fallo parcial y reinicio si exigido. Comprobar efecto observable con autoridad real o fixture declarado, no solo mensajes; distinguir simulación, revisión estática y ejecución representativa. No declarar durabilidad/seguridad/exactly-once o éxito externo por documento. Veritas y Bastión revisan objeto estable conforme asignación; no alterar el resultado durante revisión. No auto-certificar ni escribir fuera de alcance.
+
+## 6. Selección de canal y conciliación
+Para fronteras materiales aplicar las fichas F–H de la referencia existente cuando pertinentes: comparar canales por semántica y restricciones, identificar capacidad de conciliación por operación y verificar efectos en la autoridad. No exigir todos los canales ni un protocolo nuevo. Atlas decide frontera candidata, Nexo concreta contrato, Prisma persistencia; Code acepta.
