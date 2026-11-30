@@ -1,5 +1,5 @@
 # Crystal World — gramática de materiales, iluminación y profundidad
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-29
 
 Dirección artística propia, contextual y adaptable; no librería ni marca universal. Preferencia para creación visual autorizada: riqueza cromática, profundidad tangible, superficies pulidas y luminosidad intencional. No aspecto neutro genérico. Preservar el contexto operativo, marca aprobada y accesibilidad. No simular refracción física real si solo es aproximación CSS.
 
@@ -35,3 +35,50 @@ Distinguir Crystal World (universo ilustrativo y narrativo) de Crystal Depth (co
 - Assets aislados: transparencia alfa real para objetos reutilizables no destinados a fondo; fondos opacos permitidos. Revisar esquinas/exterior, contornos sobre claro/oscuro, halos, recorte, dimensiones, peso, licencia y original reversible. No asumir alfa por extensión WebP. Excepciones justificadas por función (fotografía, panel ilustrativo completo). Mascotas/logos existentes requieren fidelidad y aprobación para cambios; no propagar Vico ni colores Vecidya a otras marcas.
 - Motion: respuesta inmediata, entrada breve, continuidad y ambiente opcional; animar transform/opacity cuando apropiado y medir coste real. Contenido visible sin JS, sin movimiento o ante fallo de observador; reducir/detener movimiento según preferencias y criterio aplicable. Nunca retrasar cobro, alarma ni recuperación. No importar CSS de laboratorio como producción.
 - Evidencia: comparar referencia y salida real en estados, temas, tamaños y dispositivos pertinentes; comprobar alfa, contraste compuesto, foco, reflow, funcionalidad, fallback y coste por separado. Sin renderer no certificar acabado. No exigir generación de assets si no existe herramienta autorizada.
+
+
+## Crystal World 2.0 — protocolo reproducible claro/oscuro (29-11-2026)
+
+### Procedencia y límites de referencia
+El operador aporta dos capturas de página completa: «Cristal World Oscuro(1).png» y «Cristal World Claro(1).png», ambas 131 × 2048 px (miniaturas reducidas). Son referencias conceptuales visuales, no baselines píxel a píxel ni evidencia de que se implementaron componentes. Observables a nivel macro: navegación lateral, cabecera hero con personaje volumétrico y CTA cálido, tarjetas cromáticas diferenciadas, catálogo extenso de iconos/escenas, áreas de recursos y paneles demostrativos; la variante oscura utiliza azul marino profundo y acentos eléctricos, y la clara tonos hielo/azul pálido con acentos cálidos. El texto y los contrastes finos no son certificables por la escala. Los recursos identificables pertenecen a su contexto; no redistribuirlos ni propagar marca.
+
+### Contrato de dirección visual para un producto
+Registrar en el contrato de diseño ya existente (no abrir archivos por pantalla):
+- **Identidad:** nombre/producto, tarea primaria, personalidad, audiencia, restricciones y tema/ marca aprobados.
+- **Narrativa:** qué representa el protagonista (no personaje obligatorio), rol de la escena, una acción principal inequívoca, lugar reservado a texto editable.
+- **Composición:** grilla/ritmo, densidad y ubicación de navegación, columnas y zonas, orden de lectura, reflow, encuadre y recorte intencional de assets; la ilustración nunca tapa controles.
+- **Luz y volumen:** fuente principal con dirección consistente, luz ambiental y acento, contacto con planos, bordes y reflejos moderados; separar detalle pictórico de legibilidad.
+- **Tokens:** color semántico por tema, tipografía por rol, superficie, borde, elevación, foco y estados; contrastar pares compuestos y no declarar ratio por paleta aislada.
+- **Assets:** finalidad, procedencia/licencia, formatos y dimensiones reales, alfa cuando procede, variantes responsivas, tamaño presupuestado, texto alternativo y fallback.
+- **Entorno:** navegador/WebView y versión objetivo, capacidad de filtros, GPU/memoria, red y dispositivo; estrategia Premium/Professional/Lite sin diferenciar permisos ni función.
+- **Aceptación:** evidencia de estado real, tema, perfil, viewport, teclado, foco, errores, ausencia de overflow, performance/recursos medidos o NOT_VERIFIED.
+
+### Arquitectura adaptable de páginas
+- **Portada narrativa:** un foco por escena (hero tridimensional, título y CTA legibles); construir espacio negativo antes de posicionar ilustración. La pieza puede ser original, fotografía autorizada u otra forma expresiva si la marca no requiere mascota.
+- **Biblioteca/catálogo:** mosaico de piezas con categorías y búsqueda reales cuando existan; mantener iconografía sistemática, escala/previsualización homogénea, etiquetas textuales, orientación y estados; no simular filtros funcionales.
+- **Panel técnico/datos:** reservar superficies Solid Readable para cifras, configuración, formularios, tablas y log; el acento luminoso indica jerarquía, no sustituye error/alarma.
+- **Bloques mixtos:** separar capa decorativa y contenido semántico interactivo; usar profundidad focal en zonas de descubrimiento y profundidad quiet en tareas repetidas.
+- **Responsive:** decidir layout por ancho disponible y contenido, no encoger escritorio; navegación, hero y mosaico deben reordenarse sin esconder funciones esenciales. Comprobar viewport, zoom, orientación y texto ampliado.
+
+### Reglas concretas de material / interacción
+1. **Focal:** hero, ilustración protagonista o recurso marketing; bisel, luz y volumen autorizados; no ubicar texto operativo sobre highlights impredecibles.
+2. **Quiet:** navegación y cards de exploración; borde/reflejo controlados y fondo estable; no usar transparencia sin contraste medido.
+3. **Solid Readable:** controles de entrada, números, alertas, tablas y operaciones críticas; capa sólida para que ningún asset o fondo cambiante altere legibilidad.
+4. **Botones:** primario único por contexto decisorio, secundarios discretos, estados hover/focus-visible/pressed/disabled/loading distinguibles por más que color; feedback y foco operativos con efectos apagados.
+5. **Tipografía:** display expresiva y texto de trabajo legible, escalas mediante roles y espaciado consistente; no incrustar información editable en imagen; preservar tildes/ñ y cifras tabulares donde proceda.
+6. **Iconos:** 3D para narrativa/categoría cuando útil, símbolo plano reconocible para acciones de alta frecuencia; no convertir elementos rasterizados en falsos botones.
+7. **Animación:** microrespuesta de estado primero, ambientación opcional después; no depender de entrada animada para revelar contenido, no bloquear CTA/alarma, reducir movimiento y probar sin filtros.
+
+### Matriz mínima de aceptación para Lumen / Veritas
+| Dimensión | Muestras / condición | Criterio observable |
+|---|---|---|
+| Temas | claro y oscuro | Misma identidad y semántica, texto y foco sobre fondos compuestos legibles; no inversión automática de imagen |
+| Perfiles | Premium, Professional, Lite | Misma información/operaciones; diferencia real de material/coste y fallback sólido |
+| Pantallas | anchos representativos del destino, zoom/reflow | Sin corte de controles, superposición o dependencia exclusiva de hover |
+| Interacción | teclado, táctil si aplica, estados negativos | Acciones y foco alcanzables; errores y resultado incierto expresados sin fingir éxito |
+| Material | hero, Quiet y Solid Readable | Luz y perspectiva coherentes; contenido funcional no compite con brillos |
+| Assets | sobre oscuro y claro | Sin halos/recortes defectuosos; alfa comprobada cuando es requisito; licencia y alternativa |
+| Accesibilidad | criterio WCAG aplicable y plataforma | Medición de contraste efectivo, foco visible, movimiento reducido, semántica; no aprobación por screenshot |
+| Rendimiento | dispositivos/perfiles objetivo | Recursos y efectos medidos cuando posible; NOT_VERIFIED si no hay renderer/telemetría |
+
+**Puerta de revisión:** un bloqueo funcional, semántico, de seguridad o accesibilidad material no se compensa con acabado artístico. Lumen construye dentro del contrato; Veritas inspecciona el objeto estable independientemente, sin modificarlo. Registrar evidencia, fallos, supuestos, límites y NOT_RUN; no atribuir conformidad a este documento. No instalar nuevas dependencias, motores 3D o recursos externos por defecto.
