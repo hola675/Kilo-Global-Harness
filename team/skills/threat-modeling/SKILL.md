@@ -1,8 +1,8 @@
 ---
 name: threat-modeling
-description: "Evalúa arquitectura de seguridad, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
+description: "Evalúa arquitectura y aplicaciones, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-30"
 ---
 
@@ -31,3 +31,6 @@ Consultar sección A de threat-intelligence ante arquitectura nueva o cambio mat
 
 ## 7. Threat Modeling Engineering
 Consultar sección B de threat-intelligence al construir o revalidar un modelo material de amenazas. Seleccionar método proporcional (STRIDE, perspectiva de riesgo PASTA, privacidad LINDDUN o escenarios de abuso), registrar supuestos, flujos y condiciones, priorizar consecuencias y controles verificables. Mantener identidad, procedencia y vigencia por amenaza; reexaminar fronteras y dependencias afectadas, no repetir auditoría completa por rutina. No inventar puntuaciones ni certificar seguridad a partir de un modelo; no formular procedimientos de ataque ni ejecutar pruebas activas por consultar referencia. Code asigna escritor y acepta riesgos conforme política; Bastión no modifica objeto ni pruebas.
+
+## 8. Application Security Intelligence
+Consultar sección C de threat-intelligence para revisión material de controles de seguridad en aplicaciones web, APIs, runtimes y aplicaciones nativas. Trazar entradas, identidad, recurso, autoridad, transformación, salida y efecto; contrastar controles por tecnología y frontera real. Usar OWASP Top 10 como orientación y ASVS como requisitos verificables cuando versión y alcance estén acordados; no confundir categoría, hallazgo, explotación ni certificación. Revisar estáticamente código/configuración autorizados, negativos y ausencia de efectos indebidos; coordinar test-automation y focused-testing por Code cuando exista brecha de evidencia. secure-development mantiene construcción; dependency-audit mantiene dependencias. Bastión no escribe ni ejecuta pruebas intrusivas; validar activamente solo en fixture aislado autorizado, sin datos reales ni destinos externos.
