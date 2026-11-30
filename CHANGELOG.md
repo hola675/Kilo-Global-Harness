@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.198.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.199.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -712,3 +712,6 @@ UX-product-design 0.4.0 e interaction-contract 0.2.0: navegación, continuidad, 
 
 ## F08 — Crystal Adaptive Intelligence
 Frontend-engineering 0.6.0, accessibility 0.3.0, plataforma 0.3.0: perfiles, capacidades, preferencias, continuidad y evidencia por destino. Manifiesto 0.149.0, F08 0.52.0, frontend 0.21.0. Delta documental, runtime NOT_RUN, independiente pendiente.
+
+## F08 — Consolidación Lumen
+Lumen 0.4.0: unifica dirección artística y selección contextual; inventario de cinco skills y siete referencias con blobs y versiones; separa revisión histórica de actual. Manifiesto 0.150.0, F08 0.53.0, frontend 0.22.0. Runtime NOT_RUN, independiente pendiente, no instalable.

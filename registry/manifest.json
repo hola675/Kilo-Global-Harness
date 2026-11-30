@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.149.0",
+    "version": "0.150.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.52.0",
+    "version": "0.53.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,11 +4057,11 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.21.0",
+      "version": "0.22.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
-      "status": "DONE_POC_LIMITED_CONDITIONS_CARRIED",
+      "status": "CONSOLIDATED_CANDIDATE_CURRENT_REVIEW_PENDING",
       "skills": [
         {
           "id": "ux-product-design",
@@ -4289,13 +4289,13 @@
       "sourceReview": "focused conceptual source contrasts for all five; exact reuse licenses pending if external material proposed; no external material reused; runtime NOT_RUN",
       "implementation": "CANDIDATE_5_OF_5",
       "functionalEvaluation": "NOT_RUN",
-      "independentReview": "FAVORABLE_DOCUMENTARY_DELTA_AND_STATIC_PRODUCT_REVIEW_REPORTED",
+      "independentReview": "PENDING_CURRENT_REVISION",
       "installable": false,
       "integration": {
         "status": "LIMITED_POC_ACCEPTED_BY_OPERATOR",
         "scope": "five evolved skills plus seven references; no activation, no executable search tool",
-        "independentReview": "FAVORABLE_DOCUMENTARY_DELTA_AND_STATIC_PRODUCT_REVIEW_REPORTED",
-        "runtime": "OPERATOR_RENDER_REPORTED; JS_SYNTAX_PASS_REPORTED; FULL_RUNTIME_NOT_RUN",
+        "independentReview": "HISTORICAL_ONLY_CURRENT_REVISION_PENDING",
+        "runtime": "HISTORICAL_OPERATOR_REPORT_CURRENT_REVISION_NOT_RUN",
         "conditions": "CARRIED_TO_F08_11_AND_MCP_PHASE; NO_GLOBAL_ACTIVATION",
         "baselineComparison": "NOT_RUN"
       },
@@ -4643,6 +4643,77 @@
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"
+      },
+      "consolidation": {
+        "version": "0.1.0",
+        "baseRevision": "efc94b54d2acf3cd8b0560a169ea3b144fc99c4b",
+        "agentVersion": "0.4.0",
+        "inventory": [
+          {
+            "path": "team/skills/ux-product-design/SKILL.md",
+            "version": "0.4.0",
+            "blob": "09e05fce87771dec61469558787d6cde6ce6536f"
+          },
+          {
+            "path": "team/skills/ux-product-design/references/interaction-contract.md",
+            "version": "0.2.0",
+            "blob": "bd3a5a68921011515f9cb8b0bf327de14e43ec4a"
+          },
+          {
+            "path": "team/skills/frontend-engineering/SKILL.md",
+            "version": "0.6.0",
+            "blob": "a872cfede384347ebc6c71e81cc0b922a7f77de6"
+          },
+          {
+            "path": "team/skills/frontend-engineering/references/platform-and-components.md",
+            "version": "0.3.0",
+            "blob": "c046cee459f25138f57f1d9d5fde5723621011fd"
+          },
+          {
+            "path": "team/skills/design-system/SKILL.md",
+            "version": "0.7.0",
+            "blob": "ad9385dc1c6f9ae62523805884604684d2551493"
+          },
+          {
+            "path": "team/skills/design-system/references/crystal-world.md",
+            "version": "0.3.1",
+            "blob": "8f41c6a07cde4cedb43ac06577a0622cf3279d77"
+          },
+          {
+            "path": "team/skills/design-system/references/color-type-assets.md",
+            "version": "0.2.0",
+            "blob": "29c1bc8dcaeb48f4ee0946ca21a016a96608585f"
+          },
+          {
+            "path": "team/skills/design-system/references/design-intelligence.md",
+            "version": "0.2.1",
+            "blob": "c3c21498dc836282b6f5a5e306f259e6c3aca812"
+          },
+          {
+            "path": "team/skills/accessibility/SKILL.md",
+            "version": "0.3.0",
+            "blob": "c7a45b6155383ca91b56623602d06f6a32dd5872"
+          },
+          {
+            "path": "team/skills/accessibility/references/accessible-interaction.md",
+            "version": "0.1.0",
+            "blob": "a3b76ceffbe8a12d255f6b475ac99f4407eec40b"
+          },
+          {
+            "path": "team/skills/visual-ui-review/SKILL.md",
+            "version": "0.5.0",
+            "blob": "b64fd117650a9a9e8b0cdaea83cedc425e4e1dc6"
+          },
+          {
+            "path": "team/skills/visual-ui-review/references/visual-evidence.md",
+            "version": "0.2.0",
+            "blob": "8ba6fd06e1827878ee1fb6bab1ddcfd9c2a2c707"
+          }
+        ],
+        "status": "DOCUMENTARY_CONSOLIDATION",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
       }
     },
     "architectureBackendCandidate": {

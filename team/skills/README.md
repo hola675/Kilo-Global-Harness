@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.63.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.64.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -137,3 +137,6 @@ UX-product-design 0.4.0 e interaction-contract 0.2.0. Protocolo contextual de na
 
 ## Crystal Adaptive Intelligence
 Frontend-engineering 0.6.0, accessibility 0.3.0 y plataforma 0.3.0. Adaptación contextual sin detección invasiva ni nuevas skills. Runtime NOT_RUN.
+
+## Consolidación Lumen
+Cinco skills y siete referencias existentes; selección por decisión material, un contrato canónico, evidencia por habilidad y revisión independiente. Lumen 0.4.0. Inventario actual fijado en frontendCandidate.consolidation; pruebas históricas no acreditan el delta actual.
