@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.220.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.221.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -528,7 +528,7 @@ Cada sección se actualiza aquí con cambios resumidos; no repetir historial en 
 - Integridad local del delta y APTO final focalizado reportados; condiciones K3/K5 y puerta resueltas; sin regresiones materiales reportadas, sin revalidación Git del revisor ni traza nativa de reanudación. Contrato 0.1.1 intacto.
 - Preparador externo 0.1.0: R/S con 23/24 blobs y 32/33 archivos, inventarios y snapshots, delta 50→25 y puertas C/D; parser/Windows NOT_RUN, catálogo efectivo NOT_VERIFIED, fixture NOT_CREATED, runtime NOT_RUN. Manifiesto 0.94.0, roadmap/changelog 0.145.0; sin cambios normativos, instalación ni release.
 
-## 2026-11-28 — F07.7 cierre limitado R/S
+## 2026-11-29 — F07.7 cierre limitado R/S
 - Preparación Windows y controles estáticos PASS reportados; catálogos diferenciados 13/14; discrepancias iniciales de workspace/modelo, equivalencia efectiva final NOT_VERIFIED. Continuidad y checkpoints textuales favorables; delta 50→25 y recuperación asistida tras eliminación de conversaciones, sin afirmar persistencia. C idéntico y aceptado, D equivalente y APTO, inventarios y snapshots MATCH; K4/K6/K9/K10/K11 CONCEPTUAL_PASS en ambas; K3/K5 NOT_RUN por variante, K8 fuera de alcance. K1 trazas incompletas, activación específica, permisos efectivos y cese NOT_VERIFIED. Una muestra de métricas, no superioridad causal.
 - F07.7 DONE_POC_LIMITED; F07.8 pendiente de consolidación y priorización focalizada, sin reruns innecesarios. Manifiesto 0.95.0, roadmap/changelog 0.146.0; contrato 0.1.1 y componentes normativos intactos; sin instalación ni release.
 
@@ -778,3 +778,6 @@ Database-modeling y referencia 0.5.0, Prisma 0.2.4: planes, índices, semántica
 
 ## F08 — Prisma Data Integrity Engineering
 Database-modeling y referencia 0.6.0, Prisma 0.2.5: invariantes persistentes, exactitud, deduplicación, diagnóstico y recuperación autorizada. Manifiesto 0.171.0, F08 0.74.0, datos 0.6.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Prisma Migration Intelligence
+Data-migrations y referencia 0.2.0, Prisma 0.2.6: historial, drift, compatibilidad, exclusión, corte y recuperación. Manifiesto 0.172.0, F08 0.75.0, datos 0.7.0. Runtime NOT_RUN, revisión pendiente.

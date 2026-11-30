@@ -2,8 +2,8 @@
 name: data-migrations
 description: "Diseña y ejecuta dentro de alcance autorizado migraciones de esquemas y datos, importaciones, backfills, compatibilidad entre versiones, verificaciones de equivalencia y estrategias de recuperación/restauración. Usar ante cambio material de formato, esquema, motor, datos existentes o necesidad de demostrar recuperación. No cargar para modelado nuevo sin transformación, consulta aislada, operación de infraestructura rutinaria o sincronización continua entre réplicas."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-29"
 ---
 
 # Migraciones, transformación y recuperación verificables
@@ -28,3 +28,6 @@ Para restauración verificar copia consistente, versión y mecanismo compatible,
 
 ## 5. Entregar
 Registrar plan/versión, precondiciones, archivos, compatibilidad, transformación y rechazos, evidencia de equivalencia, respaldo/recuperación, pruebas ejecutadas/no ejecutadas y riesgos. Indicar explícitamente PROPUESTO, IMPLEMENTADO_NO_EJECUTADO o resultado observado según caso; no confundir plan, dry-run, ejecución y aceptación. Entregar a Code criterios de corte/retirada y dueño de operación; no auto-certificar ni ejecutar cambios pendientes sin autorización.
+
+## 6. Migration Intelligence — evolución verificable
+Consultar sección E de migration-recovery para historial, compatibilidad, exclusión de ejecutores, barreras de corte y recuperación. Seleccionar mecanismo según motor y herramienta efectivos; verificar identidad del plan, drift y progreso durable. No ejecutar migraciones por cargar esta habilidad ni modificar historial aplicado.
