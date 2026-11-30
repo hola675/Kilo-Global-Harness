@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.238.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.239.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -832,3 +832,6 @@ Diez especializaciones documentadas en cinco skills originales; Forja 0.3.0, per
 
 ## F08 — Veritas: Quality Architecture Intelligence
 Especialización documental 0.1.0; Veritas 0.2.2, code-review y referencia 0.2.0, familia calidad/seguridad 0.2.0, catálogo 0.103.0, F08 0.92.0, manifiesto 0.189.0. Permisos de revisor y Bastión preservados. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Veritas: Test Strategy Engineering
+Especialización documental 0.1.0; Veritas 0.2.3, test-automation y referencia 0.2.0, candidato Veritas 0.2.0, familia calidad/seguridad 0.3.0, catálogo 0.104.0, F08 0.93.0, manifiesto 0.190.0. Permisos y focused-testing preservados. Sin instalación, runtime ni revisión independiente.

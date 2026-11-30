@@ -1,9 +1,9 @@
 ---
 name: test-automation
-description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para crear o cambiar pruebas materiales o revisar su capacidad de detectar defectos. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
+description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Automatización de pruebas que discriminan defectos
@@ -25,3 +25,6 @@ Cuando viable reproducir defecto conocido en base o fixture aislado autorizado y
 
 ## 5. Verificar y entregar
 Comprobar descubrimiento, casos seleccionados/ejecutados/omitidos, resultado y efectos; cero casos, timeout, skip o xfail no equivalen a PASS de criterio obligatorio. Separar diseño, análisis estático, simulación y ejecución real. Entregar a Code garantías, oráculos, rutas, propuesta de escritor, comandos autorizados realmente ejecutados, versión, fixture y resultados PASS/FAIL/BLOCKED/NOT_RUN por criterio, límites y regresiones. Reutilizar evidencia vigente según focused-testing; no duplicar quality-baseline.json ni alterar marcador como revisor. Code acepta.
+
+## 6. Test Strategy Engineering
+Consultar sección A de test-intelligence cuando se necesite diseñar una estrategia material de pruebas. Mapear garantías, riesgos, fronteras, escenarios, oráculos, fixtures, niveles y requisitos de entorno. Comparar motores existentes según capacidad real de observación, sensibilidad, aislamiento, compatibilidad y coste; no imponer un framework ni una pirámide porcentual. focused-testing conserva la autoridad sobre selección por impacto, optimización, equivalencia y línea base; no duplicar su política. Veritas diseña y verifica sin escribir; Code asigna al constructor y autoriza ejecución, Forja evalúa viabilidad operativa cuando corresponda.
