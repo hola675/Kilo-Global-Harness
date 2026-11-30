@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.192.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.193.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -694,3 +694,6 @@ Dirección artística derivada de imágenes del operador y exportación Vecidya 
 
 ## F08 — Crystal World 2.0 consolidación
 Lumen 0.3.1, crystal-world 0.3.1 y color-type-assets 0.1.1: contrato claro/oscuro, reglas de componentes, motion y recursos; manifiesto 0.143.0, F08 0.46.0, frontend 0.15.0. Sin nueva skill, instalación, runtime ni revisión independiente. Evidencia histórica preservada.
+
+## F08 — Crystal Engineering
+Frontend-engineering y design-system 0.5.0; referencia plataforma 0.2.0: arquitectura semántica, fallback, compatibilidad, presupuesto y handoff. Manifiesto 0.144.0, F08 0.47.0, frontend 0.16.0. Delta documental, runtime NOT_RUN, independiente pendiente.

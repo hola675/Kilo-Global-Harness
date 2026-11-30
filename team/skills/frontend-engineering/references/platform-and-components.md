@@ -1,5 +1,5 @@
 # Plataforma, componentes y rendimiento
-Versión del archivo: 0.1.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Referencia contextual de frontend-engineering. No es lista de migraciones ni versiones obligatorias. Consultar documentación oficial de versión efectiva si una diferencia es material; distinguir entorno declarado, resuelto y observado.
 
@@ -25,3 +25,15 @@ Secuencia: criterio funcional y de seguridad -> diagnóstico de red, carga, rend
 
 ## Fuentes de criterio
 Consulta 2026-11-28: [Baseline](https://web.dev/baseline), [MDN OKLCH](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch), [color-mix](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix), [@supports](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports), [backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter), [React: Effects](https://react.dev/learn/you-might-not-need-an-effect), [TypeScript: narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), [Web Vitals](https://web.dev/articles/vitals), [imágenes responsivas](https://web.dev/learn/images/responsive-images), [font-display](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-display). Contraste de skills fijadas: [Vercel](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/SKILL.md), [Addy Osmani](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/frontend-ui-engineering/SKILL.md). Síntesis original; no copiar ejemplos ni instalar dependencias. Soporte real y rendimiento NOT_VERIFIED hasta prueba.
+
+
+## Crystal Engineering — contrato de implementación 0.1.0
+Aplicar solo cuando la dirección visual esté autorizada. Mantener el sistema existente como fuente canónica.
+### Arquitectura
+Primitivos de marca -> roles semánticos por tema -> variantes de material/perfil -> componentes. El estado funcional pertenece al componente o dominio, nunca a la paleta. Usar selectores de ámbito o mecanismo nativo del stack; evitar estilos globales que colisionen. Definir fallback literal antes de variables si el motor objetivo no las soporta. No usar @layer, :has, color-mix, container queries ni sintaxis JS moderna sin verificar soporte o transpilar según el proyecto.
+### Superficies
+Construir primero fondo sólido, borde, texto y foco; añadir gradiente y sombra coherentes con luz; añadir translucidez únicamente en superficies elegibles y mediante detección de capacidad. No aplicar opacity al contenedor con texto. Evitar filtros anidados, blur por fila, sombras animadas y will-change permanente. En tablas y alarmas mantener fondo estable. No confundir soporte CSS con coste GPU aceptable.
+### Componentes y adaptación
+Mantener una implementación semántica por componente; variar tokens, no duplicar handlers ni formularios por tema. Para web/SPA usar HTML nativo; para Tauri comprobar WebView real e IPC; para Android nativo adaptar a componentes y recursos de plataforma, sin trasladar CSS literalmente. En pantallas táctiles priorizar objetivos adecuados, feedback sin hover y navegación recuperable. En Chromium antiguo usar layout flex o bloque comprobado antes de mejoras; no inferir soporte por versión Android. Sin red, evitar fuentes y assets remotos obligatorios.
+### Presupuesto y aceptación
+Definir límites por proyecto para bytes iniciales, imágenes, memoria, arranque y latencia de interacción; registrar dispositivo, motor, datos, condiciones y método. Comparar baseline sólido con variante enriquecida; reducir primero efectos decorativos si incumple presupuesto. No inventar umbrales universales ni métricas. Revisar temas, perfiles, foco, contraste compuesto, reflow, estados negativos y fallback sin filtros; sin ejecución marcar NOT_RUN. Rechazar estética genérica mediante evidencia del contrato (identidad, jerarquía, luz, material y composición), no por cantidad de efectos. Una corrección local no obliga a rediseñar.
