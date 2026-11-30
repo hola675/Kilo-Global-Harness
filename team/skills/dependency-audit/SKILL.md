@@ -2,7 +2,7 @@
 name: dependency-audit
 description: "Audita defensivamente dependencias, versiones resueltas, lockfiles, artefactos, procedencia, licencias, avisos de vulnerabilidad y cadena de suministro. Usar al introducir, actualizar o revisar componentes con riesgo material, alertas o distribución. No cargar para instalar o actualizar paquetes automáticamente, modelar amenazas sin componente afectado, revisar código general o escanear por rutina."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   last_modified: "2026-11-30"
 ---
 
@@ -26,5 +26,18 @@ Comparar conservar con control verificable, actualizar versión compatible míni
 ## 5. Verificar y entregar
 Registrar componente y versión, origen/identidad, aviso y fuente, evidencia de afectación/exposición, severidad contextual, recomendación y compatibilidad, pruebas/escaneos reales y límites. En revalidación comprobar versión resuelta/artefacto y garantía afectada, no solo manifiesto; contrastar regresiones y dependencias relevantes según focused-testing. No certificar por scanner limpio, firma o actualización. Entregar a Code, archivos modificados ninguno como revisor; no publicar hallazgos sensibles ni activar release.
 
-## 6. Software Supply Chain Security
-Consultar sección A de supply-chain-intelligence cuando cambie la identidad, resolución, exposición, procedencia, build, distribución o actualización de componentes. Contrastar inventario y lockfiles con target y artefacto, fuentes y rangos de avisos, alcanzabilidad, SBOM/VEX, evidencia de firma y procedencia, fronteras CI y autoridad de actualización según riesgo. Separar CVSS, EPSS, explotación conocida y riesgo contextual; no declarar conformidad SLSA ni reproducibilidad por un lockfile o firma. Reusar herramientas autorizadas y QS08/QS09; QS06/QS07 cuando cambien fronteras o autoridad. Bastión revisa sin editar ni ejecutar instalaciones, escaneos externos, builds, actualizaciones o publicación; Forja y constructor autorizado implementan, Faro contrasta fuentes/licencias, Code acepta y Veritas conserva aceptación general.
+## 6. Selección contextual — Software Supply Chain Security
+Consultar [supply-chain-intelligence](references/supply-chain-intelligence.md), sección A, solo por subsección pertinente; recuperar encabezados/rangos si la capacidad de lectura autorizada lo permite. No cargar todo por rutina; si falta acceso parcial, declarar límite. Distinguir carga nativa, consulta, decisión y evidencia. Selección canónica:
+
+| Necesidad material | Subsección |
+|---|---|
+| Identidad, origen, licencia y admisión | A1 |
+| Resolución, lockfiles, targets y reproducibilidad | A2 |
+| Avisos, exposición, CVSS/EPSS/KEV y prioridad | A3 |
+| SBOM/VEX, firma, SLSA y procedencia | A4 |
+| CI/CD, distribución e instaladores/actualizaciones | A5 |
+| Agentes, skills, plugins y MCP como componentes | A6 |
+| Remediación, excepciones, escáneres y privacidad | A7 |
+| Oráculos defensivos y fuentes contextuales | A8–A9 según necesidad |
+
+No confundir firma, hash, lockfile, SBOM o build verde con inocuidad, reproducibilidad o conformidad SLSA. Si cambia frontera/autoridad además del componente, combinar con threat-modeling solo para garantía distinta y reutilizar evidencia. QS08/QS09; QS06/QS07 según impacto, sin crear casos. No ejecutar builds, instalaciones, scripts, escaneos externos, actualizaciones ni publicación por revisión. Code asigna escritor, Forja entrega, Faro contrasta fuentes y Veritas conserva aceptación general. No modificar objeto, pruebas, lockfiles, configuración, permisos o gates; no declarar certificación ni aceptar riesgo sin autoridad.

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.258.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.259.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -892,3 +892,6 @@ Especialización documental 0.1.0; Bastión 0.3.9, threat-modeling y referencia 
 
 ## F08 — Bastión: Security Governance Engineering
 Especialización documental 0.1.0; Bastión 0.3.10, threat-modeling y referencia 0.10.0, candidato Bastión 0.10.0, familia calidad/seguridad 0.22.0, catálogo 0.123.0, F08 0.112.0, manifiesto 0.209.0. Gobierno, marcos, riesgos, excepciones, puertas, auditoría, independencia y madurez; doce oráculos conceptuales dentro de QS06–QS09 y QS10 según alcance, no ejecutados. Diez de diez especializaciones documentadas; consolidación e independiente pendientes. Skills comunes, dependency-audit, Veritas, permisos y contrato preservados. Sin instalación ni runtime.
+
+## F08 — Bastión Security Intelligence: consolidación
+Bastión 0.4.0, threat-modeling 0.11.0, dependency-audit 0.2.1, referencias 0.10.0 y 0.2.0 intactas, candidato Bastión 0.11.0, familia calidad/seguridad 0.23.0, catálogo 0.124.0, F08 0.113.0, manifiesto 0.210.0. Diez especializaciones conservadas, selección por garantía y lectura focalizada, carga nativa diferenciada de aplicación y evidencia. Consolidación del autor, no independiente. Sin cambio de permisos, contrato QS, skills comunes o Veritas; runtime NOT_RUN, no instalable.
