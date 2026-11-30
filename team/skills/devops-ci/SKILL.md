@@ -1,9 +1,9 @@
 ---
 name: devops-ci
-description: "Diseña, implementa y revisa compilación reproducible, pipelines CI/CD, artefactos, distribución y despliegue: dependencias fijadas, permisos, procedencia, gates, entornos, recuperación y cadena de suministro. Usar al cambiar materialmente build, workflow, empaquetado transversal o entrega. No cargar para diagnóstico local aislado, lógica de negocio, instalación no autorizada ni elegir infraestructura por moda."
+description: "Diseña, implementa y revisa compilación reproducible, pipelines CI/CD, artefactos, distribución y despliegue: dependencias fijadas, permisos, procedencia, gates, entornos, recuperación y cadena de suministro. Usar ante cambios o fallos materiales de build, dependencias, workflow, empaquetado transversal o entrega. No cargar para diagnóstico local ajeno a build/dependencias, lógica de negocio, instalación no autorizada ni elegir infraestructura por moda."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Entrega reproducible y segura
@@ -26,3 +26,6 @@ Elegir entrega simple, staged, rolling o canary solo por requisito operativo y s
 
 ## 5. Verificar y entregar
 Validar YAML/expresiones/semántica y permisos con medios existentes autorizados; no instalar linter por defecto. Contrastar eventos, rama/revisión, versiones, exit codes, escenarios de PR no confiable, ausencia de secretos y gates. Verificar artefactos y pruebas por target si ejecutados; no declarar release por análisis estático. Entregar archivos, identidad de build, resultados/omisiones, riesgos y recuperación a Code. No auto-certificar.
+
+## 6. Build & Dependency Engineering
+Consultar sección A de delivery-intelligence para construcción local o CI y resolución de dependencias materiales. Identificar gestor, toolchain, target, entradas, lockfile y fuentes efectivas; separar resolución, descarga, preparación, compilación, enlace y empaquetado. Comparar caché fría/caliente solo en condiciones controladas, no borrar caché compartida por defecto. Verificar reproducibilidad según alcance, sin confundir resolución fija con binarios idénticos. Cargar desktop-tauri solo si hay integración nativa Tauri material y habilidades de host si el fallo es operativo. No instalar CI para resolver build local ni alterar lockfile sin justificación y autorización de alcance.
