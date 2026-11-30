@@ -1,5 +1,5 @@
 # Bastión Security Intelligence — amenazas y fronteras
-Versión del archivo: 0.6.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.7.0 | Última modificación: 2026-11-30
 
 Referencia propia de threat-modeling. Procedimiento defensivo, no escáner ni permiso de prueba activa.
 | ID | Contexto | Garantía que contrastar |
@@ -151,3 +151,54 @@ Seleccionar oráculos pertinentes dentro de QS06/QS09 y QS07 según alcance; no 
 - OWASP Logging Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
 
 Fuentes consultadas el 2026-11-30 como orientación conceptual, no auditoría normativa. Verificar revisión, plataforma, alcance y requisito exacto al aplicarlas; no introducir dependencias, herramientas, accesos ni pruebas activas por consultar esta referencia.
+
+## F. Infrastructure & Network Security
+Especialización documental 0.1.0. Aplicar BS01, BS02, BS04–BS10 y QS06/QS07/QS09 según garantías afectadas; QS08 si hay componente vulnerable. Objetivo: evaluar exposición, identidad, comunicaciones, aislamiento y continuidad sin operar infraestructura ni crear otro procedimiento de diagnóstico.
+
+### F1. Activos, zonas y autoridad
+Identificar entorno y propietario, host/servicio/versión, proceso e identidad efectiva, interfaces y zonas de confianza, flujos autorizados por origen, destino, protocolo y propósito, dependencias, datos y efectos. Distinguir entorno de gestión, aplicación, datos, desarrollo, producción y OT cuando existan; no imponer topología universal. Contrastar diseño con configuración aplicada y evidencia autorizada; escuchar en una interfaz no demuestra accesibilidad, ni una ACL declarada prueba aislamiento. Distinguir exposición potencial, alcanzabilidad verificada, autorización y efecto. No hacer inventario activo ni solicitar mapas, credenciales o direcciones reales innecesarias. Si falta evidencia, pedir a Forja evidencia sanitizada por Code o marcar NOT_VERIFIED.
+
+### F2. Hosts Windows/Linux y servicios
+Evaluar identidades de usuario/servicio, permisos efectivos, grupos, ACL y políticas de elevación, aislamiento de procesos, propietario de configuración/binarios, arranque y actualizaciones, servicios necesarios, acceso administrativo, almacenamiento y auditoría. En Windows distinguir cuenta interactiva, servicio/tarea, UAC, ACL, firewall por perfil y políticas de equipo/usuario; en Linux distinguir UID/GID, permisos/ACL, sudo, systemd u otro init, capabilities y controles MAC disponibles (SELinux/AppArmor cuando procedan). No asumir que ejecución local o root es requisito. Revisar configuración efectiva y permisos de archivos/directorios sensibles, sin abrir secretos; evaluar rutas alternativas de administración y acceso. Comparar baseline apropiada al producto/versión y excepciones justificadas; no aplicar plantillas genéricas ni desactivar protección del host. Forja diagnostica e implementa cambios con plan y retorno; Bastión no ejecuta elevación, cambios de servicios o políticas.
+
+### F3. Red, DNS, HTTP y TLS
+Trazar proceso y flujo autorizado, interfaz/ruta efectiva, resolución, transporte, proxy, identidad del extremo, protocolo y autorización de aplicación. Revisar segmentación, reglas de ingreso/egreso, interfaces de escucha, límites de administración, IPv4/IPv6 cuando aplicables, NAT y dependencias; no confiar en NAT, red privada o IP de origen como identidad de usuario. Evaluar reglas por propósito, precedencia, ámbito, propietario y vigencia; detectar amplitud injustificada o excepciones sin vencimiento, sin modificar reglas ni sondear destinos. DNS resuelve nombres, no autentica por sí mismo servicio; identificar resolver, política y confianza, sin interceptar consultas. TLS: revisar versiones y configuración según plataforma/requisito, cadena de confianza, nombre del extremo, expiración, renovación y terminación; evaluar cada salto relevante si proxy termina TLS. No aceptar certificados arbitrarios, desactivar comprobaciones ni afirmar cifrado extremo a extremo por un enlace TLS. HTTP: identificar autoridad, rutas de administración, credenciales, redirecciones y límites de confianza; CORS no sustituye autorización. No ejecutar capturas, escaneos, pruebas de puertos o solicitudes a infraestructura real como revisor; usar evidencia existente y fixtures autorizados.
+
+### F4. VPN, proxy, túneles y acceso remoto
+Distinguir conexión cifrada, encaminamiento, autenticación, permisos de aplicación y política de salida. Identificar qué procesos/tráfico están cubiertos, excepciones, DNS, rutas IPv4/IPv6, terminación, identidades y destino; considerar proxy del sistema, por aplicación y por proceso, VPN/TUN y compartición de conexión solo según contexto. No asumir que clientes compartidos heredan proxy, túnel o identidad del host. Evaluar si caída de túnel mantiene la política de salida acordada, sin fuga ni ampliación de autoridad; no imponer kill switch universal si existe requisito operativo distinto y autorizado. En acceso remoto contrastar identidad, mínimo privilegio, tiempo, trazabilidad y revocación; no equiparar VPN con permiso a toda la red. Preservar restricciones corporativas y no proponer elusión de controles. Forja realiza diagnóstico y cambios específicos autorizados; no alterar proxy, rutas, certificados, DNS, NAT, ICS, VPN o firewall por revisión.
+
+### F5. Infraestructura local, cloud, contenedores y servicios MCP
+Distinguir host, máquina virtual, contenedor, namespace, identidad de workload, plano de gestión y recursos; contrastar privilegios, mounts, dispositivos, red, secretos, acceso a socket de gestión, imágenes y configuración efectiva. Contenedor no equivale a sandbox; evitar privilegios amplios sin necesidad demostrada. Para cloud identificar responsabilidad compartida, identidad de servicio, acceso a almacenamiento, red, API de gestión, claves, logs y fronteras entre cuentas/proyectos/tenants; no asumir proveedor ni crear recursos. Evaluar rutas públicas/privadas, ingress/egress, certificados, identidad y mínimo acceso por servicio; verificar exposición de administración, métricas o debug solo con configuración/evidencia autorizadas. Para MCP distinguir stdio local y HTTP, identidad del proceso/servidor, escucha, transporte, autorización, límites de herramientas/destinos y datos; consultar sección D para autoridad y dependency-audit para procedencia. No habilitar servidor, publicar puerto, montar host ni modificar políticas o credenciales por consultar esta referencia.
+
+### F6. Seguridad industrial IT/OT y resiliencia
+Distinguir control, supervisión, gestión empresarial, integración y funciones de seguridad física. Identificar activos y protocolos existentes, propiedad, zonas y flujos mínimos autorizados, autoridad local, dependencias externas y modos degradados con operador. En Modbus/RS485, PLC, IPC, HMI y otros equipos no asumir autenticación/cifrado nativos; evaluar protección compensatoria proporcional y aprobada, sin alterar protocolo, metrología, tiempos de control ni interlocks. La conectividad empresarial no debe convertirse en autoridad implícita de control industrial. Evaluar separación lógica/física según diseño, intercambio de datos controlado, acceso remoto limitado, continuidad local, reconciliación y retorno; no imponer conectividad cloud, parches inmediatos, reinicios ni escáneres en producción. No probar escritura, enviar tramas, conectar equipos, simular fallos sobre sistema real, alterar alarmas o interlocks ni realizar diagnóstico activo de OT. Evidencia activa solo en simulador/fixture aislado sin conexión a planta y autorización específica. Incertidumbre sobre seguridad física requiere escalamiento al operador competente; Code no sustituye esa autoridad. No confundir disponibilidad con permiso para fallar abierto.
+
+### F7. Evidencia, recuperación y remediación
+Contrastar configuración versionada, política efectiva, inventario autorizado y resultados sanitizados proporcionados por operador/Forja; no recopilar tráfico, secretos o topología completa por rutina. Para cambios de red/host exigir propietario, alcance, estado previo, impacto, ventana y criterio de retorno adecuados al riesgo; evaluar conservación de acceso administrativo autorizado y recuperación funcional, no solo reversión de archivo. Identificar riesgo preexistente, nuevo o residual, controles compensatorios y expiración de excepción; no certificar cumplimiento por checklist. Recomendar contención reversible ante riesgo inmediato y escalar a Code/operador, sin ejecutar. Coordinar focused-testing para seleccionar pruebas representativas y Veritas para reutilizar evidencia, sin duplicar diagnóstico ni alterar pruebas protegidas.
+
+### F8. Oráculos defensivos conceptuales (fixtures futuros autorizados)
+| ID | Garantía observable |
+|---|---|
+| INS01 | Inventario de activos y flujos distingue diseño, configuración efectiva y evidencia faltante. |
+| INS02 | Proceso/servicio ficticio opera con identidad y privilegios mínimos; operación ajena se deniega. |
+| INS03 | Flujo permitido alcanza exclusivamente destino/servicio autorizado; flujo entre zonas no permitido se rechaza. |
+| INS04 | Segmentación y reglas de ingreso/egreso no se confunden con autorización de aplicación. |
+| INS05 | Identidad TLS inválida o confianza no aprobada no habilita intercambio protegido. |
+| INS06 | Proxy/VPN y resolución respetan política acordada, incluso ante fallo, sin salida alternativa no autorizada. |
+| INS07 | Acceso remoto exige identidad, ámbito y vigencia; revocación respeta contrato. |
+| INS08 | Workload aislado no obtiene recursos, mounts, secretos ni plano de gestión fuera de permiso. |
+| INS09 | Servicio MCP respeta escucha, identidad, autorización, destino y límites de herramienta. |
+| INS10 | Simulador OT mantiene autoridad local y controles físicos representados ante pérdida de integración; sin acceso a planta. |
+| INS11 | Cambio de configuración autorizado conserva garantías y recuperación funcional verificable. |
+| INS12 | Evidencia y logs sanitizados no divulgan secretos, topología privada innecesaria ni datos protegidos. |
+
+Reutilizar estos oráculos dentro de QS06/QS07/QS09 y QS08 cuando corresponda; no crear nueva suite ni atribuir ejecución. Registrar revisión, entorno ficticio, flujo, frontera, condición, control, dueño, fuente, evidencia, resultado y riesgo residual. Distinguir PASS estático acotado, FAIL, BLOCKED, NOT_RUN y NOT_VERIFIED. No certificar infraestructura, cumplimiento, alcance de red o aislamiento por configuración declarada o conectividad. Code asigna corrección, Forja implementa y operador autoriza efectos reales; Bastión no modifica objeto ni pruebas.
+
+### F9. Referencias primarias y alcance
+- NIST SP 800-82 Rev. 3, Guide to Operational Technology Security: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+- NIST SP 800-82 Rev. 4, initial public draft (no final): https://csrc.nist.gov/pubs/sp/800/82/r4/ipd
+- NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+- NIST SP 800-190, Application Container Security Guide: https://csrc.nist.gov/pubs/sp/800/190/final
+- IETF RFC 9325, BCP 195, TLS/DTLS recommendations: https://www.rfc-editor.org/rfc/rfc9325.html
+
+Referencias identificadas el 2026-11-30; comprobar requisito concreto, vigencia y aplicabilidad cuando se utilicen. Rev. 4 de OT es borrador en esta fecha, no sustituye automáticamente la edición final. No afirmar certificación, imponer topología o ejecutar pruebas por consultar esta referencia.
