@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.150.0",
+    "version": "0.151.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.53.0",
+    "version": "0.54.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.22.0",
+      "version": "0.23.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4714,6 +4714,36 @@
         "runtime": "NOT_RUN",
         "independentReview": "PENDING",
         "installable": false
+      },
+      "coordinationAlignment": {
+        "version": "0.1.0",
+        "baseRevision": "e2c948493565167f28e3e279cb3befc86b4477f8",
+        "agentVersion": "0.4.1",
+        "commonSkills": [
+          {
+            "path": "team/skills/team-routing/SKILL.md",
+            "version": "0.5.0",
+            "blob": "a8a950b7dc19e0e59d1e067f151cb4ea38ebb2e5"
+          },
+          {
+            "path": "team/skills/team-task-contract/SKILL.md",
+            "version": "0.3.0",
+            "blob": "522815b07c72bbcdc0ad8f0b84a5ff9abe082893"
+          },
+          {
+            "path": "team/skills/team-coordination/SKILL.md",
+            "version": "0.4.0",
+            "blob": "b8e134d61d2942e440e58748ca9cfd5ecffb50d2"
+          },
+          {
+            "path": "team/skills/team-context-recovery/SKILL.md",
+            "version": "0.3.0",
+            "blob": "832250e5809b011aa4a07e3113edc4d152bb88cf"
+          }
+        ],
+        "status": "DOCUMENTARY_ALIGNMENT",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
       }
     },
     "architectureBackendCandidate": {
