@@ -2,7 +2,7 @@
 name: threat-modeling
 description: "Evalúa arquitectura y aplicaciones, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-30"
 ---
 
@@ -37,3 +37,6 @@ Consultar sección C de threat-intelligence para revisión material de controles
 
 ## 9. Identity & Access Security
 Consultar sección D de threat-intelligence ante cambios materiales del ciclo de identidad, autenticación, sesión, autorización, privilegios o delegación. Identificar sujeto, emisor, recurso, acción, ámbito, decisión, punto de aplicación y efecto; verificar casos permitidos, denegados, cambios de rol, revocación y fallo de autoridad con evidencia proporcional. Separar OAuth 2.0, OIDC, RBAC/ABAC, identidad de servicio/agente y permisos efectivos de herramienta; elegir controles según tecnología, versión y riesgo, sin imponer infraestructura. Validar activamente solo fixtures sintéticos autorizados, sin credenciales reales, red externa ni ampliación de permisos. secure-development y backend-api conservan construcción; Code asigna escritores y aceptación, Bastión revisa sin editar y Veritas conserva aceptación general.
+
+## 10. Data Protection & Privacy Engineering
+Consultar sección E de threat-intelligence ante cambios materiales de tratamiento, almacenamiento, cifrado, claves, copias, retención, disposición, sincronización o transferencia de información. Identificar finalidad, clasificación, autoridad, destinatarios, copias y ciclo de vida; contrastar minimización, aislamiento, confidencialidad, integridad, recuperación y protección de datos derivados. Distinguir pseudonimización de anonimización, borrado lógico de sanitización y cifrado de autorización. Evaluar requisitos legales solo con jurisdicción, aplicabilidad, fuente y autoridad confirmadas; no certificar conformidad. Reutilizar QS06/QS09 y QS07 si cambia autoridad; usar únicamente fixtures sintéticos aislados autorizados. secure-development conserva construcción, database-modeling gobierno/persistencia y local-first-sync réplicas; Bastión no modifica objeto, secretos, pruebas, permisos ni retención. No ejecutar purgas, restauraciones, rotaciones, escáneres ni transferencias por consultar la referencia.
