@@ -2,7 +2,7 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-29"
 ---
 
@@ -73,3 +73,21 @@ Activar cuando vocabulario, reglas, estados o propiedad de información condicio
 ERP: inventario y facturación pueden usar conceptos distintos de disponibilidad; identificar quién confirma movimiento y documento. TPV: venta y pago pueden tener ciclos distintos; no declarar cobro confirmado por recepción de solicitud. Industrial: orden empresarial y ejecución física son autoridades diferenciadas; respetar canal autorizado e interlocks. Plataforma comercial: catálogo y publicación pueden evolucionar separadamente sin exigir servicios distribuidos.
 ### Condición de salida
 Cada regla material tiene fuente o supuesto explícito, propietario y criterio; las contradicciones que impiden construir quedan bloqueadas selectivamente. No generar documentación ceremonial ni imponer arquitectura por terminología. Sin evidencia de ejecución, NOT_RUN.
+
+
+## 9. Technology Intelligence — selección tecnológica 0.1.0
+Aplicar ante elección o sustitución material de lenguaje, runtime, framework, almacenamiento, plataforma o dependencia estructural. technology-adaptation conserva verificación de versiones/API; dependency-audit conserva cadena de suministro; Forja verifica toolchain y despliegue; Prisma contrasta almacenamiento. No duplicar procedimientos ni migrar por defecto.
+### Filtros y comparación
+- Fijar primero requisitos excluyentes: destinos efectivos, hardware/OS, conectividad, interoperabilidad, restricciones de licencia/distribución, seguridad, operación y presupuesto aprobado. Una opción incompatible no se rescata por popularidad.
+- Comparar conservar stack, ampliar capacidad existente o sustituir componente cuando viable. Evaluar coste total cualitativo o medido: desarrollo, capacitación, build, distribución, actualización, soporte, observabilidad, recuperación, migración y retirada. No inventar precios, benchmarks, fechas EOL o disponibilidad.
+- Examinar ciclo de soporte, mantenedores, política de actualización, dependencia de proveedor, portabilidad de datos y capacidad de salida mediante evidencia primaria vigente cuando decisiva. Licencia declarada no equivale a dictamen legal; considerar distribución y dependencias transitivas con especialista pertinente. No enviar inventarios privados a servicios externos.
+| Contexto | Alternativas a contrastar, no selección automática |
+|---|---|
+| Web comercial | Estático/SSR/SPA según contenido, interacción, SEO y operación; evitar runtime servidor innecesario |
+| ERP local | Desktop/web local según distribución, periféricos y autonomía; SQLite u otro motor según concurrencia y autoridad |
+| Escritorio multiplataforma | Tauri/Electron/nativo según WebView, runtime, IPC, tamaño y soporte efectivo; no inferir rendimiento por arquitectura |
+| Android/TPV | Nativo/híbrido según SDK, periféricos, memoria y motor real; validar impresión y operación offline si exigidas |
+| Integración industrial | Runtime y adaptadores compatibles con hardware/protocolo y soporte operativo; respetar fronteras físicas y canales autorizados |
+| Servicios multiusuario | Runtime y almacenamiento según carga, consistencia, operación y experiencia disponible; no imponer nube ni distribución |
+### Evidencia y salida
+Para cada alternativa material registrar versión/target cuando comprobados, fuente y fecha, requisitos satisfechos, brechas, incertidumbre y prueba discriminante. Separar documentación, inspección local, compilación y runtime. Preferir prueba mínima autorizada con hipótesis y criterio de abandono; no instalar ni actualizar para investigar sin permiso. Si la selección depende de compatibilidad desconocida, recomendación condicionada o bloqueo localizado. Entregar a Code decisión, alternativa, consecuencias, plan de adopción/salida y condición de reconsideración; no confundir propuesta con autorización. No mantener un ranking universal de tecnologías ni certificar soporte por nombre de producto.
