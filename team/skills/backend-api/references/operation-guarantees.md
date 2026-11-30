@@ -1,5 +1,5 @@
 # Garantías de operaciones y servicios
-Versión del archivo: 0.4.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.5.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de backend-api. No es un esquema universal, instalador ni especificación de proveedor. Elegir solo garantías afectadas. Enlazar integración cuando exista otra autoridad. No usar datos reales ni ejecutar fuera del contrato.
 
@@ -93,3 +93,21 @@ Para colecciones definir filtros permitidos, orden estable con desempate, límit
 Identificar clientes desplegados, tipos generados, contratos compartidos y expectativas observables. Evaluar cambios de campos, enum, nulabilidad, defaults, unidades, errores, orden y permisos; cambio aditivo no garantiza compatibilidad. Versionar solo cuando necesario, definir coexistencia y retirada con evidencia de consumidores. Mantener especificación, ejemplos y comportamiento alineados; generación de clientes solo con herramientas autorizadas y sin sobrescribir cambios ajenos. Entregar a Lumen por Code tipos, estados, errores y ejemplos; Prisma concreta consultas e índices; Bastión y Veritas revisan independientemente.
 ### Oráculos focalizados
 Seleccionar casos de contrato válido/inválido, objeto ajeno, campo prohibido, límites de carga, paginación con empates y cambios concurrentes, cliente antiguo/nuevo, cancelación y pérdida de respuesta según riesgo. Comprobar efectos y ausencia de filtraciones, no solo estado HTTP o validación de esquema. No inventar cobertura, benchmarks ni compatibilidad. Mock y revisión estática no prueban consumidor/proveedor real; registrar NOT_RUN/NOT_VERIFIED según evidencia.
+
+
+## I. Transaction Intelligence — consistencia bajo concurrencia 0.1.0
+### Unidad de consistencia y elección
+Identificar invariante, conjunto de lecturas/escrituras, autoridad, concurrencia real, efecto observable, punto de confirmación y recuperación. Distinguir atomicidad, aislamiento, consistencia de dominio y durabilidad; ACID no implica por sí solo reglas correctas ni atomicidad remota. Con Prisma verificar motor, versión, configuración, semántica de aislamiento y restricciones efectivas; no extrapolar entre motores.
+| Riesgo | Mecanismo candidato | Evidencia discriminante |
+|---|---|---|
+| Duplicación de identidad | Restricción única y registro consistente de intención/resultado | Dos solicitudes concurrentes, un efecto |
+| Actualización perdida | Compare-and-set/versionado o bloqueo apropiado | Conflicto detectable, sin sobrescritura silenciosa |
+| Saldo o inventario insuficiente | Mutación condicional atómica o unidad serializada | Dos competidores, invariante preservado |
+| Invariante entre filas | Aislamiento o bloqueo de conjunto apropiado, restricción equivalente | Escrituras disjuntas concurrentes no violan regla |
+| Lectura inconsistente | Instantánea o aislamiento conforme contrato | Lecturas repetidas y cambios concurrentes según requisito |
+| Efecto remoto | Contrato de entrega y conciliación; outbox si justificado | Pérdida de respuesta y efecto comprobado en autoridad |
+No imponer serializable, bloqueo pesimista, optimista o distribuido por defecto. Considerar contención, orden de adquisición, deadlocks, duración, recursos y conflictos; elegir garantía mínima suficiente, no menor que el invariante. Un mutex local no protege otros procesos. No sostener transacción durante interacción humana o I/O remoto salvo justificación y contrato explícitos.
+### Fallos, reintentos y confirmación
+Separar fallo antes de commit, aborto confirmado, commit confirmado y resultado de commit desconocido. Ante aborto transitorio confirmado, reintentar unidad completa solo si seguro, con nueva lectura/validación, límite y política acordada; no repetir fragmentos ni efectos externos ya ejecutados. Ante commit incierto conservar identidad y consultar autoridad; no asumir rollback por timeout. Mantener registros independientes conforme B/C; no liberar reserva mientras efecto pueda completarse. Cancelación no garantiza reversión. Savepoints no revierten efectos externos ni sustituyen transacción de negocio. Compensación es nueva operación autorizada con identidad, invariantes y posible fallo; no borrar historial para simular rollback.
+### Handoff y oráculos
+Nexo entrega invariante, frontera, resultado, conflictos y semántica de retry; Prisma confirma restricciones, aislamiento, migración y durabilidad; Atlas interviene si cambia autoridad; Forja entorno representativo; Veritas/Bastión contraste independiente mediante Code. Preparar intercalados deterministas cuando posible: dos lectores antes de escribir, duplicados simultáneos, conflicto de versión, aborto y reintento, pérdida de respuesta tras commit, reinicio y dos incertidumbres independientes. Comprobar estado final, conteo de efectos, invariantes y ausencia de mutaciones no autorizadas. No usar pruebas seriales como evidencia de carreras ni fake en memoria como prueba de durabilidad. No ejecutar fallos destructivos en producción. Registrar motor/configuración autorizada, casos ejecutados y límites; NOT_RUN/NOT_VERIFIED según corresponda.
