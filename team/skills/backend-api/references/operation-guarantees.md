@@ -1,5 +1,5 @@
 # Garantías de operaciones y servicios
-Versión del archivo: 0.3.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.4.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de backend-api. No es un esquema universal, instalador ni especificación de proveedor. Elegir solo garantías afectadas. Enlazar integración cuando exista otra autoridad. No usar datos reales ni ejecutar fuera del contrato.
 
@@ -74,3 +74,22 @@ Para transición identificar estado previo, comando, actor, guarda, destino y ef
 ### Casos ilustrativos y oráculos
 ERP: movimientos y documentos con autoridad explícita; comprobar totales y reversión autorizada. TPV: venta, pago y devolución como operaciones diferenciadas; no confirmar pago por aceptación de solicitud. CRM: transiciones de oportunidad según política confirmada; no inventar etapas. Industrial: órdenes empresariales no equivalen a ejecución física; no alterar interlocks ni controles. Son ejemplos, no requisitos universales.
 Seleccionar pruebas de frontera, combinaciones, transiciones inválidas, permisos, concurrencia, repetición y propiedades algebraicas solo si el dominio las exige. Fijar entradas y resultados esperados independientemente de implementación; no copiar fórmula defectuosa al oráculo. Verificar ausencia de efectos indebidos y persistencia cuando material. Entregar a Code regla/fuente, implementación, casos, decisiones pendientes y evidencia; NOT_RUN/NOT_VERIFIED según ejecución real.
+
+
+## H. API Intelligence — interfaces consumibles 0.1.0
+### Selección contextual
+| Interfaz | Uso candidato | Restricción a contrastar |
+|---|---|---|
+| REST/HTTP | Recursos y operaciones accesibles por clientes HTTP | Semántica de métodos, estados, caché y representación |
+| GraphQL | Consumidores con necesidades de selección de campos diferenciadas | Autorización por objeto/campo, coste de consulta, errores parciales y N+1 |
+| RPC tipado | Operaciones explícitas y clientes compatibles | Evolución de tipos, plazos, cancelación y errores |
+| IPC/comando local | Frontera de proceso o privilegio en escritorio | Validación de argumentos, permisos efectivos y serialización |
+| Streaming | Flujo incremental realmente requerido | Presión inversa, desconexión, reanudación y límites |
+Mantener interfaz existente si satisface requisitos; no confundir protocolo con arquitectura ni generar servidores adicionales. Verificar soporte y versión real mediante fuentes autorizadas cuando material; no afirmar consulta no realizada.
+### Contrato y comportamiento
+Definir operación, consumidor, autoridad, tipos, unidades, campos opcionales, nulabilidad, límites, errores estables y ejemplos positivos/negativos. En HTTP aplicar semántica RFC 9110; considerar RFC 9457 y OpenAPI compatible con herramientas existentes. No devolver éxito terminal para aceptación diferida; distinguir conflicto, rechazo y resultado desconocido. En GraphQL controlar profundidad/coste y autorización de resolvers según riesgo; en RPC respetar semántica de plazo y cancelación sin prometer reversión de efectos; en IPC no confiar en origen de argumentos ni exponer comandos privilegiados sin autorización. No trasladar códigos HTTP mecánicamente a otros transportes.
+Para colecciones definir filtros permitidos, orden estable con desempate, límite máximo y semántica de paginación. Elegir offset o cursor según volumen, cambios concurrentes y contrato; no prometer instantánea consistente sin garantía. Vincular cursores a consulta/ámbito cuando necesario y reautorizar cada página. No aceptar campos arbitrarios como fragmentos de consulta; validar listas de campos, operadores y orden. Limitar tamaño, tiempo y coste de solicitudes; evitar exponer datos internos en errores.
+### Evolución y consumidores
+Identificar clientes desplegados, tipos generados, contratos compartidos y expectativas observables. Evaluar cambios de campos, enum, nulabilidad, defaults, unidades, errores, orden y permisos; cambio aditivo no garantiza compatibilidad. Versionar solo cuando necesario, definir coexistencia y retirada con evidencia de consumidores. Mantener especificación, ejemplos y comportamiento alineados; generación de clientes solo con herramientas autorizadas y sin sobrescribir cambios ajenos. Entregar a Lumen por Code tipos, estados, errores y ejemplos; Prisma concreta consultas e índices; Bastión y Veritas revisan independientemente.
+### Oráculos focalizados
+Seleccionar casos de contrato válido/inválido, objeto ajeno, campo prohibido, límites de carga, paginación con empates y cambios concurrentes, cliente antiguo/nuevo, cancelación y pérdida de respuesta según riesgo. Comprobar efectos y ausencia de filtraciones, no solo estado HTTP o validación de esquema. No inventar cobertura, benchmarks ni compatibilidad. Mock y revisión estática no prueban consumidor/proveedor real; registrar NOT_RUN/NOT_VERIFIED según evidencia.
