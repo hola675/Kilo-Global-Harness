@@ -2,8 +2,8 @@
 name: database-modeling
 description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-29"
 ---
 
 # Modelado y persistencia con integridad
@@ -26,3 +26,6 @@ Si cambia el esquema existente, transferir plan de transformación/compatibilida
 
 ## 5. Verificar y entregar
 Entregar modelo/delta, autoridad y relaciones, restricciones reales y mecanismo de concurrencia, consultas/índices justificados, supuestos, riesgos y evidencia. Seleccionar casos válidos/negativos (nulo, duplicado, referencia inválida, ámbito ajeno, límites), resultados de consultas y carreras si afectadas. Usar fixtures ficticios, motor y configuración representativos autorizados; no certificar concurrencia, rendimiento o durabilidad por lectura o memoria. No alterar pruebas protegidas ni operar datos reales sin permiso específico. Reportar pruebas ejecutadas/no ejecutadas, rutas y efectos observados, cambios de consumidores y handoff a Code. No auto-certificar aceptación.
+
+## 6. Data Architecture Intelligence — arquitectura de persistencia contextual
+Consultar sección D de modeling-intelligence para decisiones materiales de almacenamiento. Separar modelo lógico, motor, topología, autoridad y ciclo de vida; contrastar alternativas y garantías efectivas. Prisma propone y concreta persistencia, Atlas decide fronteras transversales y Code acepta. No imponer almacenamiento múltiple ni migración.

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.215.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.216.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -763,3 +763,6 @@ Backend-api y referencia 0.8.0, Nexo 0.2.8: trabajos diferidos, eventos, reinten
 
 ## F08 — Nexo Backend Reliability y cierre documental
 Backend-api y referencia 0.9.0, Nexo 0.3.0: señales, degradación, recuperación y selección contextual; ocho capacidades documentales completas. Manifiesto 0.166.0, F08 0.69.0, arquitectura/backend 0.18.0. Runtime NOT_RUN, revisión pendiente, no instalable.
+
+## F08 — Prisma Data Architecture Intelligence
+Database-modeling y referencia 0.2.0, Prisma 0.2.1: selección contextual de persistencia, autoridad, topología y evidencia. Manifiesto 0.167.0, F08 0.70.0, datos 0.2.0. Runtime NOT_RUN, revisión pendiente.

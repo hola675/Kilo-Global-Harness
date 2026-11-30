@@ -1,5 +1,5 @@
 # Prisma Data Intelligence — selección de persistencia y garantías
-Versión del archivo: 0.1.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de database-modeling, no instalador, motor ejecutable, política ni autorización. La selección de motor material corresponde a Atlas/Code con Prisma. Elegir fichas por invariantes, autoridad, acceso, motor/versión real, concurrencia, tamaño y coste. Comparar conservar frente a alternativa viable; no inventar benchmarks ni seleccionar por popularidad.
 
@@ -24,3 +24,22 @@ DuckDB u otro motor analítico: definir fuente, frescura, reconstrucción y conc
 
 ## C. Contrato de datos y evidencia
 Registro proporcional en documentación/esquema existente: entidad/hecho, autoridad, identidad y ámbito, tipos/unidades/nulos, relaciones, restricciones/transacción, consumo/consultas, datos derivados, ciclo de vida y garantías de recuperación. Para invariantes materiales declarar contraejemplos y evidencia requerida: referencia huérfana, duplicado, cambio de ámbito, carrera, pérdida de respuesta, nulos, precisión, consulta errónea y recuperación según impacto. Revisar configuración efectiva, no solo DDL. Plan estimado no demuestra tiempos; datos pequeños no representan producción. Acceso, preparación y ejecución solo en alcance autorizado; si falta evidencia marcar NOT_RUN/NOT_VERIFIED.
+
+
+## D. Data Architecture Intelligence — arquitectura de persistencia contextual 0.1.0
+### Ejes independientes y restricciones
+Separar modelo lógico (relacional, documento, clave/valor, grafo u otro), motor y versión, topología (embebido, servidor, réplica), autoridad de escritura y ciclo de vida. No confundir modelo con producto ni réplica con respaldo. Identificar invariantes, consultas, concurrencia, volumen observado/estimado, latencia, desconexión, recursos, compatibilidad, licencias y coste operativo. Aplicar restricciones duras antes de preferencias. Comparar conservar, ampliar o reemplazar; documentar alternativa descartada y evidencia faltante.
+| Necesidad | Candidato | Criterio discriminante |
+|---|---|---|
+| Persistencia local transaccional | Motor embebido relacional | Integridad, escritor concurrente, recuperación y soporte real |
+| Multiusuario centralizado | Motor servidor relacional | Aislamiento, acceso, operación y conectividad |
+| Documentos de estructura variable | Documento validado o columna estructurada | Consultas, relaciones e invariantes efectivos |
+| Acceso por clave | KV o mecanismo existente | Consistencia, expiración y durabilidad requeridas |
+| Relaciones de recorrido complejo | Relacional o grafo | Consultas representativas y coste de mantener autoridad |
+| Analítica | Proyección o motor analítico | Frescura, reconstrucción y separación de autoridad |
+| Archivos/binarios | Almacenamiento de objetos/archivos o BLOB según contrato | Identidad, integridad, acceso, limpieza y recuperación |
+No introducir persistencia políglota sin beneficio material y coste de coordinación aceptado. No seleccionar motor por popularidad ni declarar soporte sin comprobar versión y binding.
+### Autoridad y topología
+Definir propietario por entidad/hecho, quién escribe, quién lee, copias derivadas, fronteras de transacción y ruta de recuperación. Para réplicas definir consistencia requerida y retraso tolerable; transferir conflictos y sincronización a local-first-sync. Para cambios de esquema o motor transferir a data-migrations; no ejecutar migración por decisión documental. Para datos binarios externos definir vínculo durable y recuperación de referencias huérfanas, sin asumir atomicidad entre sistemas. En integración industrial preservar autoridad y separación OT/IT aprobadas; no introducir conexión directa ni modificar controles físicos.
+### Decisión y evidencia
+Entregar matriz de requisitos/alternativas, modelo de autoridad, garantías y límites, compatibilidad, coste de operación y salida, riesgos y casos discriminantes. Evaluar con fixtures ficticios y entorno autorizado cuando proceda: restricciones, concurrencia, desconexión, reinicio, recuperación y consultas representativas. No extrapolar de memoria a disco ni de PC potente a TPV; no afirmar durabilidad, rendimiento o recuperación sin prueba. Atlas acepta impacto transversal vía Code; Nexo confirma invariantes y consumidores; Forja operación; Bastión y Veritas revisión independiente. Registrar NOT_RUN/NOT_VERIFIED según evidencia.
