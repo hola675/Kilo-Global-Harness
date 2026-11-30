@@ -1,5 +1,5 @@
 # Garantías de operaciones y servicios
-Versión del archivo: 0.6.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.7.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de backend-api. No es un esquema universal, instalador ni especificación de proveedor. Elegir solo garantías afectadas. Enlazar integración cuando exista otra autoridad. No usar datos reales ni ejecutar fuera del contrato.
 
@@ -129,3 +129,20 @@ Denegar por defecto en fronteras protegidas; aplicar mínimo privilegio y compro
 Validar estructura, tamaños y semántica; parametrizar consultas, permitir campos y operadores conocidos, evitar interpolación en shell y rutas no confinadas. Para URLs y archivos externos aplicar política de destinos, límites y validación acorde a riesgo; no permitir acceso arbitrario a recursos internos. Proteger secretos mediante mecanismos existentes y permisos mínimos; no incluirlos en repositorio, errores, fixtures ni trazas. Usar límites de consumo y protección de intentos según amenaza, sin inventar umbrales ni bloquear indiscriminadamente usuarios legítimos. Minimizar datos devueltos y registrados; auditoría con actor, acción, recurso, resultado y correlación no sensible conforme política de retención. No afirmar cumplimiento normativo sin evidencia.
 ### Verificación y transferencia
 Preparar matriz actor/recurso/acción/ámbito y casos positivos y negativos: identidad ausente o inválida, permiso revocado, objeto ajeno, campo prohibido, cruce de empresa, reenvío de resultado previo tras revocación, rutas alternativas y entradas fuera de límites. Comprobar ausencia de efecto y filtración, no solo código de error. Usar datos ficticios y entorno autorizado; no ejecutar ataques sobre producción ni extraer secretos. Nexo implementa controles y evidencia; Prisma garantías persistentes, Forja configuración operativa, Lumen interacción, Atlas fronteras y Bastión revisión independiente mediante Code. Registrar NOT_RUN/NOT_VERIFIED y riesgos residuales; no auto-certificar seguridad.
+
+
+## K. Performance Intelligence — eficiencia verificable 0.1.0
+### Diagnóstico y presupuesto
+Identificar operación, carga representativa, distribución de tamaños, concurrencia, hardware, runtime, almacenamiento, red y objetivo aprobado. Separar latencia extremo a extremo, espera, CPU, I/O, memoria, throughput y errores; no confundir promedio con percentiles. Definir línea base y método reproducible, distinguir arranque frío/caliente, calentamiento, duración, muestras y variabilidad. No inventar SLO, umbrales ni resultados. Si no hay ejecución autorizada, formular hipótesis estáticas y marcar NOT_RUN.
+| Señal | Intervención candidata | Contraste |
+|---|---|---|
+| N+1 o I/O repetido | Agrupar lecturas, proyección, consulta adecuada con Prisma | Número de consultas, latencia y equivalencia de resultados |
+| CPU dominante | Mejorar algoritmo o eliminar trabajo repetido | Perfil y tiempo CPU con entradas equivalentes |
+| Memoria creciente | Acotar colecciones, streaming o lotes, liberar recursos | Pico, retención y comportamiento bajo carga |
+| Dependencia lenta | Presupuesto temporal, concurrencia acotada, presión inversa | Latencia, errores y recuperación sin amplificar carga |
+| Lectura repetida | Caché solo si beneficio y semántica demostrables | Hit/miss, frescura, invalidación y aislamiento |
+| Contención | Reducir duración de unidad crítica o ajustar concurrencia con Prisma | Esperas, conflictos e invariantes |
+### Optimización contextual
+En caché definir autoridad, clave con ámbito y variantes relevantes, expiración, invalidación, límites y comportamiento ante fallo; reautorizar accesos y no mezclar tenants. No usar caché como registro durable de idempotencia. Evaluar estampida, datos obsoletos y revocación; no servir información sensible obsoleta sin contrato. En lotes conservar semántica de éxito parcial/atomicidad y límites; streaming requiere control de presión, cancelación y cierre de recursos. Evitar concurrencia ilimitada, bloqueos del bucle de eventos y pools sobredimensionados; dimensionar según medición, capacidad de dependencia y runtime. En dispositivos limitados considerar memoria, almacenamiento, CPU, energía y arranque; no extrapolar desde PC potente. En OT no alterar prioridades o plazos físicos sin autorización y requisitos confirmados.
+### Evidencia y transferencia
+Comparar antes/después bajo condiciones equivalentes con datos ficticios representativos, registrar versión, configuración no sensible, carga, duración, muestras, latencia p50/p95/p99 cuando suficientes, throughput, errores, CPU y memoria según objetivo. Reportar variabilidad y regresiones, no solo mejor resultado. Validar autorización, exactitud, invariantes, recuperación y efectos; optimización que rompe contrato no es aceptable. Nexo modifica servicio, Prisma consultas/índices, Forja entorno y recursos, Atlas cambios estructurales, Veritas/Bastión contraste independiente mediante Code. No realizar benchmarks contra producción ni instalar profiler sin autorización. NOT_RUN/NOT_VERIFIED según evidencia.

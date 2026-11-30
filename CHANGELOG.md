@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.212.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.213.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -754,3 +754,6 @@ Backend-api y referencia 0.5.0, Nexo 0.2.5: unidad de consistencia, concurrencia
 
 ## F08 — Nexo Security Engineering
 Backend-api y referencia 0.6.0, Nexo 0.2.6: identidad, sesiones, autorización contextual, aislamiento y oráculos negativos. Manifiesto 0.163.0, F08 0.66.0, arquitectura/backend 0.15.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Nexo Performance Intelligence
+Backend-api y referencia 0.7.0, Nexo 0.2.7: diagnóstico, recursos, caché, medición y regresiones. Manifiesto 0.164.0, F08 0.67.0, arquitectura/backend 0.16.0. Runtime NOT_RUN, revisión pendiente.
