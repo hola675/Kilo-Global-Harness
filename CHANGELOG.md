@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.226.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.227.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -796,3 +796,6 @@ Database-modeling y referencia 0.8.0, Prisma 0.3.0: catálogo, propiedad, linaje
 
 ## F08 — Prisma consolidación transversal
 Prisma 0.3.1, database-modeling 0.8.1 y contrato F08-DATA 0.2.0: activación explícita de gobierno, coordinación y criterios D11–D13. Manifiesto 0.177.0, F08 0.80.0, datos 0.12.0, catálogo 0.91.0. Revisión del autor; independiente pendiente; runtime NOT_RUN; no instalable.
+
+## F08 — Forja: Platform Architecture Intelligence
+Especialización documental 0.1.0; Forja 0.2.1, linux-infrastructure y referencia 0.2.0, familia plataforma 0.2.0, catálogo 0.92.0, F08 0.81.0, manifiesto 0.178.0. Sin instalación, runtime ni revisión independiente.

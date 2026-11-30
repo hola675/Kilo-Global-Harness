@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.91.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.92.0 | Última modificación: 2026-11-30
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -221,3 +221,6 @@ Database-modeling y referencia 0.8.0; Prisma 0.3.0. Catálogo, propiedad, linaje
 
 ## Prisma — Consolidación transversal
 Prisma 0.3.1, database-modeling 0.8.1, contrato F08-DATA 0.2.0: activación de gobierno, selección contextual, coordinación y casos D11–D13. Revisión del autor; independiente pendiente, runtime NOT_RUN, no instalable.
+
+## Forja — Platform Architecture Intelligence
+Especialización 0.1.0 en linux-infrastructure 0.2.0 y Forja 0.2.1: inventario efectivo, alternativas, restricciones, transición y evidencia operativa. Windows/escritorio conservan sus habilidades propias. Revisión independiente pendiente; runtime NOT_RUN; no instalable.

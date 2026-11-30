@@ -2,8 +2,8 @@
 name: linux-infrastructure
 description: "Diseña y diagnostica operaciones Linux: distribución, servicios, permisos, almacenamiento, redes, logs, dependencias, configuración y recuperación. Usar para scripts, configuración y fallos operativos en Linux/hosts/contenedores autorizados. No cargar para Windows, lógica de aplicación, pipelines CI genéricos, modelado de datos ni cambios de infraestructura sin alcance."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Linux e infraestructura con cambios mínimos
@@ -25,3 +25,6 @@ Para servicio definir dependencia, usuario, configuración, salud, límites, rei
 
 ## 5. Verificar y entregar
 Comparar estado anterior y posterior, configuración, proceso, logs y objetivo funcional. Ejecutar solo pruebas autorizadas con entorno representativo, distinguir simulación, estática, ejecución y salud real. Reportar destino, comandos y efectos, archivos, evidencia, recuperación y límites; no declarar producción lista por proceso running. Transferir a Code y revisión independiente.
+
+## 6. Platform Architecture Intelligence — arquitectura operativa Linux
+Consultar sección A de linux-operations ante decisiones materiales de plataforma Linux. Comparar conservar, adaptar o reemplazar con restricciones de hardware, ABI, init, red, almacenamiento, recursos, mantenimiento y recuperación. Coordinar Atlas y Prisma mediante Code; no imponer contenedores, nube ni distribución. No cargar esta habilidad para decisiones exclusivamente Windows o escritorio.
