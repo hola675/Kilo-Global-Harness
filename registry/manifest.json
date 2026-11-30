@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.141.0",
+    "version": "0.142.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.44.0",
+    "version": "0.45.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.13.0",
+      "version": "0.14.0",
       "last_modified": "2026-11-28",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4077,7 +4077,7 @@
             "B08"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.2.0",
+          "version": "0.3.0",
           "path": "team/skills/ux-product-design/SKILL.md",
           "references": [
             "team/skills/ux-product-design/references/interaction-contract.md"
@@ -4086,7 +4086,8 @@
           "evaluation": "NOT_RUN",
           "independentReview": "DOCUMENTARY_FAVORABLE_REPORTED",
           "necessity": "domain-specific interaction contract and recovery patterns beyond requirements-acceptance and Lumen role; hypothesis not proven; compare no-change/reference-only",
-          "directedEvaluation": "NATIVE_LOAD_AND_APPLICATION_REPORTED; OPERATOR_RENDER_LIMITED"
+          "directedEvaluation": "NATIVE_LOAD_AND_APPLICATION_REPORTED; OPERATOR_RENDER_LIMITED",
+          "auditReview": "ART_DIRECTION_DELTA_INDEPENDENT_PENDING"
         },
         {
           "id": "frontend-engineering",
@@ -4105,7 +4106,7 @@
             "B09"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.3.1",
+          "version": "0.4.0",
           "path": "team/skills/frontend-engineering/SKILL.md",
           "references": [
             "team/skills/frontend-engineering/references/platform-and-components.md"
@@ -4115,7 +4116,7 @@
           "independentReview": "PENDING_CURRENT_REVISION",
           "necessity": "domain-specific platform compatibility, component/state/render tradeoffs beyond general implementation discipline; hypothesis not proven; compare no-change/reference-only",
           "directedEvaluation": "NOT_RUN_CURRENT_REVISION",
-          "auditReview": "AUTHOR_DOCUMENTARY_DELTA_INDEPENDENT_PENDING"
+          "auditReview": "ART_DIRECTION_DELTA_INDEPENDENT_PENDING"
         },
         {
           "id": "design-system",
@@ -4131,7 +4132,7 @@
             "B09"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.3.0",
+          "version": "0.4.0",
           "path": "team/skills/design-system/SKILL.md",
           "references": [
             "team/skills/design-system/references/crystal-world.md",
@@ -4143,7 +4144,7 @@
           "independentReview": "PENDING_CURRENT_REVISION",
           "necessity": "reusable visual grammar, semantic tokens, color/type/asset direction and material profiles beyond Lumen role; hypothesis not proven; compare no-change/reference-only",
           "directedEvaluation": "NOT_RUN_CURRENT_REVISION",
-          "auditReview": "AUTHOR_DELTA_INDEPENDENT_PENDING"
+          "auditReview": "ART_DIRECTION_DELTA_INDEPENDENT_PENDING"
         },
         {
           "id": "accessibility",
@@ -4188,7 +4189,7 @@
             "B10"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.3.0",
+          "version": "0.4.0",
           "path": "team/skills/visual-ui-review/SKILL.md",
           "references": [
             "team/skills/visual-ui-review/references/visual-evidence.md"
@@ -4198,7 +4199,7 @@
           "independentReview": "PENDING_CURRENT_REVISION",
           "necessity": "visual evidence comparability, aesthetic/functional distinction and review criteria beyond generic quality role; hypothesis not proven; compare no-change/reference-only",
           "directedEvaluation": "NOT_RUN_CURRENT_REVISION",
-          "auditReview": "AUTHOR_DELTA_INDEPENDENT_PENDING"
+          "auditReview": "ART_DIRECTION_DELTA_INDEPENDENT_PENDING"
         }
       ],
       "cases": [
@@ -6452,6 +6453,14 @@
           "path": "team/skills/design-system/references/design-intelligence.md",
           "version": "0.1.2",
           "reason": "Estancia evaluation only; no runtime laboratory dependency"
+        },
+        "crystalWorld": {
+          "version": "0.2.0",
+          "source": "operator images and dist.zip static inspection",
+          "agentVersion": "0.3.0",
+          "liveSite": "NOT_VERIFIED",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
         }
       }
     }
