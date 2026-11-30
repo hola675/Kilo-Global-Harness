@@ -1,5 +1,5 @@
 # Bastión Security Intelligence — amenazas y fronteras
-Versión del archivo: 0.4.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.5.0 | Última modificación: 2026-11-30
 
 Referencia propia de threat-modeling. Procedimiento defensivo, no escáner ni permiso de prueba activa.
 | ID | Contexto | Garantía que contrastar |
@@ -67,3 +67,43 @@ Inspeccionar solo código, configuración y dependencias pertinentes con lectura
 
 ### Oráculos defensivos y entrega
 En fixture futuro autorizado considerar identidad permitida y denegada con datos sintéticos, recurso fuera del ámbito, entrada inválida rechazada sin mutación, salida que conserva datos como datos, destino de archivo no autorizado, capacidad IPC no concedida, error sin exposición y fallo de dependencia que no amplía autoridad. Definir comportamiento esperado y evidencia del efecto en frontera confiable; no convertir la descripción en guía de explotación. Registrar requisito y fuente cuando aplique, revisión y ubicación, activo, condición, control, impacto, evidencia sanitizada, severidad contextual, propietario y criterio mínimo de corrección. Distinguir PASS, FAIL, BLOCKED, NOT_RUN y NOT_VERIFIED por alcance; una comprobación estática no acredita ejecución ni conformidad completa. Code asigna corrección y acepta riesgo dentro de política; Bastión revalida el delta estable sin editar. Registrar carga nativa, referencia y aplicación demostrada cuando se evalúe habilidad. No crear laboratorio, instalar, escanear, exportar, modificar controles ni ejecutar producción por consultar esta referencia.
+
+## D. Identity & Access Security
+Especialización documental 0.1.0. Aplicar a BS01, BS02, BS05, BS06 y BS10 según exposición y a QS07 del contrato vigente; no crear otra suite por rutina. Objetivo: verificar que la autoridad efectiva de cada identidad se limita a su operación autorizada durante todo el ciclo de vida.
+
+### D1. Identidad, ciclo de vida y autenticación
+Distinguir persona, cuenta, sesión, credencial, dispositivo, servicio, proceso y agente. Identificar fuente de identidad, vínculo con el sujeto, alta, cambio de función/ámbito, suspensión, baja, recuperación y dueño. Revisar MFA y resistencia al phishing, verificación adicional para acciones sensibles y recuperación que no degrade la garantía; elegir nivel de autenticación por riesgo y requisitos, no por moda. No confundir dos contraseñas con dos factores independientes ni identidad autenticada con autorización. No probar credenciales reales ni exigir recopilación de datos personales innecesarios. En cuentas de servicio revisar identidad individual, credenciales de corta duración cuando viables, rotación, separación de entornos y retiro de autoridad; no reutilizar la identidad administrativa de un operador para automatización ordinaria.
+
+### D2. Federación, OAuth y sesiones
+OAuth delega acceso; OIDC permite verificar identidad mediante su contrato. Identificar tipo de cliente, transporte y flujo, emisor confiable, recurso/audiencia, scopes, cliente, vigencia y vínculo con transacción. En flujos nuevos de código, revisar PKCE S256 y protección de redirección/CSRF según protocolo; no aceptar flujos obsoletos como decisión automática. Validar ID token según OIDC y access token según contrato del servidor de recursos (firma y algoritmos confiables cuando corresponda, introspección para tokens opacos, emisor, audiencia, tiempo, alcance y demás claims pertinentes); decodificar no valida y un ID token no sustituye un access token. No asumir JWT obligatorio. Revisar almacenamiento protegido, renovación y rotación/revocación según tipo de cliente, duración, inactividad, cierre de sesión y reautenticación; comprobar efectividad y ventana residual explícita, no prometer invalidación instantánea de tokens autocontenidos. No registrar tokens, contraseñas, códigos ni secretos de sesión. Un fallo de proveedor o de comprobación no concede privilegios.
+
+### D3. Decisión y aplicación de autorización
+Definir tupla sujeto + acción + recurso + ámbito + contexto + vigencia; derivar identidad, pertenencia y atributos de fuentes confiables. RBAC agrupa funciones; ABAC evalúa atributos confiables y políticas; ambos necesitan control por recurso y acción, incluyendo campos, consultas, exportaciones, cambios y efectos indirectos. No imponer motor de políticas. Identificar punto de decisión y de aplicación, precedencia, denegación por defecto, caché y actualización de decisiones tras cambio/revocación. Examinar permisos horizontales y verticales, separación de funciones, elevación temporal con aprobación y auditoría, cuentas de emergencia con alcance, duración y revisión, y no herencia automática de privilegio por red, dispositivo, organización o sesión. Zero Trust orienta decisiones explícitas y mínimo privilegio, no exige comprar infraestructura. En local-first/OT precisar autoridad local, antigüedad máxima de concesión offline y reconciliación; no anular controles físicos ni inventar permiso de emergencia por indisponibilidad.
+
+### D4. Servicios, agentes y herramientas MCP
+Separar actor iniciador, agente ejecutor, identidad de servicio, propietario del recurso y autoridad delegada. La autoridad efectiva no excede la intersección de autorización del usuario, permisos de host/agente, credenciales/scopes válidos, política del recurso y aprobación exigida para el efecto. Revisar herramienta exacta, servidor, transporte, sesión vinculada al principal, argumentos, objeto, destino y efecto. Catálogo, exposición, permiso, consentimiento y ejecución son estados distintos; anotaciones readOnly y texto generado no otorgan autoridad. En MCP HTTP contrastar autorización y audiencia según revisión negociada; en stdio revisar identidad del proceso y credenciales/aislamiento del host, no imponer OAuth HTTP a stdio. No aceptar ni reenviar tokens destinados a otro recurso; delegación aguas abajo exige su propia autoridad y credenciales apropiadas. Revalidar autorización en operaciones sensibles, reintentos, reanudaciones y cambios de argumentos; aprobación previa no cubre otro destino/efecto. Si falta control efectivo o identidad de servidor, informar BLOCKED o alternativa autorizada de mínimo privilegio. No eludir deny mediante shell, otro agente, plugin o MCP; no ampliar scopes ni probar servicios reales.
+
+### D5. Matriz de oráculos defensivos (fixtures sintéticos futuros, no ejecutados)
+| Caso | Garantía observable |
+|---|---|
+| IAM01 | Identidad vigente y autorizada realiza únicamente la acción/efecto aprobado. |
+| IAM02 | Identidad ausente, inválida, expirada o revocada no recibe acceso fuera de la ventana residual acordada. |
+| IAM03 | Misma función en otro ámbito/organización no puede leer, modificar, enumerar ni recuperar resultados ajenos. |
+| IAM04 | Función inferior o atributo no confiable no concede operación privilegiada; cambio de rol invalida autoridad obsoleta según contrato. |
+| IAM05 | Token de tipo, emisor, audiencia o scope no admitido se rechaza sin efecto protegido. |
+| IAM06 | Acción sensible exige el contexto/aprobación vigente y vinculada al objeto, destino y efecto. |
+| IAM07 | Identidad de servicio/agente no hereda privilegios del operador; herramienta no autorizada no se ejecuta. |
+| IAM08 | Autoridad indisponible o decisión indeterminada no amplía acceso; modo offline solo bajo política explícita y verificable. |
+| IAM09 | Cierre, suspensión, baja o revocación interrumpen renovación y accesos conforme al contrato; auditoría no divulga secretos. |
+
+Reutilizar estos oráculos conceptuales dentro de QS07 cuando autorizados; no son nuevos casos ejecutados ni sustituyen contrato. Verificar efecto y ausencia de mutación/divulgación en frontera confiable, no solo código HTTP/UI. Registrar revisión, identidad ficticia, recurso/ámbito, condición, política y propietario, punto de aplicación, evidencia sanitizada, resultado y riesgo residual. Distinguir PASS estático acotado, FAIL, BLOCKED, NOT_RUN y NOT_VERIFIED. Code asigna corrección y acepta riesgo dentro de política; Bastión no modifica permisos ni pruebas.
+
+### D6. Referencias primarias de consulta contextual
+- IETF RFC 9700 (BCP 240, 2025): https://www.rfc-editor.org/rfc/rfc9700.html
+- OpenID Connect Core 1.0, errata set 2: https://openid.net/specs/openid-connect-core-1_0.html
+- NIST SP 800-63B-4, Authentication and Authenticator Management: https://pages.nist.gov/800-63-4/sp800-63b.html
+- NIST SP 800-207, Zero Trust Architecture: https://csrc.nist.gov/pubs/sp/800/207/final
+- MCP revisión 2025-11-25, Authorization: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization
+- MCP revisión 2025-11-25, Security Best Practices: https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices
+
+Fuentes contrastadas el 2026-11-30 como orientación; verificar aplicabilidad, versión efectiva, requisito concreto y alcance al evaluar. No afirmar cumplimiento, instalar proveedores, crear credenciales ni ejecutar pruebas por consultar esta referencia.

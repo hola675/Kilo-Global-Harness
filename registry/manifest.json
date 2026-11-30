@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.202.0",
+    "version": "0.203.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.105.0",
+    "version": "0.106.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5690,7 +5690,7 @@
       }
     },
     "qualitySecurityCandidate": {
-      "version": "0.15.0",
+      "version": "0.16.0",
       "last_modified": "2026-11-30",
       "baseRevision": "d8c717bb13b8d4df4de8ecec71ea1eb7cc8094d7",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5726,7 +5726,7 @@
         {
           "id": "threat-modeling",
           "owner": "Bastión",
-          "version": "0.4.0",
+          "version": "0.5.0",
           "path": "team/skills/threat-modeling/SKILL.md",
           "references": [
             "team/skills/threat-modeling/references/threat-intelligence.md"
@@ -6027,12 +6027,12 @@
         }
       },
       "bastionCandidate": {
-        "version": "0.3.0",
+        "version": "0.4.0",
         "last_modified": "2026-11-30",
         "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
         "documentarySpecializations": {
           "planned": 10,
-          "documented": 3,
+          "documented": 4,
           "scope": "TWO_ORIGINAL_SKILLS_PLUS_EXISTING_CONTEXTUAL_SKILLS_WHEN_APPLICABLE",
           "independentReview": "PENDING"
         },
@@ -6060,6 +6060,15 @@
           "skillVersion": "0.4.0",
           "referenceVersion": "0.4.0",
           "agentVersion": "0.3.3",
+          "status": "DOCUMENTARY_ONLY",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
+        },
+        "identityAccessSecurity": {
+          "version": "0.1.0",
+          "skillVersion": "0.5.0",
+          "referenceVersion": "0.5.0",
+          "agentVersion": "0.3.4",
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"

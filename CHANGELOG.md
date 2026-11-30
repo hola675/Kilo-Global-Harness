@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.251.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.252.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -871,3 +871,6 @@ Especialización documental 0.1.0; Bastión 0.3.2, threat-modeling y referencia 
 
 ## F08 — Bastión: Application Security Intelligence
 Especialización documental 0.1.0; Bastión 0.3.3, threat-modeling y referencia 0.4.0, candidato Bastión 0.3.0, familia calidad/seguridad 0.15.0, catálogo 0.116.0, F08 0.105.0, manifiesto 0.202.0. Veritas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Bastión: Identity & Access Security
+Especialización documental 0.1.0; Bastión 0.3.4, threat-modeling y referencia 0.5.0, candidato Bastión 0.4.0, familia calidad/seguridad 0.16.0, catálogo 0.117.0, F08 0.106.0, manifiesto 0.203.0. Identidad, delegación, autorización, revocación, agentes y MCP; nueve oráculos conceptuales de QS07, no ejecutados. Veritas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.
