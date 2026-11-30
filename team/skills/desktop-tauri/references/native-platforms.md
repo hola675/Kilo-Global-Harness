@@ -1,5 +1,5 @@
 # Forja Platform Intelligence — plataformas Tauri y puentes nativos
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-30
 
 Referencia propia bajo demanda de desktop-tauri; no instala ni autoriza. Elegir por proyecto, target, versión y hardware comprobados, no por moda.
 
@@ -32,3 +32,14 @@ Distinguir inicio frío, suspensión/reanudación, cierre, recreación de ventan
 
 ### Construcción, distribución y oráculos
 Separar resolución y descarga, frontend, Rust, enlace, paquete, firma, instalación, arranque y prueba funcional. Conservar identidad, rutas de datos, permisos y compatibilidad de actualización; acordar migración y retorno con Prisma. Probar IPC válido y denegado, payload inválido, capacidad ausente, reinicio durante operación, WebView objetivo y consumo representativo según impacto. Registrar revisión, target, dispositivo, versiones, hashes de artefactos si existen y resultado por capa. No declarar soporte de Android antiguo, Windows o Linux sin evidencia correspondiente. NOT_RUN/BLOCKED si falta dispositivo, toolchain o autorización; no cambiar lockfiles, desactivar TLS, instalar SDK ni publicar por consultar esta referencia.
+
+## B. Release & Distribution Engineering — paquetes nativos 0.1.0
+
+### Matriz de formatos y prerrequisitos
+Comprobar versión efectiva de Tauri y CLI, configuración de bundle, target, SO/ABI y herramientas disponibles; no inferir formatos soportados por analogía. Windows: comparar MSI, instalador NSIS/EXE o portable solo si el contrato lo admite; distinguir binario EXE de instalador EXE, alcance usuario/equipo, elevación y WebView2 existente o prerrequisito distribuido conforme licencia y soporte. Linux: elegir formatos admitidos (p. ej. deb, rpm, AppImage) según distro, ABI, WebKitGTK y bibliotecas; no prometer portabilidad universal. Android: distinguir APK instalable y AAB para canal compatible, ABI, API, identidad del paquete, versionCode/versionName y continuidad de firma; no tratar AAB como APK directamente instalable. Si otros targets están aprobados, consultar requisitos reales de firma, permisos y notarización cuando aplique. Un paquete generado no prueba instalación ni soporte del dispositivo.
+
+### Actualización y propiedad
+Conservar identificador de aplicación, rutas de datos y alcance de instalación. Verificar compatibilidad del actualizador/plugin, formato, canal, manifiesto y firma según versión efectiva; distinguir firma del actualizador de firma de plataforma. No exponer claves ni incorporar secretos a bundle; no regenerar identidad de firma sin plan explícito. Para Android, verificar compatibilidad de firma y política de versión del canal; no desinstalar versión existente para ocultar error de actualización. Para escritorio, definir comportamiento ante proceso activo, bloqueo de archivo, espacio insuficiente y reinicio; no asumir actualización atómica. Para portable, declarar dónde quedan datos/configuración y propiedad real; no prometer cero escritura sin evidencia. Coordinar Prisma para migración y retorno; no borrar datos por defecto. Distribución offline requiere prerrequisitos comprobados y prueba sin red en entorno autorizado.
+
+### Oráculos nativos
+Probar instalación limpia y actualización desde versión soportada, firma/paquete inválido, ABI incorrecta, dependencia faltante, interrupción y retirada preservando datos según contrato. Verificar identidad del paquete final, hash, versión efectiva, arranque y objetivo funcional en dispositivo autorizado; no deducir compatibilidad Android de Windows ni instalación de compilación. Entregar matriz por target y canal, artefactos y estado, requisitos, evidencias, recuperación y NOT_RUN/BLOCKED. No instalar SDK, firmar, publicar, actualizar ni retirar software real por leer esta referencia.

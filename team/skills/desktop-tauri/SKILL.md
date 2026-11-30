@@ -2,7 +2,7 @@
 name: desktop-tauri
 description: "Diseña, implementa y diagnostica la integración nativa, compilación y distribución de aplicaciones Tauri confirmadas: Rust, WebView, IPC, permisos, plugins, recursos, escritorio y targets móviles. Usar ante cambios materiales de puente nativo, capacidades, entorno o empaquetado Tauri. No cargar para sitios web, aplicaciones no Tauri, diseño visual aislado, reglas de dominio ni automatización CI genérica."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-30"
 ---
 
@@ -29,3 +29,6 @@ Separar validación de configuración, frontend, Rust, IPC permitido/denegado, b
 
 ## 6. Native Desktop Engineering — integración y ciclo de vida
 Consultar sección A de native-platforms ante cambios materiales de integración nativa. Definir matriz por target y capacidad, contrato IPC y autorización efectiva, ciclo de vida, recursos, errores y recuperación. Separar adaptadores por plataforma solo cuando exista diferencia material; preservar contrato de dominio. Verificar compatibilidad de WebView, ABI y periféricos reales; coordinar Lumen, Nexo y Prisma mediante Code. No instalar, firmar, publicar ni ejecutar acciones físicas sin autorización específica.
+
+## 7. Release & Distribution Engineering — empaquetado nativo Tauri
+Consultar sección B de native-platforms para paquete, instalador y actualización material de un producto Tauri confirmado. Definir target y formato soportado por versión/toolchain, identidad estable, prerrequisitos, firma, rutas de datos, actualización y retirada. Coordinar devops-ci para identidad de release y promoción; no cargarla por un problema puramente nativo si no existe decisión de entrega transversal. Verificar instalación y actualización por target; conservar datos con Prisma y exigir autorización específica antes de firmar, instalar o publicar.

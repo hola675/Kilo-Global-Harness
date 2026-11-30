@@ -2,7 +2,7 @@
 name: devops-ci
 description: "Diseña, implementa y revisa compilación reproducible, pipelines CI/CD, artefactos, distribución y despliegue: dependencias fijadas, permisos, procedencia, gates, entornos, recuperación y cadena de suministro. Usar ante cambios o fallos materiales de build, dependencias, workflow, empaquetado transversal o entrega. No cargar para diagnóstico local ajeno a build/dependencias, lógica de negocio, instalación no autorizada ni elegir infraestructura por moda."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-30"
 ---
 
@@ -32,3 +32,6 @@ Consultar sección A de delivery-intelligence para construcción local o CI y re
 
 ## 7. DevOps & CI/CD Intelligence
 Consultar sección B de delivery-intelligence para diseño y diagnóstico material de pipelines. Definir grafo de jobs y estados de gates por revisión/target, dependencias, concurrencia, presupuesto de runners y confianza. Paralelizar solo trabajos independientes; no cancelar publicaciones o mutaciones en curso sin protocolo seguro. Conservar evidencia de fallos, omisiones y cancelaciones; un job omitido no acredita aceptación. Separar CI sin privilegios de promoción autorizada y revisar procedencia de artefactos/cachés. Coordinar con Code, Bastión y Veritas; no añadir proveedor, contenedores ni disparadores productivos por defecto.
+
+## 8. Release & Distribution Engineering
+Consultar sección C de delivery-intelligence ante preparación, promoción, distribución offline, actualización o retirada material. Definir identidad de release, versión, revisión, target, manifiesto, dependencias, procedencia, hashes y evidencias de compatibilidad; separar artefacto final firmado de entradas sin firma. Promover únicamente artefactos autorizados y verificables. No reutilizar versiones para contenido distinto ni sobrescribir releases ajenas. Coordinar esquema de datos y retorno con Prisma; usar desktop-tauri para detalles nativos Tauri y windows-powershell para automatización Windows pertinente. No publicar ni firmar por lectura de esta referencia.
