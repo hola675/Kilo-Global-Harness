@@ -2,7 +2,7 @@
 name: test-automation
 description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness y regresiones. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   last_modified: "2026-11-30"
 ---
 
@@ -34,3 +34,6 @@ Consultar sección B de test-intelligence para pruebas unitarias materiales. Dis
 
 ## 8. Integration Testing Engineering
 Consultar sección C de test-intelligence para diseño o revisión material de pruebas entre componentes, servicios, bases de datos, migraciones, IPC y sincronización. Definir frontera, versiones, contrato, configuración y fixture representativos, comprobar efectos mediante observación independiente y cubrir fallos parciales, autorización y reconciliación según riesgo. No extrapolar mocks, motores sustitutos o transacciones de prueba a garantías reales no observadas. No probar producción, levantar servicios ni cambiar esquema por lectura de esta referencia; Code asigna escritor y autoriza ejecución, Veritas conserva independencia.
+
+## 9. End-to-End Testing Intelligence
+Consultar sección D de test-intelligence para recorridos materiales de usuario en web, escritorio o móvil. Fijar recorrido y efecto verificable, target real, roles, fixtures, selectores semánticos y sincronización observable. Separar resultado visual, interacción, persistencia y acceso efectivo; no extrapolar navegador a WebView o dispositivo. Conservar evidencia de fallos y trazas sanitizadas; usar visual-ui-review/accessibility solo si la garantía especializada lo requiere, focused-testing para selección y equivalencia. Veritas evalúa sin escribir; Code autoriza ejecución y asigna constructor. No activar servicios, instalar motores o realizar operaciones reales por consultar esta referencia.
