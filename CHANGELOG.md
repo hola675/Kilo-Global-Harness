@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.189.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.190.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -685,3 +685,6 @@ Secure Development y Skill Authoring 0.3.0: disponibilidad especializada condici
 
 ## F08-A03-R1 — Lumen (2026-11-29)
 Cinco skills leídas, siete referencias inspeccionadas estructuralmente. Frontend-engineering, design-system y visual-ui-review 0.3.0: reutilización de evidencia, consulta por decisión residual y evaluación Crystal World según contrato aprobado. UX y accessibility conservadas. Manifiesto 0.139.0, F08 0.42.0, frontend 0.11.0. Evidencia histórica no transferida a versiones nuevas; runtime NOT_RUN, independiente pendiente, expansión suspendida. Sigue lectura de referencias y arquitectura/backend.
+
+## F08-A03-R3 — Referencias frontend
+Cinco skills y siete referencias leídas documentalmente. frontend-engineering 0.3.1 elimina dependencia B01–B10; design-intelligence 0.1.2 delimita Estancia a evaluación autorizada. Catálogo reconciliado: UX y accessibility 0.2.0, visual-ui-review y design-system 0.3.0. Manifiesto 0.141.0, F08 0.44.0, frontend 0.13.0. Runtime NOT_RUN, independiente pendiente, expansión suspendida. Sigue backend.
