@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.245.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.246.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -853,3 +853,6 @@ Especialización documental 0.1.0; Veritas 0.2.8, code-review y referencia 0.3.0
 
 ## F08 — Veritas: Compatibility Testing Engineering
 Especialización documental 0.1.0; Veritas 0.2.9, test-automation y referencia 0.7.0, candidato Veritas 0.8.0, familia calidad/seguridad 0.9.0, catálogo 0.110.0, F08 0.99.0, manifiesto 0.196.0. Permisos y habilidades contextuales preservados. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Veritas: Reliability & Acceptance Intelligence
+Especialización documental 0.1.0; Veritas 0.2.10, code-review y referencia 0.4.0, candidato Veritas 0.9.0, familia calidad/seguridad 0.10.0, catálogo 0.111.0, F08 0.100.0, manifiesto 0.197.0. Permisos y habilidades contextuales preservados. Sin instalación, runtime ni revisión independiente.

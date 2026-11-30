@@ -1,8 +1,8 @@
 ---
 name: code-review
-description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, arquitectura de garantías de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
+description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, fiabilidad, arquitectura de garantías de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-30"
 ---
 
@@ -31,3 +31,6 @@ Consultar sección A de review-intelligence ante una decisión material de arqui
 
 ## 7. Visual & UX Quality Intelligence — aceptación transversal
 Consultar sección B de review-intelligence cuando la revisión técnica de una interfaz combine garantías de tarea, estados, interacción, accesibilidad, adaptación, fidelidad o coste. Para inspección visual pura usar visual-ui-review sin cargar code-review; esa skill conserva la rúbrica visual y Crystal Quality Intelligence. Reunir evidencia por dimensión, no duplicar rúbricas ni convertir heurísticas en requisitos. Distinguir defecto observado, riesgo inferido, preferencia y ausencia de evidencia; no aprobar garantías obligatorias por promedio. Code asigna correcciones a Lumen y propietarios de efectos; Veritas no modifica producto, pruebas ni baselines.
+
+## 8. Reliability & Acceptance Intelligence
+Consultar sección C de review-intelligence para aceptación material de fiabilidad, continuidad, recuperación o distribución. Fijar garantías, revisión/artefacto, entorno, perfil de carga y fallos, criterios y evidencia por dimensión. Distinguir prueba de carga, estrés, resistencia, recuperación y aceptación; test-automation diseña oráculos y Forja mide/valida entorno con herramientas autorizadas. Verificar efectos, integridad, errores, límites y recuperación, no solo disponibilidad aparente. No inventar SLO/RTO/RPO, garantías industriales ni aceptación total; Code decide y asigna correcciones. No ejecutar pruebas destructivas, alterar objeto, pruebas o marcador, ni publicar por consultar esta referencia.
