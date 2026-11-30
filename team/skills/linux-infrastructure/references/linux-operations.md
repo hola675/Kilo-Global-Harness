@@ -1,5 +1,5 @@
 # Operación Linux — capas de diagnóstico y cambio
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.3.0 | Última modificación: 2026-11-30
 
 Referencia propia de linux-infrastructure. No script ni autorización. Herramientas dependen de distro, versión y permisos; consultar documentación primaria correspondiente.
 | Situación | Evidencia y decisión |
@@ -25,3 +25,17 @@ Comparar conservar plataforma, adaptar configuración o reemplazar componente; e
 
 ### Evidencia y oráculos
 Entregar matriz de alternativas con restricciones eliminatorias, supuestos, coste estimado separado de medidas, dependencia y plan de transición/retorno. Verificar en entorno autorizado identidad efectiva, arranque, objetivo funcional, persistencia tras reinicio y recuperación según impacto. Casos negativos: ABI incompatible, dependencia ausente, recursos insuficientes, red interrumpida y retorno no viable. Marcar NOT_RUN/BLOCKED cuando falte capacidad; no instalar, migrar, reiniciar ni modificar host por consultar esta referencia.
+
+## B. Linux Systems Engineering — administración y estado operativo 0.1.0
+
+### Identidad, procesos y servicios
+Identificar PID 1/init, host y namespaces efectivos, versión, usuario/UID/GID, grupos, directorio de trabajo y configuración de proceso sin volcar secretos. Si systemd existe, distinguir unidades del sistema/usuario, fragmento, drop-ins y configuración cargada; inspeccionar estado, códigos de salida, dependencias, reinicios y registros acotados. After/Before expresan orden, no disponibilidad; Requires/Wants no prueban salud funcional. Elegir tipo de servicio y readiness conforme al contrato real; no asumir soporte de notificación o reload. Validar unidades/configuración antes de activar; daemon-reload, reload y restart tienen efectos distintos y requieren alcance explícito. Definir tiempos, límites y política de reinicio para evitar bucles, pérdida de solicitudes o efectos repetidos. En otro init usar mecanismos soportados, sin imponer systemd.
+
+### Almacenamiento, permisos y aislamiento
+Identificar dispositivo, filesystem, montaje y namespace, espacio/inodos, cuotas, I/O, volumen persistente y datos abiertos. Distinguir capacidad agotada, filesystem de solo lectura, permiso y fallo del dispositivo; no limpiar, desmontar, reparar ni redimensionar automáticamente. Revisar identidad efectiva, permisos de cada tramo, ACL, MAC, capacidades, sandbox y opciones de montaje; corregir mínimo privilegio sin chmod recursivo, root o desactivar controles. En contenedores comprobar UID mapeado, mounts, imagen, límites de cgroup efectivos y frontera host; no usar modo privilegiado como solución. Coordinar respaldo consistente y restauración con Prisma; una copia de archivos activos no garantiza consistencia. No afirmar durabilidad por rename: comprobar semántica del filesystem, sincronización y recuperación cuando corresponda.
+
+### Automatización y diagnóstico causal
+Fijar POSIX sh o Bash y versión; usar sintaxis soportada, argumentos separados, quoting, manejo explícito de exit status y limpieza de temporales propios. No asumir pipefail en POSIX ni que set -e cubre todas las ramas. Validar rutas, propiedad, enlaces, permisos y concurrencia antes de mutar; evitar eval de entradas y archivos temporales predecibles. Separar configuración canónica de salida generada, aplicar cambio mínimo con validación y recuperación. Distinguir carga, uso CPU, presión memoria/I/O y límites por cgroup cuando disponibles; correlacionar intervalos y cambios, no atribuir causa a una métrica aislada. Para equipos industriales mantener control local, watchdogs y recuperación solo según requisitos autorizados; no manipular lógica de seguridad, señales ni actuadores.
+
+### Oráculos y entrega
+Probar en fixture autorizado configuración inválida, dependencia no disponible, servicio activo sin readiness, identidad sin permiso, límite de recursos, espacio/inodos agotados simulados, reinicio durante operación y retorno de configuración según impacto. Verificar salud mediante objetivo funcional acotado y autorizado, estado persistente, logs sanitizados y ausencia de efectos duplicados. Registrar entorno, comandos, códigos, archivos/hashes, límites y recuperación; distinguir prueba estática, simulación y ejecución real. NOT_RUN/BLOCKED si falta acceso, fixture o permiso; no reiniciar servicios ni instalar paquetes por consultar esta referencia.
