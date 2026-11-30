@@ -2,7 +2,7 @@
 name: devops-ci
 description: "Diseña, implementa y revisa compilación reproducible, pipelines CI/CD, artefactos, distribución y despliegue: dependencias fijadas, permisos, procedencia, gates, entornos, recuperación y cadena de suministro. Usar ante cambios o fallos materiales de build, dependencias, workflow, empaquetado transversal o entrega. No cargar para diagnóstico local ajeno a build/dependencias, lógica de negocio, instalación no autorizada ni elegir infraestructura por moda."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-30"
 ---
 
@@ -29,3 +29,6 @@ Validar YAML/expresiones/semántica y permisos con medios existentes autorizados
 
 ## 6. Build & Dependency Engineering
 Consultar sección A de delivery-intelligence para construcción local o CI y resolución de dependencias materiales. Identificar gestor, toolchain, target, entradas, lockfile y fuentes efectivas; separar resolución, descarga, preparación, compilación, enlace y empaquetado. Comparar caché fría/caliente solo en condiciones controladas, no borrar caché compartida por defecto. Verificar reproducibilidad según alcance, sin confundir resolución fija con binarios idénticos. Cargar desktop-tauri solo si hay integración nativa Tauri material y habilidades de host si el fallo es operativo. No instalar CI para resolver build local ni alterar lockfile sin justificación y autorización de alcance.
+
+## 7. DevOps & CI/CD Intelligence
+Consultar sección B de delivery-intelligence para diseño y diagnóstico material de pipelines. Definir grafo de jobs y estados de gates por revisión/target, dependencias, concurrencia, presupuesto de runners y confianza. Paralelizar solo trabajos independientes; no cancelar publicaciones o mutaciones en curso sin protocolo seguro. Conservar evidencia de fallos, omisiones y cancelaciones; un job omitido no acredita aceptación. Separar CI sin privilegios de promoción autorizada y revisar procedencia de artefactos/cachés. Coordinar con Code, Bastión y Veritas; no añadir proveedor, contenedores ni disparadores productivos por defecto.
