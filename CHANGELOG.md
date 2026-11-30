@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.237.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.238.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -829,3 +829,6 @@ Especialización documental 0.1.0; Forja 0.2.10, linux-infrastructure y referenc
 
 ## F08 — Forja: consolidación de Platform Intelligence
 Diez especializaciones documentadas en cinco skills originales; Forja 0.3.0, performance-profiling 0.2.1, contrato F08-PLATFORM 0.2.0 (14 casos NOT_RUN), familia plataforma 0.12.0, catálogo 0.102.0, F08 0.91.0, manifiesto 0.188.0. Selección contextual, evidencia de carga y límites preservados; revisión independiente pendiente, sin instalación ni runtime.
+
+## F08 — Veritas: Quality Architecture Intelligence
+Especialización documental 0.1.0; Veritas 0.2.2, code-review y referencia 0.2.0, familia calidad/seguridad 0.2.0, catálogo 0.103.0, F08 0.92.0, manifiesto 0.189.0. Permisos de revisor y Bastión preservados. Sin instalación, runtime ni revisión independiente.

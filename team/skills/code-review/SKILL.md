@@ -1,9 +1,9 @@
 ---
 name: code-review
-description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
+description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, arquitectura de garantías de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Revisión de código basada en evidencia y riesgo
@@ -25,3 +25,6 @@ Por cada hallazgo: revisión, ruta y rango verificable, requisito o invariante, 
 
 ## 5. Revalidar y entregar
 Code devuelve defecto al constructor, confirma escritor liberado y fija nueva identidad; revisar corrección y dependencias afectadas, conservar evidencia previa válida. No autocorregir por shell ni reiniciar revisión completa salvo invalidación material. Entregar a Code alcance, hallazgos priorizados, evidencias, pruebas ejecutadas/no ejecutadas/reutilizadas, dictamen por criterio, riesgos y limitaciones, archivos modificados ninguno cuando revisor. PASS solo para criterio demostrado, favorable estático solo para alcance estático. Code acepta; no fusionar, publicar ni activar por dictamen.
+
+## 6. Quality Architecture Intelligence
+Consultar sección A de review-intelligence ante una decisión material de arquitectura de garantías, revisión transversal o aceptación. Trazar requisito e invariante a frontera, riesgo, propietario, criterio, evidencia y límite; elegir la comprobación mínima suficiente y distinguir niveles. No modificar política, gates, runner ni marcador de calidad; focused-testing gobierna línea base y selección, test-automation diseño de pruebas. Registrar gaps y propuesta a Code; conservar independencia y lectura sin mutaciones.
