@@ -2,7 +2,7 @@
 name: linux-infrastructure
 description: "Diseña y diagnostica operaciones Linux: distribución, servicios, permisos, almacenamiento, redes, logs, dependencias, configuración y recuperación. Usar para scripts, configuración y fallos operativos en Linux/hosts/contenedores autorizados. No cargar para Windows, lógica de aplicación, pipelines CI genéricos, modelado de datos ni cambios de infraestructura sin alcance."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   last_modified: "2026-11-30"
 ---
 
@@ -34,3 +34,6 @@ Consultar sección B de linux-operations para cambios materiales de servicios, a
 
 ## 8. Network & Connectivity Intelligence
 Consultar sección C de linux-operations para diagnóstico de red Linux, namespaces, rutas, resolución, proxy y servicios. Identificar proceso, destino y ruta efectiva; probar por capas con herramientas disponibles y autorización. Distinguir acceso local, tránsito, NAT, DNS y aplicación; no inferir conectividad de un ping ni modificar reglas para forzar éxito. Preservar políticas de red y límites OT.
+
+## 9. Operational Resilience Engineering
+Consultar sección D de linux-operations para continuidad, incidentes, mantenimiento o recuperación material en Linux. Identificar dependencias críticas, garantías requeridas, estado persistente, modos de operación y puntos de retorno. Limitar reintentos, preservar evidencia, reconciliar efectos inciertos con Nexo/Prisma y verificar recuperación funcional. No imponer alta disponibilidad ni cambiar controles OT; Code autoriza y coordina. Para Windows seleccionar windows-powershell; para transiciones de entrega usar devops-ci cuando corresponda.

@@ -1,5 +1,5 @@
 # Operación Linux — capas de diagnóstico y cambio
-Versión del archivo: 0.4.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.5.0 | Última modificación: 2026-11-30
 
 Referencia propia de linux-infrastructure. No script ni autorización. Herramientas dependen de distro, versión y permisos; consultar documentación primaria correspondiente.
 | Situación | Evidencia y decisión |
@@ -50,3 +50,17 @@ Inventariar configuración efectiva por proceso (variables, no_proxy, cliente, s
 
 ### Corrección y oráculos
 Elegir hipótesis y prueba discriminante de menor impacto; comparar línea base y estado final. Registrar ruta, resolución, conexión, TLS y respuesta funcional por contexto; no confundir disponibilidad del proxy con acceso al servicio. Cambios de rutas, DNS, forwarding, NAT, firewall, certificados y VPN requieren plan, autorización, retorno y verificación de no regresión; preservar acceso administrativo y políticas. Casos: DNS válido sin ruta, puerto abierto sin aplicación, IPv6/IPv4 divergentes, proxy activo con destino inaccesible, cliente sin retorno, TLS rechazado y pérdida intermitente. Usar fixtures autorizados; no generar tráfico de carga ni manipular infraestructura por consultar esta referencia. NOT_RUN/BLOCKED cuando falte capacidad.
+
+## D. Operational Resilience Engineering — continuidad de sistemas 0.1.0
+
+### Contrato, criticidad y modos operativos
+Identificar servicio, propietario, dependencias críticas, fallos previsibles, impacto, datos y efectos en curso, recursos, energía y conectividad. Acordar con Code/Atlas objetivos de recuperación y pérdida admisible (RTO/RPO solo si definidos), criterios de parada y retorno; no inventar SLA ni prometer disponibilidad. Distinguir operación normal, degradada autorizada, indisponible y recuperación; documentar capacidades permitidas y prohibidas en cada estado. Local-first no equivale a operar sin autoridad: preservar requisitos de autenticación, permisos, integridad, consistencia y seguridad; Nexo/Prisma definen tratamiento de efectos y datos pendientes y Lumen informa al usuario. No introducir replicación, clúster o redundancia sin justificación.
+
+### Prevención, interrupción y reconciliación
+Inventariar recursos, capacidad de almacenamiento, estado de servicios, configuración versionada, dependencias y respaldos aprobados. Definir mantenimiento y alertas proporcionales con evidencia, no reiniciar periódicamente para ocultar fallos. Para red/energía irregular, conservar insumos autorizados, checkpoints durables y propiedad de operaciones; distinguir confirmación, rechazo, incertidumbre y estado no iniciado. Revalidar precondiciones y estado real después de interrupción, no repetir automáticamente efectos externos inciertos. Reintentos acotados solo para operaciones seguras según contrato, con espera y límites; no multiplicar cargas o duplicar acciones. Nexo define idempotencia/compensación; Prisma conserva consistencia de journal, datos y restauración. Si falta evidencia suficiente, detener operación afectada y escalar a Code sin degradar garantías. En OT, preservar funciones locales y límites de seguridad; no alterar interlocks, actuadores, watchdogs ni lógica de control fuera de alcance autorizado.
+
+### Incidentes y recuperación
+Registrar síntoma, intervalo, impacto, cambios recientes, evidencias sanitizadas y dependencias; separar contención, diagnóstico, mitigación, recuperación y causa raíz. Priorizar acción reversible de menor alcance; preservar logs pertinentes y no borrar datos para recuperar espacio sin análisis y permiso. Runbook: precondición, responsable, destino, autorización, pasos, postcondición, parada, retorno y escalado; no incluir credenciales. Para restauración, comprobar identidad/procedencia del respaldo y coordinar consistencia, permisos, configuración, dependencias y datos con Prisma; probar restauración en fixture aislado antes de afirmar capacidad. Verificar salud funcional, integridad, reconciliación de pendientes, acceso y ausencia de regresiones; recuperar operación solo según aceptación de Code. Documentar acciones correctivas y preventivas sin declarar causa no probada.
+
+### Oráculos y entrega
+En entorno autorizado simular caída de servicio, dependencia no disponible, pérdida de red, interrupción durante escritura/efecto, disco insuficiente, respaldo inválido y retorno fallido sin provocar cortes reales. Evaluar degradación explícita, no duplicación, preservación de datos y recuperación funcional según garantías acordadas; medir tiempo/pérdida solo si ejecutado. Entregar matriz de criticidad, modos, runbook, evidencia, limitaciones, propietarios y estado PASS/FAIL/NOT_RUN/BLOCKED. No probar en producción, interrumpir energía, modificar red o ejecutar recuperación real por leer esta referencia.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.186.0",
+    "version": "0.187.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.89.0",
+    "version": "0.90.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5333,7 +5333,7 @@
       }
     },
     "platformCandidate": {
-      "version": "0.10.0",
+      "version": "0.11.0",
       "last_modified": "2026-11-30",
       "baseRevision": "a453fc68e380d445a873dbe4fdfa026924f6bf86",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5369,7 +5369,7 @@
         {
           "id": "linux-infrastructure",
           "owner": "Forja",
-          "version": "0.4.0",
+          "version": "0.5.0",
           "path": "team/skills/linux-infrastructure/SKILL.md",
           "references": [
             "team/skills/linux-infrastructure/references/linux-operations.md"
@@ -5381,7 +5381,7 @@
         {
           "id": "devops-ci",
           "owner": "Forja",
-          "version": "0.4.0",
+          "version": "0.5.0",
           "path": "team/skills/devops-ci/SKILL.md",
           "references": [
             "team/skills/devops-ci/references/delivery-intelligence.md"
@@ -5615,6 +5615,32 @@
         "agentVersion": "0.2.9",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "operationalResilienceEngineering": {
+        "version": "0.1.0",
+        "skills": [
+          {
+            "id": "linux-infrastructure",
+            "skillVersion": "0.5.0",
+            "referenceVersion": "0.5.0"
+          },
+          {
+            "id": "devops-ci",
+            "skillVersion": "0.5.0",
+            "referenceVersion": "0.5.0"
+          }
+        ],
+        "agentVersion": "0.2.10",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "documentarySpecializations": {
+        "planned": 10,
+        "documented": 10,
+        "scope": "FIVE_ORIGINAL_SKILLS",
+        "status": "DOCUMENTED_CONSOLIDATION_PENDING",
         "independentReview": "PENDING"
       }
     },

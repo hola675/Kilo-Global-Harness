@@ -1,5 +1,5 @@
 # Forja — inteligencia de compilación y entrega
-Versión del archivo: 0.4.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.5.0 | Última modificación: 2026-11-30
 
 Referencia propia de devops-ci. Catálogo condicional, sin proveedor obligatorio.
 | Contexto | Patrón y límite |
@@ -60,3 +60,14 @@ Elegir canal y formato por plataforma y necesidad, no por moda. Diferenciar inst
 
 ### Oráculos y entrega
 En fixture autorizado probar archivo alterado, firma inválida, target incorrecto, dependencia ausente offline, espacio insuficiente, instalación existente, actualización interrumpida, incompatibilidad de esquema y retirada selectiva. Verificar instalación, arranque, objetivo funcional, persistencia, actualización y recuperación por target cuando procedan; no deducirlo de build o hash. Registrar identidad y hashes finales, autorización, estado de canal, resultados por capa, límites, notas de release y recuperación. NOT_RUN/BLOCKED si falta capacidad, dispositivo, firma o permiso. No instalar, firmar, publicar ni ejecutar actualización real por consultar esta referencia.
+
+## D. Operational Resilience Engineering — continuidad de entrega 0.1.0
+
+### Transición controlada
+Identificar estado vigente, versión y digest, dependencias, configuración, esquema, consumidores, ventana, responsables y autorización. Definir preflight, presupuesto de interrupción acordado, salud funcional, condición de parada, punto de retorno y recuperación viable. Elegir transición simple, progresiva o mantenimiento según arquitectura existente, no imponer orquestador. Mantener artefactos anteriores autorizados y evidencia de compatibilidad; no asumir que revertir aplicación recupera datos. Coordinar con Prisma/Nexo migraciones compatibles, efectos inciertos y reconciliación; Atlas decide garantías transversales. Si retorno no viable, elevar riesgo y bloquear mutación hasta decisión explícita.
+
+### Fallo parcial y mantenimiento
+Registrar etapas, identidad, intención y efecto observable cuando el riesgo lo requiera; preservar checkpoints y artefactos aprobados ante red o energía irregular. Si una ejecución se interrumpe, comprobar estado del destino y de la entrega antes de reintentar, evitando duplicar publicación, migración o efectos. Reintentar solo fallos transitorios y operaciones seguras bajo contrato, con límites; no ocultar fallos o gates omitidos. Separar contención del incidente y corrección de causa raíz, verificar salud y estado de datos tras mitigación. Mantener runbook de recuperación con permisos, destino, pasos, parada, retorno y evidencia; no almacenar secretos. No ejecutar rollback automático de migraciones ni sobrescribir releases publicadas.
+
+### Oráculos de recuperación
+En fixture autorizado probar artefacto previo ausente o inválido, gate fallido, interrupción de entrega, dependencia caída, actualización parcial y retorno incompatible. Comprobar que no se promueve un candidato incompleto, que se conserva identidad, datos y efectos, y que la recuperación cumple salud funcional definida. Registrar tiempos y pérdida observados solo si medidos; no afirmar continuidad, downtime cero o restauración por simulación. Entregar evidencias, estado por etapa, riesgos y NOT_RUN/BLOCKED cuando falten medios o autorización. No provocar fallo real ni activar despliegue por consultar esta referencia.
