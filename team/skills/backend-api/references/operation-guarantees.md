@@ -1,5 +1,5 @@
 # Garantías de operaciones y servicios
-Versión del archivo: 0.5.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.6.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de backend-api. No es un esquema universal, instalador ni especificación de proveedor. Elegir solo garantías afectadas. Enlazar integración cuando exista otra autoridad. No usar datos reales ni ejecutar fuera del contrato.
 
@@ -111,3 +111,21 @@ No imponer serializable, bloqueo pesimista, optimista o distribuido por defecto.
 Separar fallo antes de commit, aborto confirmado, commit confirmado y resultado de commit desconocido. Ante aborto transitorio confirmado, reintentar unidad completa solo si seguro, con nueva lectura/validación, límite y política acordada; no repetir fragmentos ni efectos externos ya ejecutados. Ante commit incierto conservar identidad y consultar autoridad; no asumir rollback por timeout. Mantener registros independientes conforme B/C; no liberar reserva mientras efecto pueda completarse. Cancelación no garantiza reversión. Savepoints no revierten efectos externos ni sustituyen transacción de negocio. Compensación es nueva operación autorizada con identidad, invariantes y posible fallo; no borrar historial para simular rollback.
 ### Handoff y oráculos
 Nexo entrega invariante, frontera, resultado, conflictos y semántica de retry; Prisma confirma restricciones, aislamiento, migración y durabilidad; Atlas interviene si cambia autoridad; Forja entorno representativo; Veritas/Bastión contraste independiente mediante Code. Preparar intercalados deterministas cuando posible: dos lectores antes de escribir, duplicados simultáneos, conflicto de versión, aborto y reintento, pérdida de respuesta tras commit, reinicio y dos incertidumbres independientes. Comprobar estado final, conteo de efectos, invariantes y ausencia de mutaciones no autorizadas. No usar pruebas seriales como evidencia de carreras ni fake en memoria como prueba de durabilidad. No ejecutar fallos destructivos en producción. Registrar motor/configuración autorizada, casos ejecutados y límites; NOT_RUN/NOT_VERIFIED según corresponda.
+
+
+## J. Security Engineering — controles de aplicación 0.1.0
+### Identidad y autoridad
+Inventariar actores humanos, servicios y procesos locales, fronteras de confianza, recursos, acciones y datos sensibles. Separar autenticación, autorización y auditoría. Derivar identidad y ámbito de contexto verificado, no de parámetros del cliente. Reutilizar proveedor y bibliotecas aprobados; no diseñar criptografía propia. Para tokens verificar firma, emisor, audiencia, vigencia y algoritmo permitido según protocolo efectivo; no confiar en decodificación sin verificación. Para sesiones definir expiración, renovación, revocación y rotación según riesgo; proteger credenciales y cookies con atributos adecuados al transporte, CSRF cuando aplicable y almacenamiento seguro. No registrar tokens ni contraseñas. No imponer identidad remota a una aplicación local sin requisito.
+### Autorización contextual
+| Necesidad | Control candidato | Oráculo |
+|---|---|---|
+| Roles estables | RBAC con permisos explícitos | Rol insuficiente no obtiene efecto |
+| Condiciones de recurso/contexto | ABAC o política equivalente | Atributo no confiable no concede acceso |
+| Propiedad o relación | Comprobación de objeto y relación autorizada | Identificador ajeno no revela ni modifica |
+| Multiempresa | Ámbito derivado de identidad y aislamiento en consultas/escrituras | Cruce de empresa rechazado incluso en exportación y trabajos |
+| Campos sensibles | Proyección y autorización de lectura/escritura | Campo prohibido no se devuelve ni se modifica |
+Denegar por defecto en fronteras protegidas; aplicar mínimo privilegio y comprobar permisos en cada acceso pertinente, incluidos consultas de estado, reenvíos, caché, exportaciones, tareas diferidas y comandos IPC. No confiar en botones ocultos, CORS o identificadores difíciles de adivinar como autorización. Definir autoridad de cuentas de servicio y reevaluación de permisos en ejecución diferida según contrato. Coordinar con Prisma filtros, restricciones y aislamiento; no afirmar aislamiento por filtro aislado.
+### Entradas, secretos y abuso
+Validar estructura, tamaños y semántica; parametrizar consultas, permitir campos y operadores conocidos, evitar interpolación en shell y rutas no confinadas. Para URLs y archivos externos aplicar política de destinos, límites y validación acorde a riesgo; no permitir acceso arbitrario a recursos internos. Proteger secretos mediante mecanismos existentes y permisos mínimos; no incluirlos en repositorio, errores, fixtures ni trazas. Usar límites de consumo y protección de intentos según amenaza, sin inventar umbrales ni bloquear indiscriminadamente usuarios legítimos. Minimizar datos devueltos y registrados; auditoría con actor, acción, recurso, resultado y correlación no sensible conforme política de retención. No afirmar cumplimiento normativo sin evidencia.
+### Verificación y transferencia
+Preparar matriz actor/recurso/acción/ámbito y casos positivos y negativos: identidad ausente o inválida, permiso revocado, objeto ajeno, campo prohibido, cruce de empresa, reenvío de resultado previo tras revocación, rutas alternativas y entradas fuera de límites. Comprobar ausencia de efecto y filtración, no solo código de error. Usar datos ficticios y entorno autorizado; no ejecutar ataques sobre producción ni extraer secretos. Nexo implementa controles y evidencia; Prisma garantías persistentes, Forja configuración operativa, Lumen interacción, Atlas fronteras y Bastión revisión independiente mediante Code. Registrar NOT_RUN/NOT_VERIFIED y riesgos residuales; no auto-certificar seguridad.

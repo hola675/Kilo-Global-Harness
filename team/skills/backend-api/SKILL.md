@@ -2,7 +2,7 @@
 name: backend-api
 description: "Diseña, implementa y diagnostica servicios de dominio, casos de uso y APIs: contratos de comandos y consultas, validación de negocio, autorización de objeto/ámbito, transacciones, idempotencia, errores, resultados inciertos y rendimiento. Usar cuando se modifica lógica de negocio o una interfaz de servicio con efectos o consumidores; también para comandos locales sin HTTP. No cargar para selección arquitectónica transversal, esquema/migración aislados, interfaz visual, infraestructura o integración contractual entre sistemas sin implementación de servicio."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-29"
 ---
 
@@ -41,3 +41,6 @@ Para interfaces nuevas o cambios materiales consultar la sección H de operation
 
 ## 9. Transaction Intelligence — consistencia bajo concurrencia
 Para operaciones con invariantes concurrentes o efectos múltiples consultar sección I de operation-guarantees, además de B/C según pertinencia. Nexo define unidad semántica y resultado; Prisma concreta garantías del motor y almacenamiento; integration-contracts cubre efectos entre autoridades. No asumir aislamiento, durabilidad o atomicidad por usar ORM o transacción nominal. Code acepta contratos y cambios materiales.
+
+## 10. Security Engineering — controles de aplicación
+Consultar sección J de operation-guarantees cuando se implementen identidad, permisos, sesiones, aislamiento o fronteras de confianza. Reutilizar mecanismos aprobados y verificar autorización en el servicio, incluidos caminos alternativos. Bastión conserva revisión independiente; Code acepta cambios materiales. No ampliar permisos, inventar criptografía ni realizar pruebas ofensivas fuera de alcance.
