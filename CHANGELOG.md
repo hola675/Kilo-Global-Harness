@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.255.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.256.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -883,3 +883,6 @@ Especialización documental 0.1.0; Bastión 0.3.6, dependency-audit y referencia
 
 ## F08 — Bastión: Infrastructure & Network Security
 Especialización documental 0.1.0; Bastión 0.3.7, threat-modeling y referencia 0.7.0, candidato Bastión 0.7.0, familia calidad/seguridad 0.19.0, catálogo 0.120.0, F08 0.109.0, manifiesto 0.206.0. Hosts, segmentación, transporte, proxy/VPN, aislamiento, MCP, IT/OT y resiliencia; doce oráculos conceptuales dentro de QS06/QS07/QS09 y QS08 según alcance, no ejecutados. Forja, dependency-audit, Veritas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Bastión: AI & Agent Security Intelligence
+Especialización documental 0.1.0; Bastión 0.3.8, threat-modeling y referencia 0.8.0, candidato Bastión 0.8.0, familia calidad/seguridad 0.20.0, catálogo 0.121.0, F08 0.110.0, manifiesto 0.207.0. Autoridad, instrucciones no confiables, herramientas/MCP, delegación, memoria/RAG, modelos, autonomía y contención; catorce oráculos conceptuales dentro de QS06/QS07/QS09 y QS08 según alcance, no ejecutados. Skills comunes, dependency-audit, Veritas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.

@@ -2,7 +2,7 @@
 name: threat-modeling
 description: "Evalúa arquitectura y aplicaciones, modela amenazas y revisa defensivamente cambios de fronteras de confianza, activos, identidades, permisos, flujos de datos, agentes y MCP. Usar ante diseño nuevo o cambio material de exposición, autorización, privilegios o efectos sensibles para derivar controles y criterios verificables. No cargar para cambios triviales sin impacto, escaneo de paquetes aislado, implementar controles o pruebas intrusivas."
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   last_modified: "2026-11-30"
 ---
 
@@ -43,3 +43,6 @@ Consultar sección E de threat-intelligence ante cambios materiales de tratamien
 
 ## 11. Infrastructure & Network Security
 Consultar sección F de threat-intelligence ante cambios materiales en host, servicios, red, transporte, aislamiento, infraestructura cloud/local o IT/OT. Identificar activos, zonas, identidad efectiva, flujo autorizado, punto de aplicación, exposición y recuperación; contrastar controles de ingreso/egreso, configuración efectiva, confianza TLS y límites de proxy/VPN, contenedor y acceso remoto. No asumir que conectividad equivale a autorización o aislamiento. Forja conserva windows-powershell, linux-infrastructure y devops-ci; dependency-audit procedencia y Veritas aceptación general. Reutilizar QS06/QS07/QS09 por impacto; revisar evidencia estática y ejecutar solo fixtures aislados específicamente autorizados. No sondear redes, capturar tráfico, alterar rutas, permisos, servicios, certificados o equipos reales ni degradar seguridad por compatibilidad. Code asigna escritor y aceptación; Bastión no modifica objeto ni pruebas.
+
+## 12. AI & Agent Security Intelligence
+Consultar sección G de threat-intelligence ante cambios materiales de modelos, instrucciones, datos externos, memoria/RAG, delegación, herramientas o autonomía. Trazar identidad, autoridad, procedencia, ámbito, recurso, destino, efecto y evidencia; separar contenido no confiable de instrucciones autorizadas y capacidad declarada de permiso y ejecución efectivos. Evaluar límites de contexto y recuperación, efectos sensibles, aislamiento entre tareas/proyectos, validación de salidas y contención de fallos; mantener autonomía dentro de contrato. Reutilizar QS06/QS07/QS09 y QS08 para procedencia, sin duplicar skills de coordinación, tool-mcp-discovery, secure-development ni dependency-audit. Bastión no modifica objeto, pruebas, políticas, memoria ni permisos; comprobación activa solo en fixtures sintéticos aislados específicamente autorizados, sin ataques operativos, credenciales reales ni servicios externos. Code asigna escritor y aceptación; Veritas conserva aceptación general.
