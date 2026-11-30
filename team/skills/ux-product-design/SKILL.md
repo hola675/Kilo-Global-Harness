@@ -2,7 +2,7 @@
 name: ux-product-design
 description: "Diseña y mejora recorridos de producto, navegación, formularios y flujos de trabajo: tareas reales, jerarquía de información, estados, decisiones, prevención de errores y recuperación accesible. Usar al definir o cambiar materialmente cómo una persona cumple un objetivo en una interfaz. No cargar para ajustes de estilo aislados, corrección textual sin efecto de interacción, requisitos sin diseño de flujo ni cambios internos sin impacto de usuario."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-29"
 ---
 
@@ -38,3 +38,6 @@ Diseña los estados realmente alcanzables: inicial, vacío, carga, edición, val
 
 ## Experiencia Mundo de Cristal
 Usar narrativa visual para orientar y explicar tareas cuando el contrato lo permita; protagonista y espacio negativo apoyan jerarquía, no sustituyen acciones ni información. Seleccionar densidad y material por frecuencia, criticidad e intención; formularios y operaciones repetidas priorizan lectura estable. No exigir ilustraciones en cada vista ni cambiar flujo por decoración.
+
+## Crystal UX Intelligence
+Para navegación nueva, recorridos complejos o fricción material, aplicar el protocolo contextual de la referencia interaction-contract. Definir arquitectura de información, continuidad, densidad y feedback por tarea; comparar alternativas con evidencia disponible. Preservar autoridad, accesibilidad y recuperación; no confundir reducción de clics con mejora demostrada ni introducir personalización automática sin contrato.

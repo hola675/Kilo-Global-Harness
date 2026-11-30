@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.147.0",
+    "version": "0.148.0",
     "last_modified": "2026-11-29"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.50.0",
+    "version": "0.51.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.19.0",
+      "version": "0.20.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4077,16 +4077,16 @@
             "B08"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.3.0",
+          "version": "0.4.0",
           "path": "team/skills/ux-product-design/SKILL.md",
           "references": [
             "team/skills/ux-product-design/references/interaction-contract.md"
           ],
           "sourceEvidence": "FOCUSED_PRIMARY_DOCS_INSPECTED_CONCEPTUAL_ONLY",
           "evaluation": "NOT_RUN",
-          "independentReview": "DOCUMENTARY_FAVORABLE_REPORTED",
+          "independentReview": "PENDING_CURRENT_REVISION",
           "necessity": "domain-specific interaction contract and recovery patterns beyond requirements-acceptance and Lumen role; hypothesis not proven; compare no-change/reference-only",
-          "directedEvaluation": "NATIVE_LOAD_AND_APPLICATION_REPORTED; OPERATOR_RENDER_LIMITED",
+          "directedEvaluation": "NOT_RUN_CURRENT_REVISION",
           "auditReview": "ART_DIRECTION_DELTA_INDEPENDENT_PENDING"
         },
         {
@@ -4627,6 +4627,14 @@
         "runtime": "NOT_RUN",
         "independentReview": "PENDING",
         "designIntelligenceVersion": "0.2.1"
+      },
+      "crystalUXIntelligence": {
+        "version": "0.1.0",
+        "reference": "team/skills/ux-product-design/references/interaction-contract.md",
+        "referenceVersion": "0.2.0",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
       }
     },
     "architectureBackendCandidate": {

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.196.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.197.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -706,3 +706,6 @@ Design-system 0.6.0, design-intelligence 0.2.0, Lumen 0.3.2: firma visual propia
 
 ## F08 — Crystal Asset Intelligence
 Design-system 0.7.0, color-type-assets 0.2.0 y design-intelligence 0.2.1: familias, brief, producción autorizada, derivados, seguridad SVG e inventario. Manifiesto 0.147.0, F08 0.50.0, frontend 0.19.0. Delta documental, sin generador ni assets reales, runtime NOT_RUN, independiente pendiente.
+
+## F08 — Crystal UX Intelligence
+UX-product-design 0.4.0 e interaction-contract 0.2.0: navegación, continuidad, densidad, feedback y conservación de operaciones inciertas. Manifiesto 0.148.0, F08 0.51.0, frontend 0.20.0. Delta documental, runtime NOT_RUN, independiente pendiente.

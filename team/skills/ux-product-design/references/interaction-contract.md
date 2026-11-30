@@ -1,5 +1,5 @@
 # Contrato de interacción: estados, recuperación y efectos
-Versión del archivo: 0.1.0 | Última modificación: 2026-11-28
+Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
 
 Aplicación: flujos con latencia, envío de información, persistencia, desconexión, permisos o resultado incierto. Referencia original para ux-product-design; no es máquina de estados obligatoria ni contrato de backend. Solo consulta cuando esos problemas sean materiales. Los nombres de estado son ilustrativos y se adaptan al dominio real.
 
@@ -28,3 +28,23 @@ Definir tareas sin indicar la solución, estados alcanzables y resultado observa
 
 ## Fuentes de criterio
 Consulta documental 2026-11-28: [GOV.UK Service Manual: investigación moderada](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing), [GOV.UK Design System: validación](https://design-system.service.gov.uk/patterns/validation/) y [revisión de respuestas](https://design-system.service.gov.uk/patterns/check-answers/); [Carbon: formularios](https://carbondesignsystem.com/patterns/forms-pattern/); [Jakob Nielsen: heurísticas de usabilidad](https://www.nngroup.com/articles/ten-usability-heuristics/); [W3C WCAG 2.2, explicación informativa de 3.3.4](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html). Aplicar criterios de accesibilidad correspondientes al medio y contrato; no generalizar una guía de diseño gubernamental o de IBM. Las tablas y el ejemplo son propios; no se incluyen código, recursos ni textos de terceros. La adaptación de estados inciertos deriva también de las garantías B02/B07 del Harness, no de una garantía de ejecución de esas fuentes.
+
+
+## Crystal UX Intelligence — protocolo 0.1.0
+Activar por necesidad material, no por cambio cosmético. Extiende el contrato mínimo anterior.
+| Contexto | Patrón a evaluar | Garantía |
+|---|---|---|
+| Exploración comercial | Categorías, búsqueda, filtros y detalle | Orientación, retorno y filtros comprensibles |
+| ERP/CRM | Navegación estable, lista-detalle, acciones contextuales | Selección explícita, densidad y continuidad |
+| TPV | Entrada rápida, resumen y confirmación | Importe, resultado y recuperación inequívocos |
+| Industrial/OT | Estado, alarmas y acciones segregadas | Autoridad e interlocks intactos |
+| Móvil/local-first | Navegación adaptada, estado de conexión | No perder entradas seguras ni fingir sincronización |
+### Decisiones
+1. Mapear tareas primarias y secundarias a destinos con etiquetas del dominio; evitar duplicar destinos y ocultar acciones esenciales. Buscar, filtrar, ordenar o usar atajos solo cuando aporten valor. No inventar preferencias ni telemetría.
+2. Mantener posición, selección y filtros al regresar cuando seguro y soportado; definir alcance de persistencia, expiración y aislamiento por usuario. No restaurar permisos ni datos sensibles desde estado de UI. Diferenciar navegación de ejecución de efectos.
+3. Elegir densidad, composición y material por zona: Focal para descubrimiento, Quiet para exploración, Solid Readable para operación. Adaptar navegación a espacio y entrada sin perder acciones; no depender exclusivamente de hover, gestos o color. Preservar orden de foco y lectura.
+4. Diseñar feedback inmediato de recepción, progreso solo si observable, confirmación por autoridad y recuperación accionable. Microinteracción breve y cancelable cuando proceda; respetar movimiento reducido. No usar animación para simular avance.
+5. Para operaciones inciertas concurrentes, conservar identidad y estado de cada operación pendiente hasta reconciliación autorizada; si el contrato no permite múltiples pendientes, impedir nuevas operaciones incompatibles. No sobrescribir una referencia pendiente ni liberar reenvío por iniciar otra operación. La UI no sustituye idempotencia de dominio.
+6. Evaluar tareas representativas: localizar destino, completar acción, corregir entrada, regresar, recuperar interrupción y distinguir resultados. Comparar pasos, errores, tiempo y esfuerzo solo con medición comparable; sin participantes no afirmar usabilidad validada. Usar criterios observables y casos negativos pertinentes, no una cuota de pruebas.
+### Handoff
+Entregar mapa breve de tareas/destinos, estados y acciones, reglas de continuidad, alternativas descartadas, restricciones, criterios y evidencia por alcance. Code resuelve contratos pendientes; Lumen implementa y Veritas revisa objeto estable. No crear un documento separado si el contrato existente basta.
