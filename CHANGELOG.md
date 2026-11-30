@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.203.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.204.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -727,3 +727,6 @@ Architecture-decisions 0.5.0 y Atlas 0.2.2: modelado contextual, invariantes, au
 
 ## F08 — Atlas Technology Intelligence
 Architecture-decisions 0.6.0 y Atlas 0.2.3: selección tecnológica contextual, filtros excluyentes, coste de ciclo de vida y salida; technology-adaptation 0.1.0 permanece sin cambios. Manifiesto 0.154.0, F08 0.57.0, arquitectura/backend 0.6.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Atlas Evolution Intelligence
+Architecture-decisions 0.7.0 y Atlas 0.2.4: diagnóstico de deuda, intervención proporcional, coexistencia, recuperación y retirada verificable. Manifiesto 0.155.0, F08 0.58.0, arquitectura/backend 0.7.0. Runtime NOT_RUN, revisión pendiente.

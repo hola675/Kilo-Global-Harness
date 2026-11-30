@@ -2,7 +2,7 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   last_modified: "2026-11-29"
 ---
 
@@ -91,3 +91,21 @@ Aplicar ante elección o sustitución material de lenguaje, runtime, framework, 
 | Servicios multiusuario | Runtime y almacenamiento según carga, consistencia, operación y experiencia disponible; no imponer nube ni distribución |
 ### Evidencia y salida
 Para cada alternativa material registrar versión/target cuando comprobados, fuente y fecha, requisitos satisfechos, brechas, incertidumbre y prueba discriminante. Separar documentación, inspección local, compilación y runtime. Preferir prueba mínima autorizada con hipótesis y criterio de abandono; no instalar ni actualizar para investigar sin permiso. Si la selección depende de compatibilidad desconocida, recomendación condicionada o bloqueo localizado. Entregar a Code decisión, alternativa, consecuencias, plan de adopción/salida y condición de reconsideración; no confundir propuesta con autorización. No mantener un ranking universal de tecnologías ni certificar soporte por nombre de producto.
+
+
+## 10. Evolution Intelligence — evolución estructural 0.1.0
+Especializa las secciones 4 y 5 cuando exista legado, deuda estructural o sustitución material; no activa migraciones ni reemplaza implementation-discipline, integration-contracts o las garantías de Prisma/Forja.
+### Diagnóstico y elección
+Identificar comportamiento vigente, consumidores incluso externos, formatos persistidos, dependencias, puntos de extensión y restricciones operativas mediante evidencia autorizada. Separar defecto, deuda con impacto demostrado, obsolescencia y preferencia estética. Priorizar por impacto, frecuencia observada, riesgo, coste de demora y oportunidad de cambio; no inventar métricas. Caracterizar comportamiento necesario, sin convertir defectos conocidos en requisitos.
+| Situación | Intervención candidata | Condición de aceptación |
+|---|---|---|
+| Defecto localizado | Reparación mínima | Caso de regresión y contratos preservados |
+| Acoplamiento que dificulta cambios reales | Refactorización incremental | Comportamiento observable preservado y dependencia problemática reducida |
+| Tecnología sin soporte adecuado | Modernización acotada | Compatibilidad y operación verificadas |
+| Frontera sustituible con consumidores existentes | Adaptador o sustitución gradual | Compatibilidad semántica y autoridad única |
+| Sistema inviable de mantener o adaptar | Reconstrucción justificada | Comparación con evolución incremental, paridad necesaria y transición viable |
+### Secuencia de transición
+Definir base identificable y contratos de caracterización; elegir corte pequeño por capacidad, no por cantidad de archivos. Cuando coexistan versiones, especificar matriz productor/consumidor, esquema/formatos y autoridad por fase. Expandir antes de contraer solo cuando compatibilidad lo requiera; no eliminar campos, rutas o lectores hasta acreditar ausencia de consumidores pertinentes. Strangler y branch-by-abstraction son opciones, no mandatos; flags temporales necesitan dueño, criterio de retirada y comportamiento seguro. No duplicar escrituras sin garantía explícita; comparación en sombra no debe ejecutar efectos reales ni exponer datos.
+Por incremento fijar precondiciones, resultado observable, umbral de detenerse acordado, recuperación y dueño. Distinguir reversión de código/configuración, recuperación de datos y compensación de efectos externos. Antes de corte irreversible exigir autorización y evidencia de restauración o recuperación hacia delante según contrato. Un respaldo no prueba restauración; no realizar migraciones ni ensayos destructivos sobre producción. Coordinar con Code tareas independientes y congelar únicamente contratos afectados.
+### Retirada y cierre
+Inventariar consumidores, referencias estáticas y dinámicas, rutas de carga, scripts de instalación, empaquetado y documentación pertinentes antes de retirar legado. Ausencia de import directo no demuestra desuso. Preservar datos e historial según política; no borrar por antigüedad ni ampliar alcance de limpieza. Entregar evidencia de compatibilidad, regresión y retirada o pendientes explícitos. Sin ejecución representativa registrar NOT_RUN/NOT_VERIFIED; no declarar deuda eliminada, paridad ni migración completada por diseño.
