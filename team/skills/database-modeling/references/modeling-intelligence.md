@@ -1,5 +1,5 @@
 # Prisma Data Intelligence — selección de persistencia y garantías
-Versión del archivo: 0.4.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.5.0 | Última modificación: 2026-11-29
 
 Referencia propia bajo demanda de database-modeling, no instalador, motor ejecutable, política ni autorización. La selección de motor material corresponde a Atlas/Code con Prisma. Elegir fichas por invariantes, autoridad, acceso, motor/versión real, concurrencia, tamaño y coste. Comparar conservar frente a alternativa viable; no inventar benchmarks ni seleccionar por popularidad.
 
@@ -80,3 +80,23 @@ No normalizar por dogma ni desnormalizar por rendimiento supuesto. Evitar refere
 Distinguir tiempo del hecho, vigencia de negocio y registro en sistema; usar intervalos con límites explícitos y reglas de solapamiento si aplican. Historial, snapshots o modelo bitemporal solo cuando requisitos de auditoría o reconstrucción lo exijan; no convertir todo en event sourcing. Conservar unidad, moneda, precisión, redondeo, zona horaria y semántica de nulos según contrato. Para importes exactos usar representación exacta soportada, verificar rango y conversiones; no inventar escalas. En cambios de representación identificar consumidores, compatibilidad y transformación reversible o recuperación; delegar migración a data-migrations. Para réplicas coordinar identidad y conflictos con local-first-sync.
 ### Evidencia y transferencia
 Entregar modelo o delta proporcional, diccionario de campos, claves/relaciones, autoridad, invariantes, ejemplos válidos y contraejemplos. Verificar con fixtures ficticios: duplicado de clave natural, referencia huérfana, relación cruzada de ámbito, cardinalidad, nulo, cascada, intervalo solapado, precisión y reconstrucción de proyección cuando pertinentes. Probar restricciones en motor real autorizado; no certificar por ERD o revisión estática. Nexo valida significado, Atlas fronteras, Prisma representación, Veritas/Bastión contraste independiente mediante Code. Registrar NOT_RUN/NOT_VERIFIED según evidencia.
+
+
+## G. Query Optimization Intelligence — consultas e índices verificables 0.1.0
+### Diagnóstico y línea base
+Identificar consulta efectiva (incluido SQL generado por ORM), parámetros representativos no sensibles, frecuencia, cardinalidad, distribución y sesgo, tamaño de resultado, orden, ámbito, concurrencia y presupuesto aprobado. Separar tiempo de conexión, bloqueo, ejecución, transferencia y materialización. Inspeccionar plan estimado y, solo en entorno autorizado, plan real cuando disponible; comparar filas estimadas/reales, accesos, joins, ordenaciones, temporales, I/O y estadísticas según motor. EXPLAIN ANALYZE puede ejecutar la sentencia: no usar sobre mutaciones o producción sin autorización específica. Un scan o coste estimado alto no demuestra lentitud.
+### Selección de intervenciones
+| Señal | Candidato | Contraste |
+|---|---|---|
+| Filtros y orden recurrentes | Índice compuesto con orden de columnas según predicados, rangos y orden | Plan, selectividad, escritura y espacio |
+| Subconjunto estable | Índice parcial/filtrado si soportado y predicado compatible | Consultas parametrizadas, cobertura y mantenimiento |
+| Lectura de pocas columnas | Proyección e índice de cobertura si soportado | I/O real, tamaño y coste de escritura |
+| N+1 | Join, precarga o lotes acotados | Cardinalidad, duplicados, memoria y número de consultas |
+| Predicado no aprovechable | Reescritura equivalente o índice de expresión compatible | Nulos, collation, zona horaria, tipos y plan |
+| Agregación o ranking | GROUP BY, ventanas o preagregación justificada | Grano, empates, marco de ventana, exactitud y frescura |
+| Paginación profunda | Cursor/keyset con orden total estable cuando contrato permita | Empates, nulos, inserciones/borrados y ámbito |
+No asumir que CTE se materializa o se integra al plan en todos los motores/versiones; comparar subconsulta, CTE, EXISTS y JOIN según semántica y plan. No reemplazar NOT IN por NOT EXISTS sin revisar NULL; preservar multiplicidad, outer joins y filtros ON/WHERE. Evitar SELECT * si proyección explícita es suficiente. No usar DISTINCT para ocultar join incorrecto. Mantener consultas parametrizadas y autorización por ámbito en todas las variantes.
+### Coste y compatibilidad
+Evaluar índices redundantes, tamaño, amplificación de escritura, mantenimiento, bloqueo durante creación y compatibilidad con motor/versión. No eliminar índices únicos o usados por restricciones por aparente baja frecuencia; comprobar consumidores y ventanas de observación. En SQLite revisar EXPLAIN QUERY PLAN y comportamiento del binding; en PostgreSQL revisar estimaciones, buffers y estadísticas si disponibles y autorizados; no extrapolar planes entre motores. Particiones, materialización, hints o cambios de estadísticas solo con necesidad demostrada. Transferir cambios de esquema a data-migrations; Forja opera mantenimiento autorizado.
+### Evidencia y aceptación
+Comparar antes/después con misma versión, configuración, datos ficticios representativos, parámetros, carga, estado frío/caliente y número de muestras. Medir latencia/distribución, filas, consultas, I/O, memoria, espacio y coste de escritura según objetivo; registrar regresiones. Verificar equivalencia de resultados incluyendo multiplicidad, nulos, precisión, orden contractual, paginación y aislamiento de ámbito; usar casos de sesgo, empates, ausencia y cardinalidad alta. No afirmar mejora por plan estimado ni por fixture pequeño. Prisma entrega consulta/delta, plan, mediciones y límites; Nexo verifica servicio, Forja entorno, Veritas/Bastión revisión independiente vía Code. NOT_RUN/NOT_VERIFIED cuando falte ejecución o evidencia.

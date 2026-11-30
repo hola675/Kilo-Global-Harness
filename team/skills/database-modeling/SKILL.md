@@ -2,7 +2,7 @@
 name: database-modeling
 description: "Diseña, evoluciona y diagnostica modelos de persistencia, entidades, identidad, relaciones, restricciones, tipos, consultas, índices y transacciones con garantías del motor real. Usar al crear o cambiar materialmente un esquema, consulta, invariante persistida o acceso a datos. No cargar para reglas de negocio sin cambio de persistencia, selección arquitectónica transversal, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   last_modified: "2026-11-29"
 ---
 
@@ -35,3 +35,6 @@ Consultar secciones B y E de modeling-intelligence ante cambios de acceso, confi
 
 ## 8. Data Modeling Intelligence — significado y estructura
 Consultar sección F de modeling-intelligence ante entidades, relaciones, identidad, temporalidad o cambios de representación materiales. Distinguir modelo conceptual, lógico y físico; justificar claves, dependencias, cardinalidad, restricciones y datos derivados. Nexo confirma significado e invariantes; Prisma concreta representación y garantías; transferir evolución a data-migrations mediante Code. No inventar reglas ni imponer patrones de modelado.
+
+## 9. Query Optimization Intelligence — consultas e índices verificables
+Consultar sección G de modeling-intelligence ante consultas costosas, planes deficientes o cambios materiales de índices. Preservar semántica, ámbito y orden contractual; comparar planes y mediciones representativas, incluido coste de escritura. Coordinar Nexo para latencia extremo a extremo y Forja para recursos mediante Code. No imponer índices, hints, caché ni mantenimiento sin evidencia y autorización.

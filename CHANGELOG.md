@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.218.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.219.0 | Última modificación: 2026-11-29
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -772,3 +772,6 @@ Database-modeling y referencia 0.3.0, Prisma 0.2.2: identidad efectiva, conexion
 
 ## F08 — Prisma Data Modeling Intelligence
 Database-modeling y referencia 0.4.0, Prisma 0.2.3: niveles de modelado, dependencias, claves, cardinalidad, temporalidad y oráculos. Manifiesto 0.169.0, F08 0.72.0, datos 0.4.0. Runtime NOT_RUN, revisión pendiente.
+
+## F08 — Prisma Query Optimization Intelligence
+Database-modeling y referencia 0.5.0, Prisma 0.2.4: planes, índices, semántica SQL, paginación, costes y evidencia comparativa. Manifiesto 0.170.0, F08 0.73.0, datos 0.5.0. Runtime NOT_RUN, revisión pendiente.
