@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.66.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.67.0 | Última modificación: 2026-11-29
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -146,3 +146,6 @@ Lumen 0.4.1 especializa handoff frontend con los roles existentes; las cuatro sk
 
 ## Atlas — Architecture Intelligence
 Architecture-decisions 0.4.0, Atlas 0.2.1. Selección estructural contextual sin nuevas skills ni dependencias. Runtime NOT_RUN.
+
+## Atlas — Domain Intelligence
+Architecture-decisions 0.5.0 y Atlas 0.2.2. Modelado proporcional de dominio y contratos, sin nuevas skills. Runtime NOT_RUN.

@@ -2,7 +2,7 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   last_modified: "2026-11-29"
 ---
 
@@ -59,3 +59,17 @@ Aplicar ante una decisión material de estructura; no sustituye el método anter
 5. Entregar a Code decisión, alternativa, límites, consecuencias, criterio de reconsideración y transición; señalar partes estables que permiten trabajo independiente. Si existe frontera entre autoridades consultar integration-contracts cuando pertinente, sin duplicar su procedimiento.
 ### Criterios negativos
 No aprobar distribución solo por crecimiento hipotético, acceso directo a datos privados de otro módulo, dependencia circular sin justificación, doble autoridad de escritura ni garantías de recuperación inferidas de un patrón. No confundir modularidad con cantidad de carpetas. Preservar restricciones industriales, operación local y canales autorizados; no modificar controles físicos ni interlocks. Esta sección es conocimiento original documental, no certificación de arquitectura o rendimiento.
+
+
+## 8. Domain Intelligence — modelado contextual 0.1.0
+Activar cuando vocabulario, reglas, estados o propiedad de información condicionen decisiones estructurales. Para CRUD sencillo basta modelo explícito de datos y reglas; no exigir DDD táctico.
+1. Extraer actores, objetivos, comandos, hechos y restricciones de requisitos y evidencia autorizada. Mantener glosario mínimo de términos ambiguos con ejemplos y contraejemplos; distinguir hechos del negocio de nombres técnicos. No inventar reglas ni resolver contradicciones de autoridad por intuición.
+2. Identificar capacidades cohesionadas, subdominios centrales/de apoyo/genéricos cuando aporten una decisión y contextos delimitados por significado, reglas y evolución. Un contexto no exige servicio, repositorio ni base separados. Mapear relaciones y traducciones únicamente en fronteras reales; evitar un modelo universal compartido por comodidad.
+3. Distinguir entidad (identidad y ciclo de vida), objeto de valor (igualdad por valor y reglas), agregado (frontera de consistencia de invariantes), servicio de dominio (regla sin dueño natural) y servicio de aplicación (coordinación de caso de uso). No crear clases o capas por cada concepto. Definir invariantes y autoridad antes de elegir agregado; no confundir agregado con árbol de tablas. Transferir atomicidad, restricciones y concurrencia a Nexo/Prisma.
+4. Modelar transiciones relevantes con estado inicial, comando, actor autorizado, precondición, efecto, destino y rechazo. Distinguir estado de negocio, estado de transporte y estado visible. Resultado incierto no equivale a rechazo; preservar identidad hasta conciliación. Separar evento ocurrido de intención o notificación; no exigir event sourcing. No permitir transiciones prohibidas por interfaz, importación o retry.
+5. Contrastar casos positivos, negativos y límites: identidad duplicada, transición inválida, concurrencia, unidades/moneda/tiempo, fallo parcial y cambio de reglas cuando materiales. Definir oráculo observable y dueño de garantía; no afirmar que un diagrama o fixture prueba persistencia.
+6. Entregar mapa mínimo de capacidades/contextos, vocabulario, invariantes, autoridades, transiciones y preguntas abiertas en mecanismo existente. Identificar decisiones estables para Code y contratos pendientes; Nexo concreta comportamiento, Prisma almacenamiento, Lumen interacción, Bastión amenazas y Veritas contraste independiente. No duplicar integration-contracts ni requirements-acceptance.
+### Ejemplos ilustrativos, no requisitos aprobados
+ERP: inventario y facturación pueden usar conceptos distintos de disponibilidad; identificar quién confirma movimiento y documento. TPV: venta y pago pueden tener ciclos distintos; no declarar cobro confirmado por recepción de solicitud. Industrial: orden empresarial y ejecución física son autoridades diferenciadas; respetar canal autorizado e interlocks. Plataforma comercial: catálogo y publicación pueden evolucionar separadamente sin exigir servicios distribuidos.
+### Condición de salida
+Cada regla material tiene fuente o supuesto explícito, propietario y criterio; las contradicciones que impiden construir quedan bloqueadas selectivamente. No generar documentación ceremonial ni imponer arquitectura por terminología. Sin evidencia de ejecución, NOT_RUN.
