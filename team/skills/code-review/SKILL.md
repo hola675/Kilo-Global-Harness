@@ -2,7 +2,7 @@
 name: code-review
 description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, arquitectura de garantías de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-30"
 ---
 
@@ -28,3 +28,6 @@ Code devuelve defecto al constructor, confirma escritor liberado y fija nueva id
 
 ## 6. Quality Architecture Intelligence
 Consultar sección A de review-intelligence ante una decisión material de arquitectura de garantías, revisión transversal o aceptación. Trazar requisito e invariante a frontera, riesgo, propietario, criterio, evidencia y límite; elegir la comprobación mínima suficiente y distinguir niveles. No modificar política, gates, runner ni marcador de calidad; focused-testing gobierna línea base y selección, test-automation diseño de pruebas. Registrar gaps y propuesta a Code; conservar independencia y lectura sin mutaciones.
+
+## 7. Visual & UX Quality Intelligence — aceptación transversal
+Consultar sección B de review-intelligence cuando la revisión técnica de una interfaz combine garantías de tarea, estados, interacción, accesibilidad, adaptación, fidelidad o coste. Para inspección visual pura usar visual-ui-review sin cargar code-review; esa skill conserva la rúbrica visual y Crystal Quality Intelligence. Reunir evidencia por dimensión, no duplicar rúbricas ni convertir heurísticas en requisitos. Distinguir defecto observado, riesgo inferido, preferencia y ausencia de evidencia; no aprobar garantías obligatorias por promedio. Code asigna correcciones a Lumen y propietarios de efectos; Veritas no modifica producto, pruebas ni baselines.
