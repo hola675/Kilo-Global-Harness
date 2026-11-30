@@ -2,7 +2,7 @@
 name: backend-api
 description: "Diseña, implementa y diagnostica servicios de dominio, casos de uso y APIs: contratos de comandos y consultas, validación de negocio, autorización de objeto/ámbito, transacciones, idempotencia, errores, resultados inciertos y rendimiento. Usar cuando se modifica lógica de negocio o una interfaz de servicio con efectos o consumidores; también para comandos locales sin HTTP. No cargar para selección arquitectónica transversal, esquema/migración aislados, interfaz visual, infraestructura o integración contractual entre sistemas sin implementación de servicio."
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   last_modified: "2026-11-29"
 ---
 
@@ -47,3 +47,6 @@ Consultar sección J de operation-guarantees cuando se implementen identidad, pe
 
 ## 11. Performance Intelligence — eficiencia verificable
 Consultar sección K de operation-guarantees ante latencia, saturación, consumo o restricciones de recursos materiales. Medir antes de optimizar, preservar invariantes y autorización, comparar condiciones equivalentes y coordinar consultas con Prisma y entorno con Forja. No imponer caché, paralelismo ni infraestructura; no inventar métricas ni ejecutar cargas sin autorización.
+
+## 12. Async Processing Intelligence — trabajo diferido fiable
+Consultar sección L de operation-guarantees cuando haya ejecución fuera de la solicitud, eventos, tareas recurrentes o procesamiento incremental. Seleccionar mecanismo según necesidad y runtime existente; no introducir broker, worker o scheduler por defecto. Nexo define semántica y ciclo de vida; Prisma persistencia y reclamación durable; Forja operación y recursos; Atlas fronteras; Code coordina contratos. No prometer exactly-once.
