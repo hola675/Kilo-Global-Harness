@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.178.0",
+    "version": "0.179.0",
     "last_modified": "2026-11-30"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.81.0",
+    "version": "0.82.0",
     "last_modified": "2026-11-29",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -5333,7 +5333,7 @@
       }
     },
     "platformCandidate": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "last_modified": "2026-11-30",
       "baseRevision": "a453fc68e380d445a873dbe4fdfa026924f6bf86",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5345,13 +5345,13 @@
         {
           "id": "desktop-tauri",
           "owner": "Forja",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "path": "team/skills/desktop-tauri/SKILL.md",
           "references": [
             "team/skills/desktop-tauri/references/native-platforms.md"
           ],
-          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
-          "independentReview": "PENDING",
+          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         },
         {
@@ -5521,6 +5521,15 @@
         "skillVersion": "0.2.0",
         "referenceVersion": "0.2.0",
         "agentVersion": "0.2.1",
+        "status": "DOCUMENTARY_ONLY",
+        "runtime": "NOT_RUN",
+        "independentReview": "PENDING"
+      },
+      "nativeDesktopEngineering": {
+        "version": "0.1.0",
+        "skillVersion": "0.2.0",
+        "referenceVersion": "0.2.0",
+        "agentVersion": "0.2.2",
         "status": "DOCUMENTARY_ONLY",
         "runtime": "NOT_RUN",
         "independentReview": "PENDING"
