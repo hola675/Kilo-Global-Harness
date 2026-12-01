@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.259.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.260.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -895,3 +895,6 @@ Especialización documental 0.1.0; Bastión 0.3.10, threat-modeling y referencia
 
 ## F08 — Bastión Security Intelligence: consolidación
 Bastión 0.4.0, threat-modeling 0.11.0, dependency-audit 0.2.1, referencias 0.10.0 y 0.2.0 intactas, candidato Bastión 0.11.0, familia calidad/seguridad 0.23.0, catálogo 0.124.0, F08 0.113.0, manifiesto 0.210.0. Diez especializaciones conservadas, selección por garantía y lectura focalizada, carga nativa diferenciada de aplicación y evidencia. Consolidación del autor, no independiente. Sin cambio de permisos, contrato QS, skills comunes o Veritas; runtime NOT_RUN, no instalable.
+
+## F08 — Faro: Research Methodology & Evidence Intelligence
+Especialización documental 0.1.0; Faro 0.2.1, technical-documentation y referencia 0.2.0, candidato Faro 0.1.0, familia investigación/editorial 0.2.0, catálogo 0.125.0, F08 0.114.0, manifiesto 0.211.0. Pregunta, suficiencia, fuentes, procedencia, contraste, incertidumbre, vigencia y transferencia; diez oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 1/10; se conserva procedimiento compartido de Ágora, editorial-writing, permisos y contrato. Revisión histórica etiquetada como tal; sin instalación, runtime ni revisión independiente.

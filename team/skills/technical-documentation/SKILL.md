@@ -2,8 +2,8 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-11-30"
 ---
 
 # Investigación y documentación técnica fundamentadas
@@ -27,3 +27,6 @@ Comprobar afirmación contra fuente, entidad/versión, condiciones, cifras/unida
 
 ## 5. Entregar
 Faro devuelve pregunta, conclusión y referencias verificables por afirmación, alternativas, incertidumbres, evidencia y límites, archivos cambiados ninguno. Escritor entrega documento/delta asignado, audiencia, fuentes, decisiones terminológicas, comprobaciones realizadas/no realizadas y riesgos a Code. Incluir condición de vigencia si relevante. No declarar certificación independiente, instalar generadores, publicar, enviar ni modificar fuente técnica sin permiso.
+
+## 6. Research Methodology & Evidence Intelligence — Faro
+Para una pregunta material de investigación, consultar sección A de research-documentation-intelligence según la brecha concreta: definición de pregunta, selección y procedencia de fuentes, contraste, incertidumbre, vigencia o transferencia de evidencia. Identificar la afirmación que cambiaría la decisión y el criterio de suficiencia antes de ampliar búsqueda; abrir fuentes exactas cuando haya acceso autorizado, distinguir extracto de lectura y vincular cada conclusión a versión/condición verificadas. No imponer cuotas de fuentes, consenso por mayoría, puntuaciones de confianza inventadas ni expedientes obligatorios. Mantener RE01–RE03 y RE08 según contrato, sin nuevos casos. Faro no edita ni ejecuta; Ágora conserva íntegro el procedimiento de redacción asignada de las secciones 1–5 y no adquiere permiso web/shell. Code decide aceptación y persistencia; no declarar validación independiente ni ejecución por consulta documental.
