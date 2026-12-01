@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.284.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.285.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -997,3 +997,6 @@ Especialización documental 0.1.0, Ágora 0.2.3, editorial-writing y editorial-i
 
 ## 2026-12-01 — LIRO-07 reconciliación
 - Incorporados cambios concurrentes de main sin alterar los blobs de laboratorio probados. Revisión independiente y aceptación de integración pendientes.
+
+## 2026-12-01 — OP-01 evidencia reproducible
+- Ejecutor de certificación 0.2.0: TAP estricto, baseline congelado, informe JSON, SHA256 antes/después y omisión Windows explícita. Ocho nuevas pruebas, 119/119 integrales y seis guardas PASS en Linux Node 22.16.0. Protocolo Windows sin instalación; Windows real, Kilo y revisión independiente pendientes.
