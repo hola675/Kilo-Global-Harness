@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.266.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.267.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -917,3 +917,7 @@ Especialización documental 0.1.0; Faro 0.2.6, technical-documentation y referen
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
+
+## 2026-11-30 — LAI-02/03/04 laboratorio
+- Recuperación: baseline lexical sintética, diez consultas y seis guardas; contrato de embeddings y ranking coseno.
+- Proveedores: adaptadores experimentales Ollama y RunOnWeb, nueve y ocho pruebas simuladas respectivamente; fuente RunOnWeb fijada, bloqueo de activación real hasta aislamiento y auditoría de pesos. Runtime NOT_RUN; sin instalación ni MCP nuevo.
