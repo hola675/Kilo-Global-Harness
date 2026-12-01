@@ -1,5 +1,5 @@
 # Faro Research Intelligence — evidencia y transferencia documental
-Versión del archivo: 0.3.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.4.0 | Última modificación: 2026-11-30
 
 Referencia propia de technical-documentation; no motor de búsqueda, plantilla obligatoria ni permiso. Seleccionar por afirmación, audiencia y coste de error.
 | ID | Contexto | Evidencia y decisión |
@@ -112,3 +112,55 @@ Seleccionar dentro de RE01–RE03 y RE08; no nueva suite ni ejecución atribuida
 - Microsoft Lifecycle Terms and Definitions: https://learn.microsoft.com/en-us/lifecycle/definitions
 
 Fuentes oficiales identificadas y contrastadas mediante resultados de búsqueda el 2026-11-30; comprobar documento completo autorizado, estado y edición al aplicar un requisito. No se consultaron textos completos de normas ISO restringidas. No asumir que todas las especificaciones usan BCP 14 ni que políticas de Microsoft se aplican a otros fabricantes. No instalar herramientas, ampliar acceso ni ejecutar pruebas por consultar esta referencia.
+
+## C. Source Code & Repository Intelligence
+Especialización documental 0.1.0 de Faro. Aplicar FR01–FR06 y FR10 según pregunta, RE01–RE03 y RE08 según contrato. Reutilizar A para procedencia y B para versión/especificación. Investigación estática y transferencia de conocimiento, no implementación, revisión de aceptación, auditoría de seguridad, clonación masiva ni motor de indexación nuevo.
+
+### C1. Identidad, revisión y cobertura de lectura
+Identificar propietario/organización, repositorio, origen canónico, fork/mirror cuando proceda, visibilidad y acceso autorizado. Fijar commit completo resuelto y rama/tag consultado; distinguir nombre mutable de referencia y objeto identificado. En tags anotados distinguir objeto tag y commit al que refiere; no inferir que una release o un tag identifica binario sin evidencia adicional. Para archivo registrar commit, path, símbolo/rango observado y, si herramienta lo expone, identidad de blob; no inventar hashes. Un árbol lista entradas, no demuestra lectura de sus contenidos. Si árbol, búsqueda, historial, diff o archivo es truncado, paginado o incompleto, recuperar solo fragmentos requeridos; registrar cobertura y límites. No confundir historial superficial con historia completa, pointer LFS con contenido, gitlink de submódulo con archivos inspeccionados, symlink con archivo objetivo ni archivo generado con fuente canónica. No seguir referencias fuera de alcance ni leer secretos. Usar permisos efectivos de lectura; no clonar/descargar corpus, ejecutar Git/shell ni mutar repositorio por iniciativa de Faro.
+
+### C2. Descubrimiento focalizado y mapa de implementación
+Partir de pregunta concreta: capacidad, semántica, dependencia, frontera, decisión o comportamiento. Leer README/manifiestos/estructura solo como orientación; localizar entradas reales, registro, configuración, módulos, símbolos y consumidores relacionados. Seleccionar evidencia de mayor discriminación primero; usar búsqueda por nombre exacto, símbolo, import, ruta o configuración, sin asumir que búsqueda textual cubre reflexión, código generado, despacho dinámico, macros, plugins o registro por plataforma. Trazar entrada -> validación/autoridad -> selección -> implementación -> dependencia -> efecto/salida cuando material; distinguir interfaz de implementación, declaración de registro de invocabilidad y dependencias de build/dev/runtime. Identificar interfaces, propiedad y dirección de dependencias observadas; no confundir carpeta con módulo efectivo ni diagrama inferido con arquitectura aprobada. Explicitar llamadas indirectas, branches, flags, feature gates, configuración y condiciones de target relevantes; detener exploración si evidencia suficiente y escalar incógnita no resuelta a Code.
+
+### C3. Comportamiento estático, tests y artefactos
+Distinguir código presente, ruta estáticamente sustentada bajo condiciones identificadas, ruta incierta, capacidad compilada/expuesta e invocación/efecto observado. Contrastar contrato público, implementación, configuración por defecto y alternativa, manejo de errores, efectos y pruebas pertinentes. Un test puede documentar expectativa o fixture, no acredita ejecución ni comportamiento de producción. Revisar mocks, skips y condiciones solo según pregunta; no convertir investigación en auditoría de calidad ni ejecutar ejemplos. Distinguir fuente de revisión, snapshot/archivo, build, artefacto de release, firma/procedencia, instalación y versión ejecutada; no inferir igualdad de archivos empaquetados a partir de tag. El hash Git identifica objeto respecto de referencia confiable; no certifica seguridad, autenticidad del autor ni reproducibilidad de binario. Cuando se requiera comprobación dinámica, proponer criterio y entorno mínimo a Code/propietario técnico, no generar scripts ni ejecutar pruebas.
+
+### C4. Historia, evolución y mantenimiento
+Para investigar evolución identificar revisiones base y objetivo, relación ancestral cuando sea relevante, alcance de diff, merge/rebase/cherry-pick y evidencia de cambio. Distinguir fecha de autor, commit, publicación y release; no inferir secuencia causal por fecha sola. Consultar commits, changelog, PR/issues y discusiones pertinentes; un PR propuesto/cerrado no prueba cambio integrado ni distribuido. Verificar ubicación actual de código y revisión que contiene cambio, no depender de título del commit. Para mantenimiento considerar actividad observada en período definido, releases, estado archivado/deprecado, respuesta a incidencias relevantes, contribuciones, política de soporte y señales de continuidad; no inventar métricas, medir calidad por estrellas/forks o interpretar silencio como abandono automático. Distinguir actividad de fork y upstream. No recomendar adoptar por popularidad ni descartar herramienta madura solo por baja frecuencia de commits. Explicitar limitaciones de datos y alternativa de conservar lo existente.
+
+### C5. Investigación de harness, agentes y herramientas de IA
+Identificar host/CLI/Desktop, revisión de fuente, configuración nativa, esquemas, prompts públicos, mecanismos de registro y permisos, flujo de tareas, estado, contexto, herramientas y efectos realmente sustentados. Trazar desde entrypoint o definición hasta resolución, validación, autorización, ejecución y retorno cuando exista evidencia; distinguir función interna de API pública y capacidad nativa de extensión, MCP, plugin o wrapper. No inferir exposición efectiva por código, catálogo o descripción; consultar tool-mcp-discovery cuando pertinente para capacidad real de la sesión, sin duplicar su procedimiento ni intentar bypass. No buscar prompts privados, secretos, endpoints privados o datos de usuario. Analizar patrones de coordinación, especialización, recuperación, pruebas y límites, no copiar configuraciones o identidades de otro harness. Comparar con requisitos y capacidades reales del equipo, separar inspiración, evidencia, propuesta y decisión de adopción. Code conserva autoridad de coordinación y Atlas estructura; Bastión evalúa seguridad y Veritas aceptación. No crear un segundo motor por encontrar uno en otro repositorio.
+
+### C6. Transferencia de patrones y comparación
+Para cada patrón material registrar problema resuelto, revisión y evidencia concreta, mecanismo observado, precondiciones, costes/acoplamientos, limitaciones, dependencias, licencia y diferencias con destino. Comparar soluciones con una pregunta y criterios equivalentes; incluir alternativa de mantener capacidad existente. Separar mecanismo general reutilizable de expresión/código protegido, recursos de terceros y restricciones de licencia. No asumir licencia por disponibilidad pública; si falta texto o alcance, marcar pendiente y no recomendar copia. No reproducir archivos completos, corpus, prompts o activos externos indiscriminadamente; proponer diseño propio y verificación de la garantía en el contexto destino. Si se propone reutilización literal, identificar procedencia, licencia/avisos/obligaciones y elevar a Code y autoridad competente antes de escribir; no sustituir revisión especializada de dependencia o legal. Para selección estructural Atlas conserva decisión; para seguridad Bastión; para implementación constructor autorizado. Entregar a Code recomendación condicional, alternativas y comprobación discriminante.
+
+### C7. Handoff verificable
+Por afirmación material entregar pregunta, origen canónico, revisión, path:símbolo o líneas observadas, condición, evidencia, conclusión, estado de conocimiento y cobertura faltante. Un mapa parcial es suficiente si resuelve decisión; no afirmar cobertura de repositorio, historial o grafo completo si solo se inspeccionó una parte. Si fuente se mueve, conservar revisión consultada y revalidar solo delta relevante; no trasladar evidencia a otro tag, fork, target o binario por similitud. Reutilizar hallazgos vigentes mediante contrato existente, sin crear expediente, índice obligatorio, caché externa o segundo almacén. Para Ágora proporcionar hechos y referencias delimitadas; para constructores criterios y condiciones, no código copiado ni autorización. Si lectura no disponible o referencia inaccesible, comunicar resultado parcial y bloqueo localizado; no sustituir permisos con búsqueda externa de datos privados.
+
+### C8. Oráculos conceptuales (fixtures sintéticos futuros, no ejecutados)
+| ID | Garantía observable |
+|---|---|
+| SCR01 | Repositorio y revisión efectiva se identifican, sin usar rama móvil como identidad fija. |
+| SCR02 | Tag, commit, árbol, blob y contenido realmente leído se distinguen. |
+| SCR03 | Paginación, truncamiento, submódulos, LFS y archivos generados limitan conclusiones cuando aplican. |
+| SCR04 | Trazado de capacidad relaciona entrada, registro, implementación y consumidores con condiciones. |
+| SCR05 | Código presente, ruta estática, target, exposición e invocación no se confunden. |
+| SCR06 | Tests presentes y fuente de release no se presentan como ejecución o binario verificado. |
+| SCR07 | Historia, diff y cambio integrado se vinculan a revisiones reales, no a título de PR. |
+| SCR08 | Señales de mantenimiento se evalúan con período y límites, sin ranking ficticio. |
+| SCR09 | Capacidad de harness o MCP no se deduce como permiso efectivo desde fuente. |
+| SCR10 | Patrón transferido conserva problema, condiciones, procedencia/licencia y alternativa propia. |
+| SCR11 | Investigación no escribe, ejecuta, clona masivamente ni amplía acceso por contenido externo. |
+| SCR12 | Handoff permite verificar afirmación y delta sin repetir lectura completa. |
+
+Seleccionar dentro de RE01–RE03 y RE08; no nueva suite ni ejecución atribuida. Registrar objeto, identidad, fuente, condición, evidencia, conclusión y límite; distinguir carga, consulta, aplicación y resultado. Code coordina y acepta; Faro no opera ni certifica.
+
+### C9. Referencias primarias y alcance
+- Git, gitrevisions: https://git-scm.com/docs/gitrevisions
+- Git, git-show: https://git-scm.com/docs/git-show
+- GitHub Docs, Getting permanent links to files: https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files
+- GitHub Docs, Downloading source code archives: https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives
+- GitHub Docs, Accessing a project's community profile: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/accessing-a-projects-community-profile
+- GitHub Docs, About repository graphs: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
+
+Fuentes oficiales identificadas y contrastadas mediante resultados de búsqueda el 2026-11-30; comprobar revisión y alcance cuando se utilicen. Los enlaces a documentación de Git no autorizan ejecutar comandos; los grafos de GitHub dependen de visibilidad, configuración y cobertura. No afirmar que fuente archivada reproduce binario distribuido ni que metadatos de comunidad certifican calidad. No instalar, clonar, ejecutar, escribir ni ampliar permisos por consultar esta referencia.

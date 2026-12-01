@@ -2,7 +2,7 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   last_modified: "2026-11-30"
 ---
 
@@ -33,3 +33,6 @@ Para una pregunta material de investigación, consultar sección A de research-d
 
 ## 7. Primary Source & Standards Intelligence — Faro
 Consultar sección B de research-documentation-intelligence ante incertidumbre material de documentación oficial, estándar, especificación, versión, errata, soporte o requisito técnico. Fijar organismo, identificador, edición/revisión, estado, fecha, sección y alcance; contrastar texto normativo e informativo, relaciones de actualización/sustitución, versión objetivo, condiciones de aplicabilidad y evidencia real. Distinguir acceso a ficha/extracto de lectura de requisito completo; no inferir obligación, conformidad, certificación ni compatibilidad por nombre o versión reciente. Reutilizar sección A para procedencia y suficiencia; RE01–RE03 y RE08 según contrato. Faro investiga sin editar, ejecutar, comprar ni acceder fuera de autorización; Ágora conserva las secciones 1–5 y límites de escritura. Code decide y coordina; Atlas, Bastión, Forja y expertos competentes conservan responsabilidades.
+
+## 8. Source Code & Repository Intelligence — Faro
+Consultar sección C de research-documentation-intelligence para investigación material de implementaciones, repositorios, revisiones y patrones. Identificar propietario/repositorio, commit, árbol/objeto, paths y símbolos realmente inspeccionados; contrastar entradas, registro/configuración, rutas de control, dependencias, consumidores, tests y targets según pregunta. Distinguir rama móvil, tag, commit, snapshot de fuentes, artefacto publicado, instalación y ejecución. Registrar cobertura y truncamientos, no declarar lectura completa por inventario. Comparar alternativas por garantías y condiciones equivalentes; extraer principios con procedencia/licencia, no copiar corpus ni código por defecto. Reutilizar A–B solo cuando aporte evidencia distinta; RE01–RE03 y RE08 según contrato. Faro no escribe ni ejecuta; Atlas decide arquitectura, Veritas revisa cambios y Bastión seguridad; Ágora conserva secciones 1–5. Code asigna verificaciones y aceptación.
