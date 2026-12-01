@@ -1,4 +1,4 @@
-// LAI-09 pruebas de composición | 0.2.1 | 2026-12-01
+// LAI-09 pruebas de composición | 0.2.2 | 2026-12-01
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createLocalAILab} from './local-ai-lab.mjs';
@@ -19,3 +19,4 @@ test('cierre idempotente y operación posterior denegada',async t=>{const {lab}=
 test('configuración inválida no activa',()=>assert.throws(()=>createLocalAILab({documents,semanticAuthorized:true}),/INVALID_PROVIDER_CONFIG/));
 test('sin proveedor alternativo ni fallback automático de backend',async t=>{assert.throws(()=>createLocalAILab({documents,semanticAuthorized:true,provider:{embed(){}},estimatedMiB:1}),/INVALID_PROVIDER_CONFIG/);const {lab}=fixture(t,{semanticAuthorized:true,device:'webgpu',factory:()=>({device:'wasm',async load(){},async embed(){assert.fail();},dispose(){}})});assert.equal((await lab.search('contexto',{semantic:true})).reason,'SEMANTIC_FAILED');});
 test('composición admite presupuesto explícito sin cambiar proveedor',async t=>{const {lab,calls}=fixture(t,{semanticAuthorized:true,estimatedMiB:6000,resourceLimits:{budgetMiB:6144,reserveMiB:2048,timeoutMs:180000}});const r=await lab.search('repartir',{semantic:true});assert.equal(r.mode,'hybrid');assert.equal(calls.length,1);assert.equal(lab.status().resources.limits.budgetMiB,6144);});
+test('limpieza fallida conserva búsqueda textual y bloquea nuevas inferencias',async t=>{let loads=0;const {lab}=fixture(t,{semanticAuthorized:true,factory:({device})=>({device,async load(){loads++;},async embed(input){return {dimensions:2,embeddings:input.map(()=>new Float32Array([1,0]))};},dispose(){throw Error('private payload');}})});const first=await lab.search('contexto',{semantic:true});assert.equal(first.reason,'SEMANTIC_FAILED');assert.equal(lab.status().provider.quarantined,true);assert.equal((await lab.search('contexto',{semantic:true})).reason,'PROVIDER_QUARANTINED');assert.equal((await lab.search('contexto')).results[0].id,'a');assert.equal(loads,1);});

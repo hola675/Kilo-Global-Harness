@@ -1,5 +1,5 @@
 # LIRO-01 — Responsable único por capacidad
-Versión: 0.5.0 | Fecha: 2026-12-01
+Versión: 0.6.0 | Fecha: 2026-12-01
 Estado: CANDIDATE, NO_INSTALL. Investigación documental, no auditoría integral de repositorios externos.
 
 | Capacidad | Responsable candidato | Decisión |
@@ -41,3 +41,5 @@ LIRO-04: document-plan.mjs planifica extracción nativa y OCR selectivo por unid
 LIRO-05: preflight de identidad binaria Kilo en diagnóstico existente y oráculos focalizados de capacidades nativas. Ver NATIVE-CAPABILITIES.md; runtime y revisión independiente pendientes. No otro motor ni nuevo inventario global.
 
 LIRO-06: optimización de recuperación y admisión configurable en componentes existentes; perfiles por defecto intactos y no exclusión de modelos grandes por techo fijo. Mantener team-context-recovery y resource-optimization como procedimientos nativos de continuidad y optimización; no crear otro registro de estado ni cargar ambas por rutina. No se acredita reducción de tokens ni reanudación tras corte eléctrico. Ver HYBRID.md, RESOURCES.md y CERTIFICATION.md.
+
+LIRO-07: endurecimiento del ciclo de vida RunOnWeb, preservación de la búsqueda textual y dossier de aceptación. No autorización de runtime, no revisión independiente acreditada. Consultar ACCEPTANCE.md y CERTIFICATION.md.

@@ -1,4 +1,4 @@
-// LAI-09 composición local de laboratorio | 0.2.1 | 2026-12-01
+// LAI-09 composición local de laboratorio | 0.2.2 | 2026-12-01
 import {createResourceManager} from './resource-manager.mjs';
 import {createIndexStore} from './index-store.mjs';
 import {createCachedProvider} from './cached-provider.mjs';
@@ -10,17 +10,17 @@ import {createRunOnWebProvider} from './runonweb-provider.mjs';
 export function createLocalAILab({documents,semanticAuthorized=false,factory,device='wasm',project,model,estimatedMiB,profile='lite',availableBytes,timeoutMs,resourceLimits}={}){
  if(typeof semanticAuthorized!=='boolean')throw Error('INVALID_AUTHORIZATION');
  const resources=createResourceManager({profile,availableBytes,timeoutMs,limits:resourceLimits});
- let store,cache,closed=false,busy=false;
+ let store,cache,provider,closed=false,busy=false;
  try{
   if(semanticAuthorized){
    if(typeof factory!=='function'||!Number.isSafeInteger(estimatedMiB)||estimatedMiB<1)throw Error('INVALID_PROVIDER_CONFIG');
-   const provider=createRunOnWebProvider({factory,device});
+   provider=createRunOnWebProvider({factory,device});
    store=createIndexStore();
    cache=createCachedProvider({project,model,store,provider:{embed:input=>resources.run({estimatedMiB,operation:()=>provider.embed(input)})}});
   }
   const retriever=createHybridRetriever({documents,provider:cache});
   return Object.freeze({
-   status:()=>({closed,busy,semanticAuthorized,resources:resources.status()}),
+   status:()=>({closed,busy,semanticAuthorized,resources:resources.status(),provider:provider?.status()??null}),
    async search(query,{semantic=false,k=3}={}){
     if(closed)throw Error('LAB_CLOSED');
     if(busy)throw Error('LAB_BUSY');
@@ -31,6 +31,10 @@ export function createLocalAILab({documents,semanticAuthorized=false,factory,dev
      if(semantic&&resources.status().quarantined){
       const result=await retriever.search(query,{k,semantic:false});
       return {...result,reason:'RESOURCE_QUARANTINED'};
+     }
+     if(semantic&&provider?.status().quarantined){
+      const result=await retriever.search(query,{k,semantic:false});
+      return {...result,reason:'PROVIDER_QUARANTINED'};
      }
      return await retriever.search(query,{k,semantic});
     }finally{busy=false;}

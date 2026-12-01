@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.282.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.283.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -988,3 +988,6 @@ Especialización documental 0.1.0, Ágora 0.2.2, editorial-writing y editorial-i
 
 ## 2026-12-01 — LIRO-06 segunda reconciliación
 - Incorporados cambios concurrentes adicionales de main, sin alterar los archivos de laboratorio ya probados. Integración en main y revisión independiente pendientes.
+
+## 2026-12-01 — LIRO-07 seguridad y aceptación limitada
+- Cuarentena de RunOnWeb ante limpieza no acreditable o fallida, snapshot de lote, validación de backend y forma/tamaño de salida antes de conversión; composición conserva recuperación textual. 23/23 focales, 111/111 integrales y seis guardas PASS Linux Node 22.16.0. Contrato de aceptación y revisión independiente, sin instalación ni certificación operativa. Windows, Kilo y RunOnWeb real pendientes.

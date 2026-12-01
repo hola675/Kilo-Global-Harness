@@ -1,10 +1,10 @@
 # LAI-10 — certificación limitada y puertas pendientes
-Versión: 0.7.0 | Fecha: 2026-12-01
+Versión: 0.8.0 | Fecha: 2026-12-01
 
 Evidencia histórica LAI-10: LAB_PASS_LIMITED, NO_INSTALL. Base de pruebas inicial c942d00a91839deb9ea8225b078a8f9f059d7ca1: 65/65 tests y 6/6 guardas, 18 blobs de código coincidentes. Reproducción de defecto: 'Preservar contexto.' no devolvía resultado para 'contexto'. Corrección 0.1.1 de tokenización final, prueba de regresión incluyendo ruta y consulta de solo puntuación. Reejecución 66/66 PASS, 6/6 guardas PASS, ejecutor certify.mjs salida 0 en Node 22.16.0 Linux x64. Fixture baseline SHA256 ff66cfee8eb3d7a24b4cceb0b08d13d003affc0be6edb31c2d52dead473e636e; top1=0.8, recall@3=0.8, MRR@3=0.8; dos paráfrasis sin resultado. Hash SHA256 salida del ejecutor local a8e92885eddd01c5965042b6cdd42c02fd50e28910cefd8ed00127f0c946a0c2 (no se afirma reproducibilidad byte a byte de tiempos). Blobs corregidos: hybrid-retrieval.mjs 65b1ddaf27397e6ca40f63d1800aaa7ff876941b; hybrid-retrieval.test.mjs d9c83802de447ad0d638fb14e32530036ff07da8; certify.mjs 4805db73967e0b3eb258f3293edc9e55a72fb796. Verificar contra Git antes de atribuir resultado a revisión final.
 
 ## Validación local Windows
-En checkout de la rama candidata revisado por operador: `node --version`; `node tests/local-ai/certify.mjs`; comprobar código de salida 0, 105 tests previstos en Linux y 6 guardas; en Windows puede omitirse la prueba de enlace simbólico, registrar skips y no declarar 105 PASS. Diagnóstico de solo lectura: `powershell.exe -NoProfile -File scripts/Diagnosticar-KiloLocalAI.ps1`. No se instalan paquetes ni modelos. No tocar configuración global ni perfil Desktop. La prueba simulada no certifica ausencia de tráfico de SDK real.
+En checkout de la rama candidata revisado por operador: `node --version`; `node tests/local-ai/certify.mjs`; comprobar código de salida 0, 111 tests previstos en Linux y 6 guardas; en Windows puede omitirse la prueba de enlace simbólico, registrar skips y no declarar 111 PASS. Diagnóstico de solo lectura: `powershell.exe -NoProfile -File scripts/Diagnosticar-KiloLocalAI.ps1`. No se instalan paquetes ni modelos. No tocar configuración global ni perfil Desktop. La prueba simulada no certifica ausencia de tráfico de SDK real.
 
 ## Puertas no satisfechas
 - Windows/Node objetivo, inventario Kilo nativo y permisos efectivos por rol: NOT_RUN.
@@ -57,3 +57,33 @@ Base remota c0d5c318985c5fce1d61f826c546cdea88f49a22, código reconstruido en Li
 - document-plan.test.mjs dc530fbedfd934a47d8b4417796ff4958d5a9a5d
 
 Sin nueva dependencia, instalación, MCP propio, configuración global o inferencia real. Windows y revisión independiente pendientes; no atribuir PASS a esas puertas. Mantener aprobación por modelo, modo y alcance.
+
+## LIRO-07 — auditoría propia y cierre de candidato
+Base c142f9ec655be432c01863d22b07936df863092b. Defecto constatado en runonweb-provider 0.1.0: prueba existente exigía nueva carga tras dispose fallido. Se sustituye esa expectativa insegura por cuarentena y se añaden seis casos distintos (snapshot, forma/tamaño, backend, fábrica sin dispose, fallo de fábrica y composición). Node 22.16.0 Linux: 23/23 focales PASS, 111/111 integrales PASS, seis guardas PASS, sin fallos, skips ni cancelaciones, salida 0. Baseline top1/recall@3/MRR@3 0.8. SHA256 de salida focal a195650c5ea42145e46a16438fa4928fd967686afc7c348a7d8952f7949c2d8b; integral 3ed3b53455798f8ae252868dc4d4f44fd3b8b4c045e5ef9f1126a7f9b1c8cfdd (tiempos variables). Identidades de 24 blobs ejecutados:
+
+- cached-provider.mjs 15782cc24343b16500ab7091c5ba242f0641cb04
+- cached-provider.test.mjs cb03ec974f9160a6ec9b5dc90f874777e73f1b23
+- certify.mjs 37b26f939518ba28c3ec9db27d90235d95ca6dfd
+- document-plan.mjs 3bd4d9cbe502aa68664817d82c9b37fd3ebd5be4
+- document-plan.test.mjs dc530fbedfd934a47d8b4417796ff4958d5a9a5d
+- embedding-provider.mjs a33fc68d2d7ff7999bb58aaa409e7c2ecec8c3ac
+- embedding-provider.test.mjs 491996d33669ab11a39fca8de24e8001664694e0
+- hybrid-retrieval.mjs d15ff4a2d24d6f63942204e8ffcf5153c6a0e354
+- hybrid-retrieval.test.mjs 4c16445ee4368565a6042587bdbee28f74dc0191
+- index-store.mjs d186c04e662a18a73bea04ae415e861dc3d7d6ed
+- index-store.test.mjs 402ad470aab45405721c012c03e7a1ea958ae769
+- local-ai-lab.mjs 0591f85b45e658b5b1d61975fb0a897bc31f07bc
+- local-ai-lab.test.mjs a4cd5a7a7b30d4d42e439c96133f6afb426c8f5b
+- model-manager.mjs 954904610f6059f0983435423d11481d9e689333
+- model-manager.test.mjs ddc3fd7bbf1b9cbddca0cd2bf928c4f5f7c2306b
+- offline-bundle.mjs 48fab51c4f272d2884434ddcec90c8bacca0c47b
+- offline-bundle.test.mjs 06e3b63b4751f0fe7b1e48cc4447e2c8eb5e35c5
+- resource-manager.mjs 14d29cfbda82e2dd48c8e10a454fbf2ff653db72
+- resource-manager.test.mjs aecd9788a05732e2835df6c7c1dc8f071565c30a
+- retrieval-baseline.mjs 5c917c6053f68c1f2be69c853cba93a1f225dcda
+- runonweb-provider.mjs 56c1c01eca3ff512d449fea1d38bf950109f8085
+- runonweb-provider.test.mjs dd1eb8f832ecc6f2b79d363e19492e47350cfc1a
+- skill-discovery.mjs e1ae16dac5f3127a5fc8222cf6a18f3d0bcbe4bc
+- skill-discovery.test.mjs aa9192038653dfa25b70f9af326ccb751dc0ba7f
+
+Dictamen LAB_PASS_LIMITED. Revisión propia no independiente. Ver ACCEPTANCE.md. Windows, RunOnWeb real, Kilo real, aislamiento, continuidad tras corte y cese físico NOT_RUN. No descarga, instalación, activación global ni cambio de permisos. F09/F10/F11 intactas.

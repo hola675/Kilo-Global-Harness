@@ -1,4 +1,4 @@
-// LAI pruebas simuladas | 0.1.0 | 2026-11-30
+// LAI pruebas simuladas | 0.2.0 | 2026-12-01
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRunOnWebProvider,upstream} from './runonweb-provider.mjs';
@@ -18,4 +18,9 @@ test('libera tras error',async()=>{const {provider,events}=fixture({fail:true});
 test('rechaza forma ajena al SDK',async()=>{const {provider}=fixture({invalid:true});await assert.rejects(provider.embed(['a']),/INVALID_VECTOR_TYPE/);});
 test('concurrencia por instancia',async()=>{const {provider}=fixture();const p=provider.embed(['a']);await assert.rejects(provider.embed(['b']),/PROVIDER_BUSY/);await p;});
 test('validación antes de fábrica',async()=>{const {provider,events}=fixture();await assert.rejects(provider.embed([]),/INVALID_INPUT/);assert.equal(events.length,0);});
-test('fallo de dispose no bloquea la instancia',async()=>{const {provider}=fixture({disposeFail:true});await assert.rejects(provider.embed(['a']),/DISPOSE_FAILED/);await assert.rejects(provider.embed(['b']),/DISPOSE_FAILED/);});
+test('fallo de dispose activa cuarentena permanente',async()=>{const {provider,events}=fixture({disposeFail:true});await assert.rejects(provider.embed(['a']),/PROVIDER_CLEANUP_FAILED/);assert.deepEqual(provider.status(),{busy:false,quarantined:true});await assert.rejects(provider.embed(['b']),/PROVIDER_QUARANTINED/);assert.equal(events.filter(x=>x==='load').length,1);});
+test('snapshot de lote antes de await',async()=>{const {provider,events}=fixture();const input=['a'];const p=provider.embed(input);input[0]='mutado';input.push('b');assert.deepEqual(await p,[[0.6,0.8]]);assert.deepEqual(events[2],['a']);});
+test('resultado disperso o excesivo se rechaza antes de convertir',async()=>{for(const result of [{dimensions:2,embeddings:Array(1)},{dimensions:8193,embeddings:[new Float32Array(8193)]},{dimensions:2,embeddings:[new Float32Array(2),new Float32Array(2)]}]){const p=createRunOnWebProvider({factory:()=>({device:'wasm',async load(){},async embed(){return result;},dispose(){}})});await assert.rejects(p.embed(['a']),/INVALID_VECTOR_TYPE|INVALID_VECTOR_COUNT|INVALID_DIMENSION/);assert.equal(p.status().quarantined,false);}});
+test('cambio de backend durante inferencia se rechaza',async()=>{const p=createRunOnWebProvider({factory:()=>({device:'wasm',async load(){},async embed(){this.device='webgpu';return {dimensions:2,embeddings:[new Float32Array([1,0])]};},dispose(){}})});await assert.rejects(p.embed(['a']),/BACKEND_MISMATCH/);});
+test('fábrica sin limpieza acreditable queda en cuarentena',async()=>{let calls=0;const p=createRunOnWebProvider({factory:()=>{calls++;return {device:'wasm',load(){},embed(){}};}});await assert.rejects(p.embed(['a']),/PROVIDER_CLEANUP_FAILED/);await assert.rejects(p.embed(['a']),/PROVIDER_QUARANTINED/);assert.equal(calls,1);});
+test('fallo de fábrica no expone payload ni permite otra carga',async()=>{let calls=0;const p=createRunOnWebProvider({factory:()=>{calls++;throw Error('private payload');}});await assert.rejects(p.embed(['a']),{message:'PROVIDER_CLEANUP_FAILED'});await assert.rejects(p.embed(['a']),/PROVIDER_QUARANTINED/);assert.equal(calls,1);});

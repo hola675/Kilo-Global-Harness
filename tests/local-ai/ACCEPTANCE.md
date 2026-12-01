@@ -1,0 +1,21 @@
+# LIRO-07 — puerta de aceptación del candidato
+Versión: 0.1.0 | Fecha: 2026-12-01
+Estado: LAB_PASS_LIMITED; integración condicionada. Revisión propia, no independiente. Referencia base c142f9ec655be432c01863d22b07936df863092b; fijar HEAD revisado y comparar 24 blobs de CERTIFICATION.md antes de atribuir pruebas a esa revisión.
+
+## Alcance
+Laboratorio Node, fixtures sintéticos, SQLite en memoria, RunOnWeb simulado, catálogo de trece módulos, planificación de adquisición/ejecución y diagnóstico Windows. Sin instalación, activación, servicio, datos de cliente, permisos nuevos ni otro motor. No confundir planes con ejecución ni integridad con autenticidad. No convertir la aceptación del laboratorio en certificación operativa.
+
+## Contrato de revisión independiente
+Veritas: verificar identidad y reproducibilidad, ejecutar node tests/local-ai/certify.mjs en checkout autorizado, revisar regresiones, oráculos y pruebas omitidas. Contrastar resultados con 111 tests y 6 guardas esperados en Linux; Windows puede omitir symlink, reportar explícitamente. Revisión de documentos y planificador no acredita extracción real.
+Bastión: revisar frontera caller/SDK, autorización por modalidad/rol/proyecto, integridad de manifiesto, ausencia de datos privados, cuarentena, tamaño de resultados y fallback. Revisar código y documentación; no ejecutar SDK real ni instalar sin autorización. Identificar defectos por archivo/línea, gravedad, evidencia, corrección mínima y pruebas. No sustituir identidad de revisor por autor. Dictamen PASS/FAIL/BLOCKED/NOT_RUN con alcance.
+
+## Puertas separadas
+- Laboratorio sintético: PASS según CERTIFICATION.md, condicionado a integridad exacta.
+- Revisión independiente del candidato: PENDING; no registrar como aprobada sin resultado vinculado a revisión.
+- Validación Windows real: NOT_RUN; diagnóstico de solo lectura y runner existentes, sin instalación.
+- Inventario Kilo y permisos efectivos: NOT_RUN; protocolo NATIVE-CAPABILITIES.md, preservar F09/F10/F11.
+- RunOnWeb real: NOT_RUN; preparar cada módulo autorizado, confirmar licencia/identidad/recursos; no extrapolar MiniLM a 13 módulos. Evaluar español, backend real, modo conectado y offline por separado; bloqueo técnico de egress en offline.
+- Cese físico, presupuesto real RAM/VRAM, aislamiento y recuperación tras interrupción: NOT_RUN. Cuarentena por instancia no es sandbox, ni evita otra instancia/proceso. Supervisión externa y conciliación requieren diseño y prueba.
+- Aceptación de integración: PR y revisión conforme a AGENTS.md; preservar cambios ajenos, revalidar delta material y comprobar HEAD de main posterior. No fusionar por mera cantidad de pruebas ni declarar release.
+
+Criterio de continuidad: conservar capacidades autorizadas no afectadas; no reintentar operaciones inciertas, elevar permisos, descargar sin autorización o cambiar modelo principal automáticamente. Si no hay LLM local efectivo, preservar el trabajo y declarar bloqueo de razonamiento autónomo.
