@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.285.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.286.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -938,6 +938,9 @@ Especialización documental 0.1.0, Ágora 0.2.2, editorial-writing y editorial-i
 ## F08 — Ágora: UX Writing & Content Design
 Especialización documental 0.1.0, Ágora 0.2.3, editorial-writing y editorial-intelligence 0.4.0, candidato Ágora 0.3.0, familia investigación/editorial 0.15.0, catálogo 0.138.0, F08 0.127.0, manifiesto 0.224.0. Microcopy, navegación, formularios, errores, estados, conciliación, confirmaciones, ayuda, onboarding, notificaciones, conversación y contenido adaptable en Crystal World. Doce oráculos UXC01–UXC12 conceptuales; tres de diez especializaciones documentadas. RE01–RE08, Faro, technical-documentation, Lumen, UX/UI/Crystal World, permisos y expansión del catálogo preservados. Sin nueva skill, pruebas, runtime, instalación ni revisión independiente.
 
+## F08 — Ágora: Professional Communication Intelligence
+Especialización documental 0.1.0, Ágora 0.2.4, editorial-writing y editorial-intelligence 0.5.0, candidato Ágora 0.4.0, familia investigación/editorial 0.16.0, catálogo 0.139.0, F08 0.128.0, manifiesto 0.225.0. Comunicación profesional por canal y autoridad, solicitudes, acuerdos, soporte, reuniones, informes, incidentes, negociación y privacidad. Doce oráculos PCI01–PCI12 conceptuales; cuatro de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, coordinación, permisos y expansión del catálogo preservados. Sin nueva skill, envío, publicación de mensajes, agenda, CRM, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -1000,3 +1003,6 @@ Especialización documental 0.1.0, Ágora 0.2.3, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-01 evidencia reproducible
 - Ejecutor de certificación 0.2.0: TAP estricto, baseline congelado, informe JSON, SHA256 antes/después y omisión Windows explícita. Ocho nuevas pruebas, 119/119 integrales y seis guardas PASS en Linux Node 22.16.0. Protocolo Windows sin instalación; Windows real, Kilo y revisión independiente pendientes.
+
+## 2026-12-01 — OP-01 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 26 blobs de laboratorio probados. Integración y revisión independiente pendientes.
