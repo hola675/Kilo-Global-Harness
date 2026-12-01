@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.286.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.287.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1006,3 +1006,6 @@ Especialización documental 0.1.0, Ágora 0.2.4, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-01 reconciliación
 - Incorporados cambios concurrentes de main sin alterar los 26 blobs de laboratorio probados. Integración y revisión independiente pendientes.
+
+## 2026-12-01 — OP-02 preparación controlada de RunOnWeb
+- Transformación mínima de TextEmbedder exacto upstream, ruta local y revisión explícitas, espera de dispose, forma de lote y escritura sin sobrescritura; fuente adaptada probada con loader sintético (6/6). Cinco pruebas nuevas, 124/124 integrales y seis guardas PASS Linux Node 22.16.0. Ejecutor 0.2.1, 28 blobs verificados. SDK/dependencias/pesos reales no instalados; Windows, inferencia real, aislamiento y revisión independiente pendientes.

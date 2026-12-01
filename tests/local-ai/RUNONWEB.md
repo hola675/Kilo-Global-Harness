@@ -1,5 +1,5 @@
 # RunOnWeb — LAI-04
-Versión: 0.3.0 | Fecha: 2026-12-01
+Versión: 0.4.0 | Fecha: 2026-12-01
 
 Fuente fijada: https://github.com/midudev/runonweb.ai/tree/878f193348e76af50d97c539972ef383f6be824e/packages/runonweb . SDK MIT; modelo y artefactos auxiliares requieren verificación independiente. TextEmbedder acepta model/device/pooling/normalize y devuelve Float32Array[] con dimensions. El cargador usa fp16 en WebGPU y q8 en WASM; en Node traduce WASM a CPU. No afirmar backend físico a partir de device. TextEmbedder no expone modelPath ni revision y el cargador habilita modelos remotos por defecto; no integrar directamente en producción. dispose() invoca liberación asíncrona sin esperarla, por tanto no acredita cese ni memoria recuperada.
 
@@ -7,3 +7,5 @@ Adaptador por fábrica inyectada: no importa ni instala SDK, no inicia red ni ej
 
 ## LIRO-07 — fallo de limpieza
 Cuarentena permanente por instancia si la fábrica falla o no hay dispose invocable, o si dispose falla. Se devuelve PROVIDER_CLEANUP_FAILED sin payload del error de limpieza, incluso si hubo fallo previo. No se repite carga; el caller debe reconciliar recursos fuera de la instancia. Si dispose termina, no se presume cese físico: la versión upstream devuelve void y no espera la liberación asíncrona interna. Se captura el lote antes de await y se comprueba backend antes/después, cantidad, tipos y dimensiones (máximo 8192) antes de convertir Float32Array. No autentica la fábrica ni limita asignaciones dentro del SDK. No construir otra instancia para evadir cuarentena. Pruebas simuladas, no ejecución del SDK real. Ver CERTIFICATION.md.
+
+OP-02: transformación mínima original sobre TextEmbedder exacto de upstream, no fork ni distribución del SDK. Añade opciones explícitas modelPath/revision, local_files_only con ruta, espera dispose y rechaza lote no divisible. El original y el adaptador de laboratorio vigente no cambian. Clase preparada probada con cargador simulado, no con Transformers.js. Preparación y límites: OP-02-RUNTIME.md.

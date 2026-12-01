@@ -1,12 +1,12 @@
 # LIRO-07 — puerta de aceptación del candidato
-Versión: 0.2.0 | Fecha: 2026-12-01
-Estado: LAB_PASS_LIMITED; integración condicionada. Revisión propia, no independiente. Referencia base c142f9ec655be432c01863d22b07936df863092b; fijar HEAD revisado y comparar 26 blobs vigentes de CERTIFICATION.md antes de atribuir pruebas a esa revisión.
+Versión: 0.3.0 | Fecha: 2026-12-01
+Estado: LAB_PASS_LIMITED; integración condicionada. Revisión propia, no independiente. Referencia base c142f9ec655be432c01863d22b07936df863092b; fijar HEAD revisado y comparar 28 blobs vigentes de CERTIFICATION.md antes de atribuir pruebas a esa revisión.
 
 ## Alcance
 Laboratorio Node, fixtures sintéticos, SQLite en memoria, RunOnWeb simulado, catálogo de trece módulos, planificación de adquisición/ejecución y diagnóstico Windows. Sin instalación, activación, servicio, datos de cliente, permisos nuevos ni otro motor. No confundir planes con ejecución ni integridad con autenticidad. No convertir la aceptación del laboratorio en certificación operativa.
 
 ## Contrato de revisión independiente
-Veritas: verificar identidad y reproducibilidad, ejecutar node tests/local-ai/certify.mjs en checkout autorizado, revisar regresiones, oráculos y pruebas omitidas. Contrastar resultados con 119 tests y 6 guardas esperados en Linux; Windows espera exactamente una omisión de symlink, 118 PASS y LAB_PASS_WITH_EXPECTED_SKIP. Revisión de documentos y planificador no acredita extracción real.
+Veritas: verificar identidad y reproducibilidad, ejecutar node tests/local-ai/certify.mjs en checkout autorizado, revisar regresiones, oráculos y pruebas omitidas. Contrastar resultados con 124 tests y 6 guardas esperados en Linux; Windows espera exactamente una omisión de symlink, 123 PASS y LAB_PASS_WITH_EXPECTED_SKIP. Revisión de documentos y planificador no acredita extracción real.
 Bastión: revisar frontera caller/SDK, autorización por modalidad/rol/proyecto, integridad de manifiesto, ausencia de datos privados, cuarentena, tamaño de resultados y fallback. Revisar código y documentación; no ejecutar SDK real ni instalar sin autorización. Identificar defectos por archivo/línea, gravedad, evidencia, corrección mínima y pruebas. No sustituir identidad de revisor por autor. Dictamen PASS/FAIL/BLOCKED/NOT_RUN con alcance.
 
 ## Puertas separadas
@@ -21,3 +21,5 @@ Bastión: revisar frontera caller/SDK, autorización por modalidad/rol/proyecto,
 Criterio de continuidad: conservar capacidades autorizadas no afectadas; no reintentar operaciones inciertas, elevar permisos, descargar sin autorización o cambiar modelo principal automáticamente. Si no hay LLM local efectivo, preservar el trabajo y declarar bloqueo de razonamiento autónomo.
 
 OP-01: conservar JSON final y código de salida del ejecutor 0.2.0; contrastar sourceSha256 con fuentes de la revisión aprobada. No firmar ni aprobar el informe del autor como revisión independiente. Runtime Windows real y revisión siguen pendientes.
+
+OP-02: fuente adaptada verificable, no runtime instalado ni autorizado. Runner 0.2.1. Validar transformación y prueba de clase con fixture de OP-02-RUNTIME.md; revisar compatibilidad de opciones, licencia MIT y dependencias antes de ejecutar SDK. Certificación real pendiente.

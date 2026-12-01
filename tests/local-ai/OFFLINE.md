@@ -1,5 +1,5 @@
 # LIRO-02 — preparación verificable offline
-Versión: 0.1.1 | Fecha: 2026-12-01
+Versión: 0.1.2 | Fecha: 2026-12-01
 Estado: BUNDLE_VERIFIER_LAB_PASS; REAL_OFFLINE_BLOCKED. Alcance exclusivo del modo offline: no impide preparación conectada ni evaluación online/híbrida autorizada.
 
 Fuente fijada: https://github.com/midudev/runonweb.ai/blob/878f193348e76af50d97c539972ef383f6be824e/packages/runonweb/src/core/pipeline.ts y packages/runonweb/src/embed/index.ts. TextEmbedder no expone modelPath; loadPipeline sin modelPath activa allowRemoteModels y desactiva allowLocalModels. No basta configurar env antes de load(). WASM q8, WebGPU fp16; Node traduce WASM a CPU. No adoptar otro motor.
@@ -13,3 +13,5 @@ Prueba ejecutada: node --test offline-bundle.test.mjs, Node 22.16.0 Linux, 10/10
 
 ## Aclaración LIRO-02-R1
 El paquete de MiniLM es una primera prueba, no el límite funcional del SDK. No extender sus límites de 1 GiB a modelos de imagen u otros módulos. En modo conectado se permite adquirir recursos aprobados bajo demanda tras verificar fuente, licencia, presupuesto e identidad. Inferencia de RunOnWeb permanece local; no implica que la carga sea offline. Un módulo sin paquete offline certificado puede seguir siendo candidato online. En modo offline, rechazar descarga y conservar capacidad para uso posterior. No hay cargador real ni selector automático de modalidad implementado en esta revisión.
+
+OP-02: candidata preparada de TextEmbedder acepta modelPath y local_files_only; no acredita cierre de recursos auxiliares ni bloqueo técnico de egress. No conectado al ejecutor real. El verificador MiniLM original permanece acotado y sin cambios. No confundir ruta de modelos con modo offline certificado.
