@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.269.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.270.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -925,3 +925,6 @@ Especialización documental 0.1.0; Faro 0.2.9, technical-documentation y referen
 
 ## F08 — Faro: Research Governance & Knowledge Lifecycle
 Especialización documental 0.1.0; Faro 0.2.10, technical-documentation y referencia 0.11.0, candidato Faro 0.10.0, familia investigación/editorial 0.11.0, catálogo 0.134.0, F08 0.123.0, manifiesto 0.220.0. Vigencia contextual, procedencia, invalidación selectiva, correcciones, conservación histórica, transferencia de aprendizaje y custodia autorizada; doce oráculos conceptuales RE01–RE04/RE08 no ejecutados. Faro 10/10 DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING; familia aún en progreso, Ágora, habilidades comunes, permisos y contrato preservados. Sin nuevo almacenamiento, vigilancia, aprendizaje automático, instalación, runtime ni revisión independiente.
+
+## F08 — Faro: revisión y conciliación documental integral
+Faro 0.3.0, technical-documentation 0.12.0, referencia 0.11.1, candidato Faro 0.11.0, familia investigación/editorial 0.12.0, catálogo 0.135.0, inventario de roles 0.18.0, F08 0.124.0, manifiesto 0.221.0. Consolidación del autor: perfil y selector contextual de diez especializaciones, A–J y 116 oráculos preservados, aclaración de autoría de ejecución, coordinación board/todo sin edición y nomenclatura MCP; versiones F05/F06 y especializaciones históricas distinguidas. Permisos, contrato RE01–RE08, familia editorial y habilidades comunes preservados. Sin revalidación externa de todas las fuentes, nueva skill, instalación, runtime, medición de tokens ni revisión independiente.
