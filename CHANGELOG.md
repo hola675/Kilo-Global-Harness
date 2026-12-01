@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.274.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.275.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -949,3 +949,6 @@ Especialización documental 0.1.0; Faro 0.2.8, technical-documentation y referen
 
 ## 2026-12-01 — LIRO-02 preparación offline
 - Verificador de manifiesto aprobado y archivos declarados por SHA-256, límites, identidad y rutas; 10/10 pruebas sintéticas PASS Linux Node 22.16.0. Ejecutor incluye nueva suite (reejecución integral pendiente). Carga real, aislamiento de red y Windows no certificados. Sin nuevo motor ni instalación.
+
+## 2026-12-01 — LIRO-02-R1 continuidad multimodal
+- Aclaración aprobada: online, híbrido y offline como modalidades complementarias; restricciones offline limitadas a ese modo. Catálogo de trece módulos RunOnWeb conservado, con preparación individual, idiomas, tamaños orientativos, límites y fuentes. Sin duplicar motores, instalar recursos ni ejecutar inferencia. Revisión documental; runtime NOT_RUN en este delta.
