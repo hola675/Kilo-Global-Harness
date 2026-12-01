@@ -1,10 +1,10 @@
 # LAI-10 — certificación limitada y puertas pendientes
-Versión: 0.11.0 | Fecha: 2026-12-01
+Versión: 0.12.0 | Fecha: 2026-12-01
 
 Evidencia histórica LAI-10: LAB_PASS_LIMITED, NO_INSTALL. Base de pruebas inicial c942d00a91839deb9ea8225b078a8f9f059d7ca1: 65/65 tests y 6/6 guardas, 18 blobs de código coincidentes. Reproducción de defecto: 'Preservar contexto.' no devolvía resultado para 'contexto'. Corrección 0.1.1 de tokenización final, prueba de regresión incluyendo ruta y consulta de solo puntuación. Reejecución 66/66 PASS, 6/6 guardas PASS, ejecutor certify.mjs salida 0 en Node 22.16.0 Linux x64. Fixture baseline SHA256 ff66cfee8eb3d7a24b4cceb0b08d13d003affc0be6edb31c2d52dead473e636e; top1=0.8, recall@3=0.8, MRR@3=0.8; dos paráfrasis sin resultado. Hash SHA256 salida del ejecutor local a8e92885eddd01c5965042b6cdd42c02fd50e28910cefd8ed00127f0c946a0c2 (no se afirma reproducibilidad byte a byte de tiempos). Blobs corregidos: hybrid-retrieval.mjs 65b1ddaf27397e6ca40f63d1800aaa7ff876941b; hybrid-retrieval.test.mjs d9c83802de447ad0d638fb14e32530036ff07da8; certify.mjs 4805db73967e0b3eb258f3293edc9e55a72fb796. Verificar contra Git antes de atribuir resultado a revisión final.
 
 ## Validación local Windows
-En checkout de la rama candidata revisado por operador: `node --version`; `node tests/local-ai/certify.mjs`; comprobar código de salida 0, 131 tests previstos en Linux y 6 guardas; en Windows se espera una omisión explícita de enlace simbólico, 130 PASS y estado LAB_PASS_WITH_EXPECTED_SKIP. Diagnóstico de solo lectura: `powershell.exe -NoProfile -File scripts/Diagnosticar-KiloLocalAI.ps1`. No se instalan paquetes ni modelos. No tocar configuración global ni perfil Desktop. La prueba simulada no certifica ausencia de tráfico de SDK real.
+En checkout de la rama candidata revisado por operador: `node --version`; `node tests/local-ai/certify.mjs`; comprobar código de salida 0, 138 tests previstos en Linux y 6 guardas; en Windows se espera una omisión explícita de enlace simbólico, 137 PASS y estado LAB_PASS_WITH_EXPECTED_SKIP. Diagnóstico de solo lectura: `powershell.exe -NoProfile -File scripts/Diagnosticar-KiloLocalAI.ps1`. No se instalan paquetes ni modelos. No tocar configuración global ni perfil Desktop. La prueba simulada no certifica ausencia de tráfico de SDK real.
 
 ## Puertas no satisfechas
 - Windows/Node objetivo, inventario Kilo nativo y permisos efectivos por rol: NOT_RUN.
@@ -170,6 +170,38 @@ Base 42a9d046ec6cc9b4337aea05e8f381317f84f293; 28 blobs base comprobados; suite 
 - local-ai-lab.test.mjs a4cd5a7a7b30d4d42e439c96133f6afb426c8f5b
 - model-manager.mjs f3d32f9625487b9fab652994ac11b64edf0842ef
 - model-manager.test.mjs efb0c64a196c6f0b7634b9eb15bebe1eeae06a54
+- offline-bundle.mjs 48fab51c4f272d2884434ddcec90c8bacca0c47b
+- offline-bundle.test.mjs 06e3b63b4751f0fe7b1e48cc4447e2c8eb5e35c5
+- prepare-runonweb.mjs 2c53a6589a06faf386cabe2842e57d0c996f2fb5
+- prepare-runonweb.test.mjs 7353e523369b7adc6dc179290c2a9119c54ae9a1
+- resource-manager.mjs 14d29cfbda82e2dd48c8e10a454fbf2ff653db72
+- resource-manager.test.mjs aecd9788a05732e2835df6c7c1dc8f071565c30a
+- retrieval-baseline.mjs 5c917c6053f68c1f2be69c853cba93a1f225dcda
+- runonweb-provider.mjs 56c1c01eca3ff512d449fea1d38bf950109f8085
+- runonweb-provider.test.mjs dd1eb8f832ecc6f2b79d363e19492e47350cfc1a
+- skill-discovery.mjs e1ae16dac5f3127a5fc8222cf6a18f3d0bcbe4bc
+- skill-discovery.test.mjs aa9192038653dfa25b70f9af326ccb751dc0ba7f
+
+## OP-04 — continuidad y separación de autorizaciones
+Base 4ef52ee791bd3c8ab756170d692408b3dfdb6e1f, 28 archivos de laboratorio. Siete regresiones nuevas; 41/41 focales PASS, 138/138 integrales PASS, seis guardas PASS, Linux Node 22.16.0, cero fallos, skips, TODO y cancelaciones, código 0. SHA256 de salida integral 85d3b65b8fbf70f97720b2ae2f041c4a3467a21f9af04705c1e5cbcc69efb029; focal 903db955f97b3cb145a28034a08a456455789861c24ae92ee6e5e99356b04f8e (tiempos variables). Estado observado obligatorio para planificar efectos nuevos; incertidumbre, actividad, cancelación y resultado previo no se convierten en reintento por conectividad. Permiso conectado separado de adquisición; preservación de unidades independientes. No hay persistencia, control de escritor ni reconciliación automática; Kilo real, red real, corte eléctrico, SDK y Windows NOT_RUN. Revisión independiente pendiente. Blobs de suite ejecutada:
+
+- cached-provider.mjs 15782cc24343b16500ab7091c5ba242f0641cb04
+- cached-provider.test.mjs cb03ec974f9160a6ec9b5dc90f874777e73f1b23
+- certification-report.mjs 70d309b62c47c1a1bb78dd329239b5d7fb9075f2
+- certification-report.test.mjs 17b40cdb420fbfcbc4b758838674dd7e23d36657
+- certify.mjs f573564e43ce2bcbe717a5d60b0bff303c4543f5
+- document-plan.mjs 6d78dbaa95375e91d02db1441dd26b1720236dfd
+- document-plan.test.mjs 1d3993fdf1a4ef70a49961d68d1ff92ff252e586
+- embedding-provider.mjs a33fc68d2d7ff7999bb58aaa409e7c2ecec8c3ac
+- embedding-provider.test.mjs 491996d33669ab11a39fca8de24e8001664694e0
+- hybrid-retrieval.mjs d15ff4a2d24d6f63942204e8ffcf5153c6a0e354
+- hybrid-retrieval.test.mjs 4c16445ee4368565a6042587bdbee28f74dc0191
+- index-store.mjs d186c04e662a18a73bea04ae415e861dc3d7d6ed
+- index-store.test.mjs 402ad470aab45405721c012c03e7a1ea958ae769
+- local-ai-lab.mjs 0591f85b45e658b5b1d61975fb0a897bc31f07bc
+- local-ai-lab.test.mjs a4cd5a7a7b30d4d42e439c96133f6afb426c8f5b
+- model-manager.mjs de0f80ca7bdbff79a285e9207991439c93d4214f
+- model-manager.test.mjs 9823cda23fc902be279e4388283a4939ec23bc78
 - offline-bundle.mjs 48fab51c4f272d2884434ddcec90c8bacca0c47b
 - offline-bundle.test.mjs 06e3b63b4751f0fe7b1e48cc4447e2c8eb5e35c5
 - prepare-runonweb.mjs 2c53a6589a06faf386cabe2842e57d0c996f2fb5

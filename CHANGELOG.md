@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.290.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.291.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1024,3 +1024,6 @@ Especialización documental 0.1.0, Ágora 0.2.6, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-03 reconciliación
 - Incorporados cambios concurrentes de main sin alterar los 28 blobs probados. Integración y revisión independiente pendientes.
+
+## 2026-12-01 — OP-04 continuidad adaptativa
+- Estado de operación explícito, bloqueo conservador de reenvío y permiso conectado separado de adquisición; conservación de unidades documentales independientes, sin nuevo registro de tareas. Siete regresiones, 41/41 focales y 138/138 integrales, seis guardas PASS Linux Node 22.16.0. Continuidad real, Windows, Kilo y revisión independiente pendientes.

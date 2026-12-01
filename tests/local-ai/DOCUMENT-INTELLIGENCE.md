@@ -1,5 +1,5 @@
 # LIRO-04 — Inteligencia documental
-Versión: 0.1.1 | Fecha: 2026-12-01
+Versión: 0.1.2 | Fecha: 2026-12-01
 
 Candidato determinista de planificación; no parser, extractor ni ejecutor OCR. Usa planModel de LIRO-03, sin segundo proveedor ni dependencia. Prioriza extracción nativa existente, preserva identidad de origen y ordinales (página PDF, unidad lógica para DOCX/texto/imagen). PDF mixto: planifica OCR solo para páginas con evidencia de texto ausente y render disponible. Texto incierto requiere revisión, no presume escaneo. DOCX sin texto requiere revisar estructura o imágenes por separado; no inventa paginación. Lotes de hasta 128 unidades; no es límite total de un documento. No acepta ni procesa contenido documental: solo metadatos/observaciones suministrados por caller confiable.
 
@@ -10,3 +10,5 @@ Fuentes de investigación registradas en CAPABILITIES.md: PDF.js https://github.
 Evidencia histórica LIRO-04: Node 22.16.0 Linux, suite previa 84/84 PASS, suite integrada final 98/98 PASS, seis guardas PASS, sin skips ni fallos, salida 0. SHA256 de salida local final f9cada915cbf1c277a00644dceecc7ba699fa757c0d309ba163803807d7855ce (tiempos variables). Blobs nuevos probados document-plan.mjs 3bd4d9cbe502aa68664817d82c9b37fd3ebd5be4 y document-plan.test.mjs dc530fbedfd934a47d8b4417796ff4958d5a9a5d; ejecutor certify.mjs 37b26f939518ba28c3ec9db27d90235d95ca6dfd. Verificar coincidencia remota antes de atribuir resultado al commit. Revisión independiente y pruebas reales Windows/Kilo/RunOnWeb NOT_RUN. F09/F10/F11 intactas.
 
 OP-03: separar adquisición, validación inicial y ejecución previamente acreditada. Motivos de VALIDATE_LOCAL/VALIDATE_CONNECTED se propagan sin confundirlos con OCR_LOCAL; plan desconocido bloquea. Dos regresiones nuevas. Ver CERTIFICATION.md.
+
+OP-04: cada unidad aporta operationState; ausencia equivale a unknown, solo new permite extracción/OCR nuevos. Estado incierto, activo, cancelado o completado bloquea nuevo efecto según operación. Se conserva texto utilizable ya observado (no se inicia efecto); no supone conciliar una operación pendiente. El estado del recurso/modelo OCR es independiente del estado de cada unidad. Las otras unidades con entradas válidas pueden continuar; no se sustituye el estado nativo por este planificador. La identidad y evidencia de cada unidad debe comprobarse por el caller. 2 regresiones nuevas, ver CERTIFICATION.md.

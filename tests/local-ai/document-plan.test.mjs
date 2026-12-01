@@ -1,10 +1,10 @@
-// LIRO-04 pruebas de planificación documental | 0.1.1 | 2026-12-01
+// LIRO-04 pruebas de planificación documental | 0.1.2 | 2026-12-01
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {planDocument} from './document-plan.mjs';
 const hash='a'.repeat(64),identity='b'.repeat(64);
-const ocr={backend:'wasm',mode:'offline',network:'unavailable',approvedIdentity:identity,licenseApproved:true,packageIdentity:identity,packageVerified:true,offlineVerified:true,egressBlocked:true,hardwareCompatible:true,estimatedMiB:128,freeMiB:4096};
-const unit=(ordinal,textState)=>({ordinal,textState});
+const ocr={backend:'wasm',mode:'offline',network:'unavailable',operationState:'new',connectedExecutionAuthorized:true,approvedIdentity:identity,licenseApproved:true,packageIdentity:identity,packageVerified:true,offlineVerified:true,egressBlocked:true,hardwareCompatible:true,estimatedMiB:128,freeMiB:4096};
+const unit=(ordinal,textState,operationState='new')=>({ordinal,textState,operationState});
 const plan=(units,opts={})=>planDocument({sourceSha256:hash,format:'pdf',units,nativeExtraction:true,pdfRender:true,ocr,...opts});
 test('PDF textual evita OCR incluso sin configuración',()=>{const r=plan([unit(1,'usable')],{ocr:undefined});assert.equal(r.results[0].action,'USE_TEXT');assert.equal(r.referenceKind,'page');assert.equal(r.sourceSha256,hash);});
 test('PDF mixto: OCR solamente en páginas sin texto',()=>{const r=plan([unit(1,'usable'),unit(2,'absent'),unit(3,'usable')]);assert.deepEqual(r.results.map(x=>x.action),['USE_TEXT','OCR_LOCAL','USE_TEXT']);assert.equal(r.results[1].renderPage,true);assert.equal(r.results[1].modelPlan.provider,'runonweb');assert.equal(r.status,'PLANNED_NOT_EXECUTED');});
@@ -22,3 +22,5 @@ test('rechaza identidad, duplicados y estados inventados',()=>{assert.throws(()=
 test('el módulo no puede sustituirse mediante configuración',()=>{const r=plan([unit(1,'absent')],{ocr:{...ocr,module:'image'}});assert.equal(r.results[0].modelPlan.module,'ocr');});
 test('primera validación offline de OCR no autoriza procesamiento del documento',()=>{const r=plan([unit(1,'usable'),unit(2,'absent')],{ocr:{...ocr,offlineVerified:false,offlineValidationAuthorized:true}});assert.deepEqual(r.results.map(x=>x.action),['USE_TEXT','VALIDATE_OCR']);assert.equal(r.results[1].modelPlan.action,'VALIDATE_LOCAL');assert.equal(r.status,'PLANNED_NOT_EXECUTED');});
 test('validación conectada de OCR no implica descarga ni ejecución',()=>{const r=plan([unit(1,'absent')],{ocr:{...ocr,mode:'online',network:'available',offlineVerified:false,egressBlocked:false,connectedVerified:false}});assert.equal(r.results[0].action,'VALIDATE_OCR');assert.equal(r.results[0].modelPlan.action,'VALIDATE_CONNECTED');});
+test('páginas inciertas no se reenvían y unidades independientes continúan',()=>{const r=plan([unit(1,'absent','uncertain'),unit(2,'absent'),unit(3,'usable','completed'),unit(4,'absent','cancelled'),unit(5,'not_run','active')]);assert.deepEqual(r.results.map(x=>x.action),['BLOCKED','OCR_LOCAL','USE_TEXT','BLOCKED','BLOCKED']);assert.equal(r.results[0].reason,'RECONCILIATION_REQUIRED');assert.equal(r.results[3].reason,'OPERATION_CANCELLED');assert.equal(r.results[4].reason,'OPERATION_ACTIVE');});
+test('ausencia de estado o incertidumbre del modelo bloquea sin borrar texto',()=>{const r=plan([{ordinal:1,textState:'absent'},unit(2,'usable'),unit(3,'absent')],{ocr:{...ocr,operationState:'uncertain'}});assert.deepEqual(r.results.map(x=>x.action),['BLOCKED','USE_TEXT','BLOCKED']);assert.equal(r.results[0].reason,'RECONCILIATION_REQUIRED');assert.equal(r.results[2].modelPlan.reason,'RECONCILIATION_REQUIRED');});
