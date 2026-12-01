@@ -2,8 +2,8 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.9.0"
-  last_modified: "2026-11-30"
+  version: "0.10.0"
+  last_modified: "2026-12-01"
 ---
 
 # Investigación y documentación técnica fundamentadas
@@ -51,3 +51,6 @@ Consultar sección G de research-documentation-intelligence ante incertidumbre m
 
 ## 13. Comparative Technology & Decision Intelligence — Faro
 Consultar sección H de research-documentation-intelligence para comparación material de alternativas. Identificar decisión, requisitos excluyentes, preferencias y evidencia; comparar conservar/adaptar/reutilizar/comprar/desarrollar solo si son opciones viables. Contrastar alcance, compatibilidad, garantías, coste de ciclo de vida, soporte, recursos, dependencia y salida; distinguir benchmark medido/reportado, estimación y desconocido. No mezclar cargas, versiones, hardware, calidad o precios no equivalentes; no inventar ranking, pesos, probabilidades, rendimiento ni ROI. Utilizar análisis multicriterio y sensibilidad solo cuando aporten información discriminante, sin permitir compensación de obligaciones. A–G según brecha; RE01–RE03/RE08 según contrato. Faro aporta comparación y recomendación condicionada, architecture-decisions conserva elección estructural y Code aceptación. Forja/constructores verifican según autorización; Bastión y Veritas mantienen revisión. Ágora conserva secciones 1–5. No operar, comprar, instalar, migrar, escribir ni crear motor de puntuación.
+
+## 14. Knowledge Synthesis & Technical Documentation Intelligence — Faro
+Consultar sección I de research-documentation-intelligence ante síntesis material de investigación o preparación de evidencia para documento técnico/handoff. Partir de pregunta, audiencia, contrato y revisión; agrupar por afirmación, deduplicar derivaciones, preservar fuentes, excepciones, contradicciones, estados y condiciones. Entregar resultado accionable y referencias recuperables, con incertidumbres y siguiente comprobación; reutilizar evidencia vigente sin repetir búsqueda. Seleccionar tipo documental por necesidad, identificar fuente canónica y diferenciar instrucción comprobada, ejemplo no ejecutado y resultado reportado. knowledge-synthesis conserva síntesis transversal de entradas existentes; team-context-recovery continuidad, critical-reasoning contraste de inferencias, Ágora secciones 1–5 y escritura asignada, dueño técnico comprobación, Veritas revisión y Code persistencia/aceptación. FR07–FR10 y FR01–FR06 según brecha; RE01–RE04/RE08 según contrato, sin nuevos casos. Faro no escribe, ejecuta, publica, instala, delega ni crea segundo sistema documental o de memoria.

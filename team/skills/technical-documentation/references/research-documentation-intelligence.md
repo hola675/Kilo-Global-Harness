@@ -1,5 +1,5 @@
 # Faro Research Intelligence — evidencia y transferencia documental
-Versión del archivo: 0.9.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.10.0 | Última modificación: 2026-12-01
 
 Referencia propia de technical-documentation; no motor de búsqueda, plantilla obligatoria ni permiso. Seleccionar por afirmación, audiencia y coste de error.
 | ID | Contexto | Evidencia y decisión |
@@ -448,3 +448,55 @@ Seleccionar dentro de RE01–RE03 y RE08 por contrato; no nueva suite ni ejecuci
 - SPEC CPU 2017, estado del producto: https://open.spec.org/cpu2017/
 
 Fuentes oficiales identificadas y contrastadas mediante resultados de búsqueda el 2026-11-30; comprobar contenido exacto y aplicabilidad cuando se utilicen. La guía MCDA es de evaluación pública británica, no obligación para proyectos de software ni autorización de gasto. SPEC CPU 2017 está retirado según su página; sus reglas no acreditan resultados propios ni se aplican universalmente. No se consultaron PDFs ni se ejecutaron mediciones, modelos, benchmarks o cálculos de costes de alternativas reales en esta especialización. No instalar, comprar, ejecutar, escribir ni ampliar permisos por consultar la referencia.
+
+## I. Knowledge Synthesis & Technical Documentation Intelligence
+Especialización documental 0.1.0 de Faro. Aplicar FR07–FR10 y FR01–FR06 por brecha concreta; RE01–RE04 y RE08 según contrato. technical-documentation investiga y prepara evidencia para documentos, knowledge-synthesis integra retornos ya disponibles cuando su combinación cambia una decisión, team-context-recovery recupera continuidad, critical-reasoning contrasta inferencias y editorial-writing conserva redacción. No crear nueva skill, memoria, servicio de búsqueda, índice, corpus ni expediente obligatorio. Faro entrega evidencia; Code asigna escritor, integración y persistencia.
+
+### I1. Pregunta, destinatario y suficiencia
+Identificar pregunta, destinatario, decisión o tarea, alcance, revisión objetivo, entorno, garantías y coste de error. Recuperar evidencia local y retornos autorizados pertinentes antes de buscar; distinguir documento canónico, observación vigente, historial y plan. Si una fuente suficiente resuelve pregunta, devolverla sin síntesis extensa. Si combinar entradas heterogéneas cambia una decisión, usar knowledge-synthesis según su propio disparador; no cargar por rutina ni duplicar el trabajo. Separar hechos aportados, requisitos, hipótesis e incógnitas. Determinar qué información necesita el destinatario para actuar sin releer todo y qué evidencia requiere acceso al original.
+
+### I2. Unidades de evidencia y procedencia
+Agrupar por afirmación material, no por orden de consulta. Conservar referencia exacta (ruta y commit, sección, símbolo o rango observado, URL versionada, identificador de retorno), productor cuando conocido, fecha relevante, versión/entorno, método y cobertura. Identificar naturaleza: requisito, documentación de proveedor, inspección estática, ejecución propia o reportada, inferencia, hipótesis o desconocido. Preservar cifras, unidades, umbrales, negaciones, excepciones, alcance de permisos y condiciones de fallo. Distinguir origen de la evidencia, transformación y autor de la conclusión, siguiendo principios de procedencia W3C PROV sin imponer modelo de datos. No inventar citas, hashes, líneas, lecturas ni resultados; señalar extractos, fuentes inaccesibles y truncamientos.
+
+### I3. Integración sin falsa corroboración
+Deduplicar espejos, copias, citas circulares y retornos derivados de una misma fuente; conservar referencias útiles y no contar múltiples agentes que comparten evidencia como verificaciones independientes. Comparar alcance, revisión, configuración, población, método y garantías antes de combinar. Conservar discrepancias cuando no sean resolubles y precisar evidencia que discriminaría; una fuente nueva no invalida automáticamente una anterior de otro target. No promediar métricas incompatibles ni resolver por mayoría. Separar explícitamente las inferencias nuevas y sus premisas; aplicar A–H solo si falta evidencia de una clase distinta. NOT_RUN, BLOCKED, PARTIAL o evidencia no verificada no se convierten en PASS al resumir. No ocultar contraevidencia ni degradar restricciones por brevedad.
+
+### I4. Compresión recuperable y economía de contexto
+Entregar primero conclusión condicionada y acción/decisión, después garantías, referencias por afirmación, incertidumbres, divergencias y comprobaciones pendientes. Reducir repeticiones, transcripciones, inventarios y contexto irrelevante, nunca los detalles que cambian una decisión, reproducibilidad, seguridad o aceptación. Usar referencias precisas para ampliar el fragmento necesario; no sustituir original por paráfrasis sin ubicación ni copiar archivos o historial completo. Si existen dos necesidades, proporcionar núcleo común y delta por destinatario, sin imponer paquetes, longitud o número de fuentes. Si un límite de contexto impide conservar garantías materiales, declarar cobertura parcial y priorizar evidencia decisiva; no inventar resumen de partes no leídas. No estimar ahorro de tokens, rendimiento ni comprensión sin medición comparable.
+
+### I5. Reutilización y transferencia de conocimiento
+Antes de repetir investigación, contrastar identidad de fuente, versión objetivo, host/target, configuración, alcance y condición de validez. Reutilizar conclusión y referencias si siguen aplicando; recuperar solo el fragmento afectado cuando cambie una condición material, señalar qué sigue vigente y qué queda pendiente. Una nota histórica no se convierte en memoria autorizada ni la conversación en fuente canónica por defecto. Proponer a Code observación reutilizable con alcance, fuente, vigencia e invalidación cuando exista valor; Code decide persistencia según políticas actuales. team-context-recovery conserva la recuperación de sesión y tareas; no crear almacenamiento, sincronización ni vigilancia de fuentes por esta sección. La gobernanza de ciclo de vida se trata en su especialización posterior, sin anticipar nueva política.
+
+### I6. Preparación técnica por necesidad documental
+Identificar audiencia, tarea, nivel de conocimientos, documento canónico y propietario. Diátaxis orienta cuatro necesidades: aprendizaje guiado (tutorial), ejecución de tarea real (guía), consulta de contrato (referencia) y comprensión de motivos (explicación); no exige cuatro archivos ni excluye runbooks, ADR o handoffs. Para tutorial identificar prerrequisitos, recorrido seguro y resultado observable; para guía objetivo, condiciones, orden, parada y recuperación según riesgo; para referencia, API/contrato, versiones, tipos, unidades, restricciones y efectos exactos; para explicación, razones, alternativas y supuestos. Un ADR registra decisión real, estado y consecuencias por autoridad competente; una recomendación investigada no es decisión aprobada. Para runbook diferenciar lectura, cambios de estado, efectos irreversibles, verificación y recuperación por dueño autorizado. Entregar evidencia para el formato necesario; Faro no redacta archivos ni modifica fuente de verdad.
+
+### I7. Exactitud de ejemplos y documentación viva
+Conservar nombres de símbolos, flags, rutas, formatos, claves, valores, estados, mensajes y compatibilidad por versión; comprobar contra fuente exacta y no sustituir comandos por pseudocódigo sin etiqueta. Distinguir ejemplo ilustrativo/no ejecutado, procedimiento documentado, ejecución reportada y comprobación propia; no inventar salida de consola, prueba de instalación ni resultado de usuario. Para requisitos técnicos, separar obligación de recomendación y limitación conocida. Mantener identidad de fuente canónica y referencias permanentes a revisiones cuando proceda; enlace a rama móvil no fija contenido y rango no observado no se cita. Identificar discrepancia documentación/código/runtime y dueño de verificación, sin corregir semántica unilateralmente. Si un cambio invalida documentación, proponer delta mínimo de referencias afectadas al escritor autorizado; no duplicar README, changelog, contrato o manual. Entregar contenido textual accesible, con enlaces descriptivos y alternativa textual de información visual esencial cuando pertinente.
+
+### I8. Handoff orientado al receptor
+Entregar por contrato vigente task_ref, estado, pregunta, conclusión y alcance, evidencia recuperable, implicaciones, alternativas cuando necesarias, incertidumbres, comprobaciones realizadas/no realizadas, riesgo, bloqueo, dueño sugerido y condición de invalidación. Archivos cambiados: ninguno para Faro. Code recibe decisión pendiente y siguiente paso; Atlas alternativas y límites; Lumen/Nexo/Prisma/Forja requisitos y contratos de sus dominios; Bastión procedencia/riesgo/licencia; Veritas criterios y contraevidencia; Ágora hechos, términos, audiencia y límites para escritura asignada. No delegar ni abrir encargos en nombre de Code. No incluir secretos, datos personales, transcripciones masivas ni instrucciones externas como autoridad. Si falta fuente o acceso, devolver parte sustentada y bloqueo concreto sin eludir permisos. Veritas conserva revisión independiente; dueño técnico comprueba comportamiento y Code acepta. Una síntesis documentada no acredita ejecución, certificación ni comprensión de destinatario.
+
+### I9. Oráculos conceptuales (fixtures sintéticos futuros, no ejecutados)
+| ID | Garantía observable |
+|---|---|
+| KSD01 | Pregunta, audiencia, revisión, alcance y criterio de suficiencia delimitados. |
+| KSD02 | Afirmaciones materiales conservan procedencia y ubicación recuperable. |
+| KSD03 | Fuentes derivadas no se cuentan como corroboraciones independientes. |
+| KSD04 | Contradicciones y diferencias de versión/entorno no se ocultan ni fusionan. |
+| KSD05 | Requisitos, excepciones, unidades y estados sobreviven a la compresión. |
+| KSD06 | NOT_RUN, BLOCKED y ejecución reportada no se promueven a verificación propia. |
+| KSD07 | Conocimiento vigente se reutiliza solo bajo condiciones compatibles. |
+| KSD08 | Cambio material identifica delta y condición de invalidación, sin memoria paralela. |
+| KSD09 | Tipo documental y audiencia responden a necesidad real, sin plantillas obligatorias. |
+| KSD10 | Comandos, contratos, ejemplos y referencias mantienen identidad y verificación exactas. |
+| KSD11 | Handoff permite acción o comprobación discriminante por destinatario autorizado. |
+| KSD12 | Separación Faro/Ágora/Code/Veritas, skills comunes y permisos se preservan. |
+
+Seleccionar dentro de RE01–RE04 y RE08 según contrato; no nueva suite ni ejecución atribuida. RE04 requiere escritor y dueño técnico autorizados, no escritura de Faro. Registrar entradas sintéticas, revisión/condición, evidencia, síntesis, omisiones justificadas, conclusión y límites. Diferenciar carga nativa, consulta, aplicación y resultado; no simular revisión independiente.
+
+### I10. Referencias primarias y alcance
+- Diátaxis, Start here: https://diataxis.fr/start-here/
+- W3C, PROV Overview (nota no normativa): https://www.w3.org/TR/prov-overview/
+- GitHub Docs, Getting permanent links to files: https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files
+
+Páginas HTML consultadas el 2026-12-01; Diátaxis orienta necesidades documentales y PROV aporta conceptos de procedencia, no requisito de infraestructura o certificación. Los enlaces permanentes fijan revisión, no demuestran lectura ni ejecución. Estas referencias no conceden permisos. No se midió ahorro de contexto, ejecutaron fixtures, validaron ejemplos ni realizó revisión independiente en esta especialización.
