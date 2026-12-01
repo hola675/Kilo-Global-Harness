@@ -1,5 +1,5 @@
 # LAI-10 — certificación limitada y puertas pendientes
-Versión: 0.14.0 | Fecha: 2026-12-01
+Versión: 0.14.1 | Fecha: 2026-12-01
 
 Evidencia histórica LAI-10: LAB_PASS_LIMITED, NO_INSTALL. Base de pruebas inicial c942d00a91839deb9ea8225b078a8f9f059d7ca1: 65/65 tests y 6/6 guardas, 18 blobs de código coincidentes. Reproducción de defecto: 'Preservar contexto.' no devolvía resultado para 'contexto'. Corrección 0.1.1 de tokenización final, prueba de regresión incluyendo ruta y consulta de solo puntuación. Reejecución 66/66 PASS, 6/6 guardas PASS, ejecutor certify.mjs salida 0 en Node 22.16.0 Linux x64. Fixture baseline SHA256 ff66cfee8eb3d7a24b4cceb0b08d13d003affc0be6edb31c2d52dead473e636e; top1=0.8, recall@3=0.8, MRR@3=0.8; dos paráfrasis sin resultado. Hash SHA256 salida del ejecutor local a8e92885eddd01c5965042b6cdd42c02fd50e28910cefd8ed00127f0c946a0c2 (no se afirma reproducibilidad byte a byte de tiempos). Blobs corregidos: hybrid-retrieval.mjs 65b1ddaf27397e6ca40f63d1800aaa7ff876941b; hybrid-retrieval.test.mjs d9c83802de447ad0d638fb14e32530036ff07da8; certify.mjs 4805db73967e0b3eb258f3293edc9e55a72fb796. Verificar contra Git antes de atribuir resultado a revisión final.
 
@@ -223,3 +223,6 @@ Base 474abc7b5c4abebefe3253c2c9d8b6044eece473. Los dos archivos de la base recon
 - certification-report.test.mjs ffda11b9ae788538a38585a8edaf373c22d1bbed
 
 Los otros 26 blobs del laboratorio se preservan. Suite integral actual 141 esperados, NOT_RUN; 138/138 y seis guardas de OP-04 conservan alcance histórico. No se acredita autenticidad del reporte, parser TAP general, ejecución independiente, Windows, Kilo o inferencia real. Revisión propia solamente. Sin instalación ni activación. Ver ACCEPTANCE.md para encargo pendiente.
+
+## OP-06-R1 — revalidación focal
+Revisión de autor, base e7f9d8f2bb1379e1802457550bfd9f77610f0eac. Reconstrucción de certification-report.mjs y certification-report.test.mjs, blobs Git e43011dcc46627ce7074423faacf94561a435c08 y ffda11b9ae788538a38585a8edaf373c22d1bbed coincidentes. Node 22.16.0 Linux: 11/11 PASS, cero fallos, skips, TODO y cancelaciones, código 0; SHA256 salida c85f81b92f8b1cf59c48f34f0e439d9eaf6b0475c5918c8e79f1a145b0cf6b56 (tiempos variables). Clonación y descarga de archivo bloqueadas en contenedor; no reejecutada suite integral de 141 casos. Revisión independiente no disponible, PR sin revisiones registradas. Se conserva puerta de aceptación, sin fusión ni activación.

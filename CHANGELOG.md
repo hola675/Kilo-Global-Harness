@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.294.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.295.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -956,6 +956,24 @@ Especialización documental 0.1.0, Ágora 0.2.8, editorial-writing y editorial-i
 ## F08 — Ágora: Information Architecture & Content Strategy
 Especialización documental 0.1.0, Ágora 0.2.9, editorial-writing y editorial-intelligence 0.10.0, candidato Ágora 0.9.0, familia investigación/editorial 0.21.0, catálogo 0.144.0, F08 0.133.0, manifiesto 0.230.0. Organización semántica, inventario acotado, taxonomía candidata, jerarquía, fuentes y referencias, reutilización, lectura contextual, estrategia y ciclo de vida, Crystal World. Doce oráculos ICS01–ICS12 conceptuales; nueve de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, Atlas, technical-documentation, knowledge-synthesis, team-context-recovery, permisos y expansión del catálogo preservados. Sin nueva skill, indexador, memoria, migración, publicación de contenido, medición de tokens, pruebas, runtime, instalación ni revisión independiente.
 
+## F08 — Ágora: Editorial Governance & Quality Intelligence
+Especialización documental 0.1.0, Ágora 0.2.10, editorial-writing y editorial-intelligence 0.11.0, candidato Ágora 0.10.0, familia investigación/editorial 0.22.0, catálogo 0.145.0, F08 0.134.0, manifiesto 0.231.0. Gobernanza editorial proporcional, integridad factual y procedencia, revisión por capas, hallazgos, versiones, privacidad, selección contextual y separación de revisión de autor/validación/aceptación. Doce oráculos EGQ01–EGQ12 conceptuales; diez de diez especializaciones documentadas, 120 oráculos acumulados, consolidación integral del autor pendiente. RE01–RE08, Faro, Veritas, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, política, auditor, registro, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
+
+## F08 — consolidación documental integral de Ágora
+Ágora 0.3.0, editorial-writing 0.12.0, editorial-intelligence 0.11.1, candidato Ágora 0.11.0, familia investigación/editorial 0.23.0, catálogo de skills 0.146.0, inventario de agentes 0.19.0, F08 0.135.0, manifiesto 0.232.0. Selector contextual único, depuración de instrucciones repetidas, método base y límites conservados; precisión de revisión independiente frente a aceptación de Code. Diez secciones A–J intactas, 120 oráculos NOT_RUN y 44 entradas de fuentes preservadas; reducción estática perfil+skill 46.19 % de caracteres JS, no tokens medidos. Ambos perfiles de familia consolidados por autor, conciliación transversal e independiente pendientes, RE01–RE08 intacto, no nueva skill, publicación de contenido externo, instalación, ejecución ni activación.
+
+## F08 — conciliación transversal de los nueve especialistas
+team-routing 0.6.0: nueve competencias y ocho fronteras mixtas por resultado, autoridad, escritor, evidencia y aceptación; conserva selección N1–N4 y reparto proporcional. Lumen 0.4.2 aclara revisión independiente frente a aceptación de Code; Forja 0.3.1 separa representación/interacción de estados de contenido textual. Nueve frontmatters intactos, siete perfiles sin modificación, tres skills vecinas de equipo y política 0.24.0 intactas; seis contratos de familia y casos existentes preservados. Inventario de agentes 0.20.0, catálogo de skills 0.147.0, candidata común 0.8.0, F08 0.136.0, manifiesto 0.233.0. Conciliación focalizada del autor, independiente pendiente, AUD07 sigue PENDING_CROSS_REVIEW, expansionHold true, runtime NOT_RUN. Sin nueva skill, suite, política, delegación, instalación ni certificación.
+
+## F08 — inteligencia contextual 01: comprensión del proyecto
+project-intelligence 0.2.0: identidad de raíz/worktree/módulo/destino, reconocimiento proporcional por incógnita residual, hechos con alcance y vigencia, base compartida y delimitación de adopción de calidad. Candidata contextual 0.6.0, catálogo 0.148.0, F08 0.137.0, manifiesto 0.234.0. PI01–PI08 y los 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, permisos, política, marcador, instalación, ejecución ni certificación.
+
+## F08 — inteligencia contextual 02: navegación por código
+codebase-navigation 0.2.0: búsqueda dirigida por pregunta residual, alcance efectivo del índice, fallback textual, identidad de símbolos, fuente de generación, consumidores materiales y revalidación selectiva de anclas. Candidata contextual 0.7.0, catálogo 0.149.0, F08 0.138.0, manifiesto 0.235.0. CN01–CN08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, índice, permisos, política, instalación, ejecución ni certificación.
+
+## F08 — inteligencia contextual 03: adaptación tecnológica
+technology-adaptation 0.2.0: identidad y variantes efectivas, evidencia por afirmación, fronteras de API/ABI, resolución, build, target, alternativas reversibles y condiciones offline. Candidata contextual 0.8.0, catálogo 0.150.0, F08 0.139.0, manifiesto 0.236.0. TA01–TA08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, dependencia, migración, permisos, política, instalación, ejecución ni certificación.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -1045,3 +1063,6 @@ Especialización documental 0.1.0, Ágora 0.2.9, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-06 reconciliación
 - Incorporados cambios concurrentes de main sin alterar los 28 blobs del candidato. Suite integral actual y revisión independiente pendientes; sin fusión.
+
+## 2026-12-01 — OP-06-R1 conciliación y verificación focal
+- Reejecución del validador 11/11 PASS, dos blobs exactos, Linux Node 22.16.0. Conservados cambios concurrentes de main. Suite integral actual, revisión independiente y fusión pendientes; sin activación.

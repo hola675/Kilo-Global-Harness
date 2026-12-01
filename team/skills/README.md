@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.144.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.150.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -7,7 +7,7 @@ Estado: núcleo común candidato completo (13/13), revisión transversal estáti
 
 | Skill | Responsabilidad primaria |
 |---|---|
-| [team-routing](team-routing/SKILL.md) | Decidir quién interviene, cohesión y nivel de reparto; no ejecutar el DAG. Candidata 0.5.0, revisión documental. |
+| [team-routing](team-routing/SKILL.md) | Decidir quién interviene, cohesión, fronteras de resultados y nivel de reparto; no ejecutar el DAG. Candidata 0.6.0, conciliación focalizada del autor, revisión independiente pendiente. |
 | [team-task-contract](team-task-contract/SKILL.md) | Entregar alcance, entradas, aceptación y handoff; no ordenar ejecución. Candidata 0.3.0, revisión documental. |
 | [team-coordination](team-coordination/SKILL.md) | Ejecutar dependencias, concurrencia, recursos, retornos y Swarm; no reconstruir contexto perdido. Candidata 0.4.0, revisión documental. |
 | [team-context-recovery](team-context-recovery/SKILL.md) | Recuperar contexto material e identidad tras interrupción; no reintentar defectos técnicos. Candidata 0.3.0, revisión documental. |
@@ -50,7 +50,7 @@ Selección por necesidad residual: si el procedimiento común o especializado ya
 | [environment-intelligence](environment-intelligence/SKILL.md) | Condiciones efectivas de ejecución inciertas. |
 | [business-domain-intelligence](business-domain-intelligence/SKILL.md) | Semántica o reglas del negocio desconocidas o contradictorias. |
 
-Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. Las cinco candidatas 0.1.0 no son instalables; 40 casos NOT_RUN.
+Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. project-intelligence, codebase-navigation y technology-adaptation 0.2.0: refinamiento focalizado del autor; las otras dos conservan 0.1.0. Las cinco candidatas no son instalables; 40 casos NOT_RUN.
 
 Inventario actual: 13 comunes + 21 especializadas + 6 complementarias + 5 contextuales = 45 redactadas. F11 no cuenta como redactada. Ampliaciones suspendidas hasta dictamen de auditoría; 20 perfiles y diez capacidades de blindaje son propuestas, no cuotas.
 
@@ -380,3 +380,21 @@ Especialización documental 0.1.0 en Ágora 0.2.8, editorial-writing y editorial
 
 ## Ágora — Information Architecture & Content Strategy
 Especialización documental 0.1.0 en Ágora 0.2.9, editorial-writing y editorial-intelligence 0.10.0: inventario proporcional, clasificación, jerarquía, orientación, fuente canónica por alcance, reutilización, referencias, estrategia, mantenimiento y Crystal World. Doce oráculos ICS01–ICS12 dentro de RE04–RE08; nueve de diez especializaciones documentadas. Lumen conserva navegación/representación, Atlas arquitectura, Prisma/Nexo/Forja contratos, Faro fuentes, Code coordinación y aceptación, Bastión riesgo y Veritas independencia; knowledge-synthesis y team-context-recovery preservadas. Sin nueva skill, memoria, CMS, indexador, migración, cambios de permisos ni mediciones. Runtime NOT_RUN, independiente pendiente, no instalable.
+
+## Ágora — Editorial Governance & Quality Intelligence
+Especialización documental 0.1.0 en Ágora 0.2.10, editorial-writing y editorial-intelligence 0.11.0: autoridad, integridad factual, revisión por capas, hallazgos, trazabilidad, mantenimiento, confidencialidad, selección contextual y separación de revisión/aceptación. Doce oráculos EGQ01–EGQ12 dentro de RE04–RE08; diez de diez especializaciones documentadas (120 oráculos conceptuales acumulados). Consolidación integral del autor pendiente, revisión independiente pendiente y runtime NOT_RUN; no instalable. Veritas conserva evaluación independiente, Faro investigación, Bastión riesgo, dueños técnicos/comerciales hechos, Lumen representación y Code aceptación. Sin nueva skill, política, registro, auditor, publicación ni cambio de permisos.
+
+## Ágora — consolidación documental integral
+Ágora 0.3.0, editorial-writing 0.12.0 y referencia editorial-intelligence 0.11.1: selector único A–J por tarea/garantía, pasos base y fronteras preservados. Las diez secciones completas, 120 oráculos y 44 entradas bibliográficas (42 URL distintas) se conservan; sin revalidación externa. Perfil + SKILL.md reducidos de 46637 a 25096 caracteres JS (46.19 %), no medición de tokens ni runtime. Entradas anteriores registran versiones de cada especialización, no revisiones actuales. Familia investigación/editorial DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING; RE01–RE08, Faro, technical-documentation, permisos, catálogo y puertas intactos. Sin nueva skill, pruebas, instalación ni revisión independiente; conciliación transversal pendiente.
+
+## F08 — conciliación transversal de especialistas
+team-routing 0.6.0 conserva N1–N4, readiness y selección contextual; amplía criterios de reparto de los nueve roles y ocho fronteras mixtas sin duplicar team-task-contract 0.3.0, team-coordination 0.4.0 ni team-context-recovery 0.3.0. Precisiones de Lumen 0.4.2 y Forja 0.3.1; inventario de perfiles en team/agents/README.md 0.20.0. Candidata común 0.8.0; 13 comunes, 21 especializadas, seis complementarias y cinco contextuales sin ampliación. Casos existentes y evidencias históricas conservados, sin nueva suite, permisos, política, servicio, scheduler o instalación. Conciliación focalizada del autor, independiente pendiente, runtime NOT_RUN; no cerrar AUD07 ni levantar expansionHold.
+
+## F08 — inteligencia contextual 01: comprensión del proyecto
+project-intelligence 0.2.0: identidad raíz/worktree/módulo/destino, descubrimiento por pregunta residual, hechos con alcance y vigencia, base compartida mediante contrato y frontera con calidad y otras cuatro contextuales. PI01–PI08 preservados, revisión documental focalizada del autor, investigación previa reutilizada sin revalidación externa. Sin nueva skill, referencia, marcador, política, permisos ni dependencia runtime; independiente pendiente, runtime NOT_RUN. Candidata contextual 0.6.0; expansión suspendida.
+
+## F08 — inteligencia contextual 02: navegación por código
+codebase-navigation 0.2.0: búsqueda por pregunta residual, identidad de símbolos, cobertura efectiva e índices, fallback textual, fuente de generación, consumidores y fronteras de impacto, reutilización de anclas y revalidación selectiva. CN01–CN08 preservados; investigación previa reutilizada sin revalidación externa. Candidata contextual 0.7.0; revisión focalizada del autor, independiente pendiente, runtime NOT_RUN. Sin nueva skill, índice, herramienta, permiso, política ni dependencia; expansión suspendida.
+
+## F08 — inteligencia contextual 03: adaptación tecnológica
+technology-adaptation 0.2.0: identidad y variantes efectivas, cadena de compatibilidad material, fuentes según afirmación, fronteras API/ABI, resolución, build y target, alternativas locales reversibles y condiciones offline. TA01–TA08 preservados; investigación previa reutilizada sin revalidación externa. Candidata contextual 0.8.0; revisión focalizada del autor, independiente pendiente, runtime NOT_RUN. Sin nueva skill, proveedor, dependencia, permisos, política ni migración; expansión suspendida.

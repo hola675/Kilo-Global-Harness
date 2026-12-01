@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.230.0",
+    "version": "0.236.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.133.0",
+    "version": "0.139.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -6180,10 +6180,10 @@
       }
     },
     "researchEditorialCandidate": {
-      "version": "0.21.0",
+      "version": "0.23.0",
       "last_modified": "2026-12-01",
       "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
-      "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
+      "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
       "contract": {
         "path": "tests/F08-RESEARCH-EDITORIAL.md",
         "version": "0.1.0"
@@ -6204,7 +6204,7 @@
         {
           "id": "editorial-writing",
           "owner": "Ágora",
-          "version": "0.10.0",
+          "version": "0.12.0",
           "path": "team/skills/editorial-writing/SKILL.md",
           "references": [
             "team/skills/editorial-writing/references/editorial-intelligence.md"
@@ -6292,7 +6292,7 @@
         "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance",
         "scope": "HISTORICAL_ORIGINAL_CANDIDATE_ONLY_NOT_CURRENT_REVISION"
       },
-      "review": "DIRECT_AUTHOR_REVIEW_STATIC_COMPLETE_INDEPENDENT_PENDING",
+      "review": "AUTHOR_DOCUMENTARY_CONSOLIDATION_INDEPENDENT_PENDING",
       "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
       "nativeLoad": "NOT_RUN",
       "application": "NOT_RUN",
@@ -6473,12 +6473,12 @@
         }
       },
       "agoraCandidate": {
-        "version": "0.9.0",
+        "version": "0.11.0",
         "last_modified": "2026-12-01",
-        "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
+        "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
         "documentarySpecializations": {
           "planned": 10,
-          "documented": 9,
+          "documented": 10,
           "scope": "ONE_ORIGINAL_EDITORIAL_SKILL_PLUS_EXISTING_SHARED_AND_CONTEXTUAL_SKILLS_WHEN_APPLICABLE",
           "independentReview": "PENDING",
           "plan": [
@@ -6492,7 +6492,11 @@
             "Accessibility & Inclusive Language",
             "Information Architecture & Content Strategy",
             "Editorial Governance & Quality Intelligence"
-          ]
+          ],
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+          "runtime": "NOT_RUN",
+          "installable": false,
+          "consolidation": "AUTHOR_DOCUMENTARY_COMPLETE_INDEPENDENT_PENDING"
         },
         "editorialMethodologyLanguageIntelligence": {
           "version": "0.1.0",
@@ -6575,6 +6579,66 @@
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"
+        },
+        "editorialGovernanceQualityIntelligence": {
+          "version": "0.1.0",
+          "skillVersion": "0.11.0",
+          "referenceVersion": "0.11.0",
+          "agentVersion": "0.2.10",
+          "status": "DOCUMENTARY_ONLY",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
+        },
+        "consolidation": {
+          "version": "0.1.0",
+          "agentVersion": "0.3.0",
+          "baseRevision": "a6f71817035e5d8a38006d5ebf3d4c8d79a0d1d1",
+          "skills": [
+            {
+              "id": "editorial-writing",
+              "version": "0.12.0",
+              "referenceVersion": "0.11.1",
+              "specializedSections": 10
+            }
+          ],
+          "referencePolicy": "EXISTING_REFERENCE_A_J_EXACT_SECTIONS_SELECTIVE_READING_ORACLES_AND_SOURCE_ENTRIES_PRESERVED",
+          "oracles": {
+            "documented": 120,
+            "status": "NOT_RUN",
+            "newCases": false
+          },
+          "sourceReview": "EXISTING_SOURCE_ENTRIES_PRESERVED_EXTERNAL_REVALIDATION_NOT_RUN",
+          "sourceEntries": {
+            "documented": 44,
+            "distinctUrls": 42
+          },
+          "contract": {
+            "path": "tests/F08-RESEARCH-EDITORIAL.md",
+            "version": "0.1.0",
+            "status": "NOT_RUN",
+            "changed": false
+          },
+          "baselinePolicy": "F05_F06_AND_SPECIALIZATION_VERSIONS_HISTORICAL_CURRENT_CANDIDATE_HERE",
+          "review": "AUTHOR_DOCUMENTARY_CONSOLIDATION_INDEPENDENT_PENDING",
+          "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+          "installable": false,
+          "staticCharacterCounts": [
+            {
+              "path": "team/agents/team-editorial.md",
+              "before": 25587,
+              "after": 11501
+            },
+            {
+              "path": "team/skills/editorial-writing/SKILL.md",
+              "before": 21050,
+              "after": 13595
+            },
+            {
+              "path": "team/skills/editorial-writing/references/editorial-intelligence.md",
+              "before": 149152,
+              "after": 149987
+            }
+          ]
         }
       }
     },
@@ -6661,11 +6725,11 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.7.0",
-      "last_modified": "2026-11-29",
+      "version": "0.8.0",
+      "last_modified": "2026-12-01",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
-      "recordScope": "current candidate inventory after F08.10-R4; historical evidence retained without PASS transfer",
+      "recordScope": "current candidate inventory after focused specialist reconciliation; historical evidence retained without PASS transfer",
       "policy": {
         "path": "team/policies/AGENTS.md",
         "version": "0.24.0",
@@ -6674,8 +6738,8 @@
       "skills": [
         {
           "path": "team/skills/team-routing/SKILL.md",
-          "version": "0.5.0",
-          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
+          "version": "0.6.0",
+          "review": "AUTHOR_FOCUSED_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/team-task-contract/SKILL.md",
@@ -7338,25 +7402,25 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.5.0",
+      "version": "0.8.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
       "skills": [
         {
           "path": "team/skills/project-intelligence/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/codebase-navigation/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/technology-adaptation/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/environment-intelligence/SKILL.md",
@@ -7594,7 +7658,100 @@
         }
       ],
       "plannedProfiles": 20,
-      "plannedHardeningCapabilities": 10
+      "plannedHardeningCapabilities": 10,
+      "projectIntelligenceRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "529ce390fa47217cdfb63c2b54283b90c24b21ff",
+        "baseBlob": "71d21ee28f2eab4fc2846f6587b4a4f0c1cd9117",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "root/worktree/module/publication identity",
+          "residual question and authority boundaries",
+          "facts and selective invalidation",
+          "shared context and quality adoption boundary"
+        ],
+        "cases": [
+          "PI01",
+          "PI02",
+          "PI03",
+          "PI04",
+          "PI05",
+          "PI06",
+          "PI07",
+          "PI08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "codebaseNavigationRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "d2a773280381cdfc808782831ee4728109c2bb3b",
+        "baseBlob": "096508e18699e09c55ba4022ba792a1e7ca4fe32",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "question-directed discovery and effective index coverage",
+          "symbol identity and generated source boundaries",
+          "material consumers and impact uncertainty",
+          "shared anchors and selective invalidation"
+        ],
+        "cases": [
+          "CN01",
+          "CN02",
+          "CN03",
+          "CN04",
+          "CN05",
+          "CN06",
+          "CN07",
+          "CN08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "technologyAdaptationRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "5146858b2afcebfdbd403c97bb8a86de0e8c5070",
+        "baseBlob": "e6bb8ac4e9601cef4e116b23419c8f3ef62e2ce2",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "effective technology identity and variant boundaries",
+          "claim-specific source and evidence",
+          "material API ABI resolution build and runtime compatibility",
+          "reversible adaptation and offline uncertainty"
+        ],
+        "cases": [
+          "TA01",
+          "TA02",
+          "TA03",
+          "TA04",
+          "TA05",
+          "TA06",
+          "TA07",
+          "TA08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      }
     },
     "audit": {
       "version": "0.1.0",
@@ -7682,6 +7839,227 @@
           "protocolRevision": "12deef346e885dbf7db229b77cccacc8ae0be7b1",
           "currentDelta": "DOCUMENTARY_ONLY"
         }
+      },
+      "specialistReconciliation": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "504fd47f5860893f668e386a6adf4ad1dea8a1da",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING",
+        "scope": "NINE_DECLARATIVE_FRONTMATTERS_AND_FOCUSED_ROLE_BOUNDARIES_HANDOFFS_POLICY_COORDINATION_CONTRACT_CRITERIA_NOT_EXHAUSTIVE_REFERENCE_AUDIT",
+        "profiles": [
+          {
+            "id": "team-architect",
+            "version": "0.3.0",
+            "baseBlob": "11e1f967a4583734e0193de1dc4f287c37b53756",
+            "profileChanged": false,
+            "declared": {
+              "edit": "ask",
+              "bash": "ask",
+              "webfetch": "ask",
+              "websearch": "ask",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-frontend",
+            "version": "0.4.2",
+            "baseBlob": "ddf36071e9fcea2072c90b199e70b972ee54b433",
+            "profileChanged": true,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-backend",
+            "version": "0.3.0",
+            "baseBlob": "07dfd4a36f0d54cb24106a02673df13debaff243",
+            "profileChanged": false,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-data",
+            "version": "0.3.1",
+            "baseBlob": "1aa762a5f582fca7395f3bfa2d60bac5108b236b",
+            "profileChanged": false,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-platform",
+            "version": "0.3.1",
+            "baseBlob": "a1d149d387616140aa99c8260c3be90c0b84e062",
+            "profileChanged": true,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-quality",
+            "version": "0.3.0",
+            "baseBlob": "ec1a2c4a05bd857c2500bd7671e2201bb515cf03",
+            "profileChanged": false,
+            "declared": {
+              "edit": "deny",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-security",
+            "version": "0.4.0",
+            "baseBlob": "c406c80f7c2f961b795de470da3590f05c85423c",
+            "profileChanged": false,
+            "declared": {
+              "edit": "deny",
+              "bash": "ask",
+              "webfetch": "ask",
+              "websearch": "ask",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-research",
+            "version": "0.3.0",
+            "baseBlob": "46360037914fcccc0dd457734879616b583dc80d",
+            "profileChanged": false,
+            "declared": {
+              "edit": "deny",
+              "bash": "deny",
+              "webfetch": "ask",
+              "websearch": "ask",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-editorial",
+            "version": "0.3.0",
+            "baseBlob": "3de6d7cd939506da518371945caed7f101b69ec6",
+            "profileChanged": false,
+            "declared": {
+              "edit": "allow",
+              "bash": "deny",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          }
+        ],
+        "routing": {
+          "path": "team/skills/team-routing/SKILL.md",
+          "version": "0.6.0",
+          "previousVersion": "0.5.0",
+          "baseBlob": "a8a950b7dc19e0e59d1e067f151cb4ea38ebb2e5",
+          "competencies": 9,
+          "mixedBoundaries": 8
+        },
+        "findings": [
+          {
+            "id": "SR01",
+            "path": "team/agents/team-frontend.md",
+            "correction": "Distinguish Veritas independent review from Code acceptance."
+          },
+          {
+            "id": "SR02",
+            "path": "team/agents/team-platform.md",
+            "correction": "Separate Lumen state representation and interaction from Agora textual content."
+          },
+          {
+            "id": "SR03",
+            "path": "team/skills/team-routing/SKILL.md",
+            "correction": "Discriminate shared architecture, backend, persistence, platform, review, research, editorial and performance outcomes and minimal handoffs."
+          }
+        ],
+        "preserved": {
+          "policyVersion": "0.24.0",
+          "coordinationSkills": [
+            "team-task-contract 0.3.0",
+            "team-coordination 0.4.0",
+            "team-context-recovery 0.3.0"
+          ],
+          "familyContracts": [
+            "tests/F08-ARCHITECTURE-BACKEND.md",
+            "tests/F08-DATA.md",
+            "tests/F08-FRONTEND.md",
+            "tests/F08-PLATFORM.md",
+            "tests/F08-QUALITY-SECURITY.md",
+            "tests/F08-RESEARCH-EDITORIAL.md"
+          ],
+          "catalog": {
+            "common": 13,
+            "specialized": 21,
+            "complementary": 6,
+            "contextual": 5
+          },
+          "historicalConsolidations": true,
+          "profileFrontmatters": true,
+          "newCases": false
+        },
+        "futureEvidence": {
+          "existingCaseRefs": [
+            "AB01",
+            "AB04",
+            "AB05",
+            "AB07",
+            "D06",
+            "D07",
+            "D13",
+            "U01",
+            "U04",
+            "U08",
+            "PL02",
+            "PL14",
+            "QS06",
+            "QS12",
+            "QS16",
+            "RE01",
+            "RE04",
+            "RE06",
+            "RE08",
+            "DR01",
+            "DR02",
+            "DR04",
+            "DR05",
+            "DR07"
+          ],
+          "status": "NOT_RUN",
+          "newSuite": false
+        },
+        "independentReview": "PENDING",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "installable": false
       }
     }
   }
