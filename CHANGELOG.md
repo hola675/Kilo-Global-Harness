@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.270.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.271.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -931,3 +931,6 @@ Especialización documental 0.1.0; Faro 0.2.6, technical-documentation y referen
 
 ## 2026-12-01 — LAI-08 recomendación contextual
 - Recomendador experimental de cinco habilidades propias por señales npm, objetivo explícito, IDs autorizados y catálogo confiable; comprobación SHA-256 de bytes, sin carga automática ni nuevo catálogo global. Node 22.16.0 Linux: 10/10 PASS sintético, dos blobs remotos MATCH. Integración nativa, comparación diferencial, Windows y revisión independiente pendientes.
+
+## 2026-12-01 — LAI-09 composición
+- Laboratorio opt-in: recuperación híbrida, caché SQLite en memoria, admisión de inferencia, cuarentena y cierre seguro lógico. Node 22.16.0 Linux: 7/7 PASS con proveedor simulado, siete blobs remotos MATCH. Integración efectiva Kilo, permisos por rol, inferencia, Windows y revisión independiente pendientes; no MCP ni activación global.
