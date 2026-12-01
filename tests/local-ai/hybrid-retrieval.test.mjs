@@ -1,4 +1,4 @@
-// LAI pruebas simuladas | 0.1.1 | 2026-12-01
+// LAI pruebas simuladas | 0.1.2 | 2026-12-01
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHybridRetriever} from './hybrid-retrieval.mjs';
@@ -15,3 +15,5 @@ test('corpus duplicado rechazado',()=>assert.throws(()=>createHybridRetriever({d
 test('límites de consulta',async()=>{await assert.rejects(fixture().search('x',{k:0}),/INVALID_QUERY/);await assert.rejects(fixture().search('x'.repeat(513)),/INVALID_QUERY/);});
 test('concurrencia limitada',async()=>{let release;const p=new Promise(r=>release=r);const engine=fixture({embed:()=>p});const first=engine.search('contexto',{semantic:true});await assert.rejects(engine.search('GPU'),/RETRIEVER_BUSY/);release([[1,0],[1,0],[0,1],[0,1]]);await first;});
 test('puntuación final no oculta coincidencias ni rompe rutas',async()=>{const engine=createHybridRetriever({documents:[{id:'a',text:'Preservar contexto. Leer team/skills/SKILL.md.'}]});assert.equal((await engine.search('contexto')).results[0].id,'a');assert.equal((await engine.search('team/skills/SKILL.md',{semantic:true})).reason,'EXACT_IDENTIFIER');assert.equal((await engine.search('...')).reason,'NO_TERMS');});
+test('corpus disperso se rechaza al construir',()=>assert.throws(()=>createHybridRetriever({documents:Array(1)}),/INVALID_DOCUMENT_ID/));
+test('índice lexical conserva snapshot y resultados en consultas repetidas',async()=>{const doc={id:'a',text:'Contexto. team/skills/SKILL.md'};const r=createHybridRetriever({documents:[doc]});const first=await r.search('contexto');doc.text='otra cosa';for(let i=0;i<10;i++)assert.deepEqual(await r.search('contexto'),first);assert.equal((await r.search('team/skills/SKILL.md',{semantic:true})).reason,'EXACT_IDENTIFIER');assert.deepEqual((await r.search('otra')).results,[]);});

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.279.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.280.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -973,3 +973,6 @@ Faro 0.3.0, technical-documentation 0.12.0, referencia 0.11.1, candidato Faro 0.
 
 ## 2026-12-01 — LIRO-05 reconciliación
 - Incorporada revisión documental concurrente de Faro desde main, sin alterar los seis blobs ajenos al changelog. No supone fusión en main ni revisión independiente.
+
+## 2026-12-01 — LIRO-06 optimización de contexto y recursos
+- Índice lexical privado por instancia, validación de arrays dispersos, límites explícitos de admisión con reserva y cuarentena preservadas; composición adaptada sin otro proveedor. 37/37 pruebas focales y 105/105 integrales PASS, seis guardas PASS en Linux Node 22.16.0; benchmark sintético mediana 1971.36 ms a 8.18 ms con resultados idénticos, no acredita ahorro de tokens. Windows, inferencia real y revisión independiente pendientes.

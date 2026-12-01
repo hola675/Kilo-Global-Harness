@@ -1,13 +1,14 @@
-// LAI recuperación híbrida experimental | 0.1.1 | 2026-12-01
+// LAI recuperación híbrida experimental | 0.1.2 | 2026-12-01
 import {normalizeVectors,rank,validateInput} from './embedding-provider.mjs';
 const tokenize=s=>(s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}_./-]+/gu)??[]).map(t=>t.replace(/\.+$/u,'')).filter(t=>/[\p{L}\p{N}_]/u.test(t));
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 export function createHybridRetriever({documents,provider=null}={}){
   if(!Array.isArray(documents)||documents.length<1||documents.length>31)throw new Error('INVALID_CORPUS');
   const ids=new Set();
-  const docs=documents.map(d=>{
+  const docs=Array.from(documents,d=>{
     if(typeof d?.id!=='string'||!d.id.trim()||d.id.length>128||ids.has(d.id))throw new Error('INVALID_DOCUMENT_ID');
-    validateInput([d.text]);ids.add(d.id);return Object.freeze({id:d.id,text:d.text});
+    const text=d.text;
+    validateInput([text]);ids.add(d.id);return Object.freeze({id:d.id,text,words:new Set(tokenize(text))});
   });
   let busy=false;
   return Object.freeze({async search(query,{k=3,semantic=false}={}){
@@ -17,8 +18,7 @@ export function createHybridRetriever({documents,provider=null}={}){
     const terms=[...new Set(tokenize(query))];
     if(!terms.length)return {mode:'lexical',reason:'NO_TERMS',results:[]};
     const lexical=docs.map(d=>{
-      const words=new Set(tokenize(d.text));
-      return {id:d.id,score:terms.filter(t=>words.has(t)).length};
+      return {id:d.id,score:terms.filter(t=>d.words.has(t)).length};
     }).filter(d=>d.score>0).sort((a,b)=>b.score-a.score||compare(a.id,b.id));
     const exact=lexical.filter(d=>d.score===terms.length);
     const fallback=reason=>({mode:'lexical',reason,results:lexical.slice(0,k).map(d=>({id:d.id,sources:['lexical']}))});

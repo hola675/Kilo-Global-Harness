@@ -1,5 +1,5 @@
 # LAI-09 — composición e integración candidata
-Versión: 0.2.0 | Fecha: 2026-12-01
+Versión: 0.2.1 | Fecha: 2026-12-01
 
 Composición de laboratorio opt-in: createLocalAILab recibe documentos sintéticos y configuración confiable del operador; búsqueda textual predeterminada, semántica explícitamente autorizada, adaptador RunOnWeb con fábrica TextEmbedder inyectada, admisión por presupuesto para misses, caché SQLite en memoria, recuperación híbrida, status y close. Timeout activa cuarentena; consultas posteriores degradan a lexical; el cierre se niega mientras la promesa de operación siga activa. No equivale a cese físico; RunOnWeb aún no acredita cancelación cooperativa. No crear instancias para evadir cuarentena. Autorización booleana es contrato de caller confiable, no autenticación ni control de acceso por agente. No usar proyectos reales, credenciales, red ni configuración global. No inicia servicio ni carga skills. La recomendación LAI-08 queda separada.
 
@@ -15,3 +15,5 @@ Evidencia histórica LAI-09 (anterior a la retirada de Ollama; no atribuir a rev
 Puerta Kilo: F09 primero inventariar herramientas reales en Code y especialista; distinguir exposición, permiso e invocación. Evaluar búsqueda nativa y ejecución local autorizada sobre mismos fixtures; medir utilidad, latencia, consumo y reducción real de contexto. Si suficiente, retirar adaptación adicional. Solo si F09/F10/F11 justifican MCP, diseñar contrato mínimo stdio con permisos efectivos por rol/proyecto, pruebas negativas, límites y supervisión; no usar API privada, tokens internos ni perfil administrado. Sin JSON de activación ni servidor MCP en esta fase. Windows, inferencia real, aislamiento de red, revisión independiente y activación Kilo NOT_RUN. No modificar manifest de instalación ni declarar F09/F10 aprobadas.
 
 Revisión LIRO-01: createLocalAILab ya no admite configuración de proveedor genérico; usa createRunOnWebProvider con fábrica sintética y backend explícito. No se afirma que la fábrica esté autenticada; no es frontera de seguridad. Timeout conserva cuarentena, sin atribuir cancelación física al SDK. Ver evidencia vigente en CERTIFICATION.md.
+
+LIRO-06: createLocalAILab acepta resourceLimits explícito de configuración de confianza, reenviado al administrador de recursos; no en search(). La recuperación lexical reutiliza términos construidos por instancia y se rechazan lotes/vectores/corpus dispersos. Reconstruir snapshot si cambia revisión. Sin segundo proveedor, persistencia adicional ni modificación de Kilo. Ver RESOURCES.md, HYBRID.md y CERTIFICATION.md.
