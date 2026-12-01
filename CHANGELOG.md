@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.289.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.290.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -944,6 +944,9 @@ Especialización documental 0.1.0, Ágora 0.2.4, editorial-writing y editorial-i
 ## F08 — Ágora: Brand Voice & Narrative Intelligence
 Especialización documental 0.1.0, Ágora 0.2.5, editorial-writing y editorial-intelligence 0.6.0, candidato Ágora 0.5.0, familia investigación/editorial 0.17.0, catálogo 0.140.0, F08 0.129.0, manifiesto 0.226.0. Identidad verbal propia, voz/tono, narrativa, propuesta de valor, alternativas creativas, eslóganes, coherencia multicanal, guía mínima y coordinación Crystal World/Depth por marca. Doce oráculos BNV01–BNV12 conceptuales; cinco de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, registro jurídico, campañas, publicación de mensajes, pruebas, runtime, instalación ni revisión independiente.
 
+## F08 — Ágora: Marketing & Commercial Writing
+Especialización documental 0.1.0, Ágora 0.2.6, editorial-writing y editorial-intelligence 0.7.0, candidato Ágora 0.6.0, familia investigación/editorial 0.18.0, catálogo 0.141.0, F08 0.130.0, manifiesto 0.227.0. Copywriting comercial, oferta y condiciones, landing, fichas, propuestas, SEO editorial, email/anuncios, persuasión responsable, variantes no medidas y colaboración Crystal World. Doce oráculos MCW01–MCW12 conceptuales; seis de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, campañas ejecutadas, CRM, tracking, envío, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -1018,3 +1021,6 @@ Especialización documental 0.1.0, Ágora 0.2.5, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-03 auditoría de módulos
 - Revisión de 13 interfaces RunOnWeb y criterios de evaluación por variante; VALIDATE_LOCAL explícito con paquete, licencia, hardware y egress requeridos; VALIDATE_OCR separa primera evaluación de adquisición y extracción. BEN2 WebGPU candidato condicionado; rechazo de identificador coercible. Siete regresiones, 34/34 focales y 131/131 integrales, seis guardas PASS Linux Node 22.16.0. Inferencia real, Windows, Kilo y revisión independiente pendientes.
+
+## 2026-12-01 — OP-03 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 28 blobs probados. Integración y revisión independiente pendientes.
