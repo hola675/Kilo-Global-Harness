@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.302.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.303.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1093,3 +1093,6 @@ systems-thinking 0.2.0: frontera y resultado global, cadenas de impacto, realime
 
 ## F08 — inteligencia complementaria 04: inteligencia de decisión
 decision-intelligence 0.2.0: elección residual, autoridad reservada, viabilidad condicionada, comparación homogénea, coste de oportunidad, transición, reversibilidad real, sensibilidad, valor de información y avance parcial autorizado. Candidata complementaria 0.12.0, catálogo 0.157.0, F08 0.146.0, manifiesto 0.243.0. DI01–DI08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, matriz obligatoria, permisos, política, instalación, ejecución ni certificación.
+
+## F08 — inteligencia complementaria 05: síntesis de conocimiento
+knowledge-synthesis 0.2.0: integración residual, procedencia por afirmación, deduplicación sin pérdida de identidades, composición condicionada, compresión sin pérdida de garantías, transferencia mínima e invalidación selectiva. Candidata complementaria 0.13.0, catálogo 0.158.0, F08 0.147.0, manifiesto 0.244.0. KS01–KS08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, memoria, índice, permisos, política, instalación, ejecución ni certificación.
