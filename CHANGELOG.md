@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.279.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.280.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -955,3 +955,6 @@ Especialización documental 0.1.0, Ágora 0.2.8, editorial-writing y editorial-i
 
 ## F08 — Ágora: Information Architecture & Content Strategy
 Especialización documental 0.1.0, Ágora 0.2.9, editorial-writing y editorial-intelligence 0.10.0, candidato Ágora 0.9.0, familia investigación/editorial 0.21.0, catálogo 0.144.0, F08 0.133.0, manifiesto 0.230.0. Organización semántica, inventario acotado, taxonomía candidata, jerarquía, fuentes y referencias, reutilización, lectura contextual, estrategia y ciclo de vida, Crystal World. Doce oráculos ICS01–ICS12 conceptuales; nueve de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, Atlas, technical-documentation, knowledge-synthesis, team-context-recovery, permisos y expansión del catálogo preservados. Sin nueva skill, indexador, memoria, migración, publicación de contenido, medición de tokens, pruebas, runtime, instalación ni revisión independiente.
+
+## F08 — Ágora: Editorial Governance & Quality Intelligence
+Especialización documental 0.1.0, Ágora 0.2.10, editorial-writing y editorial-intelligence 0.11.0, candidato Ágora 0.10.0, familia investigación/editorial 0.22.0, catálogo 0.145.0, F08 0.134.0, manifiesto 0.231.0. Gobernanza editorial proporcional, integridad factual y procedencia, revisión por capas, hallazgos, versiones, privacidad, selección contextual y separación de revisión de autor/validación/aceptación. Doce oráculos EGQ01–EGQ12 conceptuales; diez de diez especializaciones documentadas, 120 oráculos acumulados, consolidación integral del autor pendiente. RE01–RE08, Faro, Veritas, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, política, auditor, registro, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.

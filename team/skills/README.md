@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.144.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.145.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -380,3 +380,6 @@ Especialización documental 0.1.0 en Ágora 0.2.8, editorial-writing y editorial
 
 ## Ágora — Information Architecture & Content Strategy
 Especialización documental 0.1.0 en Ágora 0.2.9, editorial-writing y editorial-intelligence 0.10.0: inventario proporcional, clasificación, jerarquía, orientación, fuente canónica por alcance, reutilización, referencias, estrategia, mantenimiento y Crystal World. Doce oráculos ICS01–ICS12 dentro de RE04–RE08; nueve de diez especializaciones documentadas. Lumen conserva navegación/representación, Atlas arquitectura, Prisma/Nexo/Forja contratos, Faro fuentes, Code coordinación y aceptación, Bastión riesgo y Veritas independencia; knowledge-synthesis y team-context-recovery preservadas. Sin nueva skill, memoria, CMS, indexador, migración, cambios de permisos ni mediciones. Runtime NOT_RUN, independiente pendiente, no instalable.
+
+## Ágora — Editorial Governance & Quality Intelligence
+Especialización documental 0.1.0 en Ágora 0.2.10, editorial-writing y editorial-intelligence 0.11.0: autoridad, integridad factual, revisión por capas, hallazgos, trazabilidad, mantenimiento, confidencialidad, selección contextual y separación de revisión/aceptación. Doce oráculos EGQ01–EGQ12 dentro de RE04–RE08; diez de diez especializaciones documentadas (120 oráculos conceptuales acumulados). Consolidación integral del autor pendiente, revisión independiente pendiente y runtime NOT_RUN; no instalable. Veritas conserva evaluación independiente, Faro investigación, Bastión riesgo, dueños técnicos/comerciales hechos, Lumen representación y Code aceptación. Sin nueva skill, política, registro, auditor, publicación ni cambio de permisos.
