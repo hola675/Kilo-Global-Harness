@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.145.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.146.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -383,3 +383,6 @@ Especialización documental 0.1.0 en Ágora 0.2.9, editorial-writing y editorial
 
 ## Ágora — Editorial Governance & Quality Intelligence
 Especialización documental 0.1.0 en Ágora 0.2.10, editorial-writing y editorial-intelligence 0.11.0: autoridad, integridad factual, revisión por capas, hallazgos, trazabilidad, mantenimiento, confidencialidad, selección contextual y separación de revisión/aceptación. Doce oráculos EGQ01–EGQ12 dentro de RE04–RE08; diez de diez especializaciones documentadas (120 oráculos conceptuales acumulados). Consolidación integral del autor pendiente, revisión independiente pendiente y runtime NOT_RUN; no instalable. Veritas conserva evaluación independiente, Faro investigación, Bastión riesgo, dueños técnicos/comerciales hechos, Lumen representación y Code aceptación. Sin nueva skill, política, registro, auditor, publicación ni cambio de permisos.
+
+## Ágora — consolidación documental integral
+Ágora 0.3.0, editorial-writing 0.12.0 y referencia editorial-intelligence 0.11.1: selector único A–J por tarea/garantía, pasos base y fronteras preservados. Las diez secciones completas, 120 oráculos y 44 entradas bibliográficas (42 URL distintas) se conservan; sin revalidación externa. Perfil + SKILL.md reducidos de 46637 a 25096 caracteres JS (46.19 %), no medición de tokens ni runtime. Entradas anteriores registran versiones de cada especialización, no revisiones actuales. Familia investigación/editorial DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING; RE01–RE08, Faro, technical-documentation, permisos, catálogo y puertas intactos. Sin nueva skill, pruebas, instalación ni revisión independiente; conciliación transversal pendiente.

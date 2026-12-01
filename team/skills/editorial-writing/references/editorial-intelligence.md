@@ -1,7 +1,10 @@
 # Ágora Editorial Intelligence — claridad contextual y fidelidad
-Versión del archivo: 0.11.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.11.1 | Última modificación: 2026-12-01
 
 Referencia propia de editorial-writing; elegir por audiencia, acción, estado real y canal. Ejemplos ficticios, no textos obligatorios ni contratos de producto.
+
+## Uso selectivo y consolidación
+El selector canónico de las diez especializaciones A–J está en la sección 6 de [editorial-writing](../SKILL.md). Los pasos base de la habilidad cubren cambios sencillos; elegir subsección por garantía y ampliar solo ante brecha material. El índice y los identificadores AE01–AE10 orientan la lectura, no acreditan consulta ni aplicación. No exigir lectura completa ni todas las habilidades comunes. A–J, sus 120 oráculos y entradas de fuentes se preservan íntegramente desde la revisión a6f71817035e5d8a38006d5ebf3d4c8d79a0d1d1; las notas de consulta originales son históricas, no una nueva verificación externa de enlaces o fuentes. La consolidación de autor no demuestra carga nativa, funcionamiento, comprensión, conformidad, certificación independiente, instalación ni reducción medida de tokens.
 | ID | Contexto | Criterio |
 |---|---|---|
 | AE01 | Pregunta de formulario | Objeto, periodo, alcance y unidad; no introducir restricciones |

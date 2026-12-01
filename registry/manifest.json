@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.231.0",
+    "version": "0.232.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.134.0",
+    "version": "0.135.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -6180,10 +6180,10 @@
       }
     },
     "researchEditorialCandidate": {
-      "version": "0.22.0",
+      "version": "0.23.0",
       "last_modified": "2026-12-01",
       "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
-      "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
+      "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
       "contract": {
         "path": "tests/F08-RESEARCH-EDITORIAL.md",
         "version": "0.1.0"
@@ -6204,7 +6204,7 @@
         {
           "id": "editorial-writing",
           "owner": "Ágora",
-          "version": "0.11.0",
+          "version": "0.12.0",
           "path": "team/skills/editorial-writing/SKILL.md",
           "references": [
             "team/skills/editorial-writing/references/editorial-intelligence.md"
@@ -6292,7 +6292,7 @@
         "result": "AUTHOR_STATIC_CHECKS_AND_SEMANTIC_REVIEW_COMPLETE; operator review via linked files; not independent acceptance",
         "scope": "HISTORICAL_ORIGINAL_CANDIDATE_ONLY_NOT_CURRENT_REVISION"
       },
-      "review": "DIRECT_AUTHOR_REVIEW_STATIC_COMPLETE_INDEPENDENT_PENDING",
+      "review": "AUTHOR_DOCUMENTARY_CONSOLIDATION_INDEPENDENT_PENDING",
       "fixture": "NOT_CREATED_OPERATOR_DEFERRED",
       "nativeLoad": "NOT_RUN",
       "application": "NOT_RUN",
@@ -6473,7 +6473,7 @@
         }
       },
       "agoraCandidate": {
-        "version": "0.10.0",
+        "version": "0.11.0",
         "last_modified": "2026-12-01",
         "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
         "documentarySpecializations": {
@@ -6496,7 +6496,7 @@
           "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
           "runtime": "NOT_RUN",
           "installable": false,
-          "consolidation": "PENDING"
+          "consolidation": "AUTHOR_DOCUMENTARY_COMPLETE_INDEPENDENT_PENDING"
         },
         "editorialMethodologyLanguageIntelligence": {
           "version": "0.1.0",
@@ -6588,6 +6588,57 @@
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"
+        },
+        "consolidation": {
+          "version": "0.1.0",
+          "agentVersion": "0.3.0",
+          "baseRevision": "a6f71817035e5d8a38006d5ebf3d4c8d79a0d1d1",
+          "skills": [
+            {
+              "id": "editorial-writing",
+              "version": "0.12.0",
+              "referenceVersion": "0.11.1",
+              "specializedSections": 10
+            }
+          ],
+          "referencePolicy": "EXISTING_REFERENCE_A_J_EXACT_SECTIONS_SELECTIVE_READING_ORACLES_AND_SOURCE_ENTRIES_PRESERVED",
+          "oracles": {
+            "documented": 120,
+            "status": "NOT_RUN",
+            "newCases": false
+          },
+          "sourceReview": "EXISTING_SOURCE_ENTRIES_PRESERVED_EXTERNAL_REVALIDATION_NOT_RUN",
+          "sourceEntries": {
+            "documented": 44,
+            "distinctUrls": 42
+          },
+          "contract": {
+            "path": "tests/F08-RESEARCH-EDITORIAL.md",
+            "version": "0.1.0",
+            "status": "NOT_RUN",
+            "changed": false
+          },
+          "baselinePolicy": "F05_F06_AND_SPECIALIZATION_VERSIONS_HISTORICAL_CURRENT_CANDIDATE_HERE",
+          "review": "AUTHOR_DOCUMENTARY_CONSOLIDATION_INDEPENDENT_PENDING",
+          "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+          "installable": false,
+          "staticCharacterCounts": [
+            {
+              "path": "team/agents/team-editorial.md",
+              "before": 25587,
+              "after": 11501
+            },
+            {
+              "path": "team/skills/editorial-writing/SKILL.md",
+              "before": 21050,
+              "after": 13595
+            },
+            {
+              "path": "team/skills/editorial-writing/references/editorial-intelligence.md",
+              "before": 149152,
+              "after": 149987
+            }
+          ]
         }
       }
     },

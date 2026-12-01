@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.280.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.281.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -958,3 +958,6 @@ Especialización documental 0.1.0, Ágora 0.2.9, editorial-writing y editorial-i
 
 ## F08 — Ágora: Editorial Governance & Quality Intelligence
 Especialización documental 0.1.0, Ágora 0.2.10, editorial-writing y editorial-intelligence 0.11.0, candidato Ágora 0.10.0, familia investigación/editorial 0.22.0, catálogo 0.145.0, F08 0.134.0, manifiesto 0.231.0. Gobernanza editorial proporcional, integridad factual y procedencia, revisión por capas, hallazgos, versiones, privacidad, selección contextual y separación de revisión de autor/validación/aceptación. Doce oráculos EGQ01–EGQ12 conceptuales; diez de diez especializaciones documentadas, 120 oráculos acumulados, consolidación integral del autor pendiente. RE01–RE08, Faro, Veritas, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, política, auditor, registro, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
+
+## F08 — consolidación documental integral de Ágora
+Ágora 0.3.0, editorial-writing 0.12.0, editorial-intelligence 0.11.1, candidato Ágora 0.11.0, familia investigación/editorial 0.23.0, catálogo de skills 0.146.0, inventario de agentes 0.19.0, F08 0.135.0, manifiesto 0.232.0. Selector contextual único, depuración de instrucciones repetidas, método base y límites conservados; precisión de revisión independiente frente a aceptación de Code. Diez secciones A–J intactas, 120 oráculos NOT_RUN y 44 entradas de fuentes preservadas; reducción estática perfil+skill 46.19 % de caracteres JS, no tokens medidos. Ambos perfiles de familia consolidados por autor, conciliación transversal e independiente pendientes, RE01–RE08 intacto, no nueva skill, publicación de contenido externo, instalación, ejecución ni activación.
