@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.151.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.152.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -50,7 +50,7 @@ Selección por necesidad residual: si el procedimiento común o especializado ya
 | [environment-intelligence](environment-intelligence/SKILL.md) | Condiciones efectivas de ejecución inciertas. |
 | [business-domain-intelligence](business-domain-intelligence/SKILL.md) | Semántica o reglas del negocio desconocidas o contradictorias. |
 
-Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. project-intelligence, codebase-navigation, technology-adaptation y environment-intelligence 0.2.0: refinamiento focalizado del autor; business-domain-intelligence conserva 0.1.0. Las cinco candidatas no son instalables; 40 casos NOT_RUN.
+Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. Las cinco habilidades contextuales están en 0.2.0 tras refinamientos focalizados del autor; conciliación transversal e independiente pendientes. Las cinco candidatas no son instalables; 40 casos NOT_RUN.
 
 Inventario actual: 13 comunes + 21 especializadas + 6 complementarias + 5 contextuales = 45 redactadas. F11 no cuenta como redactada. Ampliaciones suspendidas hasta dictamen de auditoría; 20 perfiles y diez capacidades de blindaje son propuestas, no cuotas.
 
@@ -401,3 +401,6 @@ technology-adaptation 0.2.0: identidad y variantes efectivas, cadena de compatib
 
 ## F08 — inteligencia contextual 04: entorno efectivo
 environment-intelligence 0.2.0: frontera de ejecución, permisos efectivos, recursos y alimentación, conectividad por proceso/destino, alternativas offline, continuidad y vigencia selectiva. EI01–EI08 preservados; investigación previa reutilizada sin revalidación externa. Candidata contextual 0.9.0; revisión focalizada del autor, independiente pendiente, runtime NOT_RUN. Sin nueva skill, herramienta, configuración, permisos, política ni infraestructura; expansión suspendida.
+
+## F08 — inteligencia contextual 05: dominio empresarial
+business-domain-intelligence 0.2.0: autoridad y vocabulario situado, identidad de operaciones y hechos confirmados, incertidumbre y reconciliación, invariantes y vigencia, excepciones y transferencia semántica a especialistas. BD01–BD08 preservados; investigación previa reutilizada sin revalidación externa. Candidata contextual 0.10.0; cinco de cinco refinamientos focalizados del autor, conciliación transversal e independiente pendientes, runtime NOT_RUN. Sin nueva skill, modelo, registro, política, permisos ni dependencia; expansión suspendida.
