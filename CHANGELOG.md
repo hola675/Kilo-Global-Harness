@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.268.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.269.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -925,3 +925,6 @@ Especialización documental 0.1.0; Faro 0.2.6, technical-documentation y referen
 ## 2026-12-01 — LAI-05/06 laboratorio
 - Recuperación híbrida: fusión de rankings, prioridad exacta, fallback lexical, diez pruebas diseñadas.
 - Índices: PoC SQLite en memoria, claves por proyecto/modelo/documento, invalidación SHA-256 y siete pruebas diseñadas. Sin persistencia en disco, instalación ni integración Kilo. Runtime NOT_RUN.
+
+## 2026-12-01 — LAI-07 recursos
+- Admisión por perfil y RAM estimada, concurrencia unitaria, cuarentena ante timeout; caché FIFO acotada de embeddings. 14/14 pruebas simuladas PASS en Node 22.16.0 Linux, cinco blobs remotos coincidentes. Sin certificación Windows, inferencia real, integración SQLite ni revisión independiente.
