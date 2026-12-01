@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.267.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.268.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -921,3 +921,7 @@ Especialización documental 0.1.0; Faro 0.2.6, technical-documentation y referen
 ## 2026-11-30 — LAI-02/03/04 laboratorio
 - Recuperación: baseline lexical sintética, diez consultas y seis guardas; contrato de embeddings y ranking coseno.
 - Proveedores: adaptadores experimentales Ollama y RunOnWeb, nueve y ocho pruebas simuladas respectivamente; fuente RunOnWeb fijada, bloqueo de activación real hasta aislamiento y auditoría de pesos. Runtime NOT_RUN; sin instalación ni MCP nuevo.
+
+## 2026-12-01 — LAI-05/06 laboratorio
+- Recuperación híbrida: fusión de rankings, prioridad exacta, fallback lexical, diez pruebas diseñadas.
+- Índices: PoC SQLite en memoria, claves por proyecto/modelo/documento, invalidación SHA-256 y siete pruebas diseñadas. Sin persistencia en disco, instalación ni integración Kilo. Runtime NOT_RUN.
