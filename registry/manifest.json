@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.218.0",
-    "last_modified": "2026-11-30"
+    "version": "0.220.0",
+    "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
   "targetHarnessVersion": "1.0.0",
@@ -3519,8 +3519,8 @@
     }
   },
   "f08Candidate": {
-    "version": "0.121.0",
-    "last_modified": "2026-11-29",
+    "version": "0.123.0",
+    "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
@@ -6180,8 +6180,8 @@
       }
     },
     "researchEditorialCandidate": {
-      "version": "0.9.0",
-      "last_modified": "2026-11-30",
+      "version": "0.11.0",
+      "last_modified": "2026-12-01",
       "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
       "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
       "contract": {
@@ -6192,7 +6192,7 @@
         {
           "id": "technical-documentation",
           "owner": "Faro / Ágora",
-          "version": "0.9.0",
+          "version": "0.11.0",
           "path": "team/skills/technical-documentation/SKILL.md",
           "references": [
             "team/skills/technical-documentation/references/research-documentation-intelligence.md"
@@ -6300,12 +6300,12 @@
       "comparison": "NOT_RUN",
       "installable": false,
       "faroCandidate": {
-        "version": "0.8.0",
-        "last_modified": "2026-11-30",
-        "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
+        "version": "0.10.0",
+        "last_modified": "2026-12-01",
+        "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
         "documentarySpecializations": {
           "planned": 10,
-          "documented": 8,
+          "documented": 10,
           "scope": "ONE_ORIGINAL_SHARED_SKILL_PLUS_EXISTING_CONTEXTUAL_SKILLS_WHEN_APPLICABLE",
           "independentReview": "PENDING",
           "plan": [
@@ -6319,7 +6319,10 @@
             "Comparative Technology & Decision Intelligence",
             "Knowledge Synthesis & Technical Documentation Intelligence",
             "Research Governance & Knowledge Lifecycle"
-          ]
+          ],
+          "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+          "runtime": "NOT_RUN",
+          "installable": false
         },
         "researchMethodologyEvidenceIntelligence": {
           "version": "0.1.0",
@@ -6398,6 +6401,24 @@
           "skillVersion": "0.9.0",
           "referenceVersion": "0.9.0",
           "agentVersion": "0.2.8",
+          "status": "DOCUMENTARY_ONLY",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
+        },
+        "knowledgeSynthesisTechnicalDocumentationIntelligence": {
+          "version": "0.1.0",
+          "skillVersion": "0.10.0",
+          "referenceVersion": "0.10.0",
+          "agentVersion": "0.2.9",
+          "status": "DOCUMENTARY_ONLY",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
+        },
+        "researchGovernanceKnowledgeLifecycle": {
+          "version": "0.1.0",
+          "skillVersion": "0.11.0",
+          "referenceVersion": "0.11.0",
+          "agentVersion": "0.2.10",
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"

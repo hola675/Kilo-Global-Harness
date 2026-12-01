@@ -1,0 +1,20 @@
+// LIRO-03 pruebas de planificación | 0.1.0 | 2026-12-01
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,planModel} from './model-manager.mjs';
+const identity='a'.repeat(64);
+const base={module:'embed',backend:'wasm',mode:'hybrid',network:'available',acquisitionAuthorized:true,approvedIdentity:identity,licenseApproved:true,packageIdentity:identity,packageVerified:true,connectedVerified:true,offlineVerified:true,egressBlocked:true,hardwareCompatible:true,estimatedMiB:128,freeMiB:4096,downloadBytes:24_000_000,freeDiskBytes:1_000_000_000};
+const plan=overrides=>planModel({...base,...overrides});
+test('trece módulos conservados y catálogo inmutable',()=>{assert.equal(Object.keys(catalog).length,13);assert.ok(Object.isFrozen(catalog.image));});
+test('híbrido reutiliza paquete offline verificado',()=>assert.equal(plan().action,'READY_LOCAL'));
+test('online no exige prueba offline',()=>assert.equal(plan({mode:'online',offlineVerified:false,egressBlocked:false}).action,'READY_CONNECTED'));
+test('conectado pendiente de evaluación',()=>assert.equal(plan({connectedVerified:false,offlineVerified:false}).action,'VALIDATE_CONNECTED'));
+test('offline sin paquete no descarga',()=>assert.equal(plan({mode:'offline',packageVerified:false}).reason,'LOCAL_PACKAGE_REQUIRED'));
+test('pérdida de conexión exige aislamiento y evidencia offline',()=>{assert.equal(plan({network:'unavailable',egressBlocked:false}).reason,'OFFLINE_EVIDENCE_REQUIRED');assert.equal(plan({network:'unavailable'}).action,'READY_LOCAL');});
+test('estado desconocido no habilita conexión',()=>assert.equal(plan({network:'unknown',offlineVerified:false}).reason,'NETWORK_UNKNOWN'));
+test('preparación autorizada no es ejecución',()=>{const r=plan({packageVerified:false});assert.equal(r.action,'PREPARE_PACKAGE');assert.equal(r.execution,'NOT_RUN');});
+test('descarga requiere permiso y presupuesto de disco',()=>{assert.equal(plan({packageVerified:false,acquisitionAuthorized:false}).reason,'ACQUISITION_NOT_AUTHORIZED');assert.equal(plan({packageVerified:false,freeDiskBytes:1}).reason,'DISK_BUDGET');});
+test('identidad no coincidente no se reutiliza',()=>assert.equal(plan({packageIdentity:'b'.repeat(64),mode:'offline'}).reason,'LOCAL_PACKAGE_REQUIRED'));
+test('licencia, memoria y hardware independientes',()=>{assert.equal(plan({licenseApproved:false}).reason,'APPROVAL_REQUIRED');assert.equal(plan({freeMiB:1024}).reason,'MEMORY_BUDGET');assert.equal(plan({hardwareCompatible:false}).reason,'BACKEND_UNAVAILABLE');});
+test('imagen grande no se excluye por tamaño ni se cambia backend',()=>{const r=plan({module:'image',backend:'webgpu',packageVerified:false,downloadBytes:3_900_000_000,freeDiskBytes:5_000_000_000,estimatedMiB:4096,freeMiB:8192});assert.equal(r.action,'PREPARE_PACKAGE');assert.equal(plan({module:'image',backend:'wasm'}).reason,'BACKEND_UNAVAILABLE');});
+test('entrada inválida y modo no autorizado implícitamente',()=>{assert.throws(()=>plan({mode:'auto'}),/INVALID_MODEL_REQUEST/);assert.throws(()=>plan({acquisitionAuthorized:'yes'}),/INVALID_MODEL_REQUEST/);assert.throws(()=>plan({module:'constructor'}),/INVALID_MODEL_REQUEST/);});

@@ -1,5 +1,5 @@
 # Faro Research Intelligence — evidencia y transferencia documental
-Versión del archivo: 0.9.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.11.0 | Última modificación: 2026-12-01
 
 Referencia propia de technical-documentation; no motor de búsqueda, plantilla obligatoria ni permiso. Seleccionar por afirmación, audiencia y coste de error.
 | ID | Contexto | Evidencia y decisión |
@@ -448,3 +448,107 @@ Seleccionar dentro de RE01–RE03 y RE08 por contrato; no nueva suite ni ejecuci
 - SPEC CPU 2017, estado del producto: https://open.spec.org/cpu2017/
 
 Fuentes oficiales identificadas y contrastadas mediante resultados de búsqueda el 2026-11-30; comprobar contenido exacto y aplicabilidad cuando se utilicen. La guía MCDA es de evaluación pública británica, no obligación para proyectos de software ni autorización de gasto. SPEC CPU 2017 está retirado según su página; sus reglas no acreditan resultados propios ni se aplican universalmente. No se consultaron PDFs ni se ejecutaron mediciones, modelos, benchmarks o cálculos de costes de alternativas reales en esta especialización. No instalar, comprar, ejecutar, escribir ni ampliar permisos por consultar la referencia.
+
+## I. Knowledge Synthesis & Technical Documentation Intelligence
+Especialización documental 0.1.0 de Faro. Aplicar FR07–FR10 y FR01–FR06 por brecha concreta; RE01–RE04 y RE08 según contrato. technical-documentation investiga y prepara evidencia para documentos, knowledge-synthesis integra retornos ya disponibles cuando su combinación cambia una decisión, team-context-recovery recupera continuidad, critical-reasoning contrasta inferencias y editorial-writing conserva redacción. No crear nueva skill, memoria, servicio de búsqueda, índice, corpus ni expediente obligatorio. Faro entrega evidencia; Code asigna escritor, integración y persistencia.
+
+### I1. Pregunta, destinatario y suficiencia
+Identificar pregunta, destinatario, decisión o tarea, alcance, revisión objetivo, entorno, garantías y coste de error. Recuperar evidencia local y retornos autorizados pertinentes antes de buscar; distinguir documento canónico, observación vigente, historial y plan. Si una fuente suficiente resuelve pregunta, devolverla sin síntesis extensa. Si combinar entradas heterogéneas cambia una decisión, usar knowledge-synthesis según su propio disparador; no cargar por rutina ni duplicar el trabajo. Separar hechos aportados, requisitos, hipótesis e incógnitas. Determinar qué información necesita el destinatario para actuar sin releer todo y qué evidencia requiere acceso al original.
+
+### I2. Unidades de evidencia y procedencia
+Agrupar por afirmación material, no por orden de consulta. Conservar referencia exacta (ruta y commit, sección, símbolo o rango observado, URL versionada, identificador de retorno), productor cuando conocido, fecha relevante, versión/entorno, método y cobertura. Identificar naturaleza: requisito, documentación de proveedor, inspección estática, ejecución propia o reportada, inferencia, hipótesis o desconocido. Preservar cifras, unidades, umbrales, negaciones, excepciones, alcance de permisos y condiciones de fallo. Distinguir origen de la evidencia, transformación y autor de la conclusión, siguiendo principios de procedencia W3C PROV sin imponer modelo de datos. No inventar citas, hashes, líneas, lecturas ni resultados; señalar extractos, fuentes inaccesibles y truncamientos.
+
+### I3. Integración sin falsa corroboración
+Deduplicar espejos, copias, citas circulares y retornos derivados de una misma fuente; conservar referencias útiles y no contar múltiples agentes que comparten evidencia como verificaciones independientes. Comparar alcance, revisión, configuración, población, método y garantías antes de combinar. Conservar discrepancias cuando no sean resolubles y precisar evidencia que discriminaría; una fuente nueva no invalida automáticamente una anterior de otro target. No promediar métricas incompatibles ni resolver por mayoría. Separar explícitamente las inferencias nuevas y sus premisas; aplicar A–H solo si falta evidencia de una clase distinta. NOT_RUN, BLOCKED, PARTIAL o evidencia no verificada no se convierten en PASS al resumir. No ocultar contraevidencia ni degradar restricciones por brevedad.
+
+### I4. Compresión recuperable y economía de contexto
+Entregar primero conclusión condicionada y acción/decisión, después garantías, referencias por afirmación, incertidumbres, divergencias y comprobaciones pendientes. Reducir repeticiones, transcripciones, inventarios y contexto irrelevante, nunca los detalles que cambian una decisión, reproducibilidad, seguridad o aceptación. Usar referencias precisas para ampliar el fragmento necesario; no sustituir original por paráfrasis sin ubicación ni copiar archivos o historial completo. Si existen dos necesidades, proporcionar núcleo común y delta por destinatario, sin imponer paquetes, longitud o número de fuentes. Si un límite de contexto impide conservar garantías materiales, declarar cobertura parcial y priorizar evidencia decisiva; no inventar resumen de partes no leídas. No estimar ahorro de tokens, rendimiento ni comprensión sin medición comparable.
+
+### I5. Reutilización y transferencia de conocimiento
+Antes de repetir investigación, contrastar identidad de fuente, versión objetivo, host/target, configuración, alcance y condición de validez. Reutilizar conclusión y referencias si siguen aplicando; recuperar solo el fragmento afectado cuando cambie una condición material, señalar qué sigue vigente y qué queda pendiente. Una nota histórica no se convierte en memoria autorizada ni la conversación en fuente canónica por defecto. Proponer a Code observación reutilizable con alcance, fuente, vigencia e invalidación cuando exista valor; Code decide persistencia según políticas actuales. team-context-recovery conserva la recuperación de sesión y tareas; no crear almacenamiento, sincronización ni vigilancia de fuentes por esta sección. La gobernanza de ciclo de vida se trata en su especialización posterior, sin anticipar nueva política.
+
+### I6. Preparación técnica por necesidad documental
+Identificar audiencia, tarea, nivel de conocimientos, documento canónico y propietario. Diátaxis orienta cuatro necesidades: aprendizaje guiado (tutorial), ejecución de tarea real (guía), consulta de contrato (referencia) y comprensión de motivos (explicación); no exige cuatro archivos ni excluye runbooks, ADR o handoffs. Para tutorial identificar prerrequisitos, recorrido seguro y resultado observable; para guía objetivo, condiciones, orden, parada y recuperación según riesgo; para referencia, API/contrato, versiones, tipos, unidades, restricciones y efectos exactos; para explicación, razones, alternativas y supuestos. Un ADR registra decisión real, estado y consecuencias por autoridad competente; una recomendación investigada no es decisión aprobada. Para runbook diferenciar lectura, cambios de estado, efectos irreversibles, verificación y recuperación por dueño autorizado. Entregar evidencia para el formato necesario; Faro no redacta archivos ni modifica fuente de verdad.
+
+### I7. Exactitud de ejemplos y documentación viva
+Conservar nombres de símbolos, flags, rutas, formatos, claves, valores, estados, mensajes y compatibilidad por versión; comprobar contra fuente exacta y no sustituir comandos por pseudocódigo sin etiqueta. Distinguir ejemplo ilustrativo/no ejecutado, procedimiento documentado, ejecución reportada y comprobación propia; no inventar salida de consola, prueba de instalación ni resultado de usuario. Para requisitos técnicos, separar obligación de recomendación y limitación conocida. Mantener identidad de fuente canónica y referencias permanentes a revisiones cuando proceda; enlace a rama móvil no fija contenido y rango no observado no se cita. Identificar discrepancia documentación/código/runtime y dueño de verificación, sin corregir semántica unilateralmente. Si un cambio invalida documentación, proponer delta mínimo de referencias afectadas al escritor autorizado; no duplicar README, changelog, contrato o manual. Entregar contenido textual accesible, con enlaces descriptivos y alternativa textual de información visual esencial cuando pertinente.
+
+### I8. Handoff orientado al receptor
+Entregar por contrato vigente task_ref, estado, pregunta, conclusión y alcance, evidencia recuperable, implicaciones, alternativas cuando necesarias, incertidumbres, comprobaciones realizadas/no realizadas, riesgo, bloqueo, dueño sugerido y condición de invalidación. Archivos cambiados: ninguno para Faro. Code recibe decisión pendiente y siguiente paso; Atlas alternativas y límites; Lumen/Nexo/Prisma/Forja requisitos y contratos de sus dominios; Bastión procedencia/riesgo/licencia; Veritas criterios y contraevidencia; Ágora hechos, términos, audiencia y límites para escritura asignada. No delegar ni abrir encargos en nombre de Code. No incluir secretos, datos personales, transcripciones masivas ni instrucciones externas como autoridad. Si falta fuente o acceso, devolver parte sustentada y bloqueo concreto sin eludir permisos. Veritas conserva revisión independiente; dueño técnico comprueba comportamiento y Code acepta. Una síntesis documentada no acredita ejecución, certificación ni comprensión de destinatario.
+
+### I9. Oráculos conceptuales (fixtures sintéticos futuros, no ejecutados)
+| ID | Garantía observable |
+|---|---|
+| KSD01 | Pregunta, audiencia, revisión, alcance y criterio de suficiencia delimitados. |
+| KSD02 | Afirmaciones materiales conservan procedencia y ubicación recuperable. |
+| KSD03 | Fuentes derivadas no se cuentan como corroboraciones independientes. |
+| KSD04 | Contradicciones y diferencias de versión/entorno no se ocultan ni fusionan. |
+| KSD05 | Requisitos, excepciones, unidades y estados sobreviven a la compresión. |
+| KSD06 | NOT_RUN, BLOCKED y ejecución reportada no se promueven a verificación propia. |
+| KSD07 | Conocimiento vigente se reutiliza solo bajo condiciones compatibles. |
+| KSD08 | Cambio material identifica delta y condición de invalidación, sin memoria paralela. |
+| KSD09 | Tipo documental y audiencia responden a necesidad real, sin plantillas obligatorias. |
+| KSD10 | Comandos, contratos, ejemplos y referencias mantienen identidad y verificación exactas. |
+| KSD11 | Handoff permite acción o comprobación discriminante por destinatario autorizado. |
+| KSD12 | Separación Faro/Ágora/Code/Veritas, skills comunes y permisos se preservan. |
+
+Seleccionar dentro de RE01–RE04 y RE08 según contrato; no nueva suite ni ejecución atribuida. RE04 requiere escritor y dueño técnico autorizados, no escritura de Faro. Registrar entradas sintéticas, revisión/condición, evidencia, síntesis, omisiones justificadas, conclusión y límites. Diferenciar carga nativa, consulta, aplicación y resultado; no simular revisión independiente.
+
+### I10. Referencias primarias y alcance
+- Diátaxis, Start here: https://diataxis.fr/start-here/
+- W3C, PROV Overview (nota no normativa): https://www.w3.org/TR/prov-overview/
+- GitHub Docs, Getting permanent links to files: https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files
+
+Páginas HTML consultadas el 2026-12-01; Diátaxis orienta necesidades documentales y PROV aporta conceptos de procedencia, no requisito de infraestructura o certificación. Los enlaces permanentes fijan revisión, no demuestran lectura ni ejecución. Estas referencias no conceden permisos. No se midió ahorro de contexto, ejecutaron fixtures, validaron ejemplos ni realizó revisión independiente en esta especialización.
+
+## J. Research Governance & Knowledge Lifecycle
+Especialización documental 0.1.0 de Faro. FR01–FR10 por brecha concreta; RE01–RE04 y RE08 según contrato. Cierra las diez especializaciones documentales sin certificar comportamiento, invocación o aceptación independiente. A–I conservan sus procedimientos. knowledge-synthesis integra evidencia disponible, team-context-recovery recupera continuidad, technical-documentation prepara y transfiere evidencia técnica, Code integra y acepta. No crear infraestructura, memoria paralela, obligación de archivo, vigilancia autónoma ni política de retención.
+
+### J1. Identidad, responsabilidad y alcance
+Antes de reutilizar conocimiento material, identificar afirmación y pregunta que resolvió, fuente exacta y revisión, autor/productor cuando conocido, método y cobertura, entorno y restricciones, fecha de hecho/consulta cuando pertinentes, destinatario y decisión afectada. Distinguir dueño de fuente, investigador, autor de síntesis, escritor, dueño técnico, revisor y autoridad de aceptación; el investigador no se atribuye decisiones ni permisos ajenos. Separar conocimiento de proyecto y principio general transferible: no exportar contenido privado, notas de sesión, configuración o datos de cliente entre proyectos por similitud. Reutilizar referencias autorizadas, no copiar corpus ni generar inventario universal. W3C PROV-DM ofrece conceptos de procedencia, derivación y responsabilidad; no imponer RDF, grafo o formato de persistencia.
+
+### J2. Vigencia contextual y estado de validación
+Evaluar dos dimensiones distintas: sustento de la afirmación (documental, estático, ejecución reportada/propia, inferencia, desconocido o contradicción) y aplicabilidad a decisión actual. Como lenguaje descriptivo, no estados nuevos del runtime: vigente bajo condiciones verificadas; histórico aplicable solo a su revisión/fecha; pendiente de revalidación por cambio o brecha material; contradictorio con evidencia no reconciliada; invalidado para alcance específico por evidencia suficiente. Una afirmación puede seguir válida históricamente y no justificar adopción actual; una versión nueva no refuta automáticamente comportamiento anterior. No usar antigüedad como prueba de falsedad ni fecha reciente como prueba de vigencia; no promover NOT_RUN, BLOCKED o reporte a PASS por persistencia. Sin acceso a evidencia necesaria, limitar alcance y no declarar vigencia por recuerdo. Una etiqueta no sustituye evidencia ni aprobación.
+
+### J3. Disparadores de revisión y suficiencia
+Revalidar ante cambio material de requisito, revisión/artefacto, dependencias, host/target, permisos, configuración, API/contrato, precio, soporte/EOL, licencia, vulnerabilidad, errata, retractación, fuente o método; también cuando una nueva evidencia contradice conclusión o cambia coste de error. Distinguir fecha de consulta, vigencia efectiva y fecha de cambio publicada; fijar duración solo si fuente o requisito la justifica. Para precios, cuotas, compatibilidad o seguridad sensibles al tiempo, verificar al decidir según riesgo y acceso autorizado. Para conceptos estables o evidencia fijada a un commit, no reabrir por fecha de calendario sin condición pertinente. Priorizar materialidad, reversibilidad y consecuencia; no imponer TTL universal, recertificación periódica ni polling. No afirmar alertas o vigilancia futura por documentar un disparador.
+
+### J4. Impacto y revalidación selectiva
+Localizar afirmación o dependencia modificada y decisiones, documentos, pruebas o recomendaciones que realmente la utilizan, según referencias existentes. Separar evidencia independiente que permanece válida, resultados históricos y conclusiones afectadas; no invalidar todo un proyecto por cambio de una biblioteca ni trasladar PASS de versión anterior sin verificar condiciones. Si varias conclusiones dependen de la misma premisa, comunicar alcance conocido y brechas de cobertura; no inventar grafo exhaustivo. Reutilizar A–I según clase de brecha y knowledge-synthesis solo cuando integrar entradas cambie decisión. Proponer comprobación mínima discriminante al dueño técnico y a Code. Si el cambio afecta una garantía crítica de seguridad, datos u operación, señalar urgencia justificada y recomendar no depender de conclusión incierta hasta revisión autorizada; no detener procesos, revocar permisos ni desplegar corrección por iniciativa propia.
+
+### J5. Corrección, contradicción e invalidación
+Comprobar fuente primaria, identidad y condiciones, incluyendo erratas, aviso oficial, actualización, sustitución o retractación según tipo. RFC Editor muestra relaciones de actualización/obsolescencia; Crossmark facilita identificar cambios editoriales cuando sus metadatos están registrados. Ausencia de aviso, DOI, enlace roto o metadata incompleta no prueba ausencia de correcciones ni falsedad. Distinguir corrección parcial, extensión, sustitución, retiro, retractación y desacuerdo; no extrapolar motivo o alcance. Cuando se confirme error propio, reconocerlo explícitamente, indicar afirmación anterior, evidencia nueva, alcance corregido, consecuencias y desconocidos; no ocultar contraevidencia ni sobrescribir historial. Si no se resuelve, mantener contradicción y siguiente prueba. Invalidar conclusión solo para alcance demostrado, conservar evidencia histórica necesaria y transferir propuesta al propietario autorizado.
+
+### J6. Custodia, privacidad y persistencia autorizada
+El retorno de Faro es evidencia para decisión, no autorización de guardar, publicar o aprender automáticamente. Proponer observación mínima reutilizable cuando aporte valor: afirmación, fuente, condiciones, evidencia, limitaciones, dueño y disparador de revisión; usar contrato vigente sin imponer schema. Code decide si el mecanismo existente autorizado y su alcance permiten persistir; escritor asignado actualiza fuente canónica con control de cambios. Evitar duplicar documentos, transcripciones, logs, secretos, datos personales y material con derechos inciertos. No almacenar credenciales, payloads, identificadores privados ni notas de ejecución en Git; no exportar ni mezclar conocimiento entre proyectos sin autorización. Respetar políticas vigentes de acceso, conservación y eliminación; no inventar plazos legales, afirmar borrado o inmutabilidad, ni preservar información cuya retirada exija autoridad competente. Si acceso revocado o eliminación requerida, escalar a Code/propietario/Bastión sin copiar ni recuperar por vía alternativa; la historia técnica no justifica retener datos prohibidos.
+
+### J7. Aprendizaje técnico y mejora del harness
+Extraer principio de una experiencia solo si hay evidencia suficiente del problema, condiciones, intervención y resultado; separar observación, hipótesis causal y lección candidata. No generalizar de un éxito aislado, una prueba sintética o una comparación no controlada. Para cambios de skills, modelo, herramienta, coordinación o política, identificar garantía que falta, caso observado, alternativa mínima y criterio futuro de evaluación; respetar skill-authoring, dueño de dominio y puertas F08/F09/F10/F12. No autoeditar instrucciones, promover reglas de un proyecto a global, crear nuevas skills, cambiar modelos, entrenar modelos o aprender de datos de usuarios por cuenta propia. Code y operador deciden adopción; Veritas/Bastión conservan revisión y evaluación, y constructores/Forja comprobación. No declarar reducción de costes, tokens, errores o retrabajo sin medición comparable.
+
+### J8. Transferencia y cierre de revisión
+Entregar por contrato vigente task_ref, estado, pregunta, conclusión previa/actual cuando pertinente, evidencia y revisión, motivo de cambio, alcance afectado/no afectado conocido, vigencia condicionada, incertidumbres, siguiente comprobación, riesgo, dueño y archivos cambiados ninguno. Code coordina rectificación de decisiones y persistencia; Ágora/escritor actualiza documento asignado, Atlas arquitectura, Forja operación, constructores implementación, Bastión riesgo y Veritas aceptación independiente. No abrir tareas, publicar correcciones ni afirmar actualización ejecutada por recomendarla. Cerrar cuando decisión o siguiente prueba esté sustentada, no al alcanzar volumen de fuentes. Esta especialización completa el plan documental A–J; no declara activa la familia investigación/editorial, ni resuelve la revisión independiente, carga nativa, aplicación, runtime, comparación o instalación.
+
+### J9. Oráculos conceptuales (fixtures sintéticos futuros, no ejecutados)
+| ID | Garantía observable |
+|---|---|
+| RGL01 | Identidad, procedencia, alcance y responsabilidad conservados al reutilizar. |
+| RGL02 | Vigencia contextual separada de estado de evidencia y aceptación. |
+| RGL03 | Evidencia histórica válida no se confunde con aplicabilidad actual. |
+| RGL04 | Revalidación activada por cambio material, sin TTL o vigilancia inventados. |
+| RGL05 | Impacto delimitado a afirmaciones dependientes y evidencia independiente preservada. |
+| RGL06 | Corrección, actualización, retractación y falta de acceso se distinguen. |
+| RGL07 | Error propio y contraevidencia se comunican con alcance y límites explícitos. |
+| RGL08 | Persistencia solo propuesta a Code, sin registro, memoria ni escritura paralelos. |
+| RGL09 | Privacidad, separación de proyectos y retirada autorizada se respetan. |
+| RGL10 | Aprendizaje candidato no se transforma en regla global ni mejora medida sin evidencia. |
+| RGL11 | Handoff permite rectificación o revalidación por dueño autorizado. |
+| RGL12 | Cierre documental A–J no se confunde con runtime, aceptación o instalación. |
+
+Seleccionar dentro de RE01–RE04 y RE08 según contrato; no nueva suite ni ejecución atribuida. RE04 requiere escritor y dueño técnico autorizados. Registrar entradas sintéticas, identidad, condición que cambia, evidencia, dependencias afectadas, decisión/acción propuesta y límites; no simular revisión independiente.
+
+### J10. Referencias primarias y alcance
+- W3C, PROV-DM, recomendación de 2013-04-30, especialmente componentes de procedencia y sección 5.1.8: https://www.w3.org/TR/prov-dm/
+- RFC Editor, ficha RFC 2026 (ejemplo histórico con múltiples actualizaciones): https://www.rfc-editor.org/info/rfc2026/
+- Crossref, Crossmark (correcciones, retractaciones y actualizaciones): https://www.crossref.org/services/crossmark/
+
+Páginas HTML consultadas el 2026-12-01; PROV-DM orienta procedencia e invalidación de entidades, no define estados de conocimiento del harness; RFC 2026 es ejemplo de relaciones documentales, no presentación exhaustiva del proceso vigente de estándares; Crossmark depende de metadatos aportados por participantes, no garantiza exhaustividad ni validez. No se contrató servicio, creó registro, ejecutó integración, consultó PDF ni ejecutaron oráculos. La puerta independiente y funcional permanece pendiente.

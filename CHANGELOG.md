@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.275.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.276.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -920,6 +920,12 @@ Especialización documental 0.1.0; Faro 0.2.7, technical-documentation y referen
 ## F08 — Faro: Comparative Technology & Decision Intelligence
 Especialización documental 0.1.0; Faro 0.2.8, technical-documentation y referencia 0.9.0, candidato Faro 0.8.0, familia investigación/editorial 0.9.0, catálogo 0.132.0, F08 0.121.0, manifiesto 0.218.0. Comparación de alternativas, multicriterio, sensibilidad, benchmarks, costes de ciclo de vida, sostenibilidad y evaluación de herramientas/modelos; doce oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 8/10; Atlas, Ágora, habilidades comunes, F12, especializaciones previas, permisos y contrato preservados. Sin instalación, compras, mediciones, runtime ni revisión independiente.
 
+## F08 — Faro: Knowledge Synthesis & Technical Documentation Intelligence
+Especialización documental 0.1.0; Faro 0.2.9, technical-documentation y referencia 0.10.0, candidato Faro 0.9.0, familia investigación/editorial 0.10.0, catálogo 0.133.0, F08 0.122.0, manifiesto 0.219.0. Síntesis técnica trazable, compresión sin pérdida de garantías, reutilización contextual, documentación por audiencia, fuente canónica y transferencia verificable; doce oráculos conceptuales RE01–RE04/RE08, no ejecutados. Plan 9/10; knowledge-synthesis, team-context-recovery, Ágora, habilidades comunes, permisos y contrato preservados. Sin nuevo almacenamiento, instalación, runtime ni revisión independiente.
+
+## F08 — Faro: Research Governance & Knowledge Lifecycle
+Especialización documental 0.1.0; Faro 0.2.10, technical-documentation y referencia 0.11.0, candidato Faro 0.10.0, familia investigación/editorial 0.11.0, catálogo 0.134.0, F08 0.123.0, manifiesto 0.220.0. Vigencia contextual, procedencia, invalidación selectiva, correcciones, conservación histórica, transferencia de aprendizaje y custodia autorizada; doce oráculos conceptuales RE01–RE04/RE08 no ejecutados. Faro 10/10 DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING; familia aún en progreso, Ágora, habilidades comunes, permisos y contrato preservados. Sin nuevo almacenamiento, vigilancia, aprendizaje automático, instalación, runtime ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -952,3 +958,6 @@ Especialización documental 0.1.0; Faro 0.2.8, technical-documentation y referen
 
 ## 2026-12-01 — LIRO-02-R1 continuidad multimodal
 - Aclaración aprobada: online, híbrido y offline como modalidades complementarias; restricciones offline limitadas a ese modo. Catálogo de trece módulos RunOnWeb conservado, con preparación individual, idiomas, tamaños orientativos, límites y fuentes. Sin duplicar motores, instalar recursos ni ejecutar inferencia. Revisión documental; runtime NOT_RUN en este delta.
+
+## 2026-12-01 — LIRO-03 planificación de modelos
+- Candidato determinista para trece módulos: modalidades, identidad, licencia, hardware, memoria/disco y adquisición autorizada; reutilización local o conectada sin motor redundante. 13/13 pruebas sintéticas PASS Node 22.16.0 Linux; suite integral no reejecutada. Reconciliación con main preservando trabajo de Faro; sin instalación ni certificación real. Revisión independiente pendiente.

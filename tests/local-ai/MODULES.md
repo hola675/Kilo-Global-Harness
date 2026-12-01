@@ -1,5 +1,5 @@
 # RunOnWeb — catálogo completo y continuidad
-Versión: 0.1.0 | Fecha: 2026-12-01
+Versión: 0.1.1 | Fecha: 2026-12-01
 Estado: SOURCE_REVIEWED, NO_INSTALL. Fuente fijada https://github.com/midudev/runonweb.ai/tree/878f193348e76af50d97c539972ef383f6be824e (README, packages/web/src/data/models.ts, exports del SDK). Tamaños de descarga orientativos declarados por upstream; no equivalen a RAM/VRAM. Licencias por variante pendientes de auditoría. Todos conservados; ninguno certificado en runtime real.
 
 | Módulo | Función y uso | Descarga orientativa | Consideraciones |
@@ -22,3 +22,5 @@ Estado: SOURCE_REVIEWED, NO_INSTALL. Fuente fijada https://github.com/midudev/ru
 SOURCE_REVIEWED -> PACKAGE_APPROVED -> CONNECTED_VERIFIED -> OFFLINE_VERIFIED cuando sea viable. Las dos verificaciones runtime son independientes: no exigir OFFLINE_VERIFIED para operar conectado de forma autorizada. No asumir que todas usan el cargador común. Registrar backend, variante, fuentes y licencia, recursos auxiliares, tamaño real, hashes, idioma, memoria pico, calidad, modo autorizado y resultado. Registrar UNAVAILABLE temporalmente con motivo; conservar catálogo. Un solo SDK especializado; no introducir otro motor por falta temporal de recursos.
 
 Prioridad de preparación sugerida: OCR small, embeddings, traducción por pares y transcripción multilingüe por utilidad en español; después visión, voz y generación según demanda. Prioridad no es exclusión ni autorización de descarga. Kilo y herramientas externas conservan sus funciones online propias. No equiparar descargar pesos a enviar datos del usuario. Aislamiento técnico obligatorio para certificar modo offline; conexión autorizada y fuente aprobada para modo online/híbrido. No prometer disponibilidad permanente de funciones externas ni continuidad de agentes sin un modelo local efectivo.
+
+LIRO-03: model-manager.mjs planifica disponibilidad de las trece familias en online/híbrido/offline, con backend explícito y evidencia de variante aportada por caller confiable. No instala ni activa; ver MODEL-MANAGER.md.
