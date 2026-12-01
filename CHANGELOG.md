@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.273.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.274.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -946,3 +946,6 @@ Especialización documental 0.1.0; Faro 0.2.8, technical-documentation y referen
 
 ## 2026-12-01 — LIRO-01 responsable único
 - Retirada del adaptador Ollama y seis pruebas específicas; composición RunOnWeb única y backend explícito, nueva prueba negativa. 61/61 pruebas y seis guardas PASS en Linux Node 22.16.0; verificar blobs remotos. Diagnóstico sin dependencia Ollama; investigación Kilo nativo, extracción PDF/DOCX y preparación offline, sin instalaciones ni activación. Windows, inferencia real y revisión independiente pendientes.
+
+## 2026-12-01 — LIRO-02 preparación offline
+- Verificador de manifiesto aprobado y archivos declarados por SHA-256, límites, identidad y rutas; 10/10 pruebas sintéticas PASS Linux Node 22.16.0. Ejecutor incluye nueva suite (reejecución integral pendiente). Carga real, aislamiento de red y Windows no certificados. Sin nuevo motor ni instalación.

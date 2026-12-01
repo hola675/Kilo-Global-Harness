@@ -1,8 +1,8 @@
-// LAI-10 verificación de laboratorio | 0.1.1 | 2026-12-01
+// LAI-10 verificación de laboratorio | 0.1.2 | 2026-12-01
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const cwd=fileURLToPath(new URL('.',import.meta.url));
-const tests=['embedding-provider.test.mjs','runonweb-provider.test.mjs','hybrid-retrieval.test.mjs','index-store.test.mjs','resource-manager.test.mjs','cached-provider.test.mjs','skill-discovery.test.mjs','local-ai-lab.test.mjs'];
+const tests=['embedding-provider.test.mjs','runonweb-provider.test.mjs','hybrid-retrieval.test.mjs','index-store.test.mjs','resource-manager.test.mjs','cached-provider.test.mjs','skill-discovery.test.mjs','local-ai-lab.test.mjs','offline-bundle.test.mjs'];
 const steps=[['--test',...tests],['retrieval-baseline.mjs']];
 console.log(JSON.stringify({runtime:process.version,platform:process.platform,arch:process.arch,scope:'synthetic-lab-only'}));
 for(const args of steps){
