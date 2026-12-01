@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.287.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.297.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -979,3 +979,102 @@ environment-intelligence 0.2.0: frontera de ejecución, permisos y recursos efec
 
 ## F08 — inteligencia contextual 05: dominio empresarial
 business-domain-intelligence 0.2.0: autoridad, vocabulario situado, identidad de operaciones, hechos e incertidumbre, invariantes, excepciones, vigencia y transferencia semántica. Candidata contextual 0.10.0, catálogo 0.152.0, F08 0.141.0, manifiesto 0.238.0. BD01–BD08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Cinco refinamientos focalizados del autor, conciliación transversal e independiente pendientes, expansión suspendida. Sin nueva habilidad, modelo, registro, permisos, política, instalación, ejecución ni certificación.
+
+## 2026-11-30 — LAI-01 descubrimiento
+- Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
+- Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
+
+## 2026-11-30 — LAI-02/03/04 laboratorio
+- Recuperación: baseline lexical sintética, diez consultas y seis guardas; contrato de embeddings y ranking coseno.
+- Proveedores: adaptadores experimentales Ollama y RunOnWeb, nueve y ocho pruebas simuladas respectivamente; fuente RunOnWeb fijada, bloqueo de activación real hasta aislamiento y auditoría de pesos. Runtime NOT_RUN; sin instalación ni MCP nuevo.
+
+## 2026-12-01 — LAI-05/06 laboratorio
+- Recuperación híbrida: fusión de rankings, prioridad exacta, fallback lexical, diez pruebas diseñadas.
+- Índices: PoC SQLite en memoria, claves por proyecto/modelo/documento, invalidación SHA-256 y siete pruebas diseñadas. Sin persistencia en disco, instalación ni integración Kilo. Runtime NOT_RUN.
+
+## 2026-12-01 — LAI-07 recursos
+- Admisión por perfil y RAM estimada, concurrencia unitaria, cuarentena ante timeout; caché FIFO acotada de embeddings. 14/14 pruebas simuladas PASS en Node 22.16.0 Linux, cinco blobs remotos coincidentes. Sin certificación Windows, inferencia real, integración SQLite ni revisión independiente.
+
+## 2026-12-01 — LAI-08 recomendación contextual
+- Recomendador experimental de cinco habilidades propias por señales npm, objetivo explícito, IDs autorizados y catálogo confiable; comprobación SHA-256 de bytes, sin carga automática ni nuevo catálogo global. Node 22.16.0 Linux: 10/10 PASS sintético, dos blobs remotos MATCH. Integración nativa, comparación diferencial, Windows y revisión independiente pendientes.
+
+## 2026-12-01 — LAI-09 composición
+- Laboratorio opt-in: recuperación híbrida, caché SQLite en memoria, admisión de inferencia, cuarentena y cierre seguro lógico. Node 22.16.0 Linux: 7/7 PASS con proveedor simulado, siete blobs remotos MATCH. Integración efectiva Kilo, permisos por rol, inferencia, Windows y revisión independiente pendientes; no MCP ni activación global.
+
+## 2026-12-01 — LAI-10 certificación limitada
+- 65/65 pruebas iniciales y 6 guardas PASS; corrección de puntuación en recuperación híbrida 0.1.1, regresión añadida, 66/66 PASS y seis guardas PASS en Linux Node 22.16.0. Ejecutor de laboratorio y evidencia; base textual 8/10. Reconciliación con main preservando cambios de Faro. Windows, proveedores reales, revisión independiente e integración efectiva pendientes; sin instalación ni release.
+
+## 2026-12-01 — LIRO-01 responsable único
+- Retirada del adaptador Ollama y seis pruebas específicas; composición RunOnWeb única y backend explícito, nueva prueba negativa. 61/61 pruebas y seis guardas PASS en Linux Node 22.16.0; verificar blobs remotos. Diagnóstico sin dependencia Ollama; investigación Kilo nativo, extracción PDF/DOCX y preparación offline, sin instalaciones ni activación. Windows, inferencia real y revisión independiente pendientes.
+
+## 2026-12-01 — LIRO-02 preparación offline
+- Verificador de manifiesto aprobado y archivos declarados por SHA-256, límites, identidad y rutas; 10/10 pruebas sintéticas PASS Linux Node 22.16.0. Ejecutor incluye nueva suite (reejecución integral pendiente). Carga real, aislamiento de red y Windows no certificados. Sin nuevo motor ni instalación.
+
+## 2026-12-01 — LIRO-02-R1 continuidad multimodal
+- Aclaración aprobada: online, híbrido y offline como modalidades complementarias; restricciones offline limitadas a ese modo. Catálogo de trece módulos RunOnWeb conservado, con preparación individual, idiomas, tamaños orientativos, límites y fuentes. Sin duplicar motores, instalar recursos ni ejecutar inferencia. Revisión documental; runtime NOT_RUN en este delta.
+
+## 2026-12-01 — LIRO-03 planificación de modelos
+- Candidato determinista para trece módulos: modalidades, identidad, licencia, hardware, memoria/disco y adquisición autorizada; reutilización local o conectada sin motor redundante. 13/13 pruebas sintéticas PASS Node 22.16.0 Linux; suite integral no reejecutada. Reconciliación con main preservando trabajo de Faro; sin instalación ni certificación real. Revisión independiente pendiente.
+
+## 2026-12-01 — LIRO-04 inteligencia documental
+- Planificador por documento/página, extracción nativa primero, OCR RunOnWeb condicionado a evidencia y modalidad; 14 pruebas nuevas, reejecución integral 98/98 PASS, seis guardas PASS en Linux Node 22.16.0. Sin extracción real, instalación, red o integración Kilo. Revisión independiente pendiente.
+
+## 2026-12-01 — LIRO-05 capacidades nativas
+- Diagnóstico existente 0.2.0: identidad y hash de binarios CLI/Desktop indicados, sin ejecutar ni resolver Kilo desde PATH. Fuentes oficiales actuales y pruebas focalizadas F09/LIRO; Conda, GGUF, tool calling y semantic_search sujetos a evidencia efectiva. Windows y runtime NOT_RUN; sin instalaciones, servicios, cambios de permisos ni revisión independiente.
+
+## 2026-12-01 — LIRO-05 reconciliación
+- Incorporada revisión documental concurrente de Faro desde main, sin alterar los seis blobs ajenos al changelog. No supone fusión en main ni revisión independiente.
+
+## 2026-12-01 — LIRO-06 optimización de contexto y recursos
+- Índice lexical privado por instancia, validación de arrays dispersos, límites explícitos de admisión con reserva y cuarentena preservadas; composición adaptada sin otro proveedor. 37/37 pruebas focales y 105/105 integrales PASS, seis guardas PASS en Linux Node 22.16.0; benchmark sintético mediana 1971.36 ms a 8.18 ms con resultados idénticos, no acredita ahorro de tokens. Windows, inferencia real y revisión independiente pendientes.
+
+## 2026-12-01 — LIRO-06 reconciliación
+- Incorporada actualización concurrente del perfil editorial desde main, preservando los cinco blobs ajenos al changelog y la suite de laboratorio ya probada. No supone fusión en main ni revisión independiente.
+
+## 2026-12-01 — LIRO-06 segunda reconciliación
+- Incorporados cambios concurrentes adicionales de main, sin alterar los archivos de laboratorio ya probados. Integración en main y revisión independiente pendientes.
+
+## 2026-12-01 — LIRO-07 seguridad y aceptación limitada
+- Cuarentena de RunOnWeb ante limpieza no acreditable o fallida, snapshot de lote, validación de backend y forma/tamaño de salida antes de conversión; composición conserva recuperación textual. 23/23 focales, 111/111 integrales y seis guardas PASS Linux Node 22.16.0. Contrato de aceptación y revisión independiente, sin instalación ni certificación operativa. Windows, Kilo y RunOnWeb real pendientes.
+
+## 2026-12-01 — LIRO-07 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los blobs de laboratorio probados. Revisión independiente y aceptación de integración pendientes.
+
+## 2026-12-01 — OP-01 evidencia reproducible
+- Ejecutor de certificación 0.2.0: TAP estricto, baseline congelado, informe JSON, SHA256 antes/después y omisión Windows explícita. Ocho nuevas pruebas, 119/119 integrales y seis guardas PASS en Linux Node 22.16.0. Protocolo Windows sin instalación; Windows real, Kilo y revisión independiente pendientes.
+
+## 2026-12-01 — OP-01 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 26 blobs de laboratorio probados. Integración y revisión independiente pendientes.
+
+## 2026-12-01 — OP-02 preparación controlada de RunOnWeb
+- Transformación mínima de TextEmbedder exacto upstream, ruta local y revisión explícitas, espera de dispose, forma de lote y escritura sin sobrescritura; fuente adaptada probada con loader sintético (6/6). Cinco pruebas nuevas, 124/124 integrales y seis guardas PASS Linux Node 22.16.0. Ejecutor 0.2.1, 28 blobs verificados. SDK/dependencias/pesos reales no instalados; Windows, inferencia real, aislamiento y revisión independiente pendientes.
+
+## 2026-12-01 — OP-02 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 28 blobs probados. Integración y revisión independiente pendientes.
+
+## 2026-12-01 — OP-03 auditoría de módulos
+- Revisión de 13 interfaces RunOnWeb y criterios de evaluación por variante; VALIDATE_LOCAL explícito con paquete, licencia, hardware y egress requeridos; VALIDATE_OCR separa primera evaluación de adquisición y extracción. BEN2 WebGPU candidato condicionado; rechazo de identificador coercible. Siete regresiones, 34/34 focales y 131/131 integrales, seis guardas PASS Linux Node 22.16.0. Inferencia real, Windows, Kilo y revisión independiente pendientes.
+
+## 2026-12-01 — OP-03 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 28 blobs probados. Integración y revisión independiente pendientes.
+
+## 2026-12-01 — OP-04 continuidad adaptativa
+- Estado de operación explícito, bloqueo conservador de reenvío y permiso conectado separado de adquisición; conservación de unidades documentales independientes, sin nuevo registro de tareas. Siete regresiones, 41/41 focales y 138/138 integrales, seis guardas PASS Linux Node 22.16.0. Continuidad real, Windows, Kilo y revisión independiente pendientes.
+
+## 2026-12-01 — OP-05 integración por competencia
+- Handoff de Code y nueve especialistas, 13 módulos RunOnWeb contemplados, referencias de skills existentes, piloto y pruebas negativas. Sin cambios de permisos, perfiles ni código de laboratorio. Evidencia OP-04 preservada, no reejecutada. Reconciliado main concurrente, integración nativa y revisión independiente pendientes.
+
+## 2026-12-01 — OP-06 revisión propia y consistencia TAP
+- Corrección reproducida de resumen TAP sin resultados individuales: validar cabecera, ordinales y resultados antes del plan; tres regresiones, 11/11 focales PASS Linux Node 22.16.0. Compatibilidad con TAP real de fixture de formato; suite integral 141 esperados NOT_RUN. Encargo independiente no despachado por falta de Kilo nativo; preservar cambios concurrentes de main, sin fusión.
+
+## 2026-12-01 — OP-06 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 28 blobs del candidato. Suite integral actual y revisión independiente pendientes; sin fusión.
+
+## 2026-12-01 — OP-06-R1 conciliación y verificación focal
+- Reejecución del validador 11/11 PASS, dos blobs exactos, Linux Node 22.16.0. Conservados cambios concurrentes de main. Suite integral actual, revisión independiente y fusión pendientes; sin activación.
+
+## 2026-12-01 — OP-07 integración de laboratorio autorizada
+- El usuario autoriza integrar PR #178 en main antes de completar la suite integral y revisión independiente. Alcance exclusivo de laboratorio inactivo; verificaciones pendientes, sin certificación operativa, instalación, activación global ni avance de puertas F09/F10/F11. Se preserva trabajo concurrente de main y los 28 blobs de código del candidato.
+
+## 2026-12-01 — OP-07 reconciliación final
+- Preservado avance concurrente de main antes de fusión autorizada; código de laboratorio intacto y validaciones pendientes.
