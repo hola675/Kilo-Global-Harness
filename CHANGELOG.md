@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.263.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.264.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -907,3 +907,6 @@ Especialización documental 0.1.0; Faro 0.2.3, technical-documentation y referen
 
 ## F08 — Faro: Technology & Compatibility Intelligence
 Especialización documental 0.1.0; Faro 0.2.4, technical-documentation y referencia 0.5.0, candidato Faro 0.4.0, familia investigación/editorial 0.5.0, catálogo 0.128.0, F08 0.117.0, manifiesto 0.214.0. Host/target, hardware/ABI, toolchain, dependencias, WebView, Tauri, Android, Windows/Linux, legado y migración; doce oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 4/10; Ágora, habilidades comunes, especializaciones previas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Faro: API & Integration Research Intelligence
+Especialización documental 0.1.0; Faro 0.2.5, technical-documentation y referencia 0.6.0, candidato Faro 0.5.0, familia investigación/editorial 0.6.0, catálogo 0.129.0, F08 0.118.0, manifiesto 0.215.0. Contratos, protocolos, eventos, identidad, límites, idempotencia, conciliación, SDK, IPC, local-first e IT/OT; doce oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 5/10; Ágora, habilidades comunes, especializaciones previas, permisos y contrato preservados. Sin instalación, llamadas a servicios, runtime ni revisión independiente.

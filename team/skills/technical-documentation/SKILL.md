@@ -2,7 +2,7 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   last_modified: "2026-11-30"
 ---
 
@@ -39,3 +39,6 @@ Consultar sección C de research-documentation-intelligence para investigación 
 
 ## 9. Technology & Compatibility Intelligence — Faro
 Consultar sección D de research-documentation-intelligence para incertidumbre material de compatibilidad de plataformas, hardware, runtimes, SDK, toolchains, bibliotecas, motores web, periféricos o migraciones. Reutilizar identidad de project-intelligence y technology-adaptation sin duplicar inventario; contrastar fuentes primarias de versiones reales y combinación host/target, requisitos directos/transitivos, configuración y garantías afectadas. Separar soporte declarado, compatibilidad inferida, artefacto compilado, instalación y ejecución observada; identificar límites de emulación y recursos. No asumir soporte de Chromium/WebView, Android API/ABI o PowerShell por nombre; no bajar seguridad o requisitos funcionales para resolver incompatibilidad. RE01–RE03 y RE08 según contrato, sin nuevos casos. Faro entrega hechos, condiciones, incertidumbre y comprobación mínima sin operar; Forja verifica entorno, constructores adaptan, Atlas decide arquitectura, Bastión revisa seguridad y Veritas aceptación. Ágora conserva secciones 1–5.
+
+## 10. API & Integration Research Intelligence — Faro
+Consultar sección E de research-documentation-intelligence ante incertidumbre material de contrato de proveedor, API, SDK, protocolo o integración. Fijar versión, entorno, actores, autoridad, operación, esquemas y condiciones; contrastar semántica, errores, límites, autenticación/autorización, entrega, orden, duplicados, resultados inciertos, compatibilidad y conciliación con fuentes exactas. No equiparar especificación, SDK, ejemplo, HTTP 2xx, ACK, evento recibido o disponibilidad anunciada con efecto confirmado. Reutilizar A–D según brecha y RE01–RE03/RE08 según contrato. integration-contracts, backend-api y local-first-sync conservan diseño, implementación y garantías; tool-mcp-discovery capacidad efectiva. Faro investiga sin editar, ejecutar solicitudes, conectar servicios, autenticar, instalar o delegar; Ágora conserva secciones 1–5. Code asigna verificación y aceptación; no imponer canal ni crear suite o registro nuevo.

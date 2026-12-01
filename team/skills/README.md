@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.128.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.129.0 | Última modificación: 2026-11-30
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -332,3 +332,6 @@ Especialización documental 0.1.0 en technical-documentation 0.4.0, research-doc
 
 ## Faro — Technology & Compatibility Intelligence
 Especialización documental 0.1.0 en technical-documentation 0.5.0, research-documentation-intelligence 0.5.0 y Faro 0.2.4: compatibilidad por host/target, ISA/ABI, toolchains, dependencias transitivas, motores web, Tauri, Android, Windows/Linux, legado/offline/OT, alternativas y evidencia. Cuatro de diez especializaciones documentadas; technology-adaptation conserva adaptación, project-intelligence contexto y especialistas construcción/operación/aceptación. Ágora y RE01–RE08 preservados, independiente pendiente, runtime NOT_RUN, no instalable.
+
+## Faro — API & Integration Research Intelligence
+Especialización documental 0.1.0 en technical-documentation 0.6.0, research-documentation-intelligence 0.6.0 y Faro 0.2.5: contratos, HTTP/OpenAPI, GraphQL/RPC, eventos/AsyncAPI, identidad, cuotas, idempotencia, conciliación, SDK, IPC, local-first e IT/OT. Cinco de diez especializaciones documentadas; integration-contracts, backend-api, local-first-sync y tool-mcp-discovery conservan responsabilidades. Ágora y RE01–RE08 preservados, independiente pendiente, runtime NOT_RUN, no instalable.
