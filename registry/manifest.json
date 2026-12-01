@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.233.0",
+    "version": "0.234.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.136.0",
+    "version": "0.137.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7402,15 +7402,15 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.5.0",
+      "version": "0.6.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
       "skills": [
         {
           "path": "team/skills/project-intelligence/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/codebase-navigation/SKILL.md",
@@ -7658,7 +7658,38 @@
         }
       ],
       "plannedProfiles": 20,
-      "plannedHardeningCapabilities": 10
+      "plannedHardeningCapabilities": 10,
+      "projectIntelligenceRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "529ce390fa47217cdfb63c2b54283b90c24b21ff",
+        "baseBlob": "71d21ee28f2eab4fc2846f6587b4a4f0c1cd9117",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "root/worktree/module/publication identity",
+          "residual question and authority boundaries",
+          "facts and selective invalidation",
+          "shared context and quality adoption boundary"
+        ],
+        "cases": [
+          "PI01",
+          "PI02",
+          "PI03",
+          "PI04",
+          "PI05",
+          "PI06",
+          "PI07",
+          "PI08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      }
     },
     "audit": {
       "version": "0.1.0",

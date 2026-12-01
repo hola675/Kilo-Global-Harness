@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.282.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.283.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -964,3 +964,6 @@ Especialización documental 0.1.0, Ágora 0.2.10, editorial-writing y editorial-
 
 ## F08 — conciliación transversal de los nueve especialistas
 team-routing 0.6.0: nueve competencias y ocho fronteras mixtas por resultado, autoridad, escritor, evidencia y aceptación; conserva selección N1–N4 y reparto proporcional. Lumen 0.4.2 aclara revisión independiente frente a aceptación de Code; Forja 0.3.1 separa representación/interacción de estados de contenido textual. Nueve frontmatters intactos, siete perfiles sin modificación, tres skills vecinas de equipo y política 0.24.0 intactas; seis contratos de familia y casos existentes preservados. Inventario de agentes 0.20.0, catálogo de skills 0.147.0, candidata común 0.8.0, F08 0.136.0, manifiesto 0.233.0. Conciliación focalizada del autor, independiente pendiente, AUD07 sigue PENDING_CROSS_REVIEW, expansionHold true, runtime NOT_RUN. Sin nueva skill, suite, política, delegación, instalación ni certificación.
+
+## F08 — inteligencia contextual 01: comprensión del proyecto
+project-intelligence 0.2.0: identidad de raíz/worktree/módulo/destino, reconocimiento proporcional por incógnita residual, hechos con alcance y vigencia, base compartida y delimitación de adopción de calidad. Candidata contextual 0.6.0, catálogo 0.148.0, F08 0.137.0, manifiesto 0.234.0. PI01–PI08 y los 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, permisos, política, marcador, instalación, ejecución ni certificación.

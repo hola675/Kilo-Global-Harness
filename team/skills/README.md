@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.147.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.148.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -50,7 +50,7 @@ Selección por necesidad residual: si el procedimiento común o especializado ya
 | [environment-intelligence](environment-intelligence/SKILL.md) | Condiciones efectivas de ejecución inciertas. |
 | [business-domain-intelligence](business-domain-intelligence/SKILL.md) | Semántica o reglas del negocio desconocidas o contradictorias. |
 
-Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. Las cinco candidatas 0.1.0 no son instalables; 40 casos NOT_RUN.
+Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. project-intelligence 0.2.0: refinamiento focalizado del autor; las otras cuatro conservan 0.1.0. Las cinco candidatas no son instalables; 40 casos NOT_RUN.
 
 Inventario actual: 13 comunes + 21 especializadas + 6 complementarias + 5 contextuales = 45 redactadas. F11 no cuenta como redactada. Ampliaciones suspendidas hasta dictamen de auditoría; 20 perfiles y diez capacidades de blindaje son propuestas, no cuotas.
 
@@ -389,3 +389,6 @@ Especialización documental 0.1.0 en Ágora 0.2.10, editorial-writing y editoria
 
 ## F08 — conciliación transversal de especialistas
 team-routing 0.6.0 conserva N1–N4, readiness y selección contextual; amplía criterios de reparto de los nueve roles y ocho fronteras mixtas sin duplicar team-task-contract 0.3.0, team-coordination 0.4.0 ni team-context-recovery 0.3.0. Precisiones de Lumen 0.4.2 y Forja 0.3.1; inventario de perfiles en team/agents/README.md 0.20.0. Candidata común 0.8.0; 13 comunes, 21 especializadas, seis complementarias y cinco contextuales sin ampliación. Casos existentes y evidencias históricas conservados, sin nueva suite, permisos, política, servicio, scheduler o instalación. Conciliación focalizada del autor, independiente pendiente, runtime NOT_RUN; no cerrar AUD07 ni levantar expansionHold.
+
+## F08 — inteligencia contextual 01: comprensión del proyecto
+project-intelligence 0.2.0: identidad raíz/worktree/módulo/destino, descubrimiento por pregunta residual, hechos con alcance y vigencia, base compartida mediante contrato y frontera con calidad y otras cuatro contextuales. PI01–PI08 preservados, revisión documental focalizada del autor, investigación previa reutilizada sin revalidación externa. Sin nueva skill, referencia, marcador, política, permisos ni dependencia runtime; independiente pendiente, runtime NOT_RUN. Candidata contextual 0.6.0; expansión suspendida.
