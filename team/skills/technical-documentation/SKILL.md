@@ -2,7 +2,7 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   last_modified: "2026-11-30"
 ---
 
@@ -30,3 +30,6 @@ Faro devuelve pregunta, conclusión y referencias verificables por afirmación, 
 
 ## 6. Research Methodology & Evidence Intelligence — Faro
 Para una pregunta material de investigación, consultar sección A de research-documentation-intelligence según la brecha concreta: definición de pregunta, selección y procedencia de fuentes, contraste, incertidumbre, vigencia o transferencia de evidencia. Identificar la afirmación que cambiaría la decisión y el criterio de suficiencia antes de ampliar búsqueda; abrir fuentes exactas cuando haya acceso autorizado, distinguir extracto de lectura y vincular cada conclusión a versión/condición verificadas. No imponer cuotas de fuentes, consenso por mayoría, puntuaciones de confianza inventadas ni expedientes obligatorios. Mantener RE01–RE03 y RE08 según contrato, sin nuevos casos. Faro no edita ni ejecuta; Ágora conserva íntegro el procedimiento de redacción asignada de las secciones 1–5 y no adquiere permiso web/shell. Code decide aceptación y persistencia; no declarar validación independiente ni ejecución por consulta documental.
+
+## 7. Primary Source & Standards Intelligence — Faro
+Consultar sección B de research-documentation-intelligence ante incertidumbre material de documentación oficial, estándar, especificación, versión, errata, soporte o requisito técnico. Fijar organismo, identificador, edición/revisión, estado, fecha, sección y alcance; contrastar texto normativo e informativo, relaciones de actualización/sustitución, versión objetivo, condiciones de aplicabilidad y evidencia real. Distinguir acceso a ficha/extracto de lectura de requisito completo; no inferir obligación, conformidad, certificación ni compatibilidad por nombre o versión reciente. Reutilizar sección A para procedencia y suficiencia; RE01–RE03 y RE08 según contrato. Faro investiga sin editar, ejecutar, comprar ni acceder fuera de autorización; Ágora conserva las secciones 1–5 y límites de escritura. Code decide y coordina; Atlas, Bastión, Forja y expertos competentes conservan responsabilidades.

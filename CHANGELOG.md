@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.260.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.261.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -898,3 +898,6 @@ Bastión 0.4.0, threat-modeling 0.11.0, dependency-audit 0.2.1, referencias 0.10
 
 ## F08 — Faro: Research Methodology & Evidence Intelligence
 Especialización documental 0.1.0; Faro 0.2.1, technical-documentation y referencia 0.2.0, candidato Faro 0.1.0, familia investigación/editorial 0.2.0, catálogo 0.125.0, F08 0.114.0, manifiesto 0.211.0. Pregunta, suficiencia, fuentes, procedencia, contraste, incertidumbre, vigencia y transferencia; diez oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 1/10; se conserva procedimiento compartido de Ágora, editorial-writing, permisos y contrato. Revisión histórica etiquetada como tal; sin instalación, runtime ni revisión independiente.
+
+## F08 — Faro: Primary Source & Standards Intelligence
+Especialización documental 0.1.0; Faro 0.2.2, technical-documentation y referencia 0.3.0, candidato Faro 0.2.0, familia investigación/editorial 0.3.0, catálogo 0.126.0, F08 0.115.0, manifiesto 0.212.0. Identidad normativa, estado, erratas, versiones, aplicabilidad, soporte y contraste; diez oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 2/10; Ágora, especialización anterior, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.
