@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.273.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.274.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -937,3 +937,6 @@ Especialización documental 0.1.0, Ágora 0.2.2, editorial-writing y editorial-i
 
 ## F08 — Ágora: UX Writing & Content Design
 Especialización documental 0.1.0, Ágora 0.2.3, editorial-writing y editorial-intelligence 0.4.0, candidato Ágora 0.3.0, familia investigación/editorial 0.15.0, catálogo 0.138.0, F08 0.127.0, manifiesto 0.224.0. Microcopy, navegación, formularios, errores, estados, conciliación, confirmaciones, ayuda, onboarding, notificaciones, conversación y contenido adaptable en Crystal World. Doce oráculos UXC01–UXC12 conceptuales; tres de diez especializaciones documentadas. RE01–RE08, Faro, technical-documentation, Lumen, UX/UI/Crystal World, permisos y expansión del catálogo preservados. Sin nueva skill, pruebas, runtime, instalación ni revisión independiente.
+
+## F08 — Ágora: Professional Communication Intelligence
+Especialización documental 0.1.0, Ágora 0.2.4, editorial-writing y editorial-intelligence 0.5.0, candidato Ágora 0.4.0, familia investigación/editorial 0.16.0, catálogo 0.139.0, F08 0.128.0, manifiesto 0.225.0. Comunicación profesional por canal y autoridad, solicitudes, acuerdos, soporte, reuniones, informes, incidentes, negociación y privacidad. Doce oráculos PCI01–PCI12 conceptuales; cuatro de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, coordinación, permisos y expansión del catálogo preservados. Sin nueva skill, envío, publicación de mensajes, agenda, CRM, pruebas, runtime, instalación ni revisión independiente.
