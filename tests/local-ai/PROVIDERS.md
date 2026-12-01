@@ -1,0 +1,6 @@
+# Proveedores de embeddings — LAI-03
+Versión: 0.1.0 | Fecha: 2026-11-30
+
+Candidato experimental, no servicio MCP ni integración global. Contrato embed(input) -> vectores normalizados; identidad modelo/digest explícita, lote máximo 32, longitud máxima 4096 caracteres, dimensión máxima 8192. Ranking coseno determinista. Adaptador Ollama usa /api/tags, /api/show y /api/embed en loopback fijo, sin redirecciones ni descarga, timeout por petición, límite de respuesta, sin truncamiento silencioso y keep_alive=0. Este último solicita descarga, no prueba liberación física. Una instancia admite una operación; no es una cuota global. Inventario y metadatos son controles preliminares, no autenticación del servicio ni garantía frente a cambios concurrentes o egress del servidor. Para inferencia real exigir Ollama local confiable, modelo local auditado, digest observado, red externa bloqueada y autorización. No usar datos de clientes.
+
+Pruebas simuladas: node --test tests/local-ai/embedding-provider.test.mjs. No requieren Ollama. Estado inicial NOT_RUN hasta evidencia. Inferencia, RunOnWeb, compatibilidad Windows, benchmarking y revisión independiente pendientes. API primaria: https://github.com/ollama/ollama/blob/main/docs/api.md ; RunOnWeb: https://github.com/midudev/runonweb.ai . No instalar dependencias ni activar modelos.
