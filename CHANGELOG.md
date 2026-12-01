@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.280.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.281.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -929,6 +929,9 @@ Especialización documental 0.1.0; Faro 0.2.10, technical-documentation y refere
 ## F08 — Faro: revisión y conciliación documental integral
 Faro 0.3.0, technical-documentation 0.12.0, referencia 0.11.1, candidato Faro 0.11.0, familia investigación/editorial 0.12.0, catálogo 0.135.0, inventario de roles 0.18.0, F08 0.124.0, manifiesto 0.221.0. Consolidación del autor: perfil y selector contextual de diez especializaciones, A–J y 116 oráculos preservados, aclaración de autoría de ejecución, coordinación board/todo sin edición y nomenclatura MCP; versiones F05/F06 y especializaciones históricas distinguidas. Permisos, contrato RE01–RE08, familia editorial y habilidades comunes preservados. Sin revalidación externa de todas las fuentes, nueva skill, instalación, runtime, medición de tokens ni revisión independiente.
 
+## F08 — Ágora: Editorial Methodology & Language Intelligence
+Especialización documental 0.1.0, Ágora 0.2.1, editorial-writing y editorial-intelligence 0.2.0, candidato Ágora 0.1.0, familia investigación/editorial 0.13.0, catálogo 0.136.0, F08 0.125.0, manifiesto 0.222.0. Inicia plan de diez especializaciones: intención, destinatario, fidelidad semántica, nivel de intervención, estructura, naturalidad, registro, revisión por capas y transferencia. Doce oráculos EML01–EML12 conceptuales, RE01–RE08 preservados. Faro, shared technical-documentation, permisos, habilidades comunes y expansión del catálogo intactos. Sin nueva skill, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -976,3 +979,6 @@ Faro 0.3.0, technical-documentation 0.12.0, referencia 0.11.1, candidato Faro 0.
 
 ## 2026-12-01 — LIRO-06 optimización de contexto y recursos
 - Índice lexical privado por instancia, validación de arrays dispersos, límites explícitos de admisión con reserva y cuarentena preservadas; composición adaptada sin otro proveedor. 37/37 pruebas focales y 105/105 integrales PASS, seis guardas PASS en Linux Node 22.16.0; benchmark sintético mediana 1971.36 ms a 8.18 ms con resultados idénticos, no acredita ahorro de tokens. Windows, inferencia real y revisión independiente pendientes.
+
+## 2026-12-01 — LIRO-06 reconciliación
+- Incorporada actualización concurrente del perfil editorial desde main, preservando los cinco blobs ajenos al changelog y la suite de laboratorio ya probada. No supone fusión en main ni revisión independiente.
