@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.276.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.277.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -961,3 +961,6 @@ Especialización documental 0.1.0; Faro 0.2.10, technical-documentation y refere
 
 ## 2026-12-01 — LIRO-03 planificación de modelos
 - Candidato determinista para trece módulos: modalidades, identidad, licencia, hardware, memoria/disco y adquisición autorizada; reutilización local o conectada sin motor redundante. 13/13 pruebas sintéticas PASS Node 22.16.0 Linux; suite integral no reejecutada. Reconciliación con main preservando trabajo de Faro; sin instalación ni certificación real. Revisión independiente pendiente.
+
+## 2026-12-01 — LIRO-04 inteligencia documental
+- Planificador por documento/página, extracción nativa primero, OCR RunOnWeb condicionado a evidencia y modalidad; 14 pruebas nuevas, reejecución integral 98/98 PASS, seis guardas PASS en Linux Node 22.16.0. Sin extracción real, instalación, red o integración Kilo. Revisión independiente pendiente.
