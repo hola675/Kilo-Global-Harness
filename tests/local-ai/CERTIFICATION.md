@@ -1,10 +1,10 @@
 # LAI-10 — certificación limitada y puertas pendientes
-Versión: 0.13.0 | Fecha: 2026-12-01
+Versión: 0.14.0 | Fecha: 2026-12-01
 
 Evidencia histórica LAI-10: LAB_PASS_LIMITED, NO_INSTALL. Base de pruebas inicial c942d00a91839deb9ea8225b078a8f9f059d7ca1: 65/65 tests y 6/6 guardas, 18 blobs de código coincidentes. Reproducción de defecto: 'Preservar contexto.' no devolvía resultado para 'contexto'. Corrección 0.1.1 de tokenización final, prueba de regresión incluyendo ruta y consulta de solo puntuación. Reejecución 66/66 PASS, 6/6 guardas PASS, ejecutor certify.mjs salida 0 en Node 22.16.0 Linux x64. Fixture baseline SHA256 ff66cfee8eb3d7a24b4cceb0b08d13d003affc0be6edb31c2d52dead473e636e; top1=0.8, recall@3=0.8, MRR@3=0.8; dos paráfrasis sin resultado. Hash SHA256 salida del ejecutor local a8e92885eddd01c5965042b6cdd42c02fd50e28910cefd8ed00127f0c946a0c2 (no se afirma reproducibilidad byte a byte de tiempos). Blobs corregidos: hybrid-retrieval.mjs 65b1ddaf27397e6ca40f63d1800aaa7ff876941b; hybrid-retrieval.test.mjs d9c83802de447ad0d638fb14e32530036ff07da8; certify.mjs 4805db73967e0b3eb258f3293edc9e55a72fb796. Verificar contra Git antes de atribuir resultado a revisión final.
 
 ## Validación local Windows
-En checkout de la rama candidata revisado por operador: `node --version`; `node tests/local-ai/certify.mjs`; comprobar código de salida 0, 138 tests previstos en Linux y 6 guardas; en Windows se espera una omisión explícita de enlace simbólico, 137 PASS y estado LAB_PASS_WITH_EXPECTED_SKIP. Diagnóstico de solo lectura: `powershell.exe -NoProfile -File scripts/Diagnosticar-KiloLocalAI.ps1`. No se instalan paquetes ni modelos. No tocar configuración global ni perfil Desktop. La prueba simulada no certifica ausencia de tráfico de SDK real.
+En checkout de la rama candidata revisado por operador: `node --version`; `node tests/local-ai/certify.mjs`; comprobar código de salida 0, 141 tests previstos en Linux y 6 guardas (reejecución integral NOT_RUN tras OP-06); en Windows se espera una omisión explícita de enlace simbólico, 140 PASS y estado LAB_PASS_WITH_EXPECTED_SKIP. Diagnóstico de solo lectura: `powershell.exe -NoProfile -File scripts/Diagnosticar-KiloLocalAI.ps1`. No se instalan paquetes ni modelos. No tocar configuración global ni perfil Desktop. La prueba simulada no certifica ausencia de tráfico de SDK real.
 
 ## Puertas no satisfechas
 - Windows/Node objetivo, inventario Kilo nativo y permisos efectivos por rol: NOT_RUN.
@@ -216,3 +216,10 @@ Base 4ef52ee791bd3c8ab756170d692408b3dfdb6e1f, 28 archivos de laboratorio. Siete
 
 ## OP-05 — integración por competencia
 Comprobación estática: nueve perfiles, nueve skills de referencia y cinco skills de coordinación presentes en main 876f7dbaeedb08ee6dd39558868ec15c16884edf; 13/13 módulos contemplados en matriz de casos de uso. Identidades en OP-05-SPECIALISTS.md. 28/28 blobs de código coincidentes con evidencia OP-04 antes de publicación; 138/138 pruebas y seis guardas son históricas, no reejecutadas en este delta documental. No invocación real de skills/agentes, Kilo, RunOnWeb ni Windows; revisión independiente NOT_VERIFIED. Sin modificaciones de código, permisos, agentes ni manifest propios.
+
+## OP-06 — consistencia de resultados TAP
+Base 474abc7b5c4abebefe3253c2c9d8b6044eece473. Los dos archivos de la base reconstruidos localmente coinciden con blobs 70d309b62c47c1a1bb78dd329239b5d7fb9075f2 y 17b40cdb420fbfcbc4b758838674dd7e23d36657. Base 8/8 focales PASS; reproducción: validateTap con cabecera de plan 1..138 y resumen completo de 138 PASS sin líneas de resultado devuelve LAB_PASS. Candidato exige cabecera TAP 13, ordinales consecutivos y resultados positivos antes del plan, sin TODO/bailout. Se fortalecen fixtures y se añaden tres regresiones. Node 22.16.0 Linux: 11/11 focales PASS, cero fallos, skips, TODO y cancelaciones, salida 0. SHA256 de salida focal 2fbf95e4c1068667f0a1850f331f77b7de912efb8e691ab0c7f923ca1faed2de (tiempos variables). Ensayo adicional de compatibilidad de formato con TAP generado por Node de 141 casos sintéticos vacíos: validateTap devuelve LAB_PASS; no es prueba de los 141 casos del Harness. Blobs probados modificados:
+- certification-report.mjs e43011dcc46627ce7074423faacf94561a435c08
+- certification-report.test.mjs ffda11b9ae788538a38585a8edaf373c22d1bbed
+
+Los otros 26 blobs del laboratorio se preservan. Suite integral actual 141 esperados, NOT_RUN; 138/138 y seis guardas de OP-04 conservan alcance histórico. No se acredita autenticidad del reporte, parser TAP general, ejecución independiente, Windows, Kilo o inferencia real. Revisión propia solamente. Sin instalación ni activación. Ver ACCEPTANCE.md para encargo pendiente.
