@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.281.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.282.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -932,6 +932,9 @@ Faro 0.3.0, technical-documentation 0.12.0, referencia 0.11.1, candidato Faro 0.
 ## F08 — Ágora: Editorial Methodology & Language Intelligence
 Especialización documental 0.1.0, Ágora 0.2.1, editorial-writing y editorial-intelligence 0.2.0, candidato Ágora 0.1.0, familia investigación/editorial 0.13.0, catálogo 0.136.0, F08 0.125.0, manifiesto 0.222.0. Inicia plan de diez especializaciones: intención, destinatario, fidelidad semántica, nivel de intervención, estructura, naturalidad, registro, revisión por capas y transferencia. Doce oráculos EML01–EML12 conceptuales, RE01–RE08 preservados. Faro, shared technical-documentation, permisos, habilidades comunes y expansión del catálogo intactos. Sin nueva skill, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
 
+## F08 — Ágora: Technical Writing Intelligence
+Especialización documental 0.1.0, Ágora 0.2.2, editorial-writing y editorial-intelligence 0.3.0, candidato Ágora 0.2.0, familia investigación/editorial 0.14.0, catálogo 0.137.0, F08 0.126.0, manifiesto 0.223.0. Documentación técnica según audiencia/tarea, procedimientos, instalación, configuración, código y ejemplos, contratos API/SDK, operación, recuperación, legado/IT-OT, fuente canónica y handoff. Doce oráculos TWI01–TWI12 conceptuales, dos de diez especializaciones documentadas. RE01–RE08, Faro consolidado, technical-documentation compartida, permisos y expansión del catálogo preservados. Sin nueva skill, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -982,3 +985,6 @@ Especialización documental 0.1.0, Ágora 0.2.1, editorial-writing y editorial-i
 
 ## 2026-12-01 — LIRO-06 reconciliación
 - Incorporada actualización concurrente del perfil editorial desde main, preservando los cinco blobs ajenos al changelog y la suite de laboratorio ya probada. No supone fusión en main ni revisión independiente.
+
+## 2026-12-01 — LIRO-06 segunda reconciliación
+- Incorporados cambios concurrentes adicionales de main, sin alterar los archivos de laboratorio ya probados. Integración en main y revisión independiente pendientes.
