@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.152.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.153.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -50,7 +50,9 @@ Selección por necesidad residual: si el procedimiento común o especializado ya
 | [environment-intelligence](environment-intelligence/SKILL.md) | Condiciones efectivas de ejecución inciertas. |
 | [business-domain-intelligence](business-domain-intelligence/SKILL.md) | Semántica o reglas del negocio desconocidas o contradictorias. |
 
-Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. Las cinco habilidades contextuales están en 0.2.0 tras refinamientos focalizados del autor; conciliación transversal e independiente pendientes. Las cinco candidatas no son instalables; 40 casos NOT_RUN.
+Seleccionar por pregunta residual, no por perfil ni familia. Reutilizar evidencia del contrato; no repetir reconocimiento, búsqueda o comprobaciones ya suficientes. La habilidad contextual aporta hechos; la común o especializada conserva su procedimiento y autoridad. Las cinco habilidades contextuales están en 0.2.1 tras conciliación documental del autor; revisión independiente pendiente. Las cinco candidatas no son instalables; 40 casos NOT_RUN.
+
+Selector de desarrollo (no pack ni dependencia runtime): identidad/estructura general → project-intelligence; símbolo/relación/consumidor → codebase-navigation; compatibilidad de tecnología/API/target → technology-adaptation; condición efectiva de proceso/entorno → environment-intelligence; significado/regla/autoridad empresarial → business-domain-intelligence. Una ruta conocida con consumidores desconocidos sí activa navegación. Si hay preguntas distintas, compartir evidencia vigente por el contrato, no cargar en cascada. Routing conserva reparto, requirements-acceptance aceptación de requisitos, focused-testing adopción de calidad, coordination ejecución y context-recovery continuidad. No confundir viabilidad, compatibilidad, semántica ni cobertura con certificación.
 
 Inventario actual: 13 comunes + 21 especializadas + 6 complementarias + 5 contextuales = 45 redactadas. F11 no cuenta como redactada. Ampliaciones suspendidas hasta dictamen de auditoría; 20 perfiles y diez capacidades de blindaje son propuestas, no cuotas.
 
@@ -404,3 +406,6 @@ environment-intelligence 0.2.0: frontera de ejecución, permisos efectivos, recu
 
 ## F08 — inteligencia contextual 05: dominio empresarial
 business-domain-intelligence 0.2.0: autoridad y vocabulario situado, identidad de operaciones y hechos confirmados, incertidumbre y reconciliación, invariantes y vigencia, excepciones y transferencia semántica a especialistas. BD01–BD08 preservados; investigación previa reutilizada sin revalidación externa. Candidata contextual 0.10.0; cinco de cinco refinamientos focalizados del autor, conciliación transversal e independiente pendientes, runtime NOT_RUN. Sin nueva skill, modelo, registro, política, permisos ni dependencia; expansión suspendida.
+
+## F08 — conciliación transversal contextual
+Cinco habilidades 0.2.1, candidata contextual 0.11.0: selector por incógnita residual, precisión de navegación con ruta conocida/consumidores desconocidos, compatibilidad acotada y autoridad semántica frente a ejecución. Reducción de 34214 a 31317 caracteres JS, no tokens medidos. Procedimientos autónomos, 40 casos NOT_RUN e historial 0.2.0 preservados; contraste focalizado con política y skills de dirección, revisión independiente pendiente. Sin nueva skill, referencia, herramienta, permiso, instalación ni cambio de puertas.

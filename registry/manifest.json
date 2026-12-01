@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.238.0",
+    "version": "0.239.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.141.0",
+    "version": "0.142.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7402,35 +7402,35 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.10.0",
+      "version": "0.11.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
       "skills": [
         {
           "path": "team/skills/project-intelligence/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/codebase-navigation/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/technology-adaptation/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/environment-intelligence/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/business-domain-intelligence/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         }
       ],
       "sources": [
@@ -7807,6 +7807,122 @@
           "BD08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "crossReconciliation": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "67f999f50c0daf1d150bb9213a07038df5143c74",
+        "status": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING",
+        "skills": [
+          {
+            "path": "team/skills/project-intelligence/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "dcc2a2ae3e2aee3da1ec41ade2f92b7c3bb82b58",
+            "beforeCharacters": 6229,
+            "afterCharacters": 5615
+          },
+          {
+            "path": "team/skills/codebase-navigation/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "f428d28175f4fe8da794b1e623c0a74d290a5b02",
+            "beforeCharacters": 6072,
+            "afterCharacters": 5527
+          },
+          {
+            "path": "team/skills/technology-adaptation/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "5d0cc9c34aa8d2598063172958a34fa537975cd4",
+            "beforeCharacters": 7171,
+            "afterCharacters": 6582
+          },
+          {
+            "path": "team/skills/environment-intelligence/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "95ff9a4a0d4390e5239ef8846897dd638eefd86f",
+            "beforeCharacters": 7340,
+            "afterCharacters": 6628
+          },
+          {
+            "path": "team/skills/business-domain-intelligence/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "eda4bede7de1c871019e8759821360db8df71009",
+            "beforeCharacters": 7402,
+            "afterCharacters": 6965
+          }
+        ],
+        "findings": [
+          "CN activation: known path does not imply known consumers",
+          "TA distinguishes compatible within demonstrated scope from conditional compatibility",
+          "BD describes semantic obligation, not execution ownership",
+          "PI and EI separate project identity from process boundary",
+          "Removed repeated discovery, evidence, stop and handoff clauses; retained standalone procedures"
+        ],
+        "selector": "Residual question; no mandatory sequence or pack; catalog is development-only",
+        "reviewedNeighborExcerpts": [
+          "team-routing",
+          "team-task-contract",
+          "skill-authoring",
+          "team/policies/AGENTS.md"
+        ],
+        "size": {
+          "unit": "JavaScript UTF-16 code units",
+          "before": 34214,
+          "after": 31317,
+          "notTokenMeasurement": true
+        },
+        "cases": [
+          "PI01",
+          "PI02",
+          "PI03",
+          "PI04",
+          "PI05",
+          "PI06",
+          "PI07",
+          "PI08",
+          "CN01",
+          "CN02",
+          "CN03",
+          "CN04",
+          "CN05",
+          "CN06",
+          "CN07",
+          "CN08",
+          "TA01",
+          "TA02",
+          "TA03",
+          "TA04",
+          "TA05",
+          "TA06",
+          "TA07",
+          "TA08",
+          "EI01",
+          "EI02",
+          "EI03",
+          "EI04",
+          "EI05",
+          "EI06",
+          "EI07",
+          "EI08",
+          "BD01",
+          "BD02",
+          "BD03",
+          "BD04",
+          "BD05",
+          "BD06",
+          "BD07",
+          "BD08"
+        ],
         "nativeLoad": "NOT_RUN",
         "application": "NOT_RUN",
         "runtime": "NOT_RUN",

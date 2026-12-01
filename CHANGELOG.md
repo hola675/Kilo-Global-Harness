@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.297.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.298.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1078,3 +1078,6 @@ business-domain-intelligence 0.2.0: autoridad, vocabulario situado, identidad de
 
 ## 2026-12-01 — OP-07 reconciliación final
 - Preservado avance concurrente de main antes de fusión autorizada; código de laboratorio intacto y validaciones pendientes.
+
+## F08 — conciliación transversal de las cinco habilidades contextuales
+Cinco candidatas 0.2.1: selector por pregunta residual, límites de navegación con ruta conocida, compatibilidad dentro del alcance demostrado, autoridad semántica y separación de identidad de proyecto/entorno efectivo. Depuración de instrucciones repetidas, 34214 a 31317 caracteres JS (no tokens); procedimientos autónomos y 40 casos NOT_RUN conservados. Candidata contextual 0.11.0, catálogo 0.153.0, F08 0.142.0, manifiesto 0.239.0. Base main 67f999f50c0daf1d150bb9213a07038df5143c74; trabajo concurrente LIRO/OP preservado. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, referencia, instalación, ejecución ni certificación.
