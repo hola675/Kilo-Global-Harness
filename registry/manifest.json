@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.235.0",
+    "version": "0.236.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.138.0",
+    "version": "0.139.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7402,7 +7402,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.7.0",
+      "version": "0.8.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -7419,8 +7419,8 @@
         },
         {
           "path": "team/skills/technology-adaptation/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/environment-intelligence/SKILL.md",
@@ -7712,6 +7712,37 @@
           "CN06",
           "CN07",
           "CN08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "technologyAdaptationRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "5146858b2afcebfdbd403c97bb8a86de0e8c5070",
+        "baseBlob": "e6bb8ac4e9601cef4e116b23419c8f3ef62e2ce2",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "effective technology identity and variant boundaries",
+          "claim-specific source and evidence",
+          "material API ABI resolution build and runtime compatibility",
+          "reversible adaptation and offline uncertainty"
+        ],
+        "cases": [
+          "TA01",
+          "TA02",
+          "TA03",
+          "TA04",
+          "TA05",
+          "TA06",
+          "TA07",
+          "TA08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.284.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.285.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -970,3 +970,6 @@ project-intelligence 0.2.0: identidad de raíz/worktree/módulo/destino, reconoc
 
 ## F08 — inteligencia contextual 02: navegación por código
 codebase-navigation 0.2.0: búsqueda dirigida por pregunta residual, alcance efectivo del índice, fallback textual, identidad de símbolos, fuente de generación, consumidores materiales y revalidación selectiva de anclas. Candidata contextual 0.7.0, catálogo 0.149.0, F08 0.138.0, manifiesto 0.235.0. CN01–CN08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, índice, permisos, política, instalación, ejecución ni certificación.
+
+## F08 — inteligencia contextual 03: adaptación tecnológica
+technology-adaptation 0.2.0: identidad y variantes efectivas, evidencia por afirmación, fronteras de API/ABI, resolución, build, target, alternativas reversibles y condiciones offline. Candidata contextual 0.8.0, catálogo 0.150.0, F08 0.139.0, manifiesto 0.236.0. TA01–TA08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, dependencia, migración, permisos, política, instalación, ejecución ni certificación.
