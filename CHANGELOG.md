@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.296.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.297.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -977,6 +977,9 @@ technology-adaptation 0.2.0: identidad y variantes efectivas, evidencia por afir
 ## F08 — inteligencia contextual 04: entorno efectivo
 environment-intelligence 0.2.0: frontera de ejecución, permisos y recursos efectivos, restricciones de alimentación, conectividad por proceso/destino, alternativas offline, continuidad y vigencia selectiva. Candidata contextual 0.9.0, catálogo 0.151.0, F08 0.140.0, manifiesto 0.237.0. EI01–EI08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, configuración, infraestructura, permisos, política, instalación, ejecución ni certificación.
 
+## F08 — inteligencia contextual 05: dominio empresarial
+business-domain-intelligence 0.2.0: autoridad, vocabulario situado, identidad de operaciones, hechos e incertidumbre, invariantes, excepciones, vigencia y transferencia semántica. Candidata contextual 0.10.0, catálogo 0.152.0, F08 0.141.0, manifiesto 0.238.0. BD01–BD08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Cinco refinamientos focalizados del autor, conciliación transversal e independiente pendientes, expansión suspendida. Sin nueva habilidad, modelo, registro, permisos, política, instalación, ejecución ni certificación.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -1072,3 +1075,6 @@ environment-intelligence 0.2.0: frontera de ejecución, permisos y recursos efec
 
 ## 2026-12-01 — OP-07 integración de laboratorio autorizada
 - El usuario autoriza integrar PR #178 en main antes de completar la suite integral y revisión independiente. Alcance exclusivo de laboratorio inactivo; verificaciones pendientes, sin certificación operativa, instalación, activación global ni avance de puertas F09/F10/F11. Se preserva trabajo concurrente de main y los 28 blobs de código del candidato.
+
+## 2026-12-01 — OP-07 reconciliación final
+- Preservado avance concurrente de main antes de fusión autorizada; código de laboratorio intacto y validaciones pendientes.

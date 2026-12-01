@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.237.0",
+    "version": "0.238.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.140.0",
+    "version": "0.141.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7402,7 +7402,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -7429,8 +7429,8 @@
         },
         {
           "path": "team/skills/business-domain-intelligence/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         }
       ],
       "sources": [
@@ -7774,6 +7774,37 @@
           "EI06",
           "EI07",
           "EI08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "businessDomainIntelligenceRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "1729b1b2a3a6cebee1f0ea0739550795cf72dc4b",
+        "baseBlob": "0946d8f57c63b1aa3587bbe269c4187da9d718a9",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "business authority and contextual vocabulary",
+          "operation identity confirmed facts and uncertain outcomes",
+          "invariants exceptions and temporal validity",
+          "shared semantic handoff and independent responsibilities"
+        ],
+        "cases": [
+          "BD01",
+          "BD02",
+          "BD03",
+          "BD04",
+          "BD05",
+          "BD06",
+          "BD07",
+          "BD08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",
