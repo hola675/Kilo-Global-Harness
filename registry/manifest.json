@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.236.0",
+    "version": "0.237.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.139.0",
+    "version": "0.140.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7402,7 +7402,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.8.0",
+      "version": "0.9.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -7424,8 +7424,8 @@
         },
         {
           "path": "team/skills/environment-intelligence/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/business-domain-intelligence/SKILL.md",
@@ -7743,6 +7743,37 @@
           "TA06",
           "TA07",
           "TA08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "environmentIntelligenceRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "b83c39c1dda56faa0bb58b86e3e8213de332b243",
+        "baseBlob": "d1815b9f3f1e61beba7746141fc805d8e26fcf7a",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "execution boundary and effective permissions",
+          "effective resources and operator constraints",
+          "process-specific connectivity and offline conditions",
+          "independent work continuity and selective revalidation"
+        ],
+        "cases": [
+          "EI01",
+          "EI02",
+          "EI03",
+          "EI04",
+          "EI05",
+          "EI06",
+          "EI07",
+          "EI08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",
