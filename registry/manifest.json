@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.244.0",
+    "version": "0.245.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.147.0",
+    "version": "0.148.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7092,7 +7092,7 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.13.0",
+      "version": "0.14.0",
       "status": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
@@ -7124,8 +7124,8 @@
         },
         {
           "path": "team/skills/resource-optimization/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         }
       ],
       "sources": [
@@ -7575,6 +7575,45 @@
           "KS06",
           "KS07",
           "KS08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "resourceOptimizationRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "76301920cae075e801eb00fe87a209645764c773",
+        "baseBlob": "7747c8db6a366daf3f904246c2d223e9fde68776",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "attributable resource measurement and valid reuse",
+          "focused context deterministic operations and traceable batching",
+          "useful concurrency and conditional local remote hybrid execution",
+          "proportional effort and preserved verification guarantees"
+        ],
+        "reviewedNeighbors": [
+          "knowledge-synthesis",
+          "environment-intelligence",
+          "team-coordination",
+          "tool-mcp-discovery",
+          "performance-profiling",
+          "docs/LOCAL-AI-DISCOVERY.md"
+        ],
+        "cases": [
+          "RO01",
+          "RO02",
+          "RO03",
+          "RO04",
+          "RO05",
+          "RO06",
+          "RO07",
+          "RO08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",
