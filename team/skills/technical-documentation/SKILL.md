@@ -2,7 +2,7 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   last_modified: "2026-11-30"
 ---
 
@@ -36,3 +36,6 @@ Consultar sección B de research-documentation-intelligence ante incertidumbre m
 
 ## 8. Source Code & Repository Intelligence — Faro
 Consultar sección C de research-documentation-intelligence para investigación material de implementaciones, repositorios, revisiones y patrones. Identificar propietario/repositorio, commit, árbol/objeto, paths y símbolos realmente inspeccionados; contrastar entradas, registro/configuración, rutas de control, dependencias, consumidores, tests y targets según pregunta. Distinguir rama móvil, tag, commit, snapshot de fuentes, artefacto publicado, instalación y ejecución. Registrar cobertura y truncamientos, no declarar lectura completa por inventario. Comparar alternativas por garantías y condiciones equivalentes; extraer principios con procedencia/licencia, no copiar corpus ni código por defecto. Reutilizar A–B solo cuando aporte evidencia distinta; RE01–RE03 y RE08 según contrato. Faro no escribe ni ejecuta; Atlas decide arquitectura, Veritas revisa cambios y Bastión seguridad; Ágora conserva secciones 1–5. Code asigna verificaciones y aceptación.
+
+## 9. Technology & Compatibility Intelligence — Faro
+Consultar sección D de research-documentation-intelligence para incertidumbre material de compatibilidad de plataformas, hardware, runtimes, SDK, toolchains, bibliotecas, motores web, periféricos o migraciones. Reutilizar identidad de project-intelligence y technology-adaptation sin duplicar inventario; contrastar fuentes primarias de versiones reales y combinación host/target, requisitos directos/transitivos, configuración y garantías afectadas. Separar soporte declarado, compatibilidad inferida, artefacto compilado, instalación y ejecución observada; identificar límites de emulación y recursos. No asumir soporte de Chromium/WebView, Android API/ABI o PowerShell por nombre; no bajar seguridad o requisitos funcionales para resolver incompatibilidad. RE01–RE03 y RE08 según contrato, sin nuevos casos. Faro entrega hechos, condiciones, incertidumbre y comprobación mínima sin operar; Forja verifica entorno, constructores adaptan, Atlas decide arquitectura, Bastión revisa seguridad y Veritas aceptación. Ágora conserva secciones 1–5.

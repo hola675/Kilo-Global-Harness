@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.262.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.263.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -904,3 +904,6 @@ Especialización documental 0.1.0; Faro 0.2.2, technical-documentation y referen
 
 ## F08 — Faro: Source Code & Repository Intelligence
 Especialización documental 0.1.0; Faro 0.2.3, technical-documentation y referencia 0.4.0, candidato Faro 0.3.0, familia investigación/editorial 0.4.0, catálogo 0.127.0, F08 0.116.0, manifiesto 0.213.0. Identidad Git, lectura focalizada, trazabilidad estática, historia, artefactos, mantenimiento, harness y transferencia de patrones; doce oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 3/10; Ágora, especializaciones previas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.
+
+## F08 — Faro: Technology & Compatibility Intelligence
+Especialización documental 0.1.0; Faro 0.2.4, technical-documentation y referencia 0.5.0, candidato Faro 0.4.0, familia investigación/editorial 0.5.0, catálogo 0.128.0, F08 0.117.0, manifiesto 0.214.0. Host/target, hardware/ABI, toolchain, dependencias, WebView, Tauri, Android, Windows/Linux, legado y migración; doce oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 4/10; Ágora, habilidades comunes, especializaciones previas, permisos y contrato preservados. Sin instalación, runtime ni revisión independiente.

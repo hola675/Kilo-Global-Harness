@@ -1,5 +1,5 @@
 # Faro Research Intelligence — evidencia y transferencia documental
-Versión del archivo: 0.4.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.5.0 | Última modificación: 2026-11-30
 
 Referencia propia de technical-documentation; no motor de búsqueda, plantilla obligatoria ni permiso. Seleccionar por afirmación, audiencia y coste de error.
 | ID | Contexto | Evidencia y decisión |
@@ -164,3 +164,59 @@ Seleccionar dentro de RE01–RE03 y RE08; no nueva suite ni ejecución atribuida
 - GitHub Docs, About repository graphs: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
 
 Fuentes oficiales identificadas y contrastadas mediante resultados de búsqueda el 2026-11-30; comprobar revisión y alcance cuando se utilicen. Los enlaces a documentación de Git no autorizan ejecutar comandos; los grafos de GitHub dependen de visibilidad, configuración y cobertura. No afirmar que fuente archivada reproduce binario distribuido ni que metadatos de comunidad certifican calidad. No instalar, clonar, ejecutar, escribir ni ampliar permisos por consultar esta referencia.
+
+## D. Technology & Compatibility Intelligence
+Especialización documental 0.1.0 de Faro. Aplicar FR01–FR06 y FR10 según pregunta, RE01–RE03 y RE08 según contrato. Reutilizar sección A para procedencia, B para versión/soporte y C para código cuando aporten evidencia distinta. project-intelligence establece contexto y technology-adaptation gobierna adaptación tecnológica; Faro profundiza contraste documental sin sustituir sus procedimientos, operar entornos o decidir stack.
+
+### D1. Pregunta de compatibilidad y perfil mínimo
+Identificar capacidad requerida, garantía afectada, versión objetivo, restricción excluyente, entorno de desarrollo/build y entorno de instalación/ejecución. Reutilizar inventario autorizado vigente; solicitar a Code solo datos faltantes que cambien conclusión. Según necesidad, distinguir SO/edición/build, kernel, arquitectura física, ISA y extensiones, bitness de SO/proceso, ABI/target, libc, SDK/runtime, compilador/linker, drivers, gestor de paquetes, features/configuración, recursos, conectividad y periféricos. No asumir que CPU de 64 bits implica userland o ABI de 64 bits, ni que nombre comercial identifica revisión de dispositivo. Separar mínimos del proveedor, recomendados, requisito funcional y límites acordados de recursos; no inventar RAM, rendimiento, disponibilidad ni versiones. No recopilar seriales, secretos o inventario privado innecesario ni ejecutar diagnóstico.
+
+### D2. Restricciones directas y transitivas
+Fijar componente, identidad de paquete, versión solicitada, resuelta, instalada y efectiva; contrastar manifiesto/lockfile y documentación exacta, registro, release, código/flags según pregunta. Distinguir dependencia normal, opcional, de desarrollo, build y runtime, variantes por plataforma/arquitectura y dependencias nativas. Examinar restricciones API, ABI, formato, versión de toolchain, sistema operativo, runtime y componentes transitivos que limiten la capacidad. Para Rust contrastar rust-version/MSRV declarado, versión real de Cargo/rustc, edition, features, target triple, linker y bibliotecas de sistema; nivel de soporte del target no garantiza que todas las crates o plugins funcionen. Para Node y gestores contrastar versión de Node, gestor, engines, os/cpu/libc cuando aplicables, módulos nativos y ABI, scripts y condiciones de instalación; semántica y enforcement dependen de la versión/configuración del gestor. No inferir funcionamiento por resolución, lockfile, instalación reportada, SemVer o build aislado. No ejecutar resolución mutable, regenerar lockfiles, instalar ni recomendar latest indiscriminadamente.
+
+### D3. Web, escritorio y motores integrados
+Relacionar sintaxis JavaScript emitida, módulos, APIs DOM/Web, CSS, formatos de recursos y accesibilidad funcional con motor y versión reales, target de transpile, polyfills y fallback disponibles. MDN/Baseline y datos de compatibilidad orientan capacidad declarada por característica, no sustituyen prueba en WebView, hardware antiguo, políticas o rendimiento; no asumir soporte por marca, viewport o User-Agent. Diferenciar transpilar sintaxis, polyfill de API y capacidad del motor no sustituible; una comprobación de feature aislada no demuestra recorrido completo. Para Tauri contrastar versión de CLI, crates, plugins, features, configuración/capabilities, toolchain y requisitos por target; distinguir WebView2 Runtime de navegador Edge, Evergreen de Fixed Version, WebKitGTK y motor móvil efectivo. No fijar universalmente una versión mínima de Tauri/WebView; consultar documentación correspondiente a proyecto y artefacto. Para perfiles antiguos/nuevos conservar contratos funcionales, autorización, legibilidad y accesibilidad; evaluar mejora progresiva o alternativa conservadora sin imponer degradación visual ni eliminar garantías. Lumen decide implementación UI y Forja plataforma nativa bajo Code; Faro aporta evidencia.
+
+### D4. Android, hardware y dispositivos heterogéneos
+Distinguir versión Android y nivel API, minSdkVersion, targetSdkVersion, compileSdk, compatibilidad de SDK/NDK/JDK/Gradle/AGP según versión, ABI del dispositivo y bibliotecas nativas realmente empaquetadas; contrastar identidad y firma del paquete, requisitos de instalación y actualización sin ejecutar ni afirmar aceptación del sistema. targetSdk no es versión mínima ni prueba de ejecución en todas las versiones; compileSdk no habilita por sí solo APIs en dispositivos antiguos. Verificar requisitos por fabricante, modelo y revisión, firmware, servicios, permisos efectivos, WebView y periféricos (impresora, escáner, almacenamiento, interfaces industriales) según alcance. Distinguir existencia de SDK de soporte de dispositivo/firmware/licencia, emulación de hardware real y API pública de extensión propietaria. Para recursos limitados identificar presupuesto existente, condiciones representativas y evidencia necesaria; no recomendar root, bypass de firma, reducción de seguridad, cambios de firmware o uso de dispositivos reales por investigación.
+
+### D5. Windows, Linux, entornos locales y legado
+En Windows distinguir SO, arquitectura de proceso, dependencias MSVC/.NET, runtime, Windows PowerShell 5.1 frente a PowerShell 7, CMD, módulos, rutas, encoding y disponibilidad de binarios/API; consultar versiones aplicables, no sustituir contrato autocontenido por otro shell. En Linux distinguir distribución/release, kernel, libc/ABI, dependencias de sistema, init, permisos y namespace/contenedor; una imagen o host compatible no prueba compatibilidad de periferia ni del target. Para ejecución offline/local-first contrastar dependencias de instalación/arranque, artefactos, cachés, actualizaciones, certificados, reloj, persistencia, conectividad intermitente y recuperación cuando pertinentes. Para IT/OT identificar modelo, firmware, interfaz, protocolo, licencia, topología autorizada, seguridad física y requerimientos sectoriales; no inferir interoperabilidad por conector/protocolo común ni consultar servicios industriales reales. Distinguir investigación de requisitos de permiso para operar. No degradar TLS, autenticación, firma, interlocks ni consistencia por compatibilidad; escalar conflicto a Code, Bastión y operador competente.
+
+### D6. Matriz mínima y alternativas de migración
+Para garantía material, comparar solo combinaciones que cambian resultado: target, versiones, configuración, dependencias, capacidad requerida, condición documentada, evidencia y límite. Identificar restricción que excluye alternativa, compatibilidad condicional, contradicción y dato faltante. Distinguir soporte declarado por proveedor, compatibilidad inferida con premisas, compilación reportada, instalación reportada y ejecución observada/aportada; no dar PASS de runtime por lectura estática, emulación, host distinto o una muestra de dispositivo. Comparar conservar versión/stack, actualización mínima compatible, adaptador/fallback, migración gradual o sustitución cuando exista brecha; considerar coste operativo, soporte, dependencias, datos, seguridad, licencia, reversibilidad y consumidores sin inventar estimaciones. Si cambio estructural, Atlas decide por architecture-decisions; si operación/toolchain, Forja verifica; para datos y contratos Prisma/Nexo; Bastión riesgo de cadena de suministro, Veritas aceptación y oráculos. No imponer matriz exhaustiva ni prototipo obligatorio; elegir comprobación mínima que discrimine hipótesis, con entorno y criterio exactos para dueño autorizado.
+
+### D7. Handoff, vigencia y límites
+Entregar a Code capacidad/pregunta, combinación host/target, versiones y fuente exacta por condición, evidencia observada/inferida/reportada, conclusión por alcance, brechas, alternativas, criterio de próxima comprobación y responsable. No presentar recomendación como decisión aprobada ni confundir compatibilidad con soporte, seguridad, rendimiento, mantenimiento o certificación integral. Revalidar solo garantías afectadas por cambios de componente, versión, flags, ABI, motor, dispositivo, política de soporte o nueva evidencia. Consultar fuentes externas solo si expuestas y autorizadas, con consultas minimizadas; no instalar, ejecutar, escribir, delegar, publicar ni ampliar acceso. Si falta fuente o capacidad, devolver evidencia parcial y bloqueo localizado; no crear inventario, catálogo de compatibilidad, herramienta o almacén paralelo. Ágora recibe hechos condicionados y conserva escritura asignada.
+
+### D8. Oráculos conceptuales (fixtures sintéticos futuros, no ejecutados)
+| ID | Garantía observable |
+|---|---|
+| TCI01 | Pregunta delimita garantía, host, target y condiciones relevantes sin inventario redundante. |
+| TCI02 | CPU, bitness, arquitectura de proceso, ABI y target se distinguen. |
+| TCI03 | Versión declarada, resuelta, instalada y efectiva se separan con evidencia. |
+| TCI04 | Requisito transitivo, MSRV, feature o módulo nativo material no queda oculto por resolución exitosa. |
+| TCI05 | Soporte de característica web se contrasta con motor real y límites de transpile/polyfill. |
+| TCI06 | Tauri desktop, WebView y target móvil se evalúan por combinación, sin extrapolar build. |
+| TCI07 | Android min/target/compile SDK, ABI y requisitos de periférico no se confunden. |
+| TCI08 | Compatibilidad PowerShell 5.1/7 o Linux se condiciona a shell/runtime/ABI efectivos. |
+| TCI09 | Emulación, compilación, instalación y ejecución conservan estados de evidencia distintos. |
+| TCI10 | Alternativa de legado/offline preserva seguridad, consistencia y garantías obligatorias. |
+| TCI11 | Migración propuesta compara conservar, adaptar y sustituir con restricciones y reversibilidad. |
+| TCI12 | Handoff permite comprobación mínima por dueño autorizado sin ejecución ni escritura de Faro. |
+
+Seleccionar dentro de RE01–RE03 y RE08 por contrato; no nueva suite ni ejecución atribuida. Registrar pregunta, combinación ficticia, fuente/versiones, condición, evidencia, conclusión, límite y dueño. Distinguir carga, consulta, aplicación y resultado; no simular revisión independiente. Code coordina y acepta; Faro no opera ni certifica.
+
+### D9. Referencias primarias y alcance
+- Rust, Platform Support: https://doc.rust-lang.org/stable/rustc/platform-support.html
+- Cargo, Rust Version: https://doc.rust-lang.org/stable/cargo/reference/rust-version.html
+- npm, package.json: https://docs.npmjs.com/cli/v10/configuring-npm/package-json/
+- Tauri 2, Prerequisites: https://v2.tauri.app/start/prerequisites/
+- Microsoft, Evergreen vs. Fixed Version WebView2 Runtime: https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/evergreen-vs-fixed-version
+- MDN, Baseline compatibility: https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility
+- Android Developers, uses-sdk: https://developer.android.com/guide/topics/manifest/uses-sdk-element.html
+- Android NDK, SDK version properties: https://developer.android.com/ndk/guides/sdk-versions
+- Android NDK, Android ABIs: https://developer.android.com/ndk/guides/abis
+- Microsoft Learn, Differences between Windows PowerShell 5.1 and PowerShell 7.x: https://learn.microsoft.com/en-us/powershell/scripting/whats-new/differences-from-windows-powershell?view=powershell-7.6
+
+Fuentes oficiales identificadas y contrastadas mediante resultados de búsqueda el 2026-11-30; comprobar contenido exacto, versión, soporte y target al aplicar. npm v10 y PowerShell 7.6 son referencias versionadas, no declaración de versión instalada ni última release; documentación stable de Rust y Tauri 2 requiere contraste de revisión. MDN es referencia de compatibilidad, no garantía para dispositivos particulares. No instalar, operar dispositivos, modificar toolchains ni ampliar permisos por consultar esta referencia.
