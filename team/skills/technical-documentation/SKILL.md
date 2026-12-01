@@ -2,7 +2,7 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   last_modified: "2026-11-30"
 ---
 
@@ -42,3 +42,6 @@ Consultar sección D de research-documentation-intelligence para incertidumbre m
 
 ## 10. API & Integration Research Intelligence — Faro
 Consultar sección E de research-documentation-intelligence ante incertidumbre material de contrato de proveedor, API, SDK, protocolo o integración. Fijar versión, entorno, actores, autoridad, operación, esquemas y condiciones; contrastar semántica, errores, límites, autenticación/autorización, entrega, orden, duplicados, resultados inciertos, compatibilidad y conciliación con fuentes exactas. No equiparar especificación, SDK, ejemplo, HTTP 2xx, ACK, evento recibido o disponibilidad anunciada con efecto confirmado. Reutilizar A–D según brecha y RE01–RE03/RE08 según contrato. integration-contracts, backend-api y local-first-sync conservan diseño, implementación y garantías; tool-mcp-discovery capacidad efectiva. Faro investiga sin editar, ejecutar solicitudes, conectar servicios, autenticar, instalar o delegar; Ágora conserva secciones 1–5. Code asigna verificación y aceptación; no imponer canal ni crear suite o registro nuevo.
+
+## 11. Tool & MCP Research Intelligence — Faro
+Consultar sección F de research-documentation-intelligence ante incertidumbre material sobre capacidad, host, herramienta nativa, plugin, MCP, transporte, SDK, esquema, autorización o evolución de protocolo. Contrastar identidad y versión real, fuentes y código fijado, semántica y restricciones; distinguir anunciado, configurado, conectado, expuesto, autorizado e invocado con efecto comprobado. Comparar MCP 2025-11-25 y 2026-07-28 según revisión aplicable, sin equiparar Tasks MCP con Task nativo de Kilo ni deducir soporte de extensiones. tool-mcp-discovery conserva descubrimiento/selección efectiva; team-routing y team-task-contract reparto/contrato; Bastión seguridad, Forja operación y Veritas aceptación. Faro investiga y recomienda condicionalmente, no opera ni concede acceso. RE01–RE03 y RE08 según contrato, Ágora conserva secciones 1–5. F09/F10 siguen pendientes según puertas; no crear conector, catálogo, prueba o herramienta nueva por lectura de esta referencia.
