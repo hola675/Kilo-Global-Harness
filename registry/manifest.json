@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.220.0",
+    "version": "0.221.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.123.0",
+    "version": "0.124.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -6180,7 +6180,7 @@
       }
     },
     "researchEditorialCandidate": {
-      "version": "0.11.0",
+      "version": "0.12.0",
       "last_modified": "2026-12-01",
       "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
       "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
@@ -6192,7 +6192,7 @@
         {
           "id": "technical-documentation",
           "owner": "Faro / Ágora",
-          "version": "0.11.0",
+          "version": "0.12.0",
           "path": "team/skills/technical-documentation/SKILL.md",
           "references": [
             "team/skills/technical-documentation/references/research-documentation-intelligence.md"
@@ -6300,7 +6300,7 @@
       "comparison": "NOT_RUN",
       "installable": false,
       "faroCandidate": {
-        "version": "0.10.0",
+        "version": "0.11.0",
         "last_modified": "2026-12-01",
         "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
         "documentarySpecializations": {
@@ -6322,7 +6322,8 @@
           ],
           "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
           "runtime": "NOT_RUN",
-          "installable": false
+          "installable": false,
+          "consolidation": "AUTHOR_DOCUMENTARY_COMPLETE_INDEPENDENT_PENDING"
         },
         "researchMethodologyEvidenceIntelligence": {
           "version": "0.1.0",
@@ -6422,6 +6423,53 @@
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"
+        },
+        "consolidation": {
+          "version": "0.1.0",
+          "agentVersion": "0.3.0",
+          "baseRevision": "3e38eb7c0b1b80be24d09111e2cdad5b522616f4",
+          "skills": [
+            {
+              "id": "technical-documentation",
+              "version": "0.12.0",
+              "referenceVersion": "0.11.1",
+              "specializedSections": 10
+            }
+          ],
+          "referencePolicy": "EXISTING_REFERENCE_A_J_SELECTIVE_READING_ORACLES_AND_SOURCE_ENTRIES_PRESERVED",
+          "oracles": {
+            "documented": 116,
+            "status": "NOT_RUN",
+            "newCases": false
+          },
+          "sourceReview": "EXISTING_SOURCE_ENTRIES_PRESERVED_EXTERNAL_REVALIDATION_NOT_RUN",
+          "contract": {
+            "path": "tests/F08-RESEARCH-EDITORIAL.md",
+            "version": "0.1.0",
+            "status": "NOT_RUN",
+            "changed": false
+          },
+          "baselinePolicy": "F05_F06_AND_SPECIALIZATION_VERSIONS_HISTORICAL_CURRENT_CANDIDATE_HERE",
+          "review": "AUTHOR_DOCUMENTARY_CONSOLIDATION_INDEPENDENT_PENDING",
+          "runtime": "NOT_RUN_OPERATOR_DEFERRED",
+          "installable": false,
+          "staticCharacterCounts": [
+            {
+              "path": "team/agents/team-research.md",
+              "before": 19946,
+              "after": 10543
+            },
+            {
+              "path": "team/skills/technical-documentation/SKILL.md",
+              "before": 16534,
+              "after": 11103
+            },
+            {
+              "path": "team/skills/technical-documentation/references/research-documentation-intelligence.md",
+              "before": 116325,
+              "after": 116982
+            }
+          ]
         }
       }
     },
