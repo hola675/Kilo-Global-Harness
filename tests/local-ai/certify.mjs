@@ -1,4 +1,4 @@
-// LAI-10 verificación de laboratorio | 0.1.0 | 2026-12-01
+// LAI-10 verificación de laboratorio | 0.1.1 | 2026-12-01
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const cwd=fileURLToPath(new URL('.',import.meta.url));

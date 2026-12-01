@@ -1,20 +1,22 @@
-// LAI-09 composición local de laboratorio | 0.1.0 | 2026-12-01
+// LAI-09 composición local de laboratorio | 0.2.0 | 2026-12-01
 import {createResourceManager} from './resource-manager.mjs';
 import {createIndexStore} from './index-store.mjs';
 import {createCachedProvider} from './cached-provider.mjs';
 import {createHybridRetriever} from './hybrid-retrieval.mjs';
+import {createRunOnWebProvider} from './runonweb-provider.mjs';
 
 // Configuración de confianza suministrada por el operador, no por la consulta.
 // Exclusivamente fixtures; no carga modelos, no abre red ni configura Kilo.
-export function createLocalAILab({documents,semanticAuthorized=false,provider,project,model,estimatedMiB,profile='lite',availableBytes,timeoutMs}={}){
+export function createLocalAILab({documents,semanticAuthorized=false,factory,device='wasm',project,model,estimatedMiB,profile='lite',availableBytes,timeoutMs}={}){
  if(typeof semanticAuthorized!=='boolean')throw Error('INVALID_AUTHORIZATION');
  const resources=createResourceManager({profile,availableBytes,timeoutMs});
  let store,cache,closed=false,busy=false;
  try{
   if(semanticAuthorized){
-   if(typeof provider?.embed!=='function'||!Number.isSafeInteger(estimatedMiB)||estimatedMiB<1)throw Error('INVALID_PROVIDER_CONFIG');
+   if(typeof factory!=='function'||!Number.isSafeInteger(estimatedMiB)||estimatedMiB<1)throw Error('INVALID_PROVIDER_CONFIG');
+   const provider=createRunOnWebProvider({factory,device});
    store=createIndexStore();
-   cache=createCachedProvider({project,model,store,provider:{embed:input=>resources.run({estimatedMiB,operation:signal=>provider.embed(input,{signal})})}});
+   cache=createCachedProvider({project,model,store,provider:{embed:input=>resources.run({estimatedMiB,operation:()=>provider.embed(input)})}});
   }
   const retriever=createHybridRetriever({documents,provider:cache});
   return Object.freeze({

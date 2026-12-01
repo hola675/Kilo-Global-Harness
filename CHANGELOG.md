@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.272.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.273.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -943,3 +943,6 @@ Especialización documental 0.1.0; Faro 0.2.8, technical-documentation y referen
 
 ## 2026-12-01 — LAI-10 certificación limitada
 - 65/65 pruebas iniciales y 6 guardas PASS; corrección de puntuación en recuperación híbrida 0.1.1, regresión añadida, 66/66 PASS y seis guardas PASS en Linux Node 22.16.0. Ejecutor de laboratorio y evidencia; base textual 8/10. Reconciliación con main preservando cambios de Faro. Windows, proveedores reales, revisión independiente e integración efectiva pendientes; sin instalación ni release.
+
+## 2026-12-01 — LIRO-01 responsable único
+- Retirada del adaptador Ollama y seis pruebas específicas; composición RunOnWeb única y backend explícito, nueva prueba negativa. 61/61 pruebas y seis guardas PASS en Linux Node 22.16.0; verificar blobs remotos. Diagnóstico sin dependencia Ollama; investigación Kilo nativo, extracción PDF/DOCX y preparación offline, sin instalaciones ni activación. Windows, inferencia real y revisión independiente pendientes.

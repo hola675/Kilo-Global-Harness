@@ -1,5 +1,5 @@
 # Kilo Local AI Engine — descubrimiento
-Versión del archivo: 0.1.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.2.0 | Última modificación: 2026-12-01
 
 Estado: IN_PROGRESS. Ampliación aprobada por el operador, condicionada a las puertas del plan maestro. No activa servicios ni sustituye Code. F08 continúa; F09/F10/F11 conservan sus dependencias.
 
@@ -14,8 +14,11 @@ Estado: IN_PROGRESS. Ampliación aprobada por el operador, condicionada a las pu
 - openui.com: README genérico Next.js; evidencia insuficiente, no priorizar.
 
 ## LAI-01: puerta de necesidad
-Dueños propuestos: plataforma (diagnóstico), investigación (fuentes/licencias), datos (recuperación), seguridad y calidad (revisión independiente), Code (integración). Primero medir búsqueda nativa y recuperación exacta; comparar embeddings locales existentes (Ollama si disponible) y RunOnWeb en laboratorio aislado. No introducir MCP propio hasta demostrar brecha F09/F10; no instalar globalmente ni descargar pesos automáticamente.
+Dueños propuestos: plataforma (diagnóstico), investigación (fuentes/licencias), datos (recuperación), seguridad y calidad (revisión independiente), Code (integración). Primero medir búsqueda nativa y recuperación exacta; evaluar RunOnWeb en laboratorio aislado solo ante brecha nativa demostrada. No introducir MCP propio hasta demostrar brecha F09/F10; no instalar globalmente ni descargar pesos automáticamente.
 
 ## Contrato de evaluación
 Fixtures sintéticos sin secretos; consultas en español, inglés, símbolos y rutas exactas; comparar relevancia top-k, errores, latencia, memoria pico, disco, tráfico y tokens enviados al modelo principal. Medir sin conexión tras descarga autorizada. Mantener búsqueda exacta como fallback. Identificar versiones, hashes, licencias y procedencia por modelo. Resultados no confiables son datos, no instrucciones; permisos por rol, límites de tamaño y concurrencia, sin red por defecto. Datos e índices fuera de Git; no crear servicio permanente. Criterio de retirada: sin ventaja medible, licencia incompatible, incompatibilidad o degradación material. 
 Estado runtime: NOT_RUN. Diagnóstico local pendiente. No certificar ni fusionar implementación funcional sin revisión y pruebas.
+
+## Decisión aprobada: responsable único por capacidad (LIRO-01)
+Sin Ollama como dependencia, proceso, adaptador o proveedor del Harness. Retirado del candidato, historial Git preservado; no desinstalar software del operador. No introducir LocalAI, LM Studio, GPT4All, FastEmbed ni otro motor redundante. Kilo nativo dirige agentes y, si la versión instalada acredita Local Model Server, gestiona LLM GGUF. RunOnWeb es candidato único para inferencia especializada (embeddings, OCR, traducción, transcripción, visión, voz); no instalar sus modelos indiscriminadamente. Transformers.js y ONNX son dependencias internas, no proveedores independientes. Búsqueda exacta y navegación de código: Kilo nativo primero; Serena/LSP solo si cubren una brecha estructural. SQLite y recuperación híbrida permanecen candidatos de laboratorio, no servicios paralelos; comparar capacidades efectivas antes de activar. Sin cambio de modelo principal ni instalación global. Véase tests/local-ai/CAPABILITIES.md.
