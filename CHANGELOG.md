@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.293.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.294.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -953,6 +953,9 @@ Especialización documental 0.1.0, Ágora 0.2.7, editorial-writing y editorial-i
 ## F08 — Ágora: Accessibility & Inclusive Language
 Especialización documental 0.1.0, Ágora 0.2.8, editorial-writing y editorial-intelligence 0.9.0, candidato Ágora 0.8.0, familia investigación/editorial 0.20.0, catálogo 0.143.0, F08 0.132.0, manifiesto 0.229.0. Lenguaje claro, comprensión cognitiva, inclusión contextual, lectura fácil candidata, instrucciones, nombres textuales, alternativas de contenido visual/audiovisual, precisión crítica y Crystal World. Doce oráculos AIL01–AIL12 conceptuales; ocho de diez especializaciones documentadas. RE01–RE08, Faro, Lumen/accessibility, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, certificación, pruebas, runtime, instalación ni revisión independiente. Orientación WAI suplementaria no normativa; consulta ONU bloqueada HTTP 403.
 
+## F08 — Ágora: Information Architecture & Content Strategy
+Especialización documental 0.1.0, Ágora 0.2.9, editorial-writing y editorial-intelligence 0.10.0, candidato Ágora 0.9.0, familia investigación/editorial 0.21.0, catálogo 0.144.0, F08 0.133.0, manifiesto 0.230.0. Organización semántica, inventario acotado, taxonomía candidata, jerarquía, fuentes y referencias, reutilización, lectura contextual, estrategia y ciclo de vida, Crystal World. Doce oráculos ICS01–ICS12 conceptuales; nueve de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, Atlas, technical-documentation, knowledge-synthesis, team-context-recovery, permisos y expansión del catálogo preservados. Sin nueva skill, indexador, memoria, migración, publicación de contenido, medición de tokens, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -1039,3 +1042,6 @@ Especialización documental 0.1.0, Ágora 0.2.8, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-06 revisión propia y consistencia TAP
 - Corrección reproducida de resumen TAP sin resultados individuales: validar cabecera, ordinales y resultados antes del plan; tres regresiones, 11/11 focales PASS Linux Node 22.16.0. Compatibilidad con TAP real de fixture de formato; suite integral 141 esperados NOT_RUN. Encargo independiente no despachado por falta de Kilo nativo; preservar cambios concurrentes de main, sin fusión.
+
+## 2026-12-01 — OP-06 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 28 blobs del candidato. Suite integral actual y revisión independiente pendientes; sin fusión.
