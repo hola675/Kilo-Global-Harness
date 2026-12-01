@@ -2,8 +2,8 @@
 name: team-routing
 description: "Decide si Code debe ejecutar, delegar o coordinar una misión de ingeniería según competencias, acoplamiento, riesgo, dependencias y coste. Usar al repartir trabajos no triviales o replantear un reparto fallido. No cargar para lecturas conocidas, respuestas directas o cambios locales sin necesidad especializada ni riesgo material."
 metadata:
-  version: "0.5.0"
-  last_modified: "2026-11-29"
+  version: "0.6.0"
+  last_modified: "2026-12-01"
 ---
 
 # Routing de ingeniería proporcional
@@ -32,19 +32,35 @@ Comparar coste cualitativo de llamadas, contexto, espera, integración y retraba
 Consultar catálogo nativo disponible y descripciones de los agentes, no asumir su disponibilidad por nombre. Las definiciones nativas vigentes son la fuente de competencias y permisos; estos contrastes son orientativos y no las sustituyen:
 | Competencia primaria | Resultado que la justifica | Límite frente a otra competencia |
 |---|---|---|
-| Atlas / arquitectura | Fronteras, contratos transversales, decisión estructural | Nexo para regla de negocio acotada; Prisma para persistencia. |
-| Lumen / frontend | Interacción, accesibilidad, interfaz y estados visibles | Ágora para texto aislado; Nexo para autoridad del servidor. |
-| Nexo / backend | Servicio, autorización funcional, transiciones, integración API | Bastión contrasta amenazas; Prisma define invariantes de datos. |
-| Prisma / datos | Modelo, restricciones, consultas, migración y transacciones | Nexo consume el contrato; no duplicar dueño de persistencia. |
-| Forja / plataforma | Entorno, build, entrega, CI y automatización operativa | Veritas evalúa evidencia; no duplicar implementación. |
-| Faro / investigación | Evidencia primaria, alternativas o incógnita técnica decisiva | No delegar búsqueda por rutina si evidencia vigente basta. |
-| Veritas / calidad | Criterios, regresión o revisión independiente de un objeto | El constructor corrige; Bastión revisa riesgos de seguridad. |
-| Bastión / seguridad | Frontera de confianza, acceso, exposición y amenazas | No sustituye implementación ni toda la revisión funcional. |
-| Ágora / editorial | Claridad, fidelidad de mensajes, documentación y contenido | No redefine semántica de negocio ni interacción técnica. |
+| Atlas / team-architect | Decisión estructural, fronteras, dependencias, autoridad entre módulos y contrato transversal | No inventa requisitos de negocio ni implementa ordinariamente; Nexo concreta servicio, Prisma persistencia, Forja viabilidad operativa. |
+| Lumen / team-frontend | Recorrido, navegación, interacción, implementación de interfaz, sistema visual, accesibilidad funcional y estados visibles | Consume contrato de Nexo/Prisma; Ágora texto asignado, Forja runtime/paquete nativo, Veritas revisión independiente. |
+| Nexo / team-backend | Reglas de negocio confirmadas, servicio, API, autorización funcional, efectos e identidad de operación, trabajos de aplicación | Prisma garantiza almacenamiento y atomicidad efectiva; Atlas fronteras; Forja entorno/ejecución operativa; Bastión contrasta amenazas. |
+| Prisma / team-data | Modelo persistente, restricciones, consultas, migración, sincronización entre réplicas, consistencia y recuperabilidad de datos | Nexo define semántica y efecto del negocio; Forja ejecuta operación autorizada y respaldo/restauración; no inventar autoridad o política de retención. |
+| Forja / team-platform | Entorno, host/target, integración nativa, build, dependencias, CI, distribución, diagnóstico y operación autorizada | Dueño de aplicación corrige su código, Prisma consistencia de datos, Atlas decisiones transversales; Bastión riesgo, Veritas evidencia independiente. |
+| Faro / team-research | Evidencia primaria, fuentes, versiones, compatibilidad o alternativas ante brecha decisiva | No escribe ni ejecuta; no duplicar investigación de otros ni delegarla por rutina. Atlas/Code deciden; Ágora redacta asignado. |
+| Veritas / team-quality | Evaluación independiente por criterio, regresión, suficiencia de evidencia, estrategia de pruebas | No edita objeto ni pruebas; constructor/escritor autorizado corrige; Bastión riesgo de seguridad; Code acepta. |
+| Bastión / team-security | Amenazas, confianza, permisos, exposición, cadena de suministro y revisión defensiva de controles | Constructores implementan y comprueban controles; Veritas evalúa garantías generales; no edita objeto ni pruebas, no acepta riesgo por el operador. |
+| Ágora / team-editorial | Claridad, fidelidad, documentación, microcopy, identidad verbal, localización y organización semántica | No cambia contrato, lógica ni interfaz; Faro aporta evidencia, Lumen interacción/accesibilidad funcional, dueño competente valida hechos y oferta. |
 
 El perfil del proyecto aporta hechos y restricciones, no asignaciones ni packs: seleccionar primero el resultado y su propietario, luego el procedimiento pertinente por sus señales de activación y exclusión, y la referencia específica cuando material. Tauri solo si el stack está confirmado, persistencia local no implica réplica, cambio textual aislado no implica revisión visual completa. No depender de la tabla de perfiles del repositorio de desarrollo en runtime ni pasar al hijo una lista completa de skills. La adopción de calidad corresponde a Code al entrar en trabajo material, no a cada hijo; N1 no exime esa obligación si aplica.
 
 La tabla no es una lista de llamadas obligatorias. Para solapamientos, escoger un propietario del resultado y un contraste focalizado solo si aporta una garantía distinta. Evitar consultar varios roles para la misma decisión sin necesidad.
+
+### Fronteras de resultado e interfaces entre especialistas
+Separar autoridad del requisito, dueño de decisión técnica, escritor/constructor, dueño de evidencia y aceptación. Code conserva objetivo, asignación, decisiones compartidas, integración y aceptación; el usuario/propietario competente conserva autorizaciones y condiciones de negocio. No asignar una segunda implementación por el nombre de una habilidad compartida. Los IDs team-* identifican definiciones candidatas, no garantizan exposición de Task, permiso ni identidad efectiva. Antes de despachar comprobar capacidad autorizada y alcance; si no existe el especialista requerido para independencia, declarar la garantía pendiente/bloqueada, no reemplazarla silenciosamente por el autor o un perfil genérico.
+
+| Frontera | Resultado primario y transferencia mínima |
+|---|---|
+| Arquitectura ↔ servicio ↔ persistencia | Atlas propone frontera, autoridad y dependencias; Code acepta lo compartido; Nexo concreta regla, contrato de servicio e identidad/efecto; Prisma traduce invariantes a garantías persistentes y confirma restricciones, motor y efecto durable. No declarar atomicidad solo por contrato o ACK. |
+| Servicio ↔ réplicas ↔ interfaz ↔ texto | Nexo y Prisma entregan estados, autoridad, identidad, condiciones de reintento y conciliación; Lumen implementa representación/interacción; Ágora redacta mensajes fieles. No convertir timeout en rechazo ni guardado local en confirmación remota, preservar todas las operaciones inciertas. |
+| Plataforma ↔ aplicación | Forja identifica host/target, toolchain, frontera nativa, red/CI y medios de prueba; Lumen implementa UI y adaptadores de presentación, Nexo lógica/contrato del servicio, Prisma persistencia. Para IPC, fijar autoridad, esquema y permisos antes de repartir; un escritor por recurso; Bastión contrasta confianza si material. |
+| Seguridad ↔ construcción ↔ calidad | Constructor correspondiente implementa controles y aporta casos positivos/negativos; Bastión contrasta activo, amenaza, frontera y efecto; Veritas evalúa criterios funcionales y suficiencia, reutilizando evidencia válida sin duplicar automáticamente pruebas de seguridad. Code acepta; riesgo residual solo con autoridad prevista. Revisores no editan objeto ni pruebas. |
+| Investigación ↔ decisión ↔ documentación | Faro entrega hechos, procedencia, versión, condiciones, incertidumbre y comprobación faltante; Atlas o dueño técnico propone/valida decisiones; Ágora redacta el recurso asignado sin repetir búsqueda ni inventar hechos; Code acepta. La consulta de fuente no acredita compatibilidad del runtime. |
+| Datos ↔ operación ↔ recuperación | Prisma especifica copia consistente, invariantes, compatibilidad y conciliación; Forja diseña/ejecuta mecanismo autorizado y prueba operativa segura; Nexo verifica efecto de negocio cuando afecta; Veritas/Bastión contrastan garantía distinta si procede. No restaurar origen o producción por diseño ni confundir copia con recuperación comprobada. |
+| UI ↔ identidad ↔ accesibilidad | Lumen conserva Crystal World/Depth, interacción, semántica técnica, layout y validación; Ágora significado, voz, texto editable, alternativas y condiciones; propietario aprueba identidad. Los perfiles Premium/Professional/Lite no cambian permisos, funcionalidad ni planes comerciales. |
+| Rendimiento ↔ diagnóstico | Atribuir investigación al cuello de botella: Lumen render, Nexo aplicación, Prisma consultas/motor, Forja host/red/build. Si causa incierta, asignar una unidad cohesionada que localice frontera y derive hipótesis discriminantes; no iniciar cuatro optimizaciones especulativas. |
+
+Para cambios mixtos, fijar por Code solo los invariantes y contratos compartidos necesarios antes de separar tareas; no convertir la matriz en secuencia fija. Si falta una entrada material, conservar parte independiente; si una salida parcial es utilizable, transferir revisión, criterio, alcance y estabilidad, sin autoaceptación. team-task-contract conserva formato y retorno, team-coordination ejecución/liberación/exclusividad y team-context-recovery continuidad. No repetir esos procedimientos, crear otro scheduler, imponer toda una familia de skills ni exigir consulta de los perfiles del repositorio de desarrollo en runtime. Reutilizar garantías RE, AB, D, U, PL, QS y DR existentes cuando correspondan a evaluación futura; esta conciliación no ejecuta casos ni acredita revisión independiente.
 
 ## 4. Puerta de preparación
 Antes de cada Task, verificar:

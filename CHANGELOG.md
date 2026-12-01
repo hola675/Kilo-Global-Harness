@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.281.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.282.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -961,3 +961,6 @@ Especialización documental 0.1.0, Ágora 0.2.10, editorial-writing y editorial-
 
 ## F08 — consolidación documental integral de Ágora
 Ágora 0.3.0, editorial-writing 0.12.0, editorial-intelligence 0.11.1, candidato Ágora 0.11.0, familia investigación/editorial 0.23.0, catálogo de skills 0.146.0, inventario de agentes 0.19.0, F08 0.135.0, manifiesto 0.232.0. Selector contextual único, depuración de instrucciones repetidas, método base y límites conservados; precisión de revisión independiente frente a aceptación de Code. Diez secciones A–J intactas, 120 oráculos NOT_RUN y 44 entradas de fuentes preservadas; reducción estática perfil+skill 46.19 % de caracteres JS, no tokens medidos. Ambos perfiles de familia consolidados por autor, conciliación transversal e independiente pendientes, RE01–RE08 intacto, no nueva skill, publicación de contenido externo, instalación, ejecución ni activación.
+
+## F08 — conciliación transversal de los nueve especialistas
+team-routing 0.6.0: nueve competencias y ocho fronteras mixtas por resultado, autoridad, escritor, evidencia y aceptación; conserva selección N1–N4 y reparto proporcional. Lumen 0.4.2 aclara revisión independiente frente a aceptación de Code; Forja 0.3.1 separa representación/interacción de estados de contenido textual. Nueve frontmatters intactos, siete perfiles sin modificación, tres skills vecinas de equipo y política 0.24.0 intactas; seis contratos de familia y casos existentes preservados. Inventario de agentes 0.20.0, catálogo de skills 0.147.0, candidata común 0.8.0, F08 0.136.0, manifiesto 0.233.0. Conciliación focalizada del autor, independiente pendiente, AUD07 sigue PENDING_CROSS_REVIEW, expansionHold true, runtime NOT_RUN. Sin nueva skill, suite, política, delegación, instalación ni certificación.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.232.0",
+    "version": "0.233.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.135.0",
+    "version": "0.136.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -6725,11 +6725,11 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.7.0",
-      "last_modified": "2026-11-29",
+      "version": "0.8.0",
+      "last_modified": "2026-12-01",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
-      "recordScope": "current candidate inventory after F08.10-R4; historical evidence retained without PASS transfer",
+      "recordScope": "current candidate inventory after focused specialist reconciliation; historical evidence retained without PASS transfer",
       "policy": {
         "path": "team/policies/AGENTS.md",
         "version": "0.24.0",
@@ -6738,8 +6738,8 @@
       "skills": [
         {
           "path": "team/skills/team-routing/SKILL.md",
-          "version": "0.5.0",
-          "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
+          "version": "0.6.0",
+          "review": "AUTHOR_FOCUSED_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/team-task-contract/SKILL.md",
@@ -7746,6 +7746,227 @@
           "protocolRevision": "12deef346e885dbf7db229b77cccacc8ae0be7b1",
           "currentDelta": "DOCUMENTARY_ONLY"
         }
+      },
+      "specialistReconciliation": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "504fd47f5860893f668e386a6adf4ad1dea8a1da",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING",
+        "scope": "NINE_DECLARATIVE_FRONTMATTERS_AND_FOCUSED_ROLE_BOUNDARIES_HANDOFFS_POLICY_COORDINATION_CONTRACT_CRITERIA_NOT_EXHAUSTIVE_REFERENCE_AUDIT",
+        "profiles": [
+          {
+            "id": "team-architect",
+            "version": "0.3.0",
+            "baseBlob": "11e1f967a4583734e0193de1dc4f287c37b53756",
+            "profileChanged": false,
+            "declared": {
+              "edit": "ask",
+              "bash": "ask",
+              "webfetch": "ask",
+              "websearch": "ask",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-frontend",
+            "version": "0.4.2",
+            "baseBlob": "ddf36071e9fcea2072c90b199e70b972ee54b433",
+            "profileChanged": true,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-backend",
+            "version": "0.3.0",
+            "baseBlob": "07dfd4a36f0d54cb24106a02673df13debaff243",
+            "profileChanged": false,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-data",
+            "version": "0.3.1",
+            "baseBlob": "1aa762a5f582fca7395f3bfa2d60bac5108b236b",
+            "profileChanged": false,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-platform",
+            "version": "0.3.1",
+            "baseBlob": "a1d149d387616140aa99c8260c3be90c0b84e062",
+            "profileChanged": true,
+            "declared": {
+              "edit": "allow",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-quality",
+            "version": "0.3.0",
+            "baseBlob": "ec1a2c4a05bd857c2500bd7671e2201bb515cf03",
+            "profileChanged": false,
+            "declared": {
+              "edit": "deny",
+              "bash": "ask",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-security",
+            "version": "0.4.0",
+            "baseBlob": "c406c80f7c2f961b795de470da3590f05c85423c",
+            "profileChanged": false,
+            "declared": {
+              "edit": "deny",
+              "bash": "ask",
+              "webfetch": "ask",
+              "websearch": "ask",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-research",
+            "version": "0.3.0",
+            "baseBlob": "46360037914fcccc0dd457734879616b583dc80d",
+            "profileChanged": false,
+            "declared": {
+              "edit": "deny",
+              "bash": "deny",
+              "webfetch": "ask",
+              "websearch": "ask",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          },
+          {
+            "id": "team-editorial",
+            "version": "0.3.0",
+            "baseBlob": "3de6d7cd939506da518371945caed7f101b69ec6",
+            "profileChanged": false,
+            "declared": {
+              "edit": "allow",
+              "bash": "deny",
+              "webfetch": "deny",
+              "websearch": "deny",
+              "task": "deny",
+              "external_directory": "deny"
+            }
+          }
+        ],
+        "routing": {
+          "path": "team/skills/team-routing/SKILL.md",
+          "version": "0.6.0",
+          "previousVersion": "0.5.0",
+          "baseBlob": "a8a950b7dc19e0e59d1e067f151cb4ea38ebb2e5",
+          "competencies": 9,
+          "mixedBoundaries": 8
+        },
+        "findings": [
+          {
+            "id": "SR01",
+            "path": "team/agents/team-frontend.md",
+            "correction": "Distinguish Veritas independent review from Code acceptance."
+          },
+          {
+            "id": "SR02",
+            "path": "team/agents/team-platform.md",
+            "correction": "Separate Lumen state representation and interaction from Agora textual content."
+          },
+          {
+            "id": "SR03",
+            "path": "team/skills/team-routing/SKILL.md",
+            "correction": "Discriminate shared architecture, backend, persistence, platform, review, research, editorial and performance outcomes and minimal handoffs."
+          }
+        ],
+        "preserved": {
+          "policyVersion": "0.24.0",
+          "coordinationSkills": [
+            "team-task-contract 0.3.0",
+            "team-coordination 0.4.0",
+            "team-context-recovery 0.3.0"
+          ],
+          "familyContracts": [
+            "tests/F08-ARCHITECTURE-BACKEND.md",
+            "tests/F08-DATA.md",
+            "tests/F08-FRONTEND.md",
+            "tests/F08-PLATFORM.md",
+            "tests/F08-QUALITY-SECURITY.md",
+            "tests/F08-RESEARCH-EDITORIAL.md"
+          ],
+          "catalog": {
+            "common": 13,
+            "specialized": 21,
+            "complementary": 6,
+            "contextual": 5
+          },
+          "historicalConsolidations": true,
+          "profileFrontmatters": true,
+          "newCases": false
+        },
+        "futureEvidence": {
+          "existingCaseRefs": [
+            "AB01",
+            "AB04",
+            "AB05",
+            "AB07",
+            "D06",
+            "D07",
+            "D13",
+            "U01",
+            "U04",
+            "U08",
+            "PL02",
+            "PL14",
+            "QS06",
+            "QS12",
+            "QS16",
+            "RE01",
+            "RE04",
+            "RE06",
+            "RE08",
+            "DR01",
+            "DR02",
+            "DR04",
+            "DR05",
+            "DR07"
+          ],
+          "status": "NOT_RUN",
+          "newSuite": false
+        },
+        "independentReview": "PENDING",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "installable": false
       }
     }
   }

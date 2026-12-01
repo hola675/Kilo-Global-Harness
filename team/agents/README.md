@@ -1,5 +1,5 @@
 # Equipo nativo — diseño de roles
-Versión del archivo: 0.19.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.20.0 | Última modificación: 2026-12-01
 
 Nueve definiciones candidatas implementadas; F05 DONE_POC_LIMITED con evidencia histórica y laboratorio retirado. Baseline histórica F06: [manifiesto](../../registry/manifest.json), f06Candidate; Bastión 0.3.0 por coherencia normativa, restantes 0.2.0, permisos sin cambios en esa base. Para candidatos F08 posteriores consultar f08Candidate y cabeceras de los perfiles; las versiones F05/F06 no representan el inventario vigente de especialización. No instalables globalmente ni certificados integralmente en runtime. Las secciones F05 siguientes describen su estado histórico, no la versión actual. Identificadores team-* derivados de nombre de archivo, mode: subagent, description y permission en frontmatter, cuerpo como prompt. Definiciones neutrales respecto al modelo; selección central por el operador, común por defecto. No depender solo del fallback al padre. Admitir modelos gratuitos/de pago/suscripción autorizados; no fijar el modelo provisional en roles distribuidos. Code, general y explore nativos no se duplican.
 
@@ -50,3 +50,22 @@ La matriz común permite board_read/board_post y todowrite como candidatos, no d
 
 ## Ágora — candidato F08 consolidado
 [team-editorial](team-editorial.md) 0.3.0: diez especializaciones documentales A–J en [editorial-writing](../skills/editorial-writing/SKILL.md) 0.12.0 y [referencia](../skills/editorial-writing/references/editorial-intelligence.md) 0.11.1. Selector contextual único en habilidad; perfil conserva identidad, método, límites y retorno. Estado DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING; conciliación del autor, runtime NOT_RUN, no instalable, permisos intactos. Inventario vigente: f08Candidate.researchEditorialCandidate.agoraCandidate.consolidation. Versiones históricas F05/F06 y especializaciones no acreditan esta revisión. La familia Faro/Ágora queda consolidada documentalmente; conciliación transversal de los nueve perfiles y revisión independiente siguen pendientes.
+
+## Conciliación transversal de perfiles — inventario candidato vigente
+Revisión focalizada del autor sobre 504fd47f5860893f668e386a6adf4ad1dea8a1da: nueve frontmatters, responsabilidades, fronteras, entregas pertinentes, política candidata 0.24.0, cuatro skills de equipo y garantías de los seis contratos F08. No es lectura semántica exhaustiva de todas las referencias ni revisión independiente. Las tablas F05/F06 y consolidaciones individuales anteriores son históricas; esta tabla identifica los archivos candidatos vigentes tras el delta.
+
+| Alias | ID de definición | Versión vigente | edit | bash | webfetch/websearch |
+|---|---|---|---|---|---|
+| Atlas | [team-architect](team-architect.md) | 0.3.0 | ask | ask | ask |
+| Lumen | [team-frontend](team-frontend.md) | 0.4.2 | allow | ask | deny |
+| Nexo | [team-backend](team-backend.md) | 0.3.0 | allow | ask | deny |
+| Prisma | [team-data](team-data.md) | 0.3.1 | allow | ask | deny |
+| Forja | [team-platform](team-platform.md) | 0.3.1 | allow | ask | deny |
+| Veritas | [team-quality](team-quality.md) | 0.3.0 | deny | ask | deny |
+| Bastión | [team-security](team-security.md) | 0.4.0 | deny | ask | ask |
+| Faro | [team-research](team-research.md) | 0.3.0 | deny | deny | ask |
+| Ágora | [team-editorial](team-editorial.md) | 0.3.0 | allow | deny | deny |
+
+Todos mantienen mode subagent, default deny, read/glob/grep/skill/board_read/board_post/todowrite allow, task/external_directory deny y ningún modelo individual. Esta es declaración de configuración, no inventario de herramientas expuestas, aislamiento ni enforcement probado. Atlas asesora y solo escribe diseños/contratos/PoC expresamente asignados con permiso; Lumen/Nexo/Prisma/Forja construyen dentro de alcance; Ágora edita contenido asignado; Faro investiga sin escribir/ejecutar; Veritas y Bastión evalúan sin editar objeto ni pruebas. Ninguno sustituye a Code ni amplía autorizaciones. No se habilita delegación anidada.
+
+El reparto operativo por resultado, fronteras mixtas y transferencia mínima está en [team-routing](../skills/team-routing/SKILL.md) 0.6.0, sección 3. No duplicar allí reglas de task-contract, coordination y context-recovery, ni cargar toda la matriz por rutina. Dos precisiones de perfil: Lumen 0.4.2 distingue revisión independiente de aceptación por Code; Forja 0.3.1 distingue representación/interacción de estados de contenido textual de Ágora. Siete perfiles intactos, nueve frontmatters conservados. Estado AUTHOR_FOCUSED_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING. Inventario del delta en f08Candidate.audit.specialistReconciliation; no modifica baselines históricos, casos, expansión suspendida ni puertas. Runtime NOT_RUN; no instalar globalmente.
