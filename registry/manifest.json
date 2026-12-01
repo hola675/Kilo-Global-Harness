@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.241.0",
+    "version": "0.242.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.144.0",
+    "version": "0.145.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7092,7 +7092,7 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.10.0",
+      "version": "0.11.0",
       "status": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
@@ -7109,8 +7109,8 @@
         },
         {
           "path": "team/skills/systems-thinking/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/decision-intelligence/SKILL.md",
@@ -7465,6 +7465,42 @@
           "CP06",
           "CP07",
           "CP08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "systemsThinkingRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "b3d29aead84d809798b2c355d45ce2a56ec28c7e",
+        "baseBlob": "ec3f035652c46a18452b46ee70d59589bcf97220",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "material system boundary and end-to-end outcome",
+          "impact chains and conditional feedback",
+          "composed guarantees aggregate load and displaced costs",
+          "proportional intervention and integrated verification"
+        ],
+        "reviewedNeighbors": [
+          "architecture-decisions",
+          "decision-intelligence",
+          "team-coordination"
+        ],
+        "cases": [
+          "ST01",
+          "ST02",
+          "ST03",
+          "ST04",
+          "ST05",
+          "ST06",
+          "ST07",
+          "ST08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",
