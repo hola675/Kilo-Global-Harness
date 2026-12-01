@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.287.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.288.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -941,6 +941,9 @@ Especialización documental 0.1.0, Ágora 0.2.3, editorial-writing y editorial-i
 ## F08 — Ágora: Professional Communication Intelligence
 Especialización documental 0.1.0, Ágora 0.2.4, editorial-writing y editorial-intelligence 0.5.0, candidato Ágora 0.4.0, familia investigación/editorial 0.16.0, catálogo 0.139.0, F08 0.128.0, manifiesto 0.225.0. Comunicación profesional por canal y autoridad, solicitudes, acuerdos, soporte, reuniones, informes, incidentes, negociación y privacidad. Doce oráculos PCI01–PCI12 conceptuales; cuatro de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, coordinación, permisos y expansión del catálogo preservados. Sin nueva skill, envío, publicación de mensajes, agenda, CRM, pruebas, runtime, instalación ni revisión independiente.
 
+## F08 — Ágora: Brand Voice & Narrative Intelligence
+Especialización documental 0.1.0, Ágora 0.2.5, editorial-writing y editorial-intelligence 0.6.0, candidato Ágora 0.5.0, familia investigación/editorial 0.17.0, catálogo 0.140.0, F08 0.129.0, manifiesto 0.226.0. Identidad verbal propia, voz/tono, narrativa, propuesta de valor, alternativas creativas, eslóganes, coherencia multicanal, guía mínima y coordinación Crystal World/Depth por marca. Doce oráculos BNV01–BNV12 conceptuales; cinco de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, registro jurídico, campañas, publicación de mensajes, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -1009,3 +1012,6 @@ Especialización documental 0.1.0, Ágora 0.2.4, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-02 preparación controlada de RunOnWeb
 - Transformación mínima de TextEmbedder exacto upstream, ruta local y revisión explícitas, espera de dispose, forma de lote y escritura sin sobrescritura; fuente adaptada probada con loader sintético (6/6). Cinco pruebas nuevas, 124/124 integrales y seis guardas PASS Linux Node 22.16.0. Ejecutor 0.2.1, 28 blobs verificados. SDK/dependencias/pesos reales no instalados; Windows, inferencia real, aislamiento y revisión independiente pendientes.
+
+## 2026-12-01 — OP-02 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los 28 blobs probados. Integración y revisión independiente pendientes.
