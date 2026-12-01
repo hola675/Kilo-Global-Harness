@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.234.0",
+    "version": "0.235.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.137.0",
+    "version": "0.138.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7402,7 +7402,7 @@
       }
     },
     "contextualSkillsCandidate": {
-      "version": "0.6.0",
+      "version": "0.7.0",
       "status": "AUTHOR_DOCUMENTARY_CANDIDATE",
       "installable": false,
       "baseRevision": "480dd0141711bce4c5952a0b10dcdd298b921e16",
@@ -7414,8 +7414,8 @@
         },
         {
           "path": "team/skills/codebase-navigation/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/technology-adaptation/SKILL.md",
@@ -7681,6 +7681,37 @@
           "PI06",
           "PI07",
           "PI08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "codebaseNavigationRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "d2a773280381cdfc808782831ee4728109c2bb3b",
+        "baseBlob": "096508e18699e09c55ba4022ba792a1e7ca4fe32",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "question-directed discovery and effective index coverage",
+          "symbol identity and generated source boundaries",
+          "material consumers and impact uncertainty",
+          "shared anchors and selective invalidation"
+        ],
+        "cases": [
+          "CN01",
+          "CN02",
+          "CN03",
+          "CN04",
+          "CN05",
+          "CN06",
+          "CN07",
+          "CN08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",

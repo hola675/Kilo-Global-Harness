@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.283.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.284.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -967,3 +967,6 @@ team-routing 0.6.0: nueve competencias y ocho fronteras mixtas por resultado, au
 
 ## F08 — inteligencia contextual 01: comprensión del proyecto
 project-intelligence 0.2.0: identidad de raíz/worktree/módulo/destino, reconocimiento proporcional por incógnita residual, hechos con alcance y vigencia, base compartida y delimitación de adopción de calidad. Candidata contextual 0.6.0, catálogo 0.148.0, F08 0.137.0, manifiesto 0.234.0. PI01–PI08 y los 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, permisos, política, marcador, instalación, ejecución ni certificación.
+
+## F08 — inteligencia contextual 02: navegación por código
+codebase-navigation 0.2.0: búsqueda dirigida por pregunta residual, alcance efectivo del índice, fallback textual, identidad de símbolos, fuente de generación, consumidores materiales y revalidación selectiva de anclas. Candidata contextual 0.7.0, catálogo 0.149.0, F08 0.138.0, manifiesto 0.235.0. CN01–CN08 y 40 casos contextuales NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, índice, permisos, política, instalación, ejecución ni certificación.
