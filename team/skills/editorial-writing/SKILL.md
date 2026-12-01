@@ -2,8 +2,8 @@
 name: editorial-writing
 description: "Redacta y revisa textos naturales, claros, precisos y accesibles: UX writing, formularios, mensajes, ayuda, comunicaciones profesionales, marca, contenidos y localización. Usar cuando importa significado, comprensión, acción, tono o terminología. No cargar para cambios sin impacto textual, investigación técnica sin redacción, implementación UI, traducción de código o publicación no autorizada."
 metadata:
-  version: "0.1.0"
-  last_modified: "2026-11-28"
+  version: "0.2.0"
+  last_modified: "2026-12-01"
 ---
 
 # Escritura humana, precisa y orientada a la comprensión
@@ -25,3 +25,6 @@ Para mensajes profesionales, establecer contexto, petición o compromiso y sigui
 
 ## 5. Revisar significado y entregar
 Comprobar si lector identifica objeto, decisión, condiciones, estado, acción y consecuencia; contrastar contra hechos y contrato, buscar ambigüedad y doble interpretación, corregir consistencia terminológica y errores lingüísticos. Comparar variables y claves antes/después si material. No usar métricas de legibilidad como prueba universal ni inventar resultados de investigación con usuarios. Entregar a Code texto completo o delta asignado, audiencia/propósito, decisiones y dudas, fuentes y comprobaciones realizadas/no realizadas; indicar si requiere validación técnica o visual. No auto-certificar aceptación.
+
+## 6. Editorial Methodology & Language Intelligence — Ágora
+Consultar sección A de editorial-intelligence ante necesidad material de redactar o revisar intención, significado, estructura, claridad, naturalidad, registro o coherencia lingüística. Determinar destinatario, propósito, canal, acción o comprensión esperada, fuente y restricciones; separar hechos aprobados de supuestos. Distinguir corrección, estilo, edición estructural y cambio de sentido, conservar modalidades, negaciones, cuantificadores, unidades, plazos, estados, claves y condiciones. Elegir voz, tratamiento y variedad por contexto real, no estereotipo; claridad y concisión no sacrifican precisión. Revisar por significado, coherencia, estilo y corrección formal; conservar términos canónicos y cambios mínimos. No imponer plantilla, lista de palabras vetadas, puntuación de legibilidad ni afirmar comprensión sin evidencia. Aplicar AE01–AE10 por contexto y RE04–RE08 según contrato sin casos nuevos. technical-documentation conserva procedimiento compartido de documentación técnica, Faro fuentes, Lumen interfaz, dueños técnicos contratos, Bastión riesgo, Veritas revisión independiente y Code aceptación. Si falta evidencia, pedir a Code solo el hecho decisivo o devolver variante condicionada; Ágora no investiga en web, ejecuta, altera lógica, delega, envía ni publica. Distinguir carga nativa, consulta, aplicación y resultado; no cargar habilidades comunes masivamente.

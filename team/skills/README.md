@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.135.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.136.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -353,3 +353,6 @@ Especialización documental 0.1.0 en technical-documentation 0.11.0, research-do
 
 ## Faro — revisión y conciliación documental integral
 Faro 0.3.0, technical-documentation 0.12.0 y referencia research-documentation-intelligence 0.11.1: diez especializaciones A–J y 116 oráculos conceptuales preservados. Selector contextual único en la habilidad, perfil depurado, procedimientos de Ágora conservados (aclaración de atribución de ejecución), corrección de nomenclatura MCP y distinción entre FR01–FR10 de referencia y FR1–FR5 históricos F05. Entradas anteriores registran versiones de cada especialización, no revisiones actuales. RE01–RE08 intacto, habilidades comunes y perfil/editorial-writing de Ágora sin cambios. Revisión documental del autor; independiente pendiente, runtime NOT_RUN, no instalable. Las fuentes externas previamente registradas no se revalidaron en esta conciliación; no hay medición de tokens.
+
+## Ágora — Editorial Methodology & Language Intelligence
+Inicio del perfeccionamiento de Ágora: perfil 0.2.1, editorial-writing y editorial-intelligence 0.2.0, especialización documental 0.1.0. Intención, audiencia, fuente de verdad, preservación semántica, nivel de intervención, estructura, naturalidad, gramática, registro y revisión por capas; doce oráculos conceptuales EML01–EML12 dentro de RE04–RE08. Una de diez especializaciones documentadas, una habilidad editorial original más habilidades existentes pertinentes; Faro consolidado y technical-documentation compartida 0.12.0 intactos. Independiente pendiente, runtime NOT_RUN, no instalable.

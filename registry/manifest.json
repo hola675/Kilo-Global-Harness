@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.221.0",
+    "version": "0.222.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.124.0",
+    "version": "0.125.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -6180,7 +6180,7 @@
       }
     },
     "researchEditorialCandidate": {
-      "version": "0.12.0",
+      "version": "0.13.0",
       "last_modified": "2026-12-01",
       "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
       "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
@@ -6204,13 +6204,13 @@
         {
           "id": "editorial-writing",
           "owner": "Ágora",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "path": "team/skills/editorial-writing/SKILL.md",
           "references": [
             "team/skills/editorial-writing/references/editorial-intelligence.md"
           ],
-          "status": "DOCUMENTARY_REVIEWED_CANDIDATE",
-          "independentReview": "PENDING",
+          "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
+          "independentReview": "PENDING_CURRENT_REVISION",
           "evaluation": "NOT_RUN"
         }
       ],
@@ -6471,6 +6471,39 @@
             }
           ]
         }
+      },
+      "agoraCandidate": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
+        "documentarySpecializations": {
+          "planned": 10,
+          "documented": 1,
+          "scope": "ONE_ORIGINAL_EDITORIAL_SKILL_PLUS_EXISTING_SHARED_AND_CONTEXTUAL_SKILLS_WHEN_APPLICABLE",
+          "independentReview": "PENDING",
+          "plan": [
+            "Editorial Methodology & Language Intelligence",
+            "Technical Writing Intelligence",
+            "UX Writing & Content Design",
+            "Professional Communication Intelligence",
+            "Brand Voice & Narrative Intelligence",
+            "Marketing & Commercial Writing",
+            "Localization & Multilingual Intelligence",
+            "Accessibility & Inclusive Language",
+            "Information Architecture & Content Strategy",
+            "Editorial Governance & Quality Intelligence"
+          ]
+        },
+        "editorialMethodologyLanguageIntelligence": {
+          "version": "0.1.0",
+          "skillVersion": "0.2.0",
+          "referenceVersion": "0.2.0",
+          "agentVersion": "0.2.1",
+          "status": "DOCUMENTARY_ONLY",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
+        },
+        "installable": false
       }
     },
     "contextualProfilesCandidate": {

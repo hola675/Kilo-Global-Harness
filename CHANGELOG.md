@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.270.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.271.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -928,3 +928,6 @@ Especialización documental 0.1.0; Faro 0.2.10, technical-documentation y refere
 
 ## F08 — Faro: revisión y conciliación documental integral
 Faro 0.3.0, technical-documentation 0.12.0, referencia 0.11.1, candidato Faro 0.11.0, familia investigación/editorial 0.12.0, catálogo 0.135.0, inventario de roles 0.18.0, F08 0.124.0, manifiesto 0.221.0. Consolidación del autor: perfil y selector contextual de diez especializaciones, A–J y 116 oráculos preservados, aclaración de autoría de ejecución, coordinación board/todo sin edición y nomenclatura MCP; versiones F05/F06 y especializaciones históricas distinguidas. Permisos, contrato RE01–RE08, familia editorial y habilidades comunes preservados. Sin revalidación externa de todas las fuentes, nueva skill, instalación, runtime, medición de tokens ni revisión independiente.
+
+## F08 — Ágora: Editorial Methodology & Language Intelligence
+Especialización documental 0.1.0, Ágora 0.2.1, editorial-writing y editorial-intelligence 0.2.0, candidato Ágora 0.1.0, familia investigación/editorial 0.13.0, catálogo 0.136.0, F08 0.125.0, manifiesto 0.222.0. Inicia plan de diez especializaciones: intención, destinatario, fidelidad semántica, nivel de intervención, estructura, naturalidad, registro, revisión por capas y transferencia. Doce oráculos EML01–EML12 conceptuales, RE01–RE08 preservados. Faro, shared technical-documentation, permisos, habilidades comunes y expansión del catálogo intactos. Sin nueva skill, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
