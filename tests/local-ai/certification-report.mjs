@@ -1,5 +1,5 @@
-// OP-01 validación de evidencia de laboratorio | 0.1.1 | 2026-12-01
-export const expectedTests=124;
+// OP-01 validación de evidencia de laboratorio | 0.1.2 | 2026-12-01
+export const expectedTests=131;
 const fail=()=>{throw Error('INVALID_CERTIFICATION_REPORT');};
 export function validateTap(output,platform){
  if(typeof output!=='string'||!['win32','linux','darwin'].includes(platform))fail();

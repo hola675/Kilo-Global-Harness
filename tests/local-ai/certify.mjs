@@ -1,4 +1,4 @@
-// LAI-10 / OP-01 verificación de laboratorio | 0.2.1 | 2026-12-01
+// LAI-10 / OP-01 verificación de laboratorio | 0.2.2 | 2026-12-01
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
@@ -22,5 +22,5 @@ try{
  const testsResult=validateTap(run(['--test','--test-reporter=tap',...tests]),process.platform);
  const baseline=validateBaseline(run(['retrieval-baseline.mjs']));
  if(JSON.stringify(hashes())!==JSON.stringify(before))throw Error('LAB_SOURCE_CHANGED');
- console.log(JSON.stringify({schemaVersion:'0.2.1',scope:'synthetic-lab-only',runtime:process.version,platform:process.platform,arch:process.arch,...testsResult,baseline,sourceSha256:before,realInference:'NOT_RUN',kiloIntegration:'NOT_RUN',independentReview:'NOT_VERIFIED'}));
+ console.log(JSON.stringify({schemaVersion:'0.2.2',scope:'synthetic-lab-only',runtime:process.version,platform:process.platform,arch:process.arch,...testsResult,baseline,sourceSha256:before,realInference:'NOT_RUN',kiloIntegration:'NOT_RUN',independentReview:'NOT_VERIFIED'}));
 }catch(error){console.error('LAI_LAB_FAILED',error.message);process.exitCode=1;}

@@ -1,5 +1,5 @@
 # RunOnWeb — catálogo completo y continuidad
-Versión: 0.1.2 | Fecha: 2026-12-01
+Versión: 0.1.3 | Fecha: 2026-12-01
 Estado: SOURCE_REVIEWED, NO_INSTALL. Fuente fijada https://github.com/midudev/runonweb.ai/tree/878f193348e76af50d97c539972ef383f6be824e (README, packages/web/src/data/models.ts, exports del SDK). Tamaños de descarga orientativos declarados por upstream; no equivalen a RAM/VRAM. Licencias por variante pendientes de auditoría. Todos conservados; ninguno certificado en runtime real.
 
 | Módulo | Función y uso | Descarga orientativa | Consideraciones |
@@ -12,7 +12,7 @@ Estado: SOURCE_REVIEWED, NO_INSTALL. Fuente fijada https://github.com/midudev/ru
 | caption | Describir imágenes, capturas y assets | cientos de MB, cifras upstream difieren | LFM2.5-VL-450M, español entre idiomas; licencia con umbral de ingresos; puede alucinar |
 | detect | Detectar objetos de imágenes | ~29 MB WASM | RF-DETR Nano; clases COCO, no sustituye inspección técnica |
 | depth | Estimar profundidad visual | ~27 MB WASM / 50 MB GPU | Depth Anything V2 Small; no medición métrica certificada |
-| remove-bg | Retirar fondos de assets | ~219 MB WASM | BEN2; backend WASM fijado por upstream |
+| remove-bg | Retirar fondos de assets | ~219 MB WASM | BEN2; WebGPU condicional según runtime; upstream reintenta en WASM, no admitir fallback no autorizado |
 | classify | Clasificación semántica por etiquetas | ~750 MB o ~2.7 GB | Kev, evaluar precisión y español; cargar variante según misión |
 | emoji | Sugerir emojis para contenido | ~4 MB WASM | text2emoji-tiny; función editorial opcional |
 | tts | Generar voz para accesibilidad y presentaciones | ~28–326 MB según variante | KittenTTS inglés; Supertonic multilingüe incluye español, licencia OpenRAIL-M; verificar voces |
@@ -26,3 +26,5 @@ Prioridad de preparación sugerida: OCR small, embeddings, traducción por pares
 LIRO-03: model-manager.mjs planifica disponibilidad de las trece familias en online/híbrido/offline, con backend explícito y evidencia de variante aportada por caller confiable. No instala ni activa; ver MODEL-MANAGER.md.
 
 OP-02: preparación verificable de fuente para embed, sin instalación ni cambio de disponibilidad de los otros doce módulos. No extrapolar opciones de TextEmbedder a otros cargadores. Ver OP-02-RUNTIME.md.
+
+OP-03: 13 interfaces de módulos revisadas en fuente fijada, criterios de validación individual y recursos auxiliares en OP-03-MODULE-VALIDATION.md. El catálogo no implica que la totalidad de las variantes/backends funcionen ni aprueba sus licencias. Todos los ensayos de inferencia real permanecen NOT_RUN.

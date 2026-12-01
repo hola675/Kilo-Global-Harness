@@ -1,4 +1,4 @@
-// LIRO-04 pruebas de planificación documental | 0.1.0 | 2026-12-01
+// LIRO-04 pruebas de planificación documental | 0.1.1 | 2026-12-01
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {planDocument} from './document-plan.mjs';
@@ -20,3 +20,5 @@ test('online verificado no requiere certificación offline',()=>{const r=plan([u
 test('sin configurar OCR no cambia de proveedor',()=>assert.equal(plan([unit(1,'absent')],{ocr:null}).results[0].reason,'OCR_NOT_CONFIGURED'));
 test('rechaza identidad, duplicados y estados inventados',()=>{assert.throws(()=>plan([unit(1,'usable')],{sourceSha256:'x'}),/INVALID_DOCUMENT_PLAN/);assert.throws(()=>plan([unit(1,'usable'),unit(1,'absent')]),/INVALID_DOCUMENT_UNIT/);assert.throws(()=>plan([unit(1,'ready')]),/INVALID_DOCUMENT_UNIT/);assert.throws(()=>plan(Array(1)),/INVALID_DOCUMENT_UNIT/);});
 test('el módulo no puede sustituirse mediante configuración',()=>{const r=plan([unit(1,'absent')],{ocr:{...ocr,module:'image'}});assert.equal(r.results[0].modelPlan.module,'ocr');});
+test('primera validación offline de OCR no autoriza procesamiento del documento',()=>{const r=plan([unit(1,'usable'),unit(2,'absent')],{ocr:{...ocr,offlineVerified:false,offlineValidationAuthorized:true}});assert.deepEqual(r.results.map(x=>x.action),['USE_TEXT','VALIDATE_OCR']);assert.equal(r.results[1].modelPlan.action,'VALIDATE_LOCAL');assert.equal(r.status,'PLANNED_NOT_EXECUTED');});
+test('validación conectada de OCR no implica descarga ni ejecución',()=>{const r=plan([unit(1,'absent')],{ocr:{...ocr,mode:'online',network:'available',offlineVerified:false,egressBlocked:false,connectedVerified:false}});assert.equal(r.results[0].action,'VALIDATE_OCR');assert.equal(r.results[0].modelPlan.action,'VALIDATE_CONNECTED');});

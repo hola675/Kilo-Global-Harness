@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.288.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.289.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1015,3 +1015,6 @@ Especialización documental 0.1.0, Ágora 0.2.5, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-02 reconciliación
 - Incorporados cambios concurrentes de main sin alterar los 28 blobs probados. Integración y revisión independiente pendientes.
+
+## 2026-12-01 — OP-03 auditoría de módulos
+- Revisión de 13 interfaces RunOnWeb y criterios de evaluación por variante; VALIDATE_LOCAL explícito con paquete, licencia, hardware y egress requeridos; VALIDATE_OCR separa primera evaluación de adquisición y extracción. BEN2 WebGPU candidato condicionado; rechazo de identificador coercible. Siete regresiones, 34/34 focales y 131/131 integrales, seis guardas PASS Linux Node 22.16.0. Inferencia real, Windows, Kilo y revisión independiente pendientes.

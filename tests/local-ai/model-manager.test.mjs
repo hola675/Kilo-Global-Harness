@@ -1,4 +1,4 @@
-// LIRO-03 pruebas de planificación | 0.1.0 | 2026-12-01
+// LIRO-03 pruebas de planificación | 0.1.1 | 2026-12-01
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {catalog,planModel} from './model-manager.mjs';
@@ -18,3 +18,8 @@ test('identidad no coincidente no se reutiliza',()=>assert.equal(plan({packageId
 test('licencia, memoria y hardware independientes',()=>{assert.equal(plan({licenseApproved:false}).reason,'APPROVAL_REQUIRED');assert.equal(plan({freeMiB:1024}).reason,'MEMORY_BUDGET');assert.equal(plan({hardwareCompatible:false}).reason,'BACKEND_UNAVAILABLE');});
 test('imagen grande no se excluye por tamaño ni se cambia backend',()=>{const r=plan({module:'image',backend:'webgpu',packageVerified:false,downloadBytes:3_900_000_000,freeDiskBytes:5_000_000_000,estimatedMiB:4096,freeMiB:8192});assert.equal(r.action,'PREPARE_PACKAGE');assert.equal(plan({module:'image',backend:'wasm'}).reason,'BACKEND_UNAVAILABLE');});
 test('entrada inválida y modo no autorizado implícitamente',()=>{assert.throws(()=>plan({mode:'auto'}),/INVALID_MODEL_REQUEST/);assert.throws(()=>plan({acquisitionAuthorized:'yes'}),/INVALID_MODEL_REQUEST/);assert.throws(()=>plan({module:'constructor'}),/INVALID_MODEL_REQUEST/);});
+test('las trece familias permiten planificar primera validación offline explícita',()=>{for(const [module,backends] of Object.entries(catalog)){for(const backend of backends){const r=plan({module,backend,mode:'offline',offlineVerified:false,offlineValidationAuthorized:true});assert.equal(r.action,'VALIDATE_LOCAL');assert.equal(r.execution,'NOT_RUN');assert.equal(r.provider,'runonweb');}}});
+test('validación offline no implícita ni sin bloqueo de red',()=>{assert.equal(plan({mode:'offline',offlineVerified:false}).reason,'OFFLINE_EVIDENCE_REQUIRED');assert.equal(plan({mode:'offline',offlineVerified:false,offlineValidationAuthorized:true,egressBlocked:false}).action,'BLOCKED');assert.throws(()=>plan({offlineValidationAuthorized:'yes'}),/INVALID_MODEL_REQUEST/);});
+test('validación offline no salta licencia identidad memoria ni paquete',()=>{const req={mode:'offline',offlineVerified:false,offlineValidationAuthorized:true};for(const condition of [{licenseApproved:false},{packageVerified:false},{packageIdentity:'b'.repeat(64)},{freeMiB:1},{hardwareCompatible:false}])assert.equal(plan({...req,...condition}).action,'BLOCKED');});
+test('rechaza coerción de identificador de módulo',()=>{for(const module of [['ocr'],{toString(){return 'ocr';}}])assert.throws(()=>plan({module}),/INVALID_MODEL_REQUEST/);});
+test('BEN2 WebGPU candidato condicionado a evidencia efectiva',()=>{assert.equal(plan({module:'remove-bg',backend:'webgpu',mode:'offline',offlineVerified:false,offlineValidationAuthorized:true}).action,'VALIDATE_LOCAL');assert.equal(plan({module:'remove-bg',backend:'webgpu',hardwareCompatible:false}).reason,'BACKEND_UNAVAILABLE');});
