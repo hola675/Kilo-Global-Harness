@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.245.0",
+    "version": "0.246.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.148.0",
+    "version": "0.149.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7092,40 +7092,40 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.14.0",
+      "version": "0.15.0",
       "status": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
       "skills": [
         {
           "path": "team/skills/critical-reasoning/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/creative-problem-solving/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/systems-thinking/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/decision-intelligence/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/knowledge-synthesis/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/resource-optimization/SKILL.md",
-          "version": "0.2.0",
-          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
+          "version": "0.2.1",
+          "review": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING"
         }
       ],
       "sources": [
@@ -7616,6 +7616,137 @@
           "RO08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "crossReconciliation": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "048149012d45909ff35b7ffb1ff5b578e228be94",
+        "status": "AUTHOR_CROSS_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING",
+        "skills": [
+          {
+            "path": "team/skills/critical-reasoning/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "c72f5c51a3d7ee0c4a8df3fef0b3a79eaf7939ee",
+            "beforeCharacters": 6875,
+            "afterCharacters": 6147
+          },
+          {
+            "path": "team/skills/creative-problem-solving/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "b5d392f1fc3d119e999f3e3a5c278c61357e706d",
+            "beforeCharacters": 7790,
+            "afterCharacters": 7299
+          },
+          {
+            "path": "team/skills/systems-thinking/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "c4f219283057cf692b0e670335c7e32e9e2d8f86",
+            "beforeCharacters": 8222,
+            "afterCharacters": 7027
+          },
+          {
+            "path": "team/skills/decision-intelligence/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "0dee1689d365316db74de66c7dabca5fc66c405f",
+            "beforeCharacters": 7715,
+            "afterCharacters": 6284
+          },
+          {
+            "path": "team/skills/knowledge-synthesis/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "6530e7d5661d4ee5c8c64aaa9d3cde6cda814a20",
+            "beforeCharacters": 7213,
+            "afterCharacters": 6131
+          },
+          {
+            "path": "team/skills/resource-optimization/SKILL.md",
+            "previousVersion": "0.2.0",
+            "version": "0.2.1",
+            "baseBlob": "b610d48ccde8ef3207c572db595a93fd500965a3",
+            "beforeCharacters": 8971,
+            "afterCharacters": 7681
+          }
+        ],
+        "findings": [
+          "Clarified creative activation when unresolved diagnosis materially conditions solution",
+          "Discriminated inference, mechanism generation, interaction impact, choice, synthesis and process efficiency",
+          "Consolidated repeated scope, evidence, stopping and handoff clauses; retained standalone procedures",
+          "Preserved source identity, uncertain operations, gates, authorization and native/LIRO conditionality",
+          "Corrected resource optimization reference to team-context-recovery"
+        ],
+        "selector": "Residual question; no mandatory sequence or pack; catalog is development-only",
+        "reviewedNeighborExcerpts": [
+          "team/policies/AGENTS.md",
+          "skill-authoring",
+          "team-task-contract"
+        ],
+        "size": {
+          "unit": "JavaScript UTF-16 code units",
+          "before": 46786,
+          "after": 40569,
+          "notTokenMeasurement": true
+        },
+        "cases": [
+          "CR01",
+          "CR02",
+          "CR03",
+          "CR04",
+          "CR05",
+          "CR06",
+          "CR07",
+          "CR08",
+          "CP01",
+          "CP02",
+          "CP03",
+          "CP04",
+          "CP05",
+          "CP06",
+          "CP07",
+          "CP08",
+          "ST01",
+          "ST02",
+          "ST03",
+          "ST04",
+          "ST05",
+          "ST06",
+          "ST07",
+          "ST08",
+          "DI01",
+          "DI02",
+          "DI03",
+          "DI04",
+          "DI05",
+          "DI06",
+          "DI07",
+          "DI08",
+          "KS01",
+          "KS02",
+          "KS03",
+          "KS04",
+          "KS05",
+          "KS06",
+          "KS07",
+          "KS08",
+          "RO01",
+          "RO02",
+          "RO03",
+          "RO04",
+          "RO05",
+          "RO06",
+          "RO07",
+          "RO08"
+        ],
         "nativeLoad": "NOT_RUN",
         "application": "NOT_RUN",
         "runtime": "NOT_RUN",

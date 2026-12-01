@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.304.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.305.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1099,3 +1099,6 @@ knowledge-synthesis 0.2.0: integración residual, procedencia por afirmación, d
 
 ## F08 — inteligencia complementaria 06: optimización de recursos
 resource-optimization 0.2.0: medición atribuible, reutilización válida, contexto focalizado, operaciones deterministas, agrupación trazable, concurrencia útil, modalidad local/remota/híbrida condicionada y garantías preservadas. Candidata complementaria 0.14.0, catálogo 0.159.0, F08 0.148.0, manifiesto 0.245.0. RO01–RO08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa, contraste documental LIRO sin promover laboratorio. Seis refinamientos focalizados del autor; conciliación transversal e independiente pendientes, expansión suspendida. Sin nueva habilidad, herramienta, proveedor, modelo, permisos, política, instalación, ejecución ni certificación.
+
+## F08 — conciliación transversal de las seis habilidades complementarias
+Seis candidatas 0.2.1: selector por pregunta residual, creatividad condicionada por diagnóstico material, fronteras entre inferencias, alternativas, interacciones, elección, síntesis y eficiencia, referencia team-context-recovery corregida. Depuración de instrucciones repetidas, 46786 a 40569 caracteres JS (no tokens); procedimientos autónomos y 48 casos NOT_RUN conservados. Candidata complementaria 0.15.0, catálogo 0.160.0, F08 0.149.0, manifiesto 0.246.0. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, proveedor, modelo, política, permiso, instalación, ejecución ni certificación.
