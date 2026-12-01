@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.291.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.292.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -947,6 +947,9 @@ Especialización documental 0.1.0, Ágora 0.2.5, editorial-writing y editorial-i
 ## F08 — Ágora: Marketing & Commercial Writing
 Especialización documental 0.1.0, Ágora 0.2.6, editorial-writing y editorial-intelligence 0.7.0, candidato Ágora 0.6.0, familia investigación/editorial 0.18.0, catálogo 0.141.0, F08 0.130.0, manifiesto 0.227.0. Copywriting comercial, oferta y condiciones, landing, fichas, propuestas, SEO editorial, email/anuncios, persuasión responsable, variantes no medidas y colaboración Crystal World. Doce oráculos MCW01–MCW12 conceptuales; seis de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, campañas ejecutadas, CRM, tracking, envío, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
 
+## F08 — Ágora: Localization & Multilingual Intelligence
+Especialización documental 0.1.0, Ágora 0.2.7, editorial-writing y editorial-intelligence 0.8.0, candidato Ágora 0.7.0, familia investigación/editorial 0.19.0, catálogo 0.142.0, F08 0.131.0, manifiesto 0.228.0. Traducción contextual, localización y fronteras i18n, terminología, claves y argumentos, plurales/selectores, formatos regionales, bidi, expansión y colaboración Crystal World. Doce oráculos LMI01–LMI12 conceptuales; siete de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, librería, servicio de traducción, memoria paralela, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -1027,3 +1030,6 @@ Especialización documental 0.1.0, Ágora 0.2.6, editorial-writing y editorial-i
 
 ## 2026-12-01 — OP-04 continuidad adaptativa
 - Estado de operación explícito, bloqueo conservador de reenvío y permiso conectado separado de adquisición; conservación de unidades documentales independientes, sin nuevo registro de tareas. Siete regresiones, 41/41 focales y 138/138 integrales, seis guardas PASS Linux Node 22.16.0. Continuidad real, Windows, Kilo y revisión independiente pendientes.
+
+## 2026-12-01 — OP-05 integración por competencia
+- Handoff de Code y nueve especialistas, 13 módulos RunOnWeb contemplados, referencias de skills existentes, piloto y pruebas negativas. Sin cambios de permisos, perfiles ni código de laboratorio. Evidencia OP-04 preservada, no reejecutada. Reconciliado main concurrente, integración nativa y revisión independiente pendientes.

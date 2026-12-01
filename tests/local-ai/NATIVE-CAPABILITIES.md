@@ -1,5 +1,5 @@
 # LIRO-05 — Aprovechamiento nativo de Kilo
-Versión: 0.1.1 | Fecha: 2026-12-01
+Versión: 0.1.2 | Fecha: 2026-12-01
 Estado: PREFLIGHT_CANDIDATE; WINDOWS_NOT_RUN. Extiende la estrategia F09 existente, no crea inventario global ni otro motor.
 
 ## Evidencia documental consultada el 2026-12-01
@@ -33,3 +33,5 @@ La prueba de inferencia real exige autorización separada para instalación o de
 Veritas: verificar oráculos, identidad de revisión, cobertura y evidencia reproducible. Bastión: verificar límites de confianza, autorización por rol, ausencia de secretos, aislamiento de red y cese físico; no sustituir revisión por autorreporte. Para ambos, lectura exclusiva de candidato y fixtures, sin instalación ni datos reales. Independencia no acreditada en esta sesión; revisión pendiente. Diagnóstico PowerShell no ejecutado (entorno Linux sin PowerShell). No atribuir PASS runtime a este delta documental y de script.
 
 OP-01: ejecutar primero node tests/local-ai/certify.mjs 0.2.0 en copia aislada de revisión aprobada, conservar informe final y código de salida. Después ejecutar diagnóstico Windows de solo lectura y devolver únicamente evidencia sanitizada. No activar modelos. Ver OP-01-WINDOWS.md. Diagnóstico y Kilo real NOT_RUN.
+
+OP-05: contratos y casos de uso por especialista, referencias nativas y piloto focalizado en OP-05-SPECIALISTS.md. No se crean tools, permisos ni catálogo de ejecución. Sesiones, skills y permisos efectivos NOT_RUN.

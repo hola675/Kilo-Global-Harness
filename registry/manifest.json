@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.227.0",
+    "version": "0.228.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.130.0",
+    "version": "0.131.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -6180,7 +6180,7 @@
       }
     },
     "researchEditorialCandidate": {
-      "version": "0.18.0",
+      "version": "0.19.0",
       "last_modified": "2026-12-01",
       "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
       "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
@@ -6204,7 +6204,7 @@
         {
           "id": "editorial-writing",
           "owner": "Ágora",
-          "version": "0.7.0",
+          "version": "0.8.0",
           "path": "team/skills/editorial-writing/SKILL.md",
           "references": [
             "team/skills/editorial-writing/references/editorial-intelligence.md"
@@ -6473,12 +6473,12 @@
         }
       },
       "agoraCandidate": {
-        "version": "0.6.0",
+        "version": "0.7.0",
         "last_modified": "2026-12-01",
         "status": "DOCUMENTARY_SPECIALIZATION_IN_PROGRESS",
         "documentarySpecializations": {
           "planned": 10,
-          "documented": 6,
+          "documented": 7,
           "scope": "ONE_ORIGINAL_EDITORIAL_SKILL_PLUS_EXISTING_SHARED_AND_CONTEXTUAL_SKILLS_WHEN_APPLICABLE",
           "independentReview": "PENDING",
           "plan": [
@@ -6545,6 +6545,15 @@
           "skillVersion": "0.7.0",
           "referenceVersion": "0.7.0",
           "agentVersion": "0.2.6",
+          "status": "DOCUMENTARY_ONLY",
+          "runtime": "NOT_RUN",
+          "independentReview": "PENDING"
+        },
+        "localizationMultilingualIntelligence": {
+          "version": "0.1.0",
+          "skillVersion": "0.8.0",
+          "referenceVersion": "0.8.0",
+          "agentVersion": "0.2.7",
           "status": "DOCUMENTARY_ONLY",
           "runtime": "NOT_RUN",
           "independentReview": "PENDING"

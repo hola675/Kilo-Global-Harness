@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.141.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.142.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -371,3 +371,6 @@ Especialización documental 0.1.0 en Ágora 0.2.5, editorial-writing y editorial
 
 ## Ágora — Marketing & Commercial Writing
 Especialización documental 0.1.0 en Ágora 0.2.6, editorial-writing y editorial-intelligence 0.7.0: copywriting, oferta y condiciones, beneficios sustentados, persuasión responsable, landing/fichas/propuestas B2B/B2C, SEO editorial, email/anuncios, variantes y coordinación Crystal World. Doce oráculos MCW01–MCW12 dentro de RE07/RE08 y RE05/RE06 cuando corresponda; seis de diez especializaciones documentadas. Code y propietario comercial aprueban, Faro fuentes, Lumen representación, dueños técnicos capacidades, Bastión riesgo y Veritas revisión independiente. Sin nueva skill, CRM, envío, publicación, tracking, experimento ni cambios de permisos. Runtime NOT_RUN, independiente pendiente, no instalable.
+
+## Ágora — Localization & Multilingual Intelligence
+Especialización documental 0.1.0 en Ágora 0.2.7, editorial-writing y editorial-intelligence 0.8.0: traducción/localización, locale y contexto, fidelidad, glosario, recursos y mensajes dinámicos, plurales, formatos regionales, bidi, expansión, Crystal World y revisión multilingüe. Doce oráculos LMI01–LMI12 dentro de RE07/RE08 y RE04–RE06 cuando corresponda; siete de diez especializaciones documentadas. Code y dueños autorizan, Faro fuentes, Lumen i18n funcional/visual, propietarios técnicos formatos y contratos, Bastión riesgo y Veritas independencia. Sin nueva skill, biblioteca i18n, traductor externo, memoria, publicación ni cambio de permisos. Runtime NOT_RUN, independiente pendiente, no instalable.

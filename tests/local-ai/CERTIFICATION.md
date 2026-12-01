@@ -1,5 +1,5 @@
 # LAI-10 — certificación limitada y puertas pendientes
-Versión: 0.12.0 | Fecha: 2026-12-01
+Versión: 0.13.0 | Fecha: 2026-12-01
 
 Evidencia histórica LAI-10: LAB_PASS_LIMITED, NO_INSTALL. Base de pruebas inicial c942d00a91839deb9ea8225b078a8f9f059d7ca1: 65/65 tests y 6/6 guardas, 18 blobs de código coincidentes. Reproducción de defecto: 'Preservar contexto.' no devolvía resultado para 'contexto'. Corrección 0.1.1 de tokenización final, prueba de regresión incluyendo ruta y consulta de solo puntuación. Reejecución 66/66 PASS, 6/6 guardas PASS, ejecutor certify.mjs salida 0 en Node 22.16.0 Linux x64. Fixture baseline SHA256 ff66cfee8eb3d7a24b4cceb0b08d13d003affc0be6edb31c2d52dead473e636e; top1=0.8, recall@3=0.8, MRR@3=0.8; dos paráfrasis sin resultado. Hash SHA256 salida del ejecutor local a8e92885eddd01c5965042b6cdd42c02fd50e28910cefd8ed00127f0c946a0c2 (no se afirma reproducibilidad byte a byte de tiempos). Blobs corregidos: hybrid-retrieval.mjs 65b1ddaf27397e6ca40f63d1800aaa7ff876941b; hybrid-retrieval.test.mjs d9c83802de447ad0d638fb14e32530036ff07da8; certify.mjs 4805db73967e0b3eb258f3293edc9e55a72fb796. Verificar contra Git antes de atribuir resultado a revisión final.
 
@@ -213,3 +213,6 @@ Base 4ef52ee791bd3c8ab756170d692408b3dfdb6e1f, 28 archivos de laboratorio. Siete
 - runonweb-provider.test.mjs dd1eb8f832ecc6f2b79d363e19492e47350cfc1a
 - skill-discovery.mjs e1ae16dac5f3127a5fc8222cf6a18f3d0bcbe4bc
 - skill-discovery.test.mjs aa9192038653dfa25b70f9af326ccb751dc0ba7f
+
+## OP-05 — integración por competencia
+Comprobación estática: nueve perfiles, nueve skills de referencia y cinco skills de coordinación presentes en main 876f7dbaeedb08ee6dd39558868ec15c16884edf; 13/13 módulos contemplados en matriz de casos de uso. Identidades en OP-05-SPECIALISTS.md. 28/28 blobs de código coincidentes con evidencia OP-04 antes de publicación; 138/138 pruebas y seis guardas son históricas, no reejecutadas en este delta documental. No invocación real de skills/agentes, Kilo, RunOnWeb ni Windows; revisión independiente NOT_VERIFIED. Sin modificaciones de código, permisos, agentes ni manifest propios.

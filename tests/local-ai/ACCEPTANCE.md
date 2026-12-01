@@ -1,5 +1,5 @@
 # LIRO-07 — puerta de aceptación del candidato
-Versión: 0.5.0 | Fecha: 2026-12-01
+Versión: 0.6.0 | Fecha: 2026-12-01
 Estado: LAB_PASS_LIMITED; integración condicionada. Revisión propia, no independiente. Referencia base c142f9ec655be432c01863d22b07936df863092b; fijar HEAD revisado y comparar 28 blobs vigentes de CERTIFICATION.md antes de atribuir pruebas a esa revisión.
 
 ## Alcance
@@ -27,3 +27,5 @@ OP-02: fuente adaptada verificable, no runtime instalado ni autorizado. Runner 0
 OP-03: runner 0.2.2. Revisar criterios por módulo/variante y modo, distinguir validación inicial de ejecución certificada, comprobar permisos y evidencias efectivas, cambios de backend y recursos auxiliares. El nuevo VALIDATE_LOCAL no acredita inferencia; evaluación real y revisión independiente pendientes.
 
 OP-04: runner 0.2.3. Revisar estado por identidad en autoridad nativa, no tomar 'new' de un resumen no confiable; comprobar que adquisición no eleva permiso conectado y que unidades independientes no duplican efectos. Preservar todos los pendientes inciertos. Pruebas de planificación no acreditan recuperación de sesión ni corte real. Revisiones y pruebas operativas pendientes.
+
+OP-05: revisar el contrato de especialista y piloto en OP-05-SPECIALISTS.md, comprobar identidad de perfiles y permisos efectivos. No aceptar una matriz documental como integración real ni una revisión del autor como independiente. Revisión externa y pruebas nativas pendientes.
