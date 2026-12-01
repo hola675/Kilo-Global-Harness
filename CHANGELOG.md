@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.266.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.267.0 | Última modificación: 2026-11-30
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -916,3 +916,6 @@ Especialización documental 0.1.0; Faro 0.2.6, technical-documentation y referen
 
 ## F08 — Faro: Open Source & License Intelligence
 Especialización documental 0.1.0; Faro 0.2.7, technical-documentation y referencia 0.8.0, candidato Faro 0.7.0, familia investigación/editorial 0.8.0, catálogo 0.131.0, F08 0.120.0, manifiesto 0.217.0. Procedencia, SPDX, licencias, compatibilidad contextual, dependencias, assets, fuentes, datos y modelos; doce oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 7/10; Ágora, Bastión/dependency-audit, habilidades comunes, especializaciones previas, permisos y contrato preservados. Sin instalación, escaneo, incorporación de material externo, dictamen jurídico, runtime ni revisión independiente.
+
+## F08 — Faro: Comparative Technology & Decision Intelligence
+Especialización documental 0.1.0; Faro 0.2.8, technical-documentation y referencia 0.9.0, candidato Faro 0.8.0, familia investigación/editorial 0.9.0, catálogo 0.132.0, F08 0.121.0, manifiesto 0.218.0. Comparación de alternativas, multicriterio, sensibilidad, benchmarks, costes de ciclo de vida, sostenibilidad y evaluación de herramientas/modelos; doce oráculos conceptuales en RE01–RE03/RE08, no ejecutados. Plan 8/10; Atlas, Ágora, habilidades comunes, F12, especializaciones previas, permisos y contrato preservados. Sin instalación, compras, mediciones, runtime ni revisión independiente.

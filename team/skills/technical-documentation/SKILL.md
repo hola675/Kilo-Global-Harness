@@ -2,7 +2,7 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   last_modified: "2026-11-30"
 ---
 
@@ -48,3 +48,6 @@ Consultar sección F de research-documentation-intelligence ante incertidumbre m
 
 ## 12. Open Source & License Intelligence — Faro
 Consultar sección G de research-documentation-intelligence ante incertidumbre material de licencia, procedencia, reutilización, combinación o distribución. Verificar identidad/revisión del material y texto aplicable, alcance por archivo/artefacto, expresión SPDX y excepciones, modo de uso y distribución, avisos y restricciones; distinguir software, assets, documentación, tipografías, datos y modelos/servicios. No deducir permiso por metadatos, disponibilidad pública, precio, licencia del repositorio o etiqueta open source. Evaluar alternativas y elevar conflicto o derecho incierto a Code/autoridad competente; no emitir dictamen jurídico, aprobar incorporación ni relicenciar. dependency-audit conserva auditoría de componentes, riesgos y evidencias; Faro contrasta fuentes, no instala, ejecuta escáneres, escribe, compra ni delega. A–F según garantía distinta, RE01–RE03/RE08 según contrato; Ágora conserva secciones 1–5. No introducir registro, herramienta o política universal de licencias.
+
+## 13. Comparative Technology & Decision Intelligence — Faro
+Consultar sección H de research-documentation-intelligence para comparación material de alternativas. Identificar decisión, requisitos excluyentes, preferencias y evidencia; comparar conservar/adaptar/reutilizar/comprar/desarrollar solo si son opciones viables. Contrastar alcance, compatibilidad, garantías, coste de ciclo de vida, soporte, recursos, dependencia y salida; distinguir benchmark medido/reportado, estimación y desconocido. No mezclar cargas, versiones, hardware, calidad o precios no equivalentes; no inventar ranking, pesos, probabilidades, rendimiento ni ROI. Utilizar análisis multicriterio y sensibilidad solo cuando aporten información discriminante, sin permitir compensación de obligaciones. A–G según brecha; RE01–RE03/RE08 según contrato. Faro aporta comparación y recomendación condicionada, architecture-decisions conserva elección estructural y Code aceptación. Forja/constructores verifican según autorización; Bastión y Veritas mantienen revisión. Ágora conserva secciones 1–5. No operar, comprar, instalar, migrar, escribir ni crear motor de puntuación.
