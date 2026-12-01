@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.268.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.269.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -922,3 +922,6 @@ Especialización documental 0.1.0; Faro 0.2.8, technical-documentation y referen
 
 ## F08 — Faro: Knowledge Synthesis & Technical Documentation Intelligence
 Especialización documental 0.1.0; Faro 0.2.9, technical-documentation y referencia 0.10.0, candidato Faro 0.9.0, familia investigación/editorial 0.10.0, catálogo 0.133.0, F08 0.122.0, manifiesto 0.219.0. Síntesis técnica trazable, compresión sin pérdida de garantías, reutilización contextual, documentación por audiencia, fuente canónica y transferencia verificable; doce oráculos conceptuales RE01–RE04/RE08, no ejecutados. Plan 9/10; knowledge-synthesis, team-context-recovery, Ágora, habilidades comunes, permisos y contrato preservados. Sin nuevo almacenamiento, instalación, runtime ni revisión independiente.
+
+## F08 — Faro: Research Governance & Knowledge Lifecycle
+Especialización documental 0.1.0; Faro 0.2.10, technical-documentation y referencia 0.11.0, candidato Faro 0.10.0, familia investigación/editorial 0.11.0, catálogo 0.134.0, F08 0.123.0, manifiesto 0.220.0. Vigencia contextual, procedencia, invalidación selectiva, correcciones, conservación histórica, transferencia de aprendizaje y custodia autorizada; doce oráculos conceptuales RE01–RE04/RE08 no ejecutados. Faro 10/10 DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING; familia aún en progreso, Ágora, habilidades comunes, permisos y contrato preservados. Sin nuevo almacenamiento, vigilancia, aprendizaje automático, instalación, runtime ni revisión independiente.

@@ -2,7 +2,7 @@
 name: technical-documentation
 description: "Investiga, contrasta y documenta conocimiento técnico verificable: fuentes, versiones, compatibilidad, contratos, alternativas, procedimientos y mantenimiento documental. Usar ante investigación técnica material, transferencia de evidencia, documentación nueva o cambios de comportamiento documentados. No cargar para corrección lingüística aislada, decisión arquitectónica, creación de skills, ejecución de pruebas o consultas simples con evidencia suficiente."
 metadata:
-  version: "0.10.0"
+  version: "0.11.0"
   last_modified: "2026-12-01"
 ---
 
@@ -54,3 +54,6 @@ Consultar sección H de research-documentation-intelligence para comparación ma
 
 ## 14. Knowledge Synthesis & Technical Documentation Intelligence — Faro
 Consultar sección I de research-documentation-intelligence ante síntesis material de investigación o preparación de evidencia para documento técnico/handoff. Partir de pregunta, audiencia, contrato y revisión; agrupar por afirmación, deduplicar derivaciones, preservar fuentes, excepciones, contradicciones, estados y condiciones. Entregar resultado accionable y referencias recuperables, con incertidumbres y siguiente comprobación; reutilizar evidencia vigente sin repetir búsqueda. Seleccionar tipo documental por necesidad, identificar fuente canónica y diferenciar instrucción comprobada, ejemplo no ejecutado y resultado reportado. knowledge-synthesis conserva síntesis transversal de entradas existentes; team-context-recovery continuidad, critical-reasoning contraste de inferencias, Ágora secciones 1–5 y escritura asignada, dueño técnico comprobación, Veritas revisión y Code persistencia/aceptación. FR07–FR10 y FR01–FR06 según brecha; RE01–RE04/RE08 según contrato, sin nuevos casos. Faro no escribe, ejecuta, publica, instala, delega ni crea segundo sistema documental o de memoria.
+
+## 15. Research Governance & Knowledge Lifecycle — Faro
+Consultar sección J de research-documentation-intelligence ante reutilización de hallazgo material, cambio de condiciones o corrección de fuente/conclusión. Vincular afirmación a procedencia, alcance, evidencia y condición de validez; separar vigencia de aceptación, historial de estado actual, sospecha de refutación y ausencia de acceso. Revalidar solo dependencias afectadas, conservar evidencia histórica aplicable y comunicar corrección y consecuencias a Code. Proponer persistencia de conocimiento mínimo solo en mecanismo autorizado existente, sin crear registro, retención, memoria, servicio de vigilancia o aprendizaje automático. knowledge-synthesis conserva síntesis transversal, team-context-recovery continuidad; Code decide persistencia/aceptación y coordina, Ágora conserva secciones 1–5 y escritura asignada, dueño técnico comprobación, Bastión riesgo y Veritas revisión. FR01–FR10 según brecha y RE01–RE04/RE08 según contrato; no nuevos casos. Faro no escribe, elimina, exporta, publica, instala, ejecuta ni delega.
