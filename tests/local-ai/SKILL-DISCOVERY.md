@@ -1,0 +1,10 @@
+# LAI-08 — Smart Skill Discovery
+Versión: 0.1.0 | Fecha: 2026-12-01
+
+PoC original de recomendación, inspirado en el concepto general de AutoSkills, sin copiar código ni instalar dependencias externas. Conserva Code como líder, política global de carga mínima y capacidades nativas. No reemplaza project-intelligence, technology-adaptation ni tool-mcp-discovery. No crea catálogo global, no carga ni instala skills.
+
+Entrada: nombres de paquetes observados por el caller en manifiestos autorizados, objetivo explícito de una tarea, IDs permitidos y snapshot confiable de catálogo con ID, versión y SHA-256. Solo cinco reglas candidatas de tecnologías npm; no se inspecciona el proyecto automáticamente, no se interpreta texto libre, ni se cubren Cargo, Python, monorepos o toda la oferta del Harness. No confundir paquetes declarados con instalados o runtime. Salida RECOMMENDED_NOT_LOADED; Code decide pertinencia y carga por mecanismo nativo si está expuesto y autorizado. Coincidencia exacta evita que nombres parecidos o texto arbitrario activen una regla. No convierte una recomendación en permiso efectivo.
+
+El caller debe obtener el catálogo confiable desde una revisión aprobada y proteger su integridad independientemente del contenido de proyecto. verifySkillBytes compara bytes del SKILL.md con la huella esperada; no autentica por sí mismo el catálogo, la ruta, el bundle de referencias ni la seguridad semántica de las instrucciones. No ejecutar contenido porque coincida el hash. Referencias y dependencias requieren verificación separada. No leer secretos ni publicar datos de clientes.
+
+Pruebas: node --test tests/local-ai/skill-discovery.test.mjs. Node 22.16.0 Linux, 10/10 PASS, fixtures sintéticos. Blobs Git probados: skill-discovery.mjs e1ae16dac5f3127a5fc8222cf6a18f3d0bcbe4bc; skill-discovery.test.mjs aa9192038653dfa25b70f9af326ccb751dc0ba7f. Verificar coincidencia remota antes de atribuir PASS al commit. Comparación contra selección nativa, ingestión real de manifiestos, revisión independiente, integración Kilo y Windows pendientes. Si la selección nativa es suficiente, retirar este candidato.
