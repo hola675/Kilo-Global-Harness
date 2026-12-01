@@ -1,0 +1,6 @@
+# RunOnWeb — LAI-04
+Versión: 0.1.0 | Fecha: 2026-11-30
+
+Fuente fijada: https://github.com/midudev/runonweb.ai/tree/878f193348e76af50d97c539972ef383f6be824e/packages/runonweb . SDK MIT; modelo y artefactos auxiliares requieren verificación independiente. TextEmbedder acepta model/device/pooling/normalize y devuelve Float32Array[] con dimensions. El cargador usa fp16 en WebGPU y q8 en WASM; en Node traduce WASM a CPU. No afirmar backend físico a partir de device. TextEmbedder no expone modelPath ni revision y el cargador habilita modelos remotos por defecto; no integrar directamente en producción. dispose() invoca liberación asíncrona sin esperarla, por tanto no acredita cese ni memoria recuperada.
+
+Adaptador por fábrica inyectada: no importa ni instala SDK, no inicia red ni ejecuta modelos reales. Pruebas exclusivamente simuladas: node --test tests/local-ai/runonweb-provider.test.mjs. Para siguiente laboratorio: proceso aislado, versión y lockfile auditados, pesos y auxiliares con hashes, modelo local fijado, egress bloqueado técnicamente, timeout y terminación supervisados externamente; verificar carga offline y ausencia de tráfico, memoria pico y cese. Comparar CPU nativa, WASM y WebGPU sin confundir backend anunciado con observado. Sin datos reales ni activación global. Estado inicial NOT_RUN.
