@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.275.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.276.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -943,3 +943,6 @@ Especialización documental 0.1.0, Ágora 0.2.4, editorial-writing y editorial-i
 
 ## F08 — Ágora: Brand Voice & Narrative Intelligence
 Especialización documental 0.1.0, Ágora 0.2.5, editorial-writing y editorial-intelligence 0.6.0, candidato Ágora 0.5.0, familia investigación/editorial 0.17.0, catálogo 0.140.0, F08 0.129.0, manifiesto 0.226.0. Identidad verbal propia, voz/tono, narrativa, propuesta de valor, alternativas creativas, eslóganes, coherencia multicanal, guía mínima y coordinación Crystal World/Depth por marca. Doce oráculos BNV01–BNV12 conceptuales; cinco de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, registro jurídico, campañas, publicación de mensajes, pruebas, runtime, instalación ni revisión independiente.
+
+## F08 — Ágora: Marketing & Commercial Writing
+Especialización documental 0.1.0, Ágora 0.2.6, editorial-writing y editorial-intelligence 0.7.0, candidato Ágora 0.6.0, familia investigación/editorial 0.18.0, catálogo 0.141.0, F08 0.130.0, manifiesto 0.227.0. Copywriting comercial, oferta y condiciones, landing, fichas, propuestas, SEO editorial, email/anuncios, persuasión responsable, variantes no medidas y colaboración Crystal World. Doce oráculos MCW01–MCW12 conceptuales; seis de diez especializaciones documentadas. RE01–RE08, Faro, Lumen, technical-documentation, permisos, coordinación y expansión del catálogo preservados. Sin nueva skill, campañas ejecutadas, CRM, tracking, envío, publicación externa de contenido, pruebas, runtime, instalación ni revisión independiente.

@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.140.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.141.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -368,3 +368,6 @@ Especialización documental 0.1.0 en Ágora 0.2.4, editorial-writing y editorial
 
 ## Ágora — Brand Voice & Narrative Intelligence
 Especialización documental 0.1.0 en Ágora 0.2.5, editorial-writing y editorial-intelligence 0.6.0: identidad verbal, voz/tono/mensaje/estilo, direcciones originales, narrativa, propuesta de valor, eslóganes, adaptación multicanal, guía mínima y colaboración Crystal World/Depth sin imponer marca. Doce oráculos BNV01–BNV12 dentro de RE07/RE08 y RE05/RE06 cuando corresponda; cinco de diez especializaciones documentadas. Code y autoridad de marca aprueban, Lumen conserva sistema visual, Faro fuentes, dueños técnicos afirmaciones, Bastión riesgo y Veritas revisión independiente. Sin nueva skill, registro de marca, publicación ni cambios de permisos. Runtime NOT_RUN, independiente pendiente, no instalable.
+
+## Ágora — Marketing & Commercial Writing
+Especialización documental 0.1.0 en Ágora 0.2.6, editorial-writing y editorial-intelligence 0.7.0: copywriting, oferta y condiciones, beneficios sustentados, persuasión responsable, landing/fichas/propuestas B2B/B2C, SEO editorial, email/anuncios, variantes y coordinación Crystal World. Doce oráculos MCW01–MCW12 dentro de RE07/RE08 y RE05/RE06 cuando corresponda; seis de diez especializaciones documentadas. Code y propietario comercial aprueban, Faro fuentes, Lumen representación, dueños técnicos capacidades, Bastión riesgo y Veritas revisión independiente. Sin nueva skill, CRM, envío, publicación, tracking, experimento ni cambios de permisos. Runtime NOT_RUN, independiente pendiente, no instalable.
