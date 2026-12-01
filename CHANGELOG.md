@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.301.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.302.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1090,3 +1090,6 @@ creative-problem-solving 0.2.0: contradicción material y requisitos preservados
 
 ## F08 — inteligencia complementaria 03: pensamiento sistémico
 systems-thinking 0.2.0: frontera y resultado global, cadenas de impacto, realimentación condicionada, garantías compuestas, carga agregada, coste desplazado, intervención proporcional y comprobación integrada. Candidata complementaria 0.11.0, catálogo 0.156.0, F08 0.145.0, manifiesto 0.242.0. ST01–ST08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, grafo, herramienta, modelo obligatorio, permisos, política, instalación, ejecución ni certificación.
+
+## F08 — inteligencia complementaria 04: inteligencia de decisión
+decision-intelligence 0.2.0: elección residual, autoridad reservada, viabilidad condicionada, comparación homogénea, coste de oportunidad, transición, reversibilidad real, sensibilidad, valor de información y avance parcial autorizado. Candidata complementaria 0.12.0, catálogo 0.157.0, F08 0.146.0, manifiesto 0.243.0. DI01–DI08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, matriz obligatoria, permisos, política, instalación, ejecución ni certificación.

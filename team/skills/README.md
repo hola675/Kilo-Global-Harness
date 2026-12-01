@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.156.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.157.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -38,7 +38,7 @@ Arquitectura candidata y fronteras de conocimiento: [F08.3](../../docs/ARQUITECT
 | [knowledge-synthesis](knowledge-synthesis/SKILL.md) | Integración de evidencias heterogéneas existentes. |
 | [resource-optimization](resource-optimization/SKILL.md) | Desperdicio material del proceso de trabajo. |
 
-Selección por necesidad residual: si el procedimiento común o especializado ya resuelve la cuestión, no cargar complementaria. Si hay varias necesidades distintas, reutilizar evidencia vigente y entregar por el contrato existente; no imponer secuencia, pack, informe ni delegación. El catálogo no otorga permisos: Code conserva dirección y aceptación, los especialistas sus fronteras y el usuario sus decisiones reservadas. critical-reasoning, creative-problem-solving y systems-thinking 0.2.0: refinamientos focalizados del autor; las otras tres conservan 0.1.0. Las seis siguen candidatas; 48 casos NOT_RUN y revisión independiente pendiente.
+Selección por necesidad residual: si el procedimiento común o especializado ya resuelve la cuestión, no cargar complementaria. Si hay varias necesidades distintas, reutilizar evidencia vigente y entregar por el contrato existente; no imponer secuencia, pack, informe ni delegación. El catálogo no otorga permisos: Code conserva dirección y aceptación, los especialistas sus fronteras y el usuario sus decisiones reservadas. critical-reasoning, creative-problem-solving, systems-thinking y decision-intelligence 0.2.0: refinamientos focalizados del autor; las otras dos conservan 0.1.0. Las seis siguen candidatas; 48 casos NOT_RUN y revisión independiente pendiente.
 
 ## F08 — Inteligencia contextual (5 candidatas)
 
@@ -418,3 +418,6 @@ creative-problem-solving 0.2.0: contradicción y objetivo preservado, reutilizac
 
 ## F08 — inteligencia complementaria 03: pensamiento sistémico
 systems-thinking 0.2.0: frontera y resultado global, cadenas de impacto, realimentación condicionada, garantías compuestas, carga agregada y coste desplazado, intervención proporcional y comprobación integrada. ST01–ST08 preservados; investigación previa reutilizada sin revalidación externa. Candidata complementaria 0.11.0; revisión focalizada del autor, independiente pendiente, runtime NOT_RUN. Sin nueva skill, grafo, modelo obligatorio, herramienta, permiso, política ni cadena de carga; expansión suspendida.
+
+## F08 — inteligencia complementaria 04: inteligencia de decisión
+decision-intelligence 0.2.0: elección residual, autoridad y autonomía, viabilidad condicionada, comparación homogénea, coste de oportunidad y transición, reversibilidad real, sensibilidad y valor de información. DI01–DI08 preservados; investigación previa reutilizada sin revalidación externa. Candidata complementaria 0.12.0; revisión focalizada del autor, independiente pendiente, runtime NOT_RUN. Sin nueva skill, matriz obligatoria, herramienta, permiso, política ni cadena de carga; expansión suspendida.

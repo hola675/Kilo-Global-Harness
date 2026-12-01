@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.242.0",
+    "version": "0.243.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.145.0",
+    "version": "0.146.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7092,7 +7092,7 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.11.0",
+      "version": "0.12.0",
       "status": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
@@ -7114,8 +7114,8 @@
         },
         {
           "path": "team/skills/decision-intelligence/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/knowledge-synthesis/SKILL.md",
@@ -7501,6 +7501,43 @@
           "ST06",
           "ST07",
           "ST08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "decisionIntelligenceRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "c84b303c892fc322450605153a9f3b375fb5ecfa",
+        "baseBlob": "63eaed0c6c36a9b9c7e81106baa5f3dca3ec2377",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "residual choice and reserved authority",
+          "conditional feasibility and comparable alternatives",
+          "real reversibility and exposure",
+          "sensitivity information value and authorized partial progress"
+        ],
+        "reviewedNeighbors": [
+          "requirements-acceptance",
+          "architecture-decisions",
+          "critical-reasoning",
+          "systems-thinking"
+        ],
+        "cases": [
+          "DI01",
+          "DI02",
+          "DI03",
+          "DI04",
+          "DI05",
+          "DI06",
+          "DI07",
+          "DI08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",
