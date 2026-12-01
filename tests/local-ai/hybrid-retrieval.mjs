@@ -1,6 +1,6 @@
-// LAI recuperación híbrida experimental | 0.1.0 | 2026-11-30
+// LAI recuperación híbrida experimental | 0.1.1 | 2026-12-01
 import {normalizeVectors,rank,validateInput} from './embedding-provider.mjs';
-const tokenize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}_./-]+/gu)??[];
+const tokenize=s=>(s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().match(/[\p{L}\p{N}_./-]+/gu)??[]).map(t=>t.replace(/\.+$/u,'')).filter(t=>/[\p{L}\p{N}_]/u.test(t));
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 export function createHybridRetriever({documents,provider=null}={}){
   if(!Array.isArray(documents)||documents.length<1||documents.length>31)throw new Error('INVALID_CORPUS');
