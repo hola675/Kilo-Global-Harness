@@ -1,0 +1,6 @@
+# Recuperación híbrida — LAI-05
+Versión: 0.1.0 | Fecha: 2026-11-30
+
+Candidato de laboratorio en memoria, máximo 31 documentos sintéticos y una consulta por lote. Sin acceso a archivos, persistencia, red propia ni activación automática de proveedores. Búsqueda textual por defecto; identificadores técnicos completos evitan inferencia aun cuando se solicita semántica. Para otras consultas la opción semántica explícita combina rankings por reciprocal rank fusion (constante 60), preserva coincidencias completas y deduplica por ID. Los resultados incluyen procedencia; las puntuaciones de fusión no son probabilidades. El corte coseno positivo es heurístico, no garantía de relevancia. Fallos devuelven resultados lexicales con motivo estructurado, sin exponer payloads ni activar nube. La inyección de un proveedor no constituye aislamiento de seguridad; el caller debe garantizar autorización, cese y límites externos. La concurrencia es por instancia.
+
+Pruebas: node --test tests/local-ai/hybrid-retrieval.test.mjs. Diez casos simulados; no acreditan mejora semántica real. Comparar baseline, nativo y proveedores reales con fixtures congelados y corpus representativo autorizado. No indexar proyectos ni instalar modelos hasta superar puertas anteriores. Estado NOT_RUN hasta evidencia.
