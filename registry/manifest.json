@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.240.0",
+    "version": "0.241.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.143.0",
+    "version": "0.144.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7092,7 +7092,7 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "status": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
@@ -7104,8 +7104,8 @@
         },
         {
           "path": "team/skills/creative-problem-solving/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/systems-thinking/SKILL.md",
@@ -7429,6 +7429,42 @@
           "CR06",
           "CR07",
           "CR08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
+      "creativeProblemSolvingRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "d248aa9eda4a2f45ad5291fb831a69cf67a3db49",
+        "baseBlob": "d049d36249901a337ac7447ae5de0fce21d0446f",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "material contradiction and preserved requirements",
+          "focused reuse and structurally distinct mechanisms",
+          "representation and conditional deferral",
+          "displaced cost and minimal discriminatory evaluation"
+        ],
+        "reviewedNeighbors": [
+          "critical-reasoning",
+          "decision-intelligence",
+          "architecture-decisions"
+        ],
+        "cases": [
+          "CP01",
+          "CP02",
+          "CP03",
+          "CP04",
+          "CP05",
+          "CP06",
+          "CP07",
+          "CP08"
         ],
         "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
         "nativeLoad": "NOT_RUN",

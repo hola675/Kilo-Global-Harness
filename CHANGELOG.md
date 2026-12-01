@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.299.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.300.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1084,3 +1084,6 @@ Cinco candidatas 0.2.1: selector por pregunta residual, límites de navegación 
 
 ## F08 — inteligencia complementaria 01: razonamiento crítico
 critical-reasoning 0.2.0: activación residual, premisas y alcance, contraste discriminante, procedencia e independencia, cobertura de afirmaciones negativas, invalidación selectiva y efectos inciertos. Candidata complementaria 0.9.0, catálogo 0.154.0, F08 0.143.0, manifiesto 0.240.0. CR01–CR08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, permisos, política, instalación, ejecución ni certificación.
+
+## F08 — inteligencia complementaria 02: creatividad aplicada
+creative-problem-solving 0.2.0: contradicción material y requisitos preservados, reutilización focalizada, mecanismos distintos, cambio de representación, diferimiento condicionado, coste desplazado y comprobación discriminante. Candidata complementaria 0.10.0, catálogo 0.155.0, F08 0.144.0, manifiesto 0.241.0. CP01–CP08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, dependencia, prototipo, permisos, política, instalación, ejecución ni certificación.
