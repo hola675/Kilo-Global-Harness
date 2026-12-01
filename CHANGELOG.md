@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.283.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.284.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -935,6 +935,9 @@ Especialización documental 0.1.0, Ágora 0.2.1, editorial-writing y editorial-i
 ## F08 — Ágora: Technical Writing Intelligence
 Especialización documental 0.1.0, Ágora 0.2.2, editorial-writing y editorial-intelligence 0.3.0, candidato Ágora 0.2.0, familia investigación/editorial 0.14.0, catálogo 0.137.0, F08 0.126.0, manifiesto 0.223.0. Documentación técnica según audiencia/tarea, procedimientos, instalación, configuración, código y ejemplos, contratos API/SDK, operación, recuperación, legado/IT-OT, fuente canónica y handoff. Doce oráculos TWI01–TWI12 conceptuales, dos de diez especializaciones documentadas. RE01–RE08, Faro consolidado, technical-documentation compartida, permisos y expansión del catálogo preservados. Sin nueva skill, pruebas, runtime, instalación ni revisión independiente.
 
+## F08 — Ágora: UX Writing & Content Design
+Especialización documental 0.1.0, Ágora 0.2.3, editorial-writing y editorial-intelligence 0.4.0, candidato Ágora 0.3.0, familia investigación/editorial 0.15.0, catálogo 0.138.0, F08 0.127.0, manifiesto 0.224.0. Microcopy, navegación, formularios, errores, estados, conciliación, confirmaciones, ayuda, onboarding, notificaciones, conversación y contenido adaptable en Crystal World. Doce oráculos UXC01–UXC12 conceptuales; tres de diez especializaciones documentadas. RE01–RE08, Faro, technical-documentation, Lumen, UX/UI/Crystal World, permisos y expansión del catálogo preservados. Sin nueva skill, pruebas, runtime, instalación ni revisión independiente.
+
 ## 2026-11-30 — LAI-01 descubrimiento
 - Investigación: RunOnWeb, CanIRun, AutoSkills y referencias complementarias; restricciones de licencia y comparación nativa primero.
 - Plataforma: diagnóstico local de solo lectura 0.1.0; sin instalación ni inferencia. Estado NOT_RUN; F09/F10/F11 conservan puertas.
@@ -991,3 +994,6 @@ Especialización documental 0.1.0, Ágora 0.2.2, editorial-writing y editorial-i
 
 ## 2026-12-01 — LIRO-07 seguridad y aceptación limitada
 - Cuarentena de RunOnWeb ante limpieza no acreditable o fallida, snapshot de lote, validación de backend y forma/tamaño de salida antes de conversión; composición conserva recuperación textual. 23/23 focales, 111/111 integrales y seis guardas PASS Linux Node 22.16.0. Contrato de aceptación y revisión independiente, sin instalación ni certificación operativa. Windows, Kilo y RunOnWeb real pendientes.
+
+## 2026-12-01 — LIRO-07 reconciliación
+- Incorporados cambios concurrentes de main sin alterar los blobs de laboratorio probados. Revisión independiente y aceptación de integración pendientes.
