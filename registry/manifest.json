@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.246.0",
+    "version": "0.247.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.149.0",
+    "version": "0.150.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -4747,7 +4747,7 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.18.0",
+      "version": "0.19.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
       "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
@@ -4783,7 +4783,7 @@
           "independentReview": "PENDING_CURRENT_REVISION"
         }
       ],
-      "commonSkill": "architecture-decisions 0.9.0 current; 0.2.0 historical baseline; current revision not independently reviewed",
+      "commonSkill": "architecture-decisions 0.9.1 current; 0.9.0 prior architecture governance and 0.2.0 historical baseline; current revision not independently reviewed",
       "mission": "one synthetic reservation/order service; local command interface and integration boundary with simulated durable authority, no real data or external services; exact stack/fixture subject to preflight",
       "cases": [
         {
@@ -6725,7 +6725,7 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.8.0",
+      "version": "0.9.0",
       "last_modified": "2026-12-01",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
@@ -6763,8 +6763,8 @@
         },
         {
           "path": "team/skills/architecture-decisions/SKILL.md",
-          "version": "0.3.0",
-          "review": "FOCUSED_AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.9.1",
+          "review": "AUTHOR_FOCUSED_BOUNDARY_CLARIFICATION_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/implementation-discipline/SKILL.md",
@@ -8593,6 +8593,286 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "globalSkillReconciliation": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "b09a6b2576fe4ca1b2737a597de3eeafa8d0e587",
+      "baseTree": "e13c16de1b2fd6d09cc3e7d4f77227279f5271ab",
+      "status": "AUTHOR_GLOBAL_INVENTORY_AND_FOCUSED_BOUNDARY_RECONCILIATION_INDEPENDENT_PENDING",
+      "scope": "45 SKILL.md frontmatters, activation descriptions and opening responsibility excerpts (routing responsibility separately); direct relative Markdown link targets checked by path; focused cross-family semantic boundaries, not exhaustive body/reference audit",
+      "inventory": {
+        "common": 13,
+        "specialized": 21,
+        "contextual": 5,
+        "complementary": 6,
+        "total": 45,
+        "validMetadata": 45,
+        "recordMatchesBefore": 44,
+        "recordMatchesExpectedAfter": 45,
+        "directRelativeLinksChecked": 30,
+        "missingDirectRelativePaths": 0
+      },
+      "baseSkillBlobs": [
+        {
+          "path": "team/skills/ux-product-design/SKILL.md",
+          "version": "0.4.0",
+          "blob": "09e05fce87771dec61469558787d6cde6ce6536f"
+        },
+        {
+          "path": "team/skills/frontend-engineering/SKILL.md",
+          "version": "0.6.0",
+          "blob": "a872cfede384347ebc6c71e81cc0b922a7f77de6"
+        },
+        {
+          "path": "team/skills/design-system/SKILL.md",
+          "version": "0.7.0",
+          "blob": "ad9385dc1c6f9ae62523805884604684d2551493"
+        },
+        {
+          "path": "team/skills/accessibility/SKILL.md",
+          "version": "0.3.0",
+          "blob": "c7a45b6155383ca91b56623602d06f6a32dd5872"
+        },
+        {
+          "path": "team/skills/visual-ui-review/SKILL.md",
+          "version": "0.5.0",
+          "blob": "b64fd117650a9a9e8b0cdaea83cedc425e4e1dc6"
+        },
+        {
+          "path": "team/skills/backend-api/SKILL.md",
+          "version": "0.9.0",
+          "blob": "97c160683c194d07bbd0244934554ed28f6b0c13"
+        },
+        {
+          "path": "team/skills/integration-contracts/SKILL.md",
+          "version": "0.2.0",
+          "blob": "0b352b7671dd8333ef6b4a169a2cbd2c6e8dd675"
+        },
+        {
+          "path": "team/skills/database-modeling/SKILL.md",
+          "version": "0.8.1",
+          "blob": "336191883a881b88af0712bb8b369b2989d671b4"
+        },
+        {
+          "path": "team/skills/data-migrations/SKILL.md",
+          "version": "0.3.0",
+          "blob": "c5baaec4692cb71d5ffecbf0138fa1973de0584a"
+        },
+        {
+          "path": "team/skills/local-first-sync/SKILL.md",
+          "version": "0.2.0",
+          "blob": "815cec3515969a584ab9f6e40098b5a3c3f9e4c5"
+        },
+        {
+          "path": "team/skills/desktop-tauri/SKILL.md",
+          "version": "0.3.0",
+          "blob": "d97ced50504b2a2bf4da7ce8166549653a4969b7"
+        },
+        {
+          "path": "team/skills/windows-powershell/SKILL.md",
+          "version": "0.3.0",
+          "blob": "ac6f4d73f0a68b0dccb996cac997a1c064b1332f"
+        },
+        {
+          "path": "team/skills/linux-infrastructure/SKILL.md",
+          "version": "0.5.0",
+          "blob": "539bfcf38f8c73e4b0598ffca7f45ab35fb42e49"
+        },
+        {
+          "path": "team/skills/devops-ci/SKILL.md",
+          "version": "0.5.0",
+          "blob": "00114122928b8f12affc1e39566cf2904e340450"
+        },
+        {
+          "path": "team/skills/performance-profiling/SKILL.md",
+          "version": "0.2.1",
+          "blob": "1897314c92001bc3e1d9559e391d30870ec5825d"
+        },
+        {
+          "path": "team/skills/test-automation/SKILL.md",
+          "version": "0.7.1",
+          "blob": "5cee6fc11b6878e39b04d2e585f71d99018f1c13"
+        },
+        {
+          "path": "team/skills/code-review/SKILL.md",
+          "version": "0.5.0",
+          "blob": "7fa87c5bc52c427dfcd38b68149fbb1758b955d4"
+        },
+        {
+          "path": "team/skills/threat-modeling/SKILL.md",
+          "version": "0.11.0",
+          "blob": "1d21663d25983b93aa5d59b4452d85dfd8035fe5"
+        },
+        {
+          "path": "team/skills/dependency-audit/SKILL.md",
+          "version": "0.2.1",
+          "blob": "0bc9cd7d1afb6af97f04a914cb25a2fdde48e617"
+        },
+        {
+          "path": "team/skills/technical-documentation/SKILL.md",
+          "version": "0.12.0",
+          "blob": "469e9560889a2c634f6f2cc0820bb28ad478fb86"
+        },
+        {
+          "path": "team/skills/editorial-writing/SKILL.md",
+          "version": "0.12.0",
+          "blob": "6e84654d85a6442e62e639e453c733b776790ae3"
+        },
+        {
+          "path": "team/skills/team-routing/SKILL.md",
+          "version": "0.6.0",
+          "blob": "0b39374a23fb70020323b1aef087d773c90b6dec"
+        },
+        {
+          "path": "team/skills/team-task-contract/SKILL.md",
+          "version": "0.3.0",
+          "blob": "522815b07c72bbcdc0ad8f0b84a5ff9abe082893"
+        },
+        {
+          "path": "team/skills/team-coordination/SKILL.md",
+          "version": "0.4.0",
+          "blob": "b8e134d61d2942e440e58748ca9cfd5ecffb50d2"
+        },
+        {
+          "path": "team/skills/team-context-recovery/SKILL.md",
+          "version": "0.3.0",
+          "blob": "832250e5809b011aa4a07e3113edc4d152bb88cf"
+        },
+        {
+          "path": "team/skills/requirements-acceptance/SKILL.md",
+          "version": "0.3.0",
+          "blob": "907478044c2c6a1fe8e7650e14eec79bc5668580"
+        },
+        {
+          "path": "team/skills/architecture-decisions/SKILL.md",
+          "version": "0.9.0",
+          "blob": "f3ccbc55fc47baec860b3a758a403e3cc3ec8ac5"
+        },
+        {
+          "path": "team/skills/implementation-discipline/SKILL.md",
+          "version": "0.3.0",
+          "blob": "dd1978f8fe02049a9b81a920d8a987ac298e62b6"
+        },
+        {
+          "path": "team/skills/systematic-debugging/SKILL.md",
+          "version": "0.3.0",
+          "blob": "50556b12cb57e83898fee52b3bec526624029046"
+        },
+        {
+          "path": "team/skills/focused-testing/SKILL.md",
+          "version": "0.3.0",
+          "blob": "9c5ece1bb04d43320fb63efbfcd8e793b52dbd9c"
+        },
+        {
+          "path": "team/skills/git-workflow/SKILL.md",
+          "version": "0.2.0",
+          "blob": "534bea712137299cd82d7a51fa2745f9e23fa920"
+        },
+        {
+          "path": "team/skills/tool-mcp-discovery/SKILL.md",
+          "version": "0.3.0",
+          "blob": "82532250118aededcc31c1e740eb8ae31cb89d0a"
+        },
+        {
+          "path": "team/skills/secure-development/SKILL.md",
+          "version": "0.3.0",
+          "blob": "4ce49a6bae1d767f976ad7653e3a67ffdc807f20"
+        },
+        {
+          "path": "team/skills/skill-authoring/SKILL.md",
+          "version": "0.3.0",
+          "blob": "e07a4c5f90a9045677705ea1249b6f868167fa5f"
+        },
+        {
+          "path": "team/skills/critical-reasoning/SKILL.md",
+          "version": "0.2.1",
+          "blob": "7210dd96f0fef08b3dd452c3fce833e049e3ad4d"
+        },
+        {
+          "path": "team/skills/creative-problem-solving/SKILL.md",
+          "version": "0.2.1",
+          "blob": "720c2c183b9a5ce848430d584a3af13426a00870"
+        },
+        {
+          "path": "team/skills/systems-thinking/SKILL.md",
+          "version": "0.2.1",
+          "blob": "cebb6602f52d8c0ddb622b5b3437423f14ca05d4"
+        },
+        {
+          "path": "team/skills/decision-intelligence/SKILL.md",
+          "version": "0.2.1",
+          "blob": "688d38b39fb136337f3e4b921d74bedeb96182c3"
+        },
+        {
+          "path": "team/skills/knowledge-synthesis/SKILL.md",
+          "version": "0.2.1",
+          "blob": "758c52dfcea3f8f952a0bab8340c6b9546dc1a78"
+        },
+        {
+          "path": "team/skills/resource-optimization/SKILL.md",
+          "version": "0.2.1",
+          "blob": "a4ab0d47239e01ba8b966d40fae08f7624a16a51"
+        },
+        {
+          "path": "team/skills/project-intelligence/SKILL.md",
+          "version": "0.2.1",
+          "blob": "351244616f1937e22305e317d08607ef7b42902d"
+        },
+        {
+          "path": "team/skills/codebase-navigation/SKILL.md",
+          "version": "0.2.1",
+          "blob": "eb4a4acebda038850c2eb5b9e70ef4dab5bd13e6"
+        },
+        {
+          "path": "team/skills/technology-adaptation/SKILL.md",
+          "version": "0.2.1",
+          "blob": "21905c14ad13192705b7e715a2d609167147b17d"
+        },
+        {
+          "path": "team/skills/environment-intelligence/SKILL.md",
+          "version": "0.2.1",
+          "blob": "f81c9be7ff4dc75177774ba7e5d54ffcccdd5f76"
+        },
+        {
+          "path": "team/skills/business-domain-intelligence/SKILL.md",
+          "version": "0.2.1",
+          "blob": "6a7e33a0c844a519754d61a1144fd289c9997309"
+        }
+      ],
+      "findings": [
+        {
+          "id": "GS01",
+          "finding": "Current common inventory architecture-decisions 0.3.0 conflicted with actual 0.9.0 and architectureBackend current record",
+          "correction": "Align both current records to 0.9.1; preserve historical engineering and architecture governance evidence"
+        },
+        {
+          "id": "GS02",
+          "finding": "Specialized catalog presented earlier candidate versions as current",
+          "correction": "Responsibility groups link canonical metadata; historical scope explicit"
+        },
+        {
+          "id": "GS03",
+          "finding": "Architecture domain subsection could overlap contextual business-domain discovery",
+          "correction": "Clarify architecture modeling uses confirmed semantics or explicit unknowns, no mandatory loading"
+        },
+        {
+          "id": "GS04",
+          "finding": "Repeated contextual/complementary selectors and missing shared cross-family boundary view",
+          "correction": "Development-only selector and ten focused boundaries; retain standalone skills"
+        }
+      ],
+      "pending": [
+        "Exhaustive semantic and nested-reference audit not performed",
+        "Evaluate large inline specialization sections against native loading/context measurement; no speculative extraction",
+        "AUD02/AUD07 and independent/runtime review remain pending"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "application": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     }
   }
 }

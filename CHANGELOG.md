@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.305.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.306.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1102,3 +1102,6 @@ resource-optimization 0.2.0: medición atribuible, reutilización válida, conte
 
 ## F08 — conciliación transversal de las seis habilidades complementarias
 Seis candidatas 0.2.1: selector por pregunta residual, creatividad condicionada por diagnóstico material, fronteras entre inferencias, alternativas, interacciones, elección, síntesis y eficiencia, referencia team-context-recovery corregida. Depuración de instrucciones repetidas, 46786 a 40569 caracteres JS (no tokens); procedimientos autónomos y 48 casos NOT_RUN conservados. Candidata complementaria 0.15.0, catálogo 0.160.0, F08 0.149.0, manifiesto 0.246.0. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, proveedor, modelo, política, permiso, instalación, ejecución ni certificación.
+
+## F08 — conciliación global de habilidades
+Contraste de 45 cabeceras, activadores y responsabilidades iniciales, 30 enlaces relativos directos por ruta; 44/45 versiones concordaban antes. architecture-decisions 0.9.1 aclara frontera semántica con business-domain-intelligence, corrige registro común obsoleto y alinea ambos registros vigentes sin transferir evidencia histórica. Catálogo de especializadas por ámbito, diez fronteras y selector transversal sin dependencia runtime. 44 skills restantes intactas. Candidata común 0.9.0, arquitectura/backend 0.19.0, catálogo 0.161.0, F08 0.150.0, manifiesto 0.247.0. Revisión focalizada del autor, no auditoría semántica exhaustiva; casos y puertas conservados, runtime NOT_RUN, independiente pendiente, AUD02/AUD07 abiertos, sin expansión, instalación ni certificación.

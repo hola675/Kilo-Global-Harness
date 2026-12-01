@@ -2,7 +2,7 @@
 name: architecture-decisions
 description: "Selecciona y evoluciona arquitectura mediante requisitos, alternativas viables, límites, consecuencias y evidencia. Usar para decisiones estructurales, selección tecnológica, integraciones, cambios de contratos, despliegue o datos con impacto material. No cargar para ajustes locales que conservan arquitectura ni sustituir requisitos, implementación o especialización de stack."
 metadata:
-  version: "0.9.0"
+  version: "0.9.1"
   last_modified: "2026-11-29"
 ---
 
@@ -62,13 +62,13 @@ No aprobar distribución solo por crecimiento hipotético, acceso directo a dato
 
 
 ## 8. Domain Intelligence — modelado contextual 0.1.0
-Activar cuando vocabulario, reglas, estados o propiedad de información condicionen decisiones estructurales. Para CRUD sencillo basta modelo explícito de datos y reglas; no exigir DDD táctico.
+Activar esta sección cuando vocabulario, reglas, estados o propiedad de información condicionen una decisión estructural. Business-domain-intelligence esclarece significado, reglas y autoridad de negocio materialmente desconocidos; aquí se modelan fronteras e invariantes con esa evidencia, no se aprueban reglas. Reutilizar semántica confirmada y explicitar incógnitas sin exigir otra carga ni repetir descubrimiento. Para CRUD sencillo basta modelo explícito de datos y reglas; no exigir DDD táctico.
 1. Extraer actores, objetivos, comandos, hechos y restricciones de requisitos y evidencia autorizada. Mantener glosario mínimo de términos ambiguos con ejemplos y contraejemplos; distinguir hechos del negocio de nombres técnicos. No inventar reglas ni resolver contradicciones de autoridad por intuición.
 2. Identificar capacidades cohesionadas, subdominios centrales/de apoyo/genéricos cuando aporten una decisión y contextos delimitados por significado, reglas y evolución. Un contexto no exige servicio, repositorio ni base separados. Mapear relaciones y traducciones únicamente en fronteras reales; evitar un modelo universal compartido por comodidad.
 3. Distinguir entidad (identidad y ciclo de vida), objeto de valor (igualdad por valor y reglas), agregado (frontera de consistencia de invariantes), servicio de dominio (regla sin dueño natural) y servicio de aplicación (coordinación de caso de uso). No crear clases o capas por cada concepto. Definir invariantes y autoridad antes de elegir agregado; no confundir agregado con árbol de tablas. Transferir atomicidad, restricciones y concurrencia a Nexo/Prisma.
 4. Modelar transiciones relevantes con estado inicial, comando, actor autorizado, precondición, efecto, destino y rechazo. Distinguir estado de negocio, estado de transporte y estado visible. Resultado incierto no equivale a rechazo; preservar identidad hasta conciliación. Separar evento ocurrido de intención o notificación; no exigir event sourcing. No permitir transiciones prohibidas por interfaz, importación o retry.
 5. Contrastar casos positivos, negativos y límites: identidad duplicada, transición inválida, concurrencia, unidades/moneda/tiempo, fallo parcial y cambio de reglas cuando materiales. Definir oráculo observable y dueño de garantía; no afirmar que un diagrama o fixture prueba persistencia.
-6. Entregar mapa mínimo de capacidades/contextos, vocabulario, invariantes, autoridades, transiciones y preguntas abiertas en mecanismo existente. Identificar decisiones estables para Code y contratos pendientes; Nexo concreta comportamiento, Prisma almacenamiento, Lumen interacción, Bastión amenazas y Veritas contraste independiente. No duplicar integration-contracts ni requirements-acceptance.
+6. Entregar mapa mínimo de capacidades/contextos, vocabulario, invariantes, autoridades, transiciones y preguntas abiertas en mecanismo existente. Identificar decisiones estables para Code y contratos pendientes; Nexo concreta comportamiento, Prisma almacenamiento, Lumen interacción, Bastión amenazas y Veritas contraste independiente. No duplicar business-domain-intelligence, integration-contracts ni requirements-acceptance.
 ### Ejemplos ilustrativos, no requisitos aprobados
 ERP: inventario y facturación pueden usar conceptos distintos de disponibilidad; identificar quién confirma movimiento y documento. TPV: venta y pago pueden tener ciclos distintos; no declarar cobro confirmado por recepción de solicitud. Industrial: orden empresarial y ejecución física son autoridades diferenciadas; respetar canal autorizado e interlocks. Plataforma comercial: catálogo y publicación pueden evolucionar separadamente sin exigir servicios distribuidos.
 ### Condición de salida
