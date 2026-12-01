@@ -1,5 +1,5 @@
 # Programa de skills propias
-Versión del archivo: 0.153.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.154.0 | Última modificación: 2026-12-01
 
 Estado: núcleo común candidato completo (13/13), revisión transversal estática F06-AUD-R; descubrimiento e invocaciones parciales reportadas, certificación funcional R2 limitada y laboratorio retirado a cuarentena. Revisión independiente estática reportada R5.1 sin contradicciones normativas materiales; Q7/Q13 PASS_REPORTED, integridad externa 78/78 y nueve invocaciones de skills reportadas. F06 DONE_POC_LIMITED; brechas de runtime en F07/F09/F12, archivo del fixture Q pendiente. Especialización F08 en diseño candidato; aprendizaje pendiente. No instalar ni declarar release. La versión normativa de cada componente está en su cabecera/metadata; [inventario de candidato actual](../../registry/manifest.json) permite comprobar correspondencia, no es instalador.
 
@@ -38,7 +38,7 @@ Arquitectura candidata y fronteras de conocimiento: [F08.3](../../docs/ARQUITECT
 | [knowledge-synthesis](knowledge-synthesis/SKILL.md) | Integración de evidencias heterogéneas existentes. |
 | [resource-optimization](resource-optimization/SKILL.md) | Desperdicio material del proceso de trabajo. |
 
-Selección por necesidad residual: si el procedimiento común o especializado ya resuelve la cuestión, no cargar complementaria. Si hay varias necesidades distintas, reutilizar evidencia vigente y entregar por el contrato existente; no imponer secuencia, pack, informe ni delegación. El catálogo no otorga permisos: Code conserva dirección y aceptación, los especialistas sus fronteras y el usuario sus decisiones reservadas. Las seis versiones 0.1.0 siguen candidatas; 48 casos NOT_RUN y revisión independiente pendiente.
+Selección por necesidad residual: si el procedimiento común o especializado ya resuelve la cuestión, no cargar complementaria. Si hay varias necesidades distintas, reutilizar evidencia vigente y entregar por el contrato existente; no imponer secuencia, pack, informe ni delegación. El catálogo no otorga permisos: Code conserva dirección y aceptación, los especialistas sus fronteras y el usuario sus decisiones reservadas. critical-reasoning 0.2.0: refinamiento focalizado del autor; las otras cinco conservan 0.1.0. Las seis siguen candidatas; 48 casos NOT_RUN y revisión independiente pendiente.
 
 ## F08 — Inteligencia contextual (5 candidatas)
 
@@ -409,3 +409,6 @@ business-domain-intelligence 0.2.0: autoridad y vocabulario situado, identidad d
 
 ## F08 — conciliación transversal contextual
 Cinco habilidades 0.2.1, candidata contextual 0.11.0: selector por incógnita residual, precisión de navegación con ruta conocida/consumidores desconocidos, compatibilidad acotada y autoridad semántica frente a ejecución. Reducción de 34214 a 31317 caracteres JS, no tokens medidos. Procedimientos autónomos, 40 casos NOT_RUN e historial 0.2.0 preservados; contraste focalizado con política y skills de dirección, revisión independiente pendiente. Sin nueva skill, referencia, herramienta, permiso, instalación ni cambio de puertas.
+
+## F08 — inteligencia complementaria 01: razonamiento crítico
+critical-reasoning 0.2.0: activación residual, premisas y alcance, contraejemplos discriminantes, procedencia e independencia de evidencia, verificación de afirmaciones negativas, invalidación selectiva y tratamiento de efectos inciertos. CR01–CR08 preservados; investigación previa reutilizada sin revalidación externa. Candidata complementaria 0.9.0; revisión focalizada del autor, independiente pendiente, runtime NOT_RUN. Sin nueva skill, verificador, permiso, política ni cadena de carga; expansión suspendida.

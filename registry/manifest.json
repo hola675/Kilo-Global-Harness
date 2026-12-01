@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.239.0",
+    "version": "0.240.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.142.0",
+    "version": "0.143.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
@@ -7092,15 +7092,15 @@
       }
     },
     "complementaryCandidate": {
-      "version": "0.8.0",
+      "version": "0.9.0",
       "status": "AUTHOR_DOCUMENTARY_CONSOLIDATED_INDEPENDENT_PENDING",
       "installable": false,
       "baseRevision": "c5daeac77a2ba6cb30cc15121f85ac6a2d96a798",
       "skills": [
         {
           "path": "team/skills/critical-reasoning/SKILL.md",
-          "version": "0.1.0",
-          "review": "AUTHOR_DOCUMENTARY_REVIEW"
+          "version": "0.2.0",
+          "review": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/creative-problem-solving/SKILL.md",
@@ -7399,6 +7399,44 @@
         ],
         "independentReview": "PENDING",
         "runtime": "NOT_RUN"
+      },
+      "criticalReasoningRefinement": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-01",
+        "baseRevision": "a96850d295a03fb0107bccaf628224813faa09d1",
+        "baseBlob": "38b0340a95f1c85bae41a0f7ed863bddb3511cc3",
+        "skillVersion": "0.2.0",
+        "status": "AUTHOR_FOCUSED_DOCUMENTARY_REFINEMENT",
+        "scope": [
+          "residual inference and claim scope",
+          "discriminating counterexamples and premise validation",
+          "source independence and negative evidence coverage",
+          "selective invalidation and uncertain effects"
+        ],
+        "reviewedNeighbors": [
+          "systematic-debugging",
+          "code-review",
+          "technical-documentation",
+          "skill-authoring",
+          "five complementary skills"
+        ],
+        "cases": [
+          "CR01",
+          "CR02",
+          "CR03",
+          "CR04",
+          "CR05",
+          "CR06",
+          "CR07",
+          "CR08"
+        ],
+        "research": "EXISTING_RESEARCH_REUSED_NOT_EXTERNALLY_REVALIDATED",
+        "nativeLoad": "NOT_RUN",
+        "application": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "comparison": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
       }
     },
     "contextualSkillsCandidate": {

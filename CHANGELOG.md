@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.298.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.299.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1081,3 +1081,6 @@ business-domain-intelligence 0.2.0: autoridad, vocabulario situado, identidad de
 
 ## F08 — conciliación transversal de las cinco habilidades contextuales
 Cinco candidatas 0.2.1: selector por pregunta residual, límites de navegación con ruta conocida, compatibilidad dentro del alcance demostrado, autoridad semántica y separación de identidad de proyecto/entorno efectivo. Depuración de instrucciones repetidas, 34214 a 31317 caracteres JS (no tokens); procedimientos autónomos y 40 casos NOT_RUN conservados. Candidata contextual 0.11.0, catálogo 0.153.0, F08 0.142.0, manifiesto 0.239.0. Base main 67f999f50c0daf1d150bb9213a07038df5143c74; trabajo concurrente LIRO/OP preservado. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, referencia, instalación, ejecución ni certificación.
+
+## F08 — inteligencia complementaria 01: razonamiento crítico
+critical-reasoning 0.2.0: activación residual, premisas y alcance, contraste discriminante, procedencia e independencia, cobertura de afirmaciones negativas, invalidación selectiva y efectos inciertos. Candidata complementaria 0.9.0, catálogo 0.154.0, F08 0.143.0, manifiesto 0.240.0. CR01–CR08 y 48 casos complementarios NOT_RUN preservados; investigación previa reutilizada sin revalidación externa. Revisión focalizada del autor, independiente pendiente, expansión suspendida. Sin nueva habilidad, herramienta, permisos, política, instalación, ejecución ni certificación.
