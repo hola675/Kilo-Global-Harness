@@ -1,5 +1,5 @@
 # Política de pruebas y certificación
-Versión del archivo: 0.7.0 | Última modificación: 2026-11-25
+Versión del archivo: 0.8.0 | Última modificación: 2026-12-02
 
 ## Estrategia
 - T0 estática: esquema, YAML/JSONC, nombres, metadatos, referencias, licencias y manifiesto.
@@ -56,3 +56,6 @@ Adopción: Forja inventaría versiones/capacidades locales y propone dependencia
 
 ## Skills F06
 [Matriz de evaluación F06](F06-SKILLS.md): descubrimiento, activación positiva/negativa y contraste con/sin skill; reutilizar pruebas existentes, mantener regresión de dependencias F05.
+
+## Evaluación integral F08.11
+[Contrato de evaluación del candidato vigente](F08-EVALUATION.md): objeto fijo, preflight local, 197 IDs canónicos en seis contratos y manifiesto, selección autónoma/dirigida, comparación condicionada, oráculos e independencia. Preparación documental; no ejecución ni autorización de activación. Reutilizar laboratorio único y evidencia válida sin duplicar suites.

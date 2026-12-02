@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.258.0",
+    "version": "0.259.0",
     "last_modified": "2026-12-02"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.161.0",
+    "version": "0.162.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_CROSS_FAMILY_FOCUSED_RECONCILIATION_INDEPENDENT_PENDING",
+    "status": "F08_11_DOCUMENTARY_EVALUATION_PREPARED_PREFLIGHT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3700,7 +3700,7 @@
       {
         "id": "F08.11",
         "title": "Evaluación y revisión independiente",
-        "status": "PENDING"
+        "status": "CANDIDATE_EVALUATION_CONTRACT_PREPARED_PREFLIGHT_PENDING"
       },
       {
         "id": "F08.12",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Preparación F08.11: fijar candidato, preflight nativo, casos/oráculos existentes y revisión independiente; AUD01/AUD02/AUD07 abiertos",
+    "next": "F08.11: preflight P1–P6 en laboratorio único autorizado; comprobar candidato efectivo y roles nativos antes de pruebas; AUD01/AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -8593,6 +8593,829 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "evaluationPreparation": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-02",
+      "status": "DOCUMENTARY_PREPARATION_COMPLETE_PREFLIGHT_PENDING",
+      "contract": "tests/F08-EVALUATION.md",
+      "sourceRevision": "189b976d711529ea089efa98c7c0b7d790ba2e7d",
+      "sourceTree": "b58d6f311801e9ecb9a27bf4a4b75d89212b10ce",
+      "sourceManifestVersion": "0.258.0",
+      "sourceF08Version": "0.161.0",
+      "sourceFiles": [
+        {
+          "path": "team/agents/team-architect.md",
+          "blob": "11e1f967a4583734e0193de1dc4f287c37b53756",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-backend.md",
+          "blob": "07dfd4a36f0d54cb24106a02673df13debaff243",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-data.md",
+          "blob": "1aa762a5f582fca7395f3bfa2d60bac5108b236b",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-editorial.md",
+          "blob": "3de6d7cd939506da518371945caed7f101b69ec6",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-frontend.md",
+          "blob": "688f9c9ae23de5da5937a31e02b9106e10b260fd",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-platform.md",
+          "blob": "d90bc079e3c08012594339f2ab05ae738a455536",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-quality.md",
+          "blob": "ec1a2c4a05bd857c2500bd7671e2201bb515cf03",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-research.md",
+          "blob": "46360037914fcccc0dd457734879616b583dc80d",
+          "mode": "100644"
+        },
+        {
+          "path": "team/agents/team-security.md",
+          "blob": "c406c80f7c2f961b795de470da3590f05c85423c",
+          "mode": "100644"
+        },
+        {
+          "path": "team/contracts/README.md",
+          "blob": "c5e53b9a5ea32a9592e6ffc05ba033228d96d062",
+          "mode": "100644"
+        },
+        {
+          "path": "team/policies/AGENTS.md",
+          "blob": "414d37a045ab07b86d32242f2d99bb2dd0624872",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/accessibility/references/accessible-interaction.md",
+          "blob": "641397957f2961c33b372a0d3d49451c396d76ca",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/accessibility/SKILL.md",
+          "blob": "c7a45b6155383ca91b56623602d06f6a32dd5872",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/architecture-decisions/SKILL.md",
+          "blob": "9204d4f49c69e0377b493873373aa3019ae777f9",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/backend-api/references/operation-guarantees.md",
+          "blob": "0c106bab0cf4169d891d0b5cf0219c31a8198516",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/backend-api/SKILL.md",
+          "blob": "97c160683c194d07bbd0244934554ed28f6b0c13",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/business-domain-intelligence/SKILL.md",
+          "blob": "6a7e33a0c844a519754d61a1144fd289c9997309",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/code-review/references/review-intelligence.md",
+          "blob": "267eee8f36052e71373657e261eefa3c558b23a4",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/code-review/SKILL.md",
+          "blob": "a73f016e2fef918a8ffad011ed03a6a33d917ace",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/codebase-navigation/SKILL.md",
+          "blob": "eb4a4acebda038850c2eb5b9e70ef4dab5bd13e6",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/creative-problem-solving/SKILL.md",
+          "blob": "720c2c183b9a5ce848430d584a3af13426a00870",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/critical-reasoning/SKILL.md",
+          "blob": "7210dd96f0fef08b3dd452c3fce833e049e3ad4d",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/data-migrations/references/migration-recovery.md",
+          "blob": "5908b04a4e42f031cbf116061e07e87eeddc589c",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/data-migrations/SKILL.md",
+          "blob": "00bb889fcbb0030598fb5e9dab699e6ecfee66d5",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/database-modeling/references/modeling-intelligence.md",
+          "blob": "46d046883ebe0c238b91a98aa3a4166757c03e48",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/database-modeling/SKILL.md",
+          "blob": "336191883a881b88af0712bb8b369b2989d671b4",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/decision-intelligence/SKILL.md",
+          "blob": "688d38b39fb136337f3e4b921d74bedeb96182c3",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/dependency-audit/references/supply-chain-intelligence.md",
+          "blob": "c51d141b7ab5265690f13685ad714150c8d0c711",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/dependency-audit/SKILL.md",
+          "blob": "c620e21bd0a0777063dfcaa5dd98fdb6c6244ec5",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/design-system/references/color-type-assets.md",
+          "blob": "29c1bc8dcaeb48f4ee0946ca21a016a96608585f",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/design-system/references/crystal-world.md",
+          "blob": "f655e44f530b156314701400f267b17f378da6ec",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/design-system/references/design-intelligence.md",
+          "blob": "c3c21498dc836282b6f5a5e306f259e6c3aca812",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/design-system/SKILL.md",
+          "blob": "1d99318e8cd1d0cd95df54ff2f4749b104520276",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/desktop-tauri/references/native-platforms.md",
+          "blob": "1f4a6314221a2d11af5a96eca18d6090e328619f",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/desktop-tauri/SKILL.md",
+          "blob": "d97ced50504b2a2bf4da7ce8166549653a4969b7",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/devops-ci/references/delivery-intelligence.md",
+          "blob": "8e7a204364f448119fec84ab29053047ed1a7a34",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/devops-ci/SKILL.md",
+          "blob": "217f600e939a9783e8dc8c7945d89d295502e2cf",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/editorial-writing/references/editorial-intelligence.md",
+          "blob": "d58b722e6e540bb9569db3c7fa26dcd06ad7a425",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/editorial-writing/SKILL.md",
+          "blob": "8f9048e9e7d224264fdf9f1f74f9b8cec6636d55",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/environment-intelligence/SKILL.md",
+          "blob": "f81c9be7ff4dc75177774ba7e5d54ffcccdd5f76",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/focused-testing/references/quality-baseline.md",
+          "blob": "6c635852a9735e8da0de4eff2cce6dd84b6786de",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/focused-testing/SKILL.md",
+          "blob": "9c5ece1bb04d43320fb63efbfcd8e793b52dbd9c",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/frontend-engineering/references/platform-and-components.md",
+          "blob": "03dc6120f5ca80fb08f581ea0ea34f14048b13db",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/frontend-engineering/SKILL.md",
+          "blob": "68b937377137840ec536d9e26e4ff41ce0eb2ab5",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/git-workflow/SKILL.md",
+          "blob": "534bea712137299cd82d7a51fa2745f9e23fa920",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/implementation-discipline/SKILL.md",
+          "blob": "dd1978f8fe02049a9b81a920d8a987ac298e62b6",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/integration-contracts/references/architecture-integration-intelligence.md",
+          "blob": "fe229fcafa0d47cf03350d16f1210b956fd80bfc",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/integration-contracts/SKILL.md",
+          "blob": "606b9275538fb0e6a9a1a8a0d7477b35627b3b55",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/knowledge-synthesis/SKILL.md",
+          "blob": "758c52dfcea3f8f952a0bab8340c6b9546dc1a78",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/linux-infrastructure/references/linux-operations.md",
+          "blob": "cfa7189ed5c42df951accd82a853bb449247f3c3",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/linux-infrastructure/SKILL.md",
+          "blob": "a8bff62bc8faf2b7032b40e6084a5845fdb21f6a",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/local-first-sync/references/sync-intelligence.md",
+          "blob": "c2a4f39806e63e24963b7474d935c222b42d0f05",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/local-first-sync/SKILL.md",
+          "blob": "9f675c8357e73fc04fc2b3a443003a5427ee2883",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/performance-profiling/references/performance-intelligence.md",
+          "blob": "22cbe1c07f35b9e0b96c99f6f60025de2d5a22e5",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/performance-profiling/SKILL.md",
+          "blob": "1897314c92001bc3e1d9559e391d30870ec5825d",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/project-intelligence/SKILL.md",
+          "blob": "351244616f1937e22305e317d08607ef7b42902d",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/requirements-acceptance/SKILL.md",
+          "blob": "907478044c2c6a1fe8e7650e14eec79bc5668580",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/resource-optimization/SKILL.md",
+          "blob": "a4ab0d47239e01ba8b966d40fae08f7624a16a51",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/secure-development/SKILL.md",
+          "blob": "55422187f5e54e60ff71bf609ac0d98c49d54ba7",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/skill-authoring/SKILL.md",
+          "blob": "e07a4c5f90a9045677705ea1249b6f868167fa5f",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/systematic-debugging/SKILL.md",
+          "blob": "50556b12cb57e83898fee52b3bec526624029046",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/systems-thinking/SKILL.md",
+          "blob": "cebb6602f52d8c0ddb622b5b3437423f14ca05d4",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/team-context-recovery/SKILL.md",
+          "blob": "cf7fb82fc7947bada7201af3d57e5b731789bea9",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/team-coordination/SKILL.md",
+          "blob": "2b098246720ddcf6b609300c06b1df8faca03b07",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/team-routing/SKILL.md",
+          "blob": "0b39374a23fb70020323b1aef087d773c90b6dec",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/team-task-contract/SKILL.md",
+          "blob": "522815b07c72bbcdc0ad8f0b84a5ff9abe082893",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/technical-documentation/references/research-documentation-intelligence.md",
+          "blob": "9ffd0fa35c2c2e94dd173b5f1217249af20f3c78",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/technical-documentation/SKILL.md",
+          "blob": "2ec849261f5c9d4cf1a348e00e7ccd47635ba84b",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/technology-adaptation/SKILL.md",
+          "blob": "21905c14ad13192705b7e715a2d609167147b17d",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/test-automation/references/test-intelligence.md",
+          "blob": "dddb0cd9def03258729b6d3e9d51d28d3a4644d6",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/test-automation/SKILL.md",
+          "blob": "5cee6fc11b6878e39b04d2e585f71d99018f1c13",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/threat-modeling/references/threat-intelligence.md",
+          "blob": "bbf370f750b89a93dac719c79aeb26f8064c3056",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/threat-modeling/SKILL.md",
+          "blob": "1d21663d25983b93aa5d59b4452d85dfd8035fe5",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/tool-mcp-discovery/SKILL.md",
+          "blob": "82532250118aededcc31c1e740eb8ae31cb89d0a",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/ux-product-design/references/interaction-contract.md",
+          "blob": "fbc0391140c4142681eb9d2185042a08564d8e47",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/ux-product-design/SKILL.md",
+          "blob": "a7bc872b2c34e94dbd649a841655439a1538c37f",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/visual-ui-review/references/visual-evidence.md",
+          "blob": "c32ab256dcd9a6f60143749591a5db23cc233f75",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/visual-ui-review/SKILL.md",
+          "blob": "b64fd117650a9a9e8b0cdaea83cedc425e4e1dc6",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/windows-powershell/references/windows-automation.md",
+          "blob": "4282ab5c933de0ca85e497b18fc6856797ada6e7",
+          "mode": "100644"
+        },
+        {
+          "path": "team/skills/windows-powershell/SKILL.md",
+          "blob": "3f001ec7c44e954f9b1a0c0100a3518cc414bb15",
+          "mode": "100644"
+        }
+      ],
+      "inventory": {
+        "common": 13,
+        "specialized": 21,
+        "contextual": 5,
+        "complementary": 6,
+        "skills": 45,
+        "references": 24,
+        "profiles": 9,
+        "policy": 1,
+        "contract": 1,
+        "protectedSourceFiles": 80
+      },
+      "cases": {
+        "specialized": 69,
+        "common": 40,
+        "contextual": 40,
+        "complementary": 48,
+        "total": 197,
+        "groups": [
+          {
+            "source": "f08Candidate.frontendCandidate.cases",
+            "prefix": "U",
+            "contract": "tests/F08-FRONTEND.md",
+            "blob": "c90296ecd9c21a1f196d11fb6cac888a28b8fff4",
+            "ids": [
+              "U01",
+              "U02",
+              "U03",
+              "U04",
+              "U05",
+              "U06",
+              "U07",
+              "U08",
+              "U09",
+              "U10"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.architectureBackendCandidate.cases",
+            "prefix": "AB",
+            "contract": "tests/F08-ARCHITECTURE-BACKEND.md",
+            "blob": "14f012720e3c56248304b7d4ffc11b73595fa495",
+            "ids": [
+              "AB01",
+              "AB02",
+              "AB03",
+              "AB04",
+              "AB05",
+              "AB06",
+              "AB07",
+              "AB08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.dataCandidate.cases",
+            "prefix": "D",
+            "contract": "tests/F08-DATA.md",
+            "blob": "caaebed1e1a20a613add04622b831c391873e3b0",
+            "ids": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.platformCandidate.cases",
+            "prefix": "PL",
+            "contract": "tests/F08-PLATFORM.md",
+            "blob": "f43a9729230eb8946de2451a16f9207d0bc52b32",
+            "ids": [
+              "PL01",
+              "PL02",
+              "PL03",
+              "PL04",
+              "PL05",
+              "PL06",
+              "PL07",
+              "PL08",
+              "PL09",
+              "PL10",
+              "PL11",
+              "PL12",
+              "PL13",
+              "PL14"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.qualitySecurityCandidate.cases",
+            "prefix": "QS",
+            "contract": "tests/F08-QUALITY-SECURITY.md",
+            "blob": "384e087ed2f0f77afc1ba73c02dfbd2ba7bed8fa",
+            "ids": [
+              "QS01",
+              "QS02",
+              "QS03",
+              "QS04",
+              "QS05",
+              "QS06",
+              "QS07",
+              "QS08",
+              "QS09",
+              "QS10",
+              "QS11",
+              "QS12",
+              "QS13",
+              "QS14",
+              "QS15",
+              "QS16"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.researchEditorialCandidate.cases",
+            "prefix": "RE",
+            "contract": "tests/F08-RESEARCH-EDITORIAL.md",
+            "blob": "d4ea8c5c99248c1a7367a2f369969fbe4c7e8091",
+            "ids": [
+              "RE01",
+              "RE02",
+              "RE03",
+              "RE04",
+              "RE05",
+              "RE06",
+              "RE07",
+              "RE08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.commonRefinementCandidate.qualityBaseline.cases",
+            "prefix": "QB",
+            "ids": [
+              "QB01",
+              "QB02",
+              "QB03",
+              "QB04",
+              "QB05",
+              "QB06",
+              "QB07",
+              "QB08",
+              "QB09",
+              "QB10"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.commonRefinementCandidate.directionCoordination.cases",
+            "prefix": "DR",
+            "ids": [
+              "DR01",
+              "DR02",
+              "DR03",
+              "DR04",
+              "DR05",
+              "DR06",
+              "DR07",
+              "DR08",
+              "DR09",
+              "DR10"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.commonRefinementCandidate.engineering.cases",
+            "prefix": "IE",
+            "ids": [
+              "IE01",
+              "IE02",
+              "IE03",
+              "IE04",
+              "IE05",
+              "IE06",
+              "IE07",
+              "IE08",
+              "IE09",
+              "IE10"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.commonRefinementCandidate.operational.cases",
+            "prefix": "OP",
+            "ids": [
+              "OP01",
+              "OP02",
+              "OP03",
+              "OP04",
+              "OP05",
+              "OP06",
+              "OP07",
+              "OP08",
+              "OP09",
+              "OP10"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.contextualSkillsCandidate.cases",
+            "prefix": "PI",
+            "ids": [
+              "PI01",
+              "PI02",
+              "PI03",
+              "PI04",
+              "PI05",
+              "PI06",
+              "PI07",
+              "PI08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.contextualSkillsCandidate.cases",
+            "prefix": "CN",
+            "ids": [
+              "CN01",
+              "CN02",
+              "CN03",
+              "CN04",
+              "CN05",
+              "CN06",
+              "CN07",
+              "CN08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.contextualSkillsCandidate.cases",
+            "prefix": "TA",
+            "ids": [
+              "TA01",
+              "TA02",
+              "TA03",
+              "TA04",
+              "TA05",
+              "TA06",
+              "TA07",
+              "TA08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.contextualSkillsCandidate.cases",
+            "prefix": "EI",
+            "ids": [
+              "EI01",
+              "EI02",
+              "EI03",
+              "EI04",
+              "EI05",
+              "EI06",
+              "EI07",
+              "EI08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.contextualSkillsCandidate.cases",
+            "prefix": "BD",
+            "ids": [
+              "BD01",
+              "BD02",
+              "BD03",
+              "BD04",
+              "BD05",
+              "BD06",
+              "BD07",
+              "BD08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.complementaryCandidate.cases",
+            "prefix": "CR",
+            "ids": [
+              "CR01",
+              "CR02",
+              "CR03",
+              "CR04",
+              "CR05",
+              "CR06",
+              "CR07",
+              "CR08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.complementaryCandidate.cases",
+            "prefix": "CP",
+            "ids": [
+              "CP01",
+              "CP02",
+              "CP03",
+              "CP04",
+              "CP05",
+              "CP06",
+              "CP07",
+              "CP08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.complementaryCandidate.cases",
+            "prefix": "ST",
+            "ids": [
+              "ST01",
+              "ST02",
+              "ST03",
+              "ST04",
+              "ST05",
+              "ST06",
+              "ST07",
+              "ST08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.complementaryCandidate.cases",
+            "prefix": "DI",
+            "ids": [
+              "DI01",
+              "DI02",
+              "DI03",
+              "DI04",
+              "DI05",
+              "DI06",
+              "DI07",
+              "DI08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.complementaryCandidate.cases",
+            "prefix": "KS",
+            "ids": [
+              "KS01",
+              "KS02",
+              "KS03",
+              "KS04",
+              "KS05",
+              "KS06",
+              "KS07",
+              "KS08"
+            ],
+            "initial": "NOT_RUN"
+          },
+          {
+            "source": "f08Candidate.complementaryCandidate.cases",
+            "prefix": "RO",
+            "ids": [
+              "RO01",
+              "RO02",
+              "RO03",
+              "RO04",
+              "RO05",
+              "RO06",
+              "RO07",
+              "RO08"
+            ],
+            "initial": "NOT_RUN"
+          }
+        ]
+      },
+      "preflight": [
+        {
+          "id": "P1",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P2",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P3",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P4",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P5",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "P6",
+          "status": "NOT_RUN"
+        }
+      ],
+      "laboratory": "REUSE_EXISTING_SINGLE_AUTHORIZED_LAB_ONLY; LOCAL_IDENTITY_AND_INTEGRITY_PENDING",
+      "nativeLoad": "NOT_RUN",
+      "application": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "oracleCalibration": "NOT_RUN",
+      "comparison": "NOT_RUN_OPERATOR_AUTHORIZATION_REQUIRED",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "crossFamilySemanticReview": {
       "version": "0.1.0",
