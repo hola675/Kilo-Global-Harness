@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.254.0",
+    "version": "0.255.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.157.0",
+    "version": "0.158.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_QUALITY_SECURITY_SEMANTIC_DELTA_INDEPENDENT_PENDING",
+    "status": "AUTHOR_RESEARCH_EDITORIAL_SEMANTIC_DELTA_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Contraste semántico residual de investigación y editorial, luego deltas frontend y conciliación transversal; AUD02/AUD07 abiertos",
+    "next": "Contraste semántico de deltas frontend, luego conciliación transversal y preparación F08.11; AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6180,7 +6180,7 @@
       }
     },
     "researchEditorialCandidate": {
-      "version": "0.23.0",
+      "version": "0.24.0",
       "last_modified": "2026-12-01",
       "baseRevision": "ef90c83e87ff0427f08e81c6bed36f3438d6cc92",
       "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
@@ -6192,7 +6192,7 @@
         {
           "id": "technical-documentation",
           "owner": "Faro / Ágora",
-          "version": "0.12.0",
+          "version": "0.12.1",
           "path": "team/skills/technical-documentation/SKILL.md",
           "references": [
             "team/skills/technical-documentation/references/research-documentation-intelligence.md"
@@ -6204,7 +6204,7 @@
         {
           "id": "editorial-writing",
           "owner": "Ágora",
-          "version": "0.12.0",
+          "version": "0.12.1",
           "path": "team/skills/editorial-writing/SKILL.md",
           "references": [
             "team/skills/editorial-writing/references/editorial-intelligence.md"
@@ -8593,6 +8593,92 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "researchEditorialSemanticReview": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "a29c023a512c53a6ae9c69b2ec3516c78ccba21b",
+      "baseTree": "2776a3375b84f6aac8372ae98ad015ef44dcb7e3",
+      "status": "AUTHOR_FOCUSED_SEMANTIC_FAMILY_REVIEW_COMPLETE_INDEPENDENT_PENDING",
+      "scope": "Both complete skill bodies, focused passages and section coverage of both A–J references, RE01–RE08; not exhaustive re-reading of all oracles or external sources",
+      "reviewed": [
+        {
+          "path": "team/skills/technical-documentation/SKILL.md",
+          "previousVersion": "0.12.0",
+          "version": "0.12.1",
+          "baseBlob": "469e9560889a2c634f6f2cc0820bb28ad478fb86",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/technical-documentation/references/research-documentation-intelligence.md",
+          "previousVersion": "0.11.1",
+          "version": "0.11.2",
+          "baseBlob": "e636009c1632491ac4b3572351536db13e697551",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/editorial-writing/SKILL.md",
+          "previousVersion": "0.12.0",
+          "version": "0.12.1",
+          "baseBlob": "6e84654d85a6442e62e639e453c733b776790ae3",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/editorial-writing/references/editorial-intelligence.md",
+          "previousVersion": "0.11.1",
+          "version": "0.11.2",
+          "baseBlob": "728fee591d9d024bf8a97a768025b0636c8aa315",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "tests/F08-RESEARCH-EDITORIAL.md",
+          "version": "0.1.0",
+          "blob": "d4ea8c5c99248c1a7367a2f369969fbe4c7e8091",
+          "result": "PRESERVED"
+        }
+      ],
+      "findings": [
+        {
+          "id": "RE-S01",
+          "correction": "Clarify Atlas proposal, Code acceptance and independent technical verdict; distinguish source access and derived evidence at handoff",
+          "cases": [
+            "RE01",
+            "RE02",
+            "RE03",
+            "RE04",
+            "RE08"
+          ]
+        },
+        {
+          "id": "RE-S02",
+          "correction": "Align research and editorial recovery with stable identity, safe retry, return barrier and real available actions; no false success",
+          "cases": [
+            "RE04",
+            "RE06"
+          ]
+        },
+        {
+          "id": "RE-S03",
+          "correction": "Bind project status to actual revision, actor, method and guarantee; distinguish documentary publication from release; clarify historical reference preservation",
+          "cases": [
+            "RE04",
+            "RE07",
+            "RE08"
+          ]
+        }
+      ],
+      "preserved": [
+        "RE01–RE08 contract",
+        "all oracle tables and source links",
+        "nine agents and permissions",
+        "45 skill inventory",
+        "phase gates and expansion hold"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "qualitySecuritySemanticReview": {
       "version": "0.1.0",
