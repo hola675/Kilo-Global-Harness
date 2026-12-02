@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.259.0",
+    "version": "0.260.0",
     "last_modified": "2026-12-02"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.162.0",
+    "version": "0.163.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "F08_11_DOCUMENTARY_EVALUATION_PREPARED_PREFLIGHT_PENDING",
+    "status": "F08_11_PREFLIGHT_VERIFIER_IMPLEMENTED_LOCAL_EVIDENCE_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08.11: preflight P1–P6 en laboratorio único autorizado; comprobar candidato efectivo y roles nativos antes de pruebas; AUD01/AUD02/AUD07 abiertos",
+    "next": "F08.11: ejecutar auxiliar de solo lectura en Windows y completar preflight P1–P6 en laboratorio único autorizado; AUD01/AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -9409,6 +9409,32 @@
         }
       ],
       "laboratory": "REUSE_EXISTING_SINGLE_AUTHORIZED_LAB_ONLY; LOCAL_IDENTITY_AND_INTEGRITY_PENDING",
+      "preflightVerifier": {
+        "version": "0.1.0",
+        "last_modified": "2026-12-02",
+        "path": "scripts/Verificar-F08-Preflight.mjs",
+        "testPath": "scripts/Verificar-F08-Preflight.test.mjs",
+        "sourceRevision": "189b976d711529ea089efa98c7c0b7d790ba2e7d",
+        "sourceTree": "b58d6f311801e9ecb9a27bf4a4b75d89212b10ce",
+        "pinDigest": "9db7515ba5347f10560aae4a7e37b9f22e8e364bc481ae21374ce87e3f65a4e2",
+        "testedBlobs": {
+          "script": "c655a3df0bddaed68c6054182e1084ee1a9d7fc6",
+          "test": "152ef8064da41da94b22cf2f3011bc754d9da829"
+        },
+        "scope": "Read-only content checks; 80 repository files, optional 79 expected workspace files, optional explicitly supplied executable hashes; not actual runtime, effective configuration, ownership, extra files or ACL certification",
+        "fixtureTests": {
+          "environment": "Linux Node v22.16.0",
+          "command": "node --test scripts/Verificar-F08-Preflight.test.mjs",
+          "pass": 6,
+          "fail": 0,
+          "status": "PASS_FIXTURE_UNIT_TESTS"
+        },
+        "windows": "NOT_RUN",
+        "actualLab": "NOT_RUN",
+        "nativeLoad": "NOT_RUN",
+        "independentReview": "PENDING",
+        "installable": false
+      },
       "nativeLoad": "NOT_RUN",
       "application": "NOT_RUN",
       "runtime": "NOT_RUN",

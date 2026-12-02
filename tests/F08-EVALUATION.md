@@ -1,5 +1,5 @@
 # F08.11 — Contrato de evaluación integral del candidato
-Versión del archivo: 0.1.0 | Última modificación: 2026-12-02
+Versión del archivo: 0.1.1 | Última modificación: 2026-12-02
 
 Estado: DOCUMENTARY_PREPARATION_ONLY; preflight local, invocación, aplicación, ejecución, comparación e independencia NOT_RUN/PENDING. La publicación de este contrato no autoriza instalar, modificar el perfil global/administrado, ejecutar efectos externos ni declarar F08 aceptada. Entrada: conciliación transversal de autor en main, no certificación.
 
@@ -24,6 +24,8 @@ Estado: DOCUMENTARY_PREPARATION_ONLY; preflight local, invocación, aplicación,
 Comprobar con mecanismos nativos disponibles y autorizados conforme a [integración Kilo](../integration/kilo/README.md), [política de pruebas](README.md) y [política global](../team/policies/AGENTS.md). La lectura del repositorio es prueba de fuente, no de carga nativa. Registrar un impedimento por control y dependientes; no bloquear trabajo independiente ni suplir un especialista ausente con general/explore o autoinspección. No interpretar un historial de laboratorio anterior como estado actual. Si solo se expone general/explore, no declarar disponibilidad de Veritas, Bastión ni los otros perfiles requeridos. No editar configuración para forzar su exposición.
 
 La verificación remota de preparación compara blobs de Git. El operador/preparador autorizado verificará los bytes efectivamente usados, incluida conversión de finales de línea (no equiparar hash Git y SHA256 de archivo). En checkout del candidato, consultas de solo lectura como `git rev-parse HEAD`, `git rev-parse HEAD^{tree}`, `git status --short` y `git ls-tree -r <revision-fuente>` permiten identificar fuente; no bastan para verificar copia instalada, archivos ajenos/no rastreados, permisos o shadowing. No copiar o hacer checkout automáticamente. Guardar evidencia local sanitizada en el registro existente, no publicar transcripciones ni valores privados.
+
+Auxiliar implementado: [Verificar-F08-Preflight.mjs](../scripts/Verificar-F08-Preflight.mjs) 0.1.0, instrucciones y límites en [scripts](../scripts/README.md#f0811--verificación-local-no-mutante-010). Verifica contenido de 80 fuentes y 79 rutas locales esperadas (si se indica workspace), SHA256 de bytes observados y binarios explícitos sin ejecutarlos; no atribuye propiedad, precedencia, versión efectiva ni carga. Diferencias/ausencias del laboratorio anterior son evidencia, no autorización de actualización. Antes de ejecución confirmar raíz y ausencia de escritores; completar P1–P6 por evidencia real separada. Seis pruebas unitarias de auxiliar sobre fixtures Linux PASS, no son casos F08 ni pruebas Windows. No se cambian casos/oráculos, fuente fijada ni condiciones de salida.
 
 ## 3. Cobertura canónica y priorización
 

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.318.0 | Última modificación: 2026-12-02
+Versión del archivo: 0.319.0 | Última modificación: 2026-12-02
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1141,3 +1141,6 @@ Inventario 45/45 contrastado por continuidad de 31 blobs y cabeceras de 14 delta
 
 ## F08.11 — preparación del contrato de evaluación integral (2026-12-02)
 Contrato tests/F08-EVALUATION.md 0.1.0: candidato fuente 189b976d711529ea089efa98c7c0b7d790ba2e7d y árbol b58d6f311801e9ecb9a27bf4a4b75d89212b10ce; 80 blobs fuente protegidos, 197 IDs canónicos en 21 grupos, seis contratos contrastados por tabla, P1–P6 preflight local, selección autónoma/dirigida, R/S condicionado, calibración y revisión independiente. Reutilizar laboratorio único; no ejecutar, instalar ni crear suite. Roadmap 0.196.0, política de pruebas 0.8.0, README 0.6.2, manifiesto 0.259.0, F08 0.162.0. F08.11 contrato preparado; preflight, runtime, comparación e independiente pendientes; AUD01/AUD02/AUD07 abiertos, expansión suspendida, F08.12 pendiente. Sin transferencia de PASS ni release.
+
+## F08.11 — auxiliar de preflight de solo lectura (2026-12-02)
+Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, contenido 80 fuentes y 79 rutas de laboratorio opcionales, SHA256 bytes y binarios explícitos sin ejecutar, límites de rutas y CRLF; sin instalación/escritura. Seis unitarias PASS en Node 22.16.0 Linux (fixtures), Windows/laboratorio real NOT_RUN. Contrato 0.1.1, scripts 0.20.0, roadmap 0.197.0, manifiesto 0.260.0, F08 0.163.0. P1–P6 sin certificar, AUD01/AUD02/AUD07 abiertos, evaluación independiente pendiente; fuente y 197 casos preservados. Sin nuevos componentes runtime, release ni activación.
