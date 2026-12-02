@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.310.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.311.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1117,3 +1117,6 @@ Inventario vigente 45/45 y versiones conciliadas mediante continuidad de 44 blob
 
 ## F08-A03-R4 — contraste semántico de arquitectura, backend e integración
 Tres habilidades y dos referencias completas contrastadas con AB01–AB08. integration-contracts y architecture-integration-intelligence 0.2.1: retry solo con ausencia acreditada sin ejecutor anterior o deduplicación efectiva de misma identidad/intención vigente; protección de evaluaciones fijadas sin prohibir evolución autorizada; Code decide, Atlas propone, IPC local diferenciado y selección residual. architecture-decisions 0.9.1, backend-api 0.9.0, operation-guarantees 0.9.0 y contrato de evaluación intactos. Candidato arquitectura/backend 0.20.0, F08 0.154.0, manifiesto 0.251.0. Revisión de autor de esta familia, no dictamen independiente ni ejecución; AUD02/AUD07 y expansión suspendida. Siguiente datos/sincronización y restantes deltas semánticos.
+
+## F08 — contraste semántico de Prisma: datos, migraciones y sincronización
+Tres skills, tres referencias completas y contrato D01–D13 contrastados. modeling-intelligence 0.8.1 precisa autoridad de Code y límite de réplica atrasada. data-migrations/migration-recovery 0.3.1 incorporan barrera de retorno tras restaurar permisos, bajas, retenciones y efectos; local-first-sync/sync-intelligence 0.2.1 alinean retry con autoridad y deduplicación, separan proyección confirmada e intención pendiente durante resync. database-modeling 0.8.1 y casos intactos. Candidato datos 0.13.0, F08 0.155.0, manifiesto 0.252.0. Revisión semántica de autor focalizada, independiente pendiente y runtime NOT_RUN; AUD02/AUD07 abiertos y expansión suspendida. Sigue plataforma e infraestructura. Sin nuevos componentes, permisos ni instalación.

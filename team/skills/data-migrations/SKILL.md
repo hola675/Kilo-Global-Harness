@@ -2,8 +2,8 @@
 name: data-migrations
 description: "Diseña y ejecuta dentro de alcance autorizado migraciones de esquemas y datos, importaciones, backfills, compatibilidad entre versiones, verificaciones de equivalencia y estrategias de recuperación/restauración. Usar ante cambio material de formato, esquema, motor, datos existentes o necesidad de demostrar recuperación. No cargar para modelado nuevo sin transformación, consulta aislada, operación de infraestructura rutinaria o sincronización continua entre réplicas."
 metadata:
-  version: "0.3.0"
-  last_modified: "2026-11-30"
+  version: "0.3.1"
+  last_modified: "2026-12-01"
 ---
 
 # Migraciones, transformación y recuperación verificables
@@ -24,7 +24,7 @@ Antes de ejecutar, confirmar destino, versión, identidad del plan, permisos, re
 
 ## 4. Verificar equivalencia, corte y recuperación
 Comparar conteos por subconjunto, identidad, relaciones, totales/unidades, nulos, restricciones, casos frontera, muestras o equivalencia completa según riesgo, y expectativas de consumidores antiguo/nuevo. Conteos iguales no prueban equivalencia. Verificar interrupción/reanudación y repetición sin duplicar efectos si material; distinguir errores de validación de fallos de herramienta. Para contracción comprobar ausencia de consumidores antiguos o adaptación efectiva, completitud de backfill, consistencia y aprobación del paso. No declarar migración concluida por ausencia de excepciones.
-Para restauración verificar copia consistente, versión y mecanismo compatible, destino aislado, integridad, invariantes, consultas y uso funcional; no sobrescribir origen para probar. Medir tiempos y pérdida observada solo si prueba representativa; no extrapolar a RTO/RPO sin evidencia. Si no se puede restaurar sin pérdida, documentar recuperación hacia delante o conciliación y decisión pendiente.
+Para restauración verificar copia consistente, versión y mecanismo compatible, destino aislado, integridad, invariantes, consultas y uso funcional; no sobrescribir origen para probar. Antes de volver a servir datos o activar consumidores, contrastar permisos, revocaciones, bajas y retenciones vigentes contra una fuente autorizada posterior al punto restaurado; conciliar escrituras, identidades inciertas, colas y cursores para no repetir efectos ni reexponer datos. Si falta evidencia o autoridad, mantener aislado el alcance afectado; no purgar ni cambiar autoridad por inferencia. Medir tiempos y pérdida observada solo si prueba representativa; no extrapolar a RTO/RPO sin evidencia. Si no se puede restaurar sin pérdida, documentar recuperación hacia delante o conciliación y decisión pendiente.
 
 ## 5. Entregar
 Registrar plan/versión, precondiciones, archivos, compatibilidad, transformación y rechazos, evidencia de equivalencia, respaldo/recuperación, pruebas ejecutadas/no ejecutadas y riesgos. Indicar explícitamente PROPUESTO, IMPLEMENTADO_NO_EJECUTADO o resultado observado según caso; no confundir plan, dry-run, ejecución y aceptación. Entregar a Code criterios de corte/retirada y dueño de operación; no auto-certificar ni ejecutar cambios pendientes sin autorización.

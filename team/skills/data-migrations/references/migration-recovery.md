@@ -1,5 +1,5 @@
 # Migración segura, importación y recuperación
-Versión del archivo: 0.3.0 | Última modificación: 2026-11-30
+Versión del archivo: 0.3.1 | Última modificación: 2026-12-01
 
 Referencia de data-migrations. No es autorización de acceso, ejecución, restauración, instalación o cambio destructivo. Recuperar primero herramienta e historial reales; no imponer un ORM, Ariga Atlas ni scripts propios.
 
@@ -62,7 +62,7 @@ Identificar respaldo completo, incremental/diferencial o lógico/físico según 
 1. Clasificar incidente, alcance, última autoridad conocida y operaciones inciertas; elevar contención a Code/Forja. Preservar original y evidencia no sensible; no ejecutar reparación destructiva ni escribir sobre fuente sospechosa.
 2. Seleccionar punto y cadena recuperable, estimar pérdida y dependencias con supuestos explícitos; obtener autorización de destino y acceso. Restaurar solo en entorno aislado autorizado, sin activar consumidores, envíos ni tareas que produzcan efectos externos.
 3. Verificar estructura, restricciones, identidad, totales, unidades, relaciones, historial, permisos y uso funcional; contrastar integridad empresarial con Nexo. Un checksum correcto no acredita significado.
-4. Conciliar escrituras posteriores, operaciones inciertas y réplicas; evitar doble autoridad y reenvío de efectos. Definir barrera de retorno, criterio de parada y alternativa si falla; Forja opera y Code autoriza cambio de autoridad.
+4. Conciliar escrituras posteriores, operaciones inciertas, registros de deduplicación, colas, cursores y réplicas; evitar doble autoridad y reenvío de efectos. Contrastar permisos y revocaciones actuales, bajas posteriores y retenciones/holds aprobados con fuente autorizada independiente del respaldo antiguo. Mantener salida, consumidores y tareas con efectos aislados hasta acreditar los controles pertinentes; si no se puede conciliar, bloquear la parte afectada y elevar a Code, no restaurar acceso ni eliminar datos por inferencia. Definir barrera de retorno, criterio de parada y alternativa si falla; Forja opera y Code decide dentro de autorización del operador y responsables competentes.
 5. Registrar punto realmente recuperado, pérdida observada, tiempo de recuperación extremo a extremo y dependencias; comparar con RPO/RTO solo en prueba representativa. No declarar recuperación productiva por simulacro.
 ### Oráculos y entrega
 Seleccionar fixtures ficticios autorizados: copia incompleta, log faltante, clave no disponible, versión incompatible, interrupción durante restauración, pérdida eléctrica simulada de forma segura, corrupción de copia descartable, operaciones posteriores y réplica atrasada. Comprobar rechazo seguro, conservación del origen, restauración funcional y conciliación; no provocar fallos sobre equipos o datos reales. Entregar inventario, cadena, punto objetivo, procedimiento, barreras, resultados, tiempos/pérdidas observados y riesgos. Prisma diseña garantías de datos; Forja opera respaldos y recuperación autorizada; Nexo valida efectos; Atlas continuidad y autoridad; Bastión/Veritas revisan independientemente mediante Code. NOT_RUN/NOT_VERIFIED cuando falte evidencia.

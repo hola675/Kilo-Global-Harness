@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.251.0",
+    "version": "0.252.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.154.0",
+    "version": "0.155.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_ARCHITECTURE_BACKEND_SEMANTIC_DELTA_INDEPENDENT_PENDING",
+    "status": "AUTHOR_DATA_SEMANTIC_DELTA_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Contraste semántico residual de datos y sincronización, luego plataforma, calidad/seguridad, investigación/editorial y deltas restantes; AUD02/AUD07 abiertos",
+    "next": "Contraste semántico residual de plataforma e infraestructura, luego calidad/seguridad, investigación/editorial y deltas restantes; AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5061,7 +5061,7 @@
       "operatorAcceptance": "operator authorized method, not a blanket acceptance of unreviewed content"
     },
     "dataCandidate": {
-      "version": "0.12.0",
+      "version": "0.13.0",
       "last_modified": "2026-11-30",
       "baseRevision": "e39d2e3a3d0b03c2833d09e4636c31639c302443",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5085,7 +5085,7 @@
         {
           "id": "data-migrations",
           "owner": "Prisma",
-          "version": "0.3.0",
+          "version": "0.3.1",
           "path": "team/skills/data-migrations/SKILL.md",
           "references": [
             "team/skills/data-migrations/references/migration-recovery.md"
@@ -5097,7 +5097,7 @@
         {
           "id": "local-first-sync",
           "owner": "Prisma",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "path": "team/skills/local-first-sync/SKILL.md",
           "references": [
             "team/skills/local-first-sync/references/sync-intelligence.md"
@@ -8593,6 +8593,105 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "dataSemanticReview": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "95bcc264e2148e766ba871fd3c8e64ba7ad247f8",
+      "baseTree": "9b74c75fba43dd08de11fd1aa659049d9327b732",
+      "status": "AUTHOR_SEMANTIC_FAMILY_REVIEW_COMPLETE_INDEPENDENT_PENDING",
+      "scope": "Three complete data skill bodies, three complete internal references and D01–D13 contract; focused cross-authority semantics against preceding architecture/backend delta",
+      "reviewed": [
+        {
+          "path": "team/skills/database-modeling/SKILL.md",
+          "version": "0.8.1",
+          "blob": "336191883a881b88af0712bb8b369b2989d671b4",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/database-modeling/references/modeling-intelligence.md",
+          "previousVersion": "0.8.0",
+          "version": "0.8.1",
+          "baseBlob": "3f0bd8f78f1ce71ac42816f79be664973c863212",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/data-migrations/SKILL.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "c5baaec4692cb71d5ffecbf0138fa1973de0584a",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/data-migrations/references/migration-recovery.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "bc277744d1ace8816ac2b97f7563a5adebed7fe7",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/local-first-sync/SKILL.md",
+          "previousVersion": "0.2.0",
+          "version": "0.2.1",
+          "baseBlob": "815cec3515969a584ab9f6e40098b5a3c3f9e4c5",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/local-first-sync/references/sync-intelligence.md",
+          "previousVersion": "0.2.0",
+          "version": "0.2.1",
+          "baseBlob": "5431f77316b4bc74970053f9c0d8a1a3a318f1ee",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "tests/F08-DATA.md",
+          "version": "0.2.0",
+          "blob": "caaebed1e1a20a613add04622b831c391873e3b0",
+          "result": "PRESERVED"
+        }
+      ],
+      "findings": [
+        {
+          "id": "D-S01",
+          "correction": "Explicit return barrier after historical restore: reconcile current permissions, revocations, deletions, holds, deduplication, queues and cursors before enabling consumers; keep affected scope isolated if uncertain",
+          "cases": [
+            "D06",
+            "D09",
+            "D11",
+            "D12"
+          ]
+        },
+        {
+          "id": "D-S02",
+          "correction": "Align local-first retry with integration authority, current authorization, confirmed absence without live prior executor or effective same-identity deduplication; separate confirmed projection and pending intent across rebootstrap",
+          "cases": [
+            "D07",
+            "D08",
+            "D09"
+          ]
+        },
+        {
+          "id": "D-S03",
+          "correction": "Clarify Code decision authority and that a stale replica cannot establish absence of an effect",
+          "cases": [
+            "D02",
+            "D07",
+            "D13"
+          ]
+        }
+      ],
+      "preserved": [
+        "database-modeling skill body",
+        "D01–D13 cases",
+        "nine agents and permissions",
+        "45 skill inventory",
+        "phase gates and expansion hold"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "architectureBackendSemanticReview": {
       "version": "0.1.0",
