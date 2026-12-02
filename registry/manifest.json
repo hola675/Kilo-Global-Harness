@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.257.0",
+    "version": "0.258.0",
     "last_modified": "2026-12-02"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.160.0",
+    "version": "0.161.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_FRONTEND_SEMANTIC_DELTA_INDEPENDENT_PENDING",
+    "status": "AUTHOR_CROSS_FAMILY_FOCUSED_RECONCILIATION_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Conciliación semántica transversal de cuatro familias y fronteras, luego preparación F08.11; AUD02/AUD07 abiertos",
+    "next": "Preparación F08.11: fijar candidato, preflight nativo, casos/oráculos existentes y revisión independiente; AUD01/AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6725,15 +6725,15 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.10.0",
-      "last_modified": "2026-12-01",
+      "version": "0.11.0",
+      "last_modified": "2026-12-02",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
       "recordScope": "current candidate inventory after focused specialist reconciliation; historical evidence retained without PASS transfer",
       "policy": {
         "path": "team/policies/AGENTS.md",
-        "version": "0.25.0",
-        "previousVersion": "0.24.0"
+        "version": "0.25.1",
+        "previousVersion": "0.25.0"
       },
       "skills": [
         {
@@ -6748,12 +6748,12 @@
         },
         {
           "path": "team/skills/team-coordination/SKILL.md",
-          "version": "0.4.0",
+          "version": "0.4.1",
           "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
           "path": "team/skills/team-context-recovery/SKILL.md",
-          "version": "0.3.0",
+          "version": "0.3.1",
           "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
@@ -6793,7 +6793,7 @@
         },
         {
           "path": "team/skills/secure-development/SKILL.md",
-          "version": "0.3.0",
+          "version": "0.3.1",
           "review": "AUTHOR_AUDIT_DELTA_INDEPENDENT_PENDING"
         },
         {
@@ -8593,6 +8593,117 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "crossFamilySemanticReview": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-02",
+      "baseRevision": "830a8f37635a074b63f3373cfece91cf44e23fb5",
+      "baseTree": "6a7259b5d795659b56a6d60854c3617734066658",
+      "status": "AUTHOR_FOCUSED_CROSS_FAMILY_RECONCILIATION_INDEPENDENT_PENDING",
+      "scope": "45 current inventory records (31 preserved blobs against previous global inventory and 14 delta headers checked before corrections); focal cross-family boundary review using prior six specialized records, current common/contextual/complementary passages, policy, logical contract, catalogue and activation guidance. Not exhaustive semantic re-reading, native invocation or independent assessment.",
+      "inventory": {
+        "common": 13,
+        "specialized": 21,
+        "contextual": 5,
+        "complementary": 6,
+        "total": 45,
+        "reusedBefore": 31,
+        "deltaHeadersBefore": 14,
+        "references": 24
+      },
+      "findings": [
+        {
+          "id": "XF01",
+          "correction": "Align coordination, continuity, secure development, policy and logical contract on absence of effect plus no prior capable executor OR effective deduplication of same identity and intent within scope and validity; current authorization, no writer release by deduplication.",
+          "cases": [
+            "DR07",
+            "DR08",
+            "DR09",
+            "AB05",
+            "D06",
+            "PL13",
+            "QS06"
+          ]
+        },
+        {
+          "id": "XF02",
+          "correction": "Clarify required skill/reviewer availability cannot be replaced by base control; distinguish Atlas proposal, independent technical verdict and Code acceptance; keep residual selection and recoverable evidence.",
+          "cases": [
+            "DR01",
+            "DR02",
+            "DR03",
+            "DR04",
+            "RE08",
+            "QS16",
+            "U10"
+          ]
+        },
+        {
+          "id": "XF03",
+          "correction": "Update current roadmap and entry catalogue with remaining deliverables; preserve phase dependencies and historical records.",
+          "cases": []
+        }
+      ],
+      "files": [
+        {
+          "path": "team/skills/team-coordination/SKILL.md",
+          "previousVersion": "0.4.0",
+          "version": "0.4.1",
+          "baseBlob": "b8e134d61d2942e440e58748ca9cfd5ecffb50d2"
+        },
+        {
+          "path": "team/skills/team-context-recovery/SKILL.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "832250e5809b011aa4a07e3113edc4d152bb88cf"
+        },
+        {
+          "path": "team/skills/secure-development/SKILL.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "4ce49a6bae1d767f976ad7653e3a67ffdc807f20"
+        },
+        {
+          "path": "team/contracts/README.md",
+          "previousVersion": "0.5.0",
+          "version": "0.5.1",
+          "baseBlob": "69210c17e61cb68ce423b2a03c491f9e2b8af4bf"
+        },
+        {
+          "path": "team/policies/AGENTS.md",
+          "previousVersion": "0.25.0",
+          "version": "0.25.1",
+          "baseBlob": "56032bc5263ad75b5bcc5e261df5012834234cc1"
+        },
+        {
+          "path": "team/skills/README.md",
+          "previousVersion": "0.161.0",
+          "version": "0.162.0",
+          "baseBlob": "a0582e336fb63058447ce5f79265c693a1143bbd"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "previousVersion": "0.194.0",
+          "version": "0.195.0",
+          "baseBlob": "04ffaddec4b016acf7b31f6a9917534e9b5299ee"
+        },
+        {
+          "path": "README.md",
+          "previousVersion": "0.6.0",
+          "version": "0.6.1",
+          "baseBlob": "c027e554ed139474bf8aa007717176f36ad24b08"
+        }
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "auditRemaining": [
+        "AUD01 runtime",
+        "AUD02 residual semantic and independent review",
+        "AUD07 cross review independent"
+      ],
+      "installable": false
     },
     "frontendPremiumFinish": {
       "version": "0.1.0",

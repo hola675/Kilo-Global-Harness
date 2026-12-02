@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.316.0 | Última modificación: 2026-12-02
+Versión del archivo: 0.317.0 | Última modificación: 2026-12-02
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1135,3 +1135,6 @@ Cinco cuerpos completos y pasajes focalizados de siete referencias, contrato U01
 
 ## F08 — Crystal Premium Finish (2026-12-02)
 Refinamiento visual solicitado por operador: design-system 0.7.1, crystal-world 0.4.0, platform-and-components 0.3.2 y visual-evidence 0.2.2. Gramática óptica de espesor, bisel, reflejo, tintes, contacto/elevación, composición y componentes refinados, motion por propósito y alternativa compatible; hipótesis de duración no normativas. Perfiles equivalentes en marca, accesibilidad, semántica y autoridad. Sin duplicar CQ01–CQ09 ni U01–U10; sin renderer, assets nuevos, dependencias o mediciones. Roadmap 0.194.0, manifiesto 0.257.0, F08 0.160.0, frontend 0.25.0. Autor documental, render/runtime/comparación NOT_RUN, independiente pendiente; AUD02/AUD07 abiertos, expansión suspendida, sin instalación/release. Siguiente conciliación transversal.
+
+## F08 — conciliación transversal focalizada y roadmap operativo (2026-12-02)
+Inventario 45/45 contrastado por continuidad de 31 blobs y cabeceras de 14 deltas previos; revisión focalizada de cuatro familias, fronteras, política y contrato. team-coordination 0.4.1, team-context-recovery 0.3.1 y secure-development 0.3.1: ausencia de efecto sin ejecutor previo capaz o deduplicación vigente de misma identidad/intención, autorización actual; política 0.25.1 y contrato 0.5.1 alineados; criterio obligatorio no sustituible. Catálogo 0.162.0 y README 0.6.1 distinguen propuesta, dictamen y aceptación. Roadmap 0.195.0 detalla F08.11–F14, dependencias F10/F11 y primera versión instalable. Manifiesto 0.258.0, F08 0.161.0, común 0.11.0. Revisión de autor no exhaustiva; AUD01/AUD02/AUD07 abiertos, expansión suspendida, runtime/comparación NOT_RUN, independiente pendiente, F08.11/F08.12 pendientes. Sin nuevas skills, permisos, instalación ni release.

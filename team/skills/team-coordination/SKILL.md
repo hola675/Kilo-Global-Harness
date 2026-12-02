@@ -2,8 +2,8 @@
 name: team-coordination
 description: "Coordina tareas delegadas concurrentes o dependientes: libera trabajo listo, protege recursos compartidos, procesa resultados y mensajes nativos y recupera fallos selectivos. Usar al ejecutar misiones N3/N4 o ante conflictos, bloqueos y retornos materiales. No cargar para trabajo directo ni delegación aislada sin necesidad de coordinación."
 metadata:
-  version: "0.4.0"
-  last_modified: "2026-11-29"
+  version: "0.4.1"
+  last_modified: "2026-12-02"
 ---
 
 # Coordinación dinámica por resultados
@@ -35,7 +35,7 @@ Leer ante aviso relevante antes de continuar trabajo afectado o cuando coordinac
 ## 5. Recuperación selectiva en ejecución
 Aplicar a incidencias de ejecución activa. Tras pérdida de contexto o reinicio, reconstruir primero identidad, efectos y escritores conforme a team-context-recovery; no repetir despacho por ausencia de contexto. No requiere cargar ambas skills si la evidencia disponible basta.
 - Bloqueo lógico: conservar entregable válido; corregir entrada/decisión/capacidad concreta y despachar solo delta autorizado.
-- Error de herramienta o fallo terminal confirmado: identificar causa y efectos ya realizados antes de reintentar; no repetir operación de resultado incierto o irreversible sin comprobar estado y autorización. Reintentar solo con nueva hipótesis o corrección material, identidad y autorización vigentes, y evidencia de que el efecto anterior no ocurrió o de que la repetición conserva identidad y está protegida por garantía de no duplicación efectiva en la autoridad correspondiente. No generar otra identidad para escapar de un resultado incierto. Si persiste o falta garantía, detener unidad afectada.
+- Error de herramienta o fallo terminal confirmado: identificar causa y efectos ya realizados antes de reintentar; no repetir operación de resultado incierto o irreversible sin comprobar estado y autorización. Reintentar solo con nueva hipótesis o corrección material, identidad y autorización vigentes, y evidencia de ausencia del efecto anterior y de que ningún ejecutor previo puede producirlo todavía, o garantía de deduplicación efectiva de la misma identidad e intención en la autoridad correspondiente, dentro del ámbito y vigencia aplicables. Ni cancelación de Task ni ausencia de respuesta o registro prueban ausencia de efecto. Una hipótesis nueva no habilita por sí sola una mutación. No generar otra identidad para escapar de un resultado incierto. Si persiste o falta garantía, detener unidad afectada.
 - Cancelación explícita: respetarla, no recrear ni reanudar sin nueva autorización; cancelación solicitada no demuestra cese ni reversión de efectos. Ante cancelación background puede no existir retorno terminal inyectado; usar evidencia nativa disponible, no inventarlo.
 - Usar task_id únicamente para trabajo adicional autorizado o recuperación confirmada de hijo propio, según política y herramienta efectiva. No reutilizar ID de otra raíz ni reanudar por demora, para enviar una nota o consultar estado. Antes de reanudar o reasignar escritura, reconciliar efectos y confirmar ausencia de escritor conflictivo. Si no es posible, bloquear.
 Propagar bloqueo solo a dependientes que requieren ese resultado, continuar ramas independientes. Si cambia objetivo, base o interfaz, identificar consumidores afectados (incluidos activos), invalidar solo evidencia que perdió vigencia, detener nuevas dependencias de la versión afectada y comunicar contrato actualizado antes de liberar trabajo. No suponer que un hijo activo recibió la modificación por Swarm; si no hay evidencia de recepción/aplicación pertinente, no aceptar su resultado como si correspondiera al nuevo contrato. Conciliar su versión al retorno o usar mecanismo nativo autorizado de control, sin recrear el hijo por defecto ni asumir cese. No reducir garantías para cerrar.

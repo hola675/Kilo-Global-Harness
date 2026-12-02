@@ -1,7 +1,7 @@
 # KILO-GLOBAL-HARNESS-TEAM
-Versión del archivo: 0.6.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.6.1 | Última modificación: 2026-12-02
 
-Estado: F02 inventario completado; F03–F07 cerradas en alcance PoC limitado, con condiciones conservadas. F08 en curso: 45 skills candidatas (13 comunes, 21 especializadas, cinco contextuales, seis complementarias), nueve especialistas y Code nativo, política 0.25.0, contratos 0.5.0. Conciliación documental focalizada completada; auditoría semántica AUD02/AUD07, evaluación F08.11 y consolidación F08.12 pendientes. No instalable ni certificado integralmente. Consultar el [manifiesto vigente](registry/manifest.json) y las puertas del roadmap; no interpretar el inventario como prueba de descubrimiento o funcionamiento. Objetivo de release: 1.0.0 del Harness (independiente de Kilo).
+Estado: F02 inventario completado; F03–F07 cerradas en alcance PoC limitado, con condiciones conservadas. F08 en curso: 45 skills candidatas (13 comunes, 21 especializadas, cinco contextuales, seis complementarias), nueve especialistas y Code nativo, política 0.25.1, contratos 0.5.1. Contraste documental especializado y transversal focalizado de autor registrado; AUD02/AUD07 sin cierre independiente, F08.11 preparación/evaluación y F08.12 consolidación pendientes. No instalable ni certificado integralmente. Consultar el [manifiesto vigente](registry/manifest.json) y las puertas del roadmap; no interpretar el inventario como prueba de descubrimiento o funcionamiento. Objetivo de release: 1.0.0 del Harness (independiente de Kilo).
 Code nativo es el único líder. El equipo amplía Kilo Desktop mediante subagentes, políticas, skills y capacidades nativas; no instala un motor paralelo.
 
 ## Entrada
