@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.249.0",
+    "version": "0.250.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.152.0",
+    "version": "0.153.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_POLICY_CONTRACT_ACTIVATION_RECONCILIATION_INDEPENDENT_PENDING",
+    "status": "AUTHOR_GLOBAL_DOCUMENTARY_STRUCTURE_REVIEW_SEMANTIC_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Verificación documental global; conservar auditoría semántica A03-R4 y AUD02/AUD07 pendientes",
+    "next": "Contraste semántico residual A03-R4 y AUD02/AUD07; preparar F08.11 sin cerrar puertas ni ampliar catálogo",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -8593,6 +8593,71 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "globalDocumentaryVerification": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "f94d0f7700bf17cce26326f7a10a6d82e6d52905",
+      "baseTree": "00cfdeff24a7aa2090168093be731fa2a68b1127",
+      "status": "AUTHOR_STRUCTURAL_DOCUMENTARY_REVIEW_COMPLETE_SEMANTIC_INDEPENDENT_PENDING",
+      "scope": "Current inventory, versions and blob continuity, internal reference headers and direct relative Markdown link paths, governance entry documents, phase gates; not exhaustive semantic or external-link audit",
+      "inventory": {
+        "skills": 45,
+        "common": 13,
+        "specialized": 21,
+        "contextual": 5,
+        "complementary": 6,
+        "skillVersionMatches": 45,
+        "reusedSkillBlobs": 44,
+        "skillDeltaRead": 1,
+        "nativeLeader": 1,
+        "specialistProfiles": 9,
+        "reusedProfileBlobs": 8,
+        "profileDeltaRead": 1,
+        "referenceFilesRead": 24,
+        "referenceHeadersVersioned": 24,
+        "governanceAndEntryFilesRead": 13,
+        "relativeLinkPathsChecked": 153,
+        "missingRelativeLinkPaths": 0
+      },
+      "findings": [
+        {
+          "id": "GD01",
+          "finding": "Root README presented F07 as current despite limited F07 closure and F08 inventory",
+          "correction": "Update current status, candidate counts and open gates"
+        },
+        {
+          "id": "GD02",
+          "finding": "Roadmap current summary did not include subsequent F08 reconciliation",
+          "correction": "Add current entry and explicitly distinguish historical records; preserve phase dependencies and tests"
+        }
+      ],
+      "verification": {
+        "skillDelta": {
+          "path": "team/skills/architecture-decisions/SKILL.md",
+          "version": "0.9.1",
+          "blob": "9204d4f49c69e0377b493873373aa3019ae777f9"
+        },
+        "profileDelta": {
+          "path": "team/agents/team-frontend.md",
+          "version": "0.4.3",
+          "blob": "688f9c9ae23de5da5937a31e02b9106e10b260fd"
+        },
+        "linksScope": "153 occurrences in 24 reference files and 13 selected governance/entry files, relative destinations only, not anchors or external URLs"
+      },
+      "pending": [
+        "A03-R4 residual semantic body/reference contrast",
+        "AUD02 semantic review",
+        "AUD07 cross review",
+        "Independent assessment",
+        "Functional/differential evaluation F08.11",
+        "Consolidation F08.12"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "policyContractActivationReconciliation": {
       "version": "0.1.0",

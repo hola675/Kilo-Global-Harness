@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.308.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.309.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1111,3 +1111,6 @@ Contraste focalizado de diez identidades y cuatro familias (45 IDs verificados c
 
 ## F08 — conciliación de política, contratos y activación
 Política 0.25.0: selección residual entre cuatro familias, evidencia nativa, autonomía dentro de autorización, concurrencia útil y aceptación parcial estable. Contratos 0.5.0: semántica de dependencias, retorno, exclusividad, incertidumbre y revisión, sin cambio del contrato lógico v0.1. Integración Kilo 0.14.0: criterio documental de activación futura y separación de evidencia histórica; sin modificación de configuración. Candidata común 0.10.0, F08 0.152.0, manifiesto 0.249.0. 45 skills, nueve perfiles/permisos, casos, puertas y laboratorio preservados; auditoría semántica AUD02/AUD07 y revisión independiente pendientes, runtime NOT_RUN, sin instalación ni promoción. Siguiente verificación documental global.
+
+## F08 — verificación documental estructural global
+Inventario vigente 45/45 y versiones conciliadas mediante continuidad de 44 blobs y lectura de architecture-decisions 0.9.1; nueve perfiles por ocho blobs intactos y lectura de Lumen 0.4.3. 24 referencias recuperadas con cabecera versionada, 13 documentos/perfiles de gobernanza/entrada recuperados, 153 ocurrencias de enlaces Markdown relativos con destino existente (sin comprobación de anclas ni enlaces externos). README 0.6.0 y roadmap 0.192.0 actualizan estado vigente sin reescribir historia. Manifiesto 0.250.0, F08 0.153.0. Auditoría de autor estructural, no lectura semántica exhaustiva, no runtime ni revisión independiente. AUD02/AUD07 y expansión suspendida; siguiente contraste semántico residual A03-R4 y preparación de F08.11. Sin cambios de habilidades, referencias, roles, política, casos, permisos, legacy ni laboratorio local.

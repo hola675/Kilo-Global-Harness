@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.191.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.192.0 | Última modificación: 2026-12-01
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -13,7 +13,7 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F05 Equipo mínimo | F04 (alcance limitado) | DONE_POC_LIMITED | arquitectura, frontend, backend, datos, plataforma, investigación, calidad, seguridad, editorial; reutilizar general/explore; cada rol prueba herramientas positivas/negativas, techos de sesión y resultado; profundidad inicial 1; modelos nativos |
 | F06 Skills base propias | F04 | DONE_POC_LIMITED | 13 skills, evidencia parcial R1/R2/R5, revisión estática reportada y Q7/Q13 superados en alcance limitado; brechas explícitas transferidas a F07/F09/F12, sin instalación global |
 | F07 Coordinación avanzada | F05,F06 | DONE_POC_LIMITED | Ocho subfases cerradas en alcance limitado; consolidación documental APTO reportada, B01–B10 pendientes según destino. No certifica coordinación integral, permisos efectivos, cese ni persistencia. Sin instalación/release. |
-| F08 Skills especializadas | F05,F06 | IN_PROGRESS | Método candidato, investigación inicial de fuentes actuales; conocimiento bajo demanda, especialización por dominio, identidad visual contextual Crystal World y evaluación diferencial. |
+| F08 Skills especializadas | F05,F06 | IN_PROGRESS | 45 skills candidatas, nueve perfiles y Code nativo; conciliación documental focalizada y política 0.25.0. AUD02/AUD07 abiertos; F08.11 evaluación independiente/funcional y F08.12 consolidación pendientes. |
 | F09 MCP y plugins existentes | F02,F05 | PENDING | inventario nativo/desktop_*/MCP externo/plugins de motor; procedencia, conexión, exposición e invocación real por rol; perfiles opt-in sin duplicados |
 | F10 MCP propios / extensiones | F07,F09,F11 | PENDING | gate de necesidad con resultados F07/F09/F11; cerrar NO_NECESARIO si nativo/archivos cubren; si no, PoC mínimo, SDK compatible, pruebas y fallback; sin fork ni tokens internos |
 | F11 Team Learning | F06,F07 | PENDING | metaskill primero, activar tras prueba; usar eventos/resultados existentes, observación semántica, deduplicación, staging, eval, aprobación; pruebas multi-root, privacidad y fallo no bloqueante |
@@ -21,7 +21,14 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
 
-## Estado operativo y siguientes puertas — 2026-11-27
+## Estado operativo vigente — 2026-12-01
+Consultar [manifiesto](../registry/manifest.json), f08Candidate, como registro estructurado de estado actual. El historial que sigue conserva fechas, versiones y evidencia del momento, no constituye inventario de versiones vigentes.
+
+- Inventario F08: 13 comunes, 21 especializadas, cinco contextuales y seis complementarias; 45 definiciones, 24 referencias internas, nueve perfiles candidatos y Code nativo sin override. Conciliaciones del catálogo, equipo, política, contratos y activación registradas en manifiesto; política 0.25.0, contratos 0.5.0 e integración Kilo 0.14.0.
+- Auditoría documental estructural de autor: correspondencia de versiones de las 45 skills mediante reutilización de evidencia identificada por blob (44 intactas) y lectura de la excepción corregida; nueve perfiles mediante ocho blobs intactos y lectura de Lumen actualizado; 24 referencias recuperadas y contrastadas por blob, cabecera y enlaces relativos directos; 13 documentos/perfiles de gobernanza y entrada inspeccionados por rutas/enlaces. No es una auditoría semántica completa ni revisión independiente. No repetir estas comprobaciones en versiones intactas sin motivo material.
+- Siguiente: resolver A03-R4 y las brechas semánticas AUD02/AUD07 con contraste focalizado de cuerpos/referencias y fronteras no cubiertas, antes de dictamen independiente y evaluación F08.11. Preparar la evaluación sobre un objeto concreto fijado, reutilizando casos existentes, distinguiendo carga, aplicación, comportamiento, seguridad, coste y aceptación. F08.12 no se da por superada por publicación documental. No iniciar activación global, instalar, ampliar catálogo ni transferir PASS históricos; F09/F11 conservan sus dependencias y puertas.
+
+## Estado operativo histórico y siguientes puertas — 2026-11-27
 
 F06-R2: PASS_REPORTED_LIMITED (ambas variantes 6/6 PASS; 12/12 guardas negativas). F06-R3: DONE_REMOTE_CONSOLIDATION; 42 commits integrados por fast-forward, 28 archivos, main 59c4742; 45 ramas retiradas de 46, historial preservado en etiqueta archive/f06-pre-consolidation-20261127 (62a8c11e59f060c48fc2e4d70e6eeb5fd54c049f) y bundle local verificado por operador. El archivo histórico no es una integración funcional de código divergente. La auditoría por rutas no demuestra equivalencia semántica. Limpieza local completada por operador: un worktree y una rama main.
 
