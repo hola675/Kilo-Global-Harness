@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.312.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.313.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1123,3 +1123,6 @@ Tres skills, tres referencias completas y contrato D01–D13 contrastados. model
 
 ## F08 — contraste semántico de Forja: plataforma e infraestructura
 Cinco skills, cinco referencias completas y contrato PL01–PL14 contrastados. native-platforms 0.3.1 precisa ciclo de vida, retry y actualización segura. windows-powershell/windows-automation 0.3.1 refuerzan conciliación y exclusividad tras interrupción. linux-infrastructure/linux-operations 0.5.1 alinean retorno operativo con barrera de datos y autoridad de Code. devops-ci/delivery-intelligence 0.5.1 precisan identidad final firmada, procedencia, revalidación y recuperación sin duplicación. desktop-tauri 0.3.0 y performance-profiling 0.2.1 con referencia 0.2.0 intactos; PL01–PL14 preservados. Candidato plataforma 0.13.0, F08 0.156.0, manifiesto 0.253.0. Revisión semántica de autor focalizada, runtime NOT_RUN e independiente pendiente; AUD02/AUD07 abiertos y expansión suspendida. Sigue calidad/seguridad. Sin nuevos componentes, permisos, instalación ni despliegue.
+
+## F08 — contraste semántico de Veritas y Bastión: calidad y seguridad
+Cuatro habilidades, cuatro referencias y contrato QS01–QS16 contrastados. test-intelligence 0.7.1 refuerza calibración y oráculos de incertidumbre/restauración; code-review/review-intelligence 0.5.1 fijan objeto, criterios, condiciones e independencia y garantías de retorno/artefacto final. threat-intelligence 0.10.1 alinea dictámenes con aceptación de Code, conciliación de efectos y recuperación segura. dependency-audit 0.2.2 y supply-chain-intelligence 0.2.1 aclaran dictamen, identidad final, procedencia y vigencia de evidencia VEX/excepciones. test-automation 0.7.1 y threat-modeling 0.11.0 preservadas; QS01–QS16 intactos. Candidato calidad/seguridad 0.24.0, F08 0.157.0, manifiesto 0.254.0. Revisión de autor, independiente pendiente y runtime NOT_RUN; AUD02/AUD07 abiertos, expansión suspendida. Sigue investigación/editorial. Sin nuevos componentes, permisos, instalación ni ejecución de pruebas.

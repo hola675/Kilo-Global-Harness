@@ -2,8 +2,8 @@
 name: dependency-audit
 description: "Audita defensivamente dependencias, versiones resueltas, lockfiles, artefactos, procedencia, licencias, avisos de vulnerabilidad y cadena de suministro. Usar al introducir, actualizar o revisar componentes con riesgo material, alertas o distribución. No cargar para instalar o actualizar paquetes automáticamente, modelar amenazas sin componente afectado, revisar código general o escanear por rutina."
 metadata:
-  version: "0.2.1"
-  last_modified: "2026-11-30"
+  version: "0.2.2"
+  last_modified: "2026-12-01"
 ---
 
 # Auditoría de dependencias y procedencia
@@ -40,4 +40,4 @@ Consultar [supply-chain-intelligence](references/supply-chain-intelligence.md), 
 | Remediación, excepciones, escáneres y privacidad | A7 |
 | Oráculos defensivos y fuentes contextuales | A8–A9 según necesidad |
 
-No confundir firma, hash, lockfile, SBOM o build verde con inocuidad, reproducibilidad o conformidad SLSA. Si cambia frontera/autoridad además del componente, combinar con threat-modeling solo para garantía distinta y reutilizar evidencia. QS08/QS09; QS06/QS07 según impacto, sin crear casos. No ejecutar builds, instalaciones, scripts, escaneos externos, actualizaciones ni publicación por revisión. Code asigna escritor, Forja entrega, Faro contrasta fuentes y Veritas conserva aceptación general. No modificar objeto, pruebas, lockfiles, configuración, permisos o gates; no declarar certificación ni aceptar riesgo sin autoridad.
+No confundir firma, hash, lockfile, SBOM o build verde con inocuidad, reproducibilidad o conformidad SLSA. Si cambia frontera/autoridad además del componente, combinar con threat-modeling solo para garantía distinta y reutilizar evidencia. QS08/QS09; QS06/QS07 según impacto, sin crear casos. No ejecutar builds, instalaciones, scripts, escaneos externos, actualizaciones ni publicación por revisión. Code asigna escritor, Forja entrega, Faro contrasta fuentes y Veritas conserva el dictamen técnico de calidad; Code acepta dentro de autorización. No modificar objeto, pruebas, lockfiles, configuración, permisos o gates; no declarar certificación ni aceptar riesgo sin autoridad.

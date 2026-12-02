@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.253.0",
+    "version": "0.254.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.156.0",
+    "version": "0.157.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_PLATFORM_SEMANTIC_DELTA_INDEPENDENT_PENDING",
+    "status": "AUTHOR_QUALITY_SECURITY_SEMANTIC_DELTA_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Contraste semántico residual de calidad y seguridad, luego investigación/editorial y deltas restantes; AUD02/AUD07 abiertos",
+    "next": "Contraste semántico residual de investigación y editorial, luego deltas frontend y conciliación transversal; AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5690,7 +5690,7 @@
       }
     },
     "qualitySecurityCandidate": {
-      "version": "0.23.0",
+      "version": "0.24.0",
       "last_modified": "2026-11-30",
       "baseRevision": "d8c717bb13b8d4df4de8ecec71ea1eb7cc8094d7",
       "status": "DOCUMENTARY_CANDIDATE_CURRENT_REVIEW_PENDING",
@@ -5714,7 +5714,7 @@
         {
           "id": "code-review",
           "owner": "Veritas",
-          "version": "0.5.0",
+          "version": "0.5.1",
           "path": "team/skills/code-review/SKILL.md",
           "references": [
             "team/skills/code-review/references/review-intelligence.md"
@@ -5738,7 +5738,7 @@
         {
           "id": "dependency-audit",
           "owner": "Bastión",
-          "version": "0.2.1",
+          "version": "0.2.2",
           "path": "team/skills/dependency-audit/SKILL.md",
           "references": [
             "team/skills/dependency-audit/references/supply-chain-intelligence.md"
@@ -8593,6 +8593,123 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "qualitySecuritySemanticReview": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "5d06b7103ed61523d93124de88ea04e4b69d90e5",
+      "baseTree": "bfb5a1d533f87a6e276a4fb3880137e4be4a83fb",
+      "status": "AUTHOR_SEMANTIC_FAMILY_REVIEW_COMPLETE_INDEPENDENT_PENDING",
+      "scope": "Four full skill bodies, four references and QS01–QS16 contract; focused semantic cross-check with integration/data/platform guarantees, not external standards or runtime audit",
+      "reviewed": [
+        {
+          "path": "team/skills/test-automation/SKILL.md",
+          "version": "0.7.1",
+          "blob": "5cee6fc11b6878e39b04d2e585f71d99018f1c13",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/threat-modeling/SKILL.md",
+          "version": "0.11.0",
+          "blob": "1d21663d25983b93aa5d59b4452d85dfd8035fe5",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/test-automation/references/test-intelligence.md",
+          "previousVersion": "0.7.0",
+          "version": "0.7.1",
+          "baseBlob": "ed08c54a962489b72092391d2145ee80e418bb6a",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/code-review/SKILL.md",
+          "previousVersion": "0.5.0",
+          "version": "0.5.1",
+          "baseBlob": "7fa87c5bc52c427dfcd38b68149fbb1758b955d4",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/code-review/references/review-intelligence.md",
+          "previousVersion": "0.5.0",
+          "version": "0.5.1",
+          "baseBlob": "628f73081a79b2f7cf9c958c7cc7893e4aff45ee",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/threat-modeling/references/threat-intelligence.md",
+          "previousVersion": "0.10.0",
+          "version": "0.10.1",
+          "baseBlob": "3407469ba2e9ab30d402cb5109a03ef0329eefc1",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/dependency-audit/SKILL.md",
+          "previousVersion": "0.2.1",
+          "version": "0.2.2",
+          "baseBlob": "0bc9cd7d1afb6af97f04a914cb25a2fdde48e617",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/dependency-audit/references/supply-chain-intelligence.md",
+          "previousVersion": "0.2.0",
+          "version": "0.2.1",
+          "baseBlob": "9e73bd4965926d4345c7f42c8c3a85cf46371dad",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "tests/F08-QUALITY-SECURITY.md",
+          "version": "0.2.0",
+          "blob": "384e087ed2f0f77afc1ba73c02dfbd2ba7bed8fa",
+          "result": "PRESERVED"
+        }
+      ],
+      "findings": [
+        {
+          "id": "QS-S01",
+          "correction": "Pin material criteria/oracles and conditions; distinguish reviewer identity, prior participation, authorship and independent verdict from Code acceptance; calibrated defect/valid variant under same oracle",
+          "cases": [
+            "QS01",
+            "QS04",
+            "QS05",
+            "QS11",
+            "QS16"
+          ]
+        },
+        {
+          "id": "QS-S02",
+          "correction": "Align review, integration tests and defensive recovery with earlier executor, stable effect identity, deduplication validity and data return barrier",
+          "cases": [
+            "QS02",
+            "QS06",
+            "QS07",
+            "QS09",
+            "QS12",
+            "QS15"
+          ]
+        },
+        {
+          "id": "QS-S03",
+          "correction": "Verify final artifact identity and provenance after transformations; reassess VEX/exception applicability without automatic transfer or redundant reruns",
+          "cases": [
+            "QS08",
+            "QS09",
+            "QS13",
+            "QS15"
+          ]
+        }
+      ],
+      "preserved": [
+        "test-automation and threat-modeling skill bodies",
+        "QS01–QS16 cases",
+        "nine profiles and permissions",
+        "45 skill inventory",
+        "phase gates and expansion hold"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "platformSemanticReview": {
       "version": "0.1.0",

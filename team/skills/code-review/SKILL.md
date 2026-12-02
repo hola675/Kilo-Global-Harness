@@ -2,8 +2,8 @@
 name: code-review
 description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, fiabilidad y gobernanza de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
 metadata:
-  version: "0.5.0"
-  last_modified: "2026-11-30"
+  version: "0.5.1"
+  last_modified: "2026-12-01"
 ---
 
 # Revisión de código basada en evidencia y riesgo
@@ -12,7 +12,7 @@ metadata:
 Veritas revisa objeto estable sin editar código, pruebas ni marcador; Code acepta y asigna correcciones al propietario. Bastión revisa riesgos de seguridad, especialistas aportan criterio de dominio. El autor puede autoinspeccionar, nunca presentar eso como revisión independiente. No conceder acceso, ejecutar código desconocido ni ampliar alcance por descubrir un defecto.
 
 ## 1. Establecer objeto y criterios
-Identificar base y revisión, estado real (incluidos cambios locales pertinentes), diff, requisitos/decisiones vigentes, propiedad, dependientes y evidencia previa. Si no hay Git, fijar identidad verificable por medio disponible; no inventar hashes. Evitar comparar contra rama móvil sin registrar base. Si cambia objeto durante revisión, delimitar delta invalidado y detener dictamen afectado. Leer contexto mínimo necesario más consumidores y contratos impactados; no inspeccionar secretos. Si no se conoce requisito material, señalar incertidumbre y escalar a Code.
+Identificar base y revisión, estado real (incluidos cambios locales pertinentes), diff, requisitos/decisiones vigentes, propiedad, dependientes y evidencia previa. Si no hay Git, fijar identidad verificable por medio disponible; no inventar hashes. Evitar comparar contra rama móvil sin registrar base. Fijar también criterios/oráculos, entradas, configuración y dependencias materiales de la evidencia, según alcance. Si cambia objeto o una condición material durante revisión, delimitar delta invalidado y detener dictamen afectado. Contrastar identidad nativa, encargo y participación previa cuando se exija independencia; otro nombre, sesión o modelo no basta. Si el revisor requerido no está disponible o su independencia no puede acreditarse, mantener puerta afectada pendiente o BLOCKED según impedimento; no sustituirlo ni convertir autoinspección en dictamen independiente. Leer contexto mínimo necesario más consumidores y contratos impactados; no inspeccionar secretos. Si no se conoce requisito material, señalar incertidumbre y escalar a Code.
 
 ## 2. Recorrer cambios por comportamiento
 Consultar [inteligencia de revisión](references/review-intelligence.md) para cambios complejos o riesgos transversales según lectura autorizada. Comparar intención, especificación, convenciones y efecto real; rastrear entradas, invariantes, ramas de error, estados, dependencias, efectos, compatibilidad y recuperación. Revisar diseño/abstracciones según necesidad demostrable, complejidad, duplicación y claridad; no imponer preferencias personales ni nuevas arquitecturas. Distinguir defecto introducido, preexistente, de fixture/infraestructura y no determinado. Si falta competencia, solicitar a Code revisión especializada; no certificar por familiaridad superficial.
