@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.193.0 | Última modificación: 2026-12-02
+Versión del archivo: 0.194.0 | Última modificación: 2026-12-02
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -35,9 +35,10 @@ Consultar [manifiesto](../registry/manifest.json), f08Candidate, como registro e
 | Forja — plataforma | `5d06b7103ed61523d93124de88ea04e4b69d90e5` / platformSemanticReview | Interrupción, artefacto final y recuperación |
 | Veritas/Bastión — calidad/seguridad | `a29c023a512c53a6ae9c69b2ec3516c78ccba21b` / qualitySecuritySemanticReview | Oráculo, independencia, procedencia y vigencia |
 | Faro/Ágora — investigación/editorial | `61b7ade216b9173485800829996c2063ddbc26c4` / researchEditorialSemanticReview | Evidencia recuperable, estados y comunicación |
-| Lumen — frontend | frontendSemanticReview (base 61b7ade216b9173485800829996c2063ddbc26c4; revisión que contiene este roadmap) | Identidad de pendientes, adaptación, accesibilidad y sensibilidad visual |
+| Lumen — frontend | `9f6905eeb2416607ab486f2e777ced1363e4d137` / frontendSemanticReview | Identidad de pendientes, adaptación, accesibilidad y sensibilidad visual |
 
-- Estado de versión: manifiesto 0.256.0, F08 0.159.0, candidato frontend 0.24.0. Inventario de 45 skills y 24 referencias, nueve perfiles y Code nativo preservado. Las pruebas de esta ronda, invocación nativa, comparación y revisión independiente no se han realizado.
+- Refinamiento de dirección artística solicitado por operador: Crystal Premium Finish en crystal-world 0.4.0, design-system 0.7.1, platform-and-components 0.3.2 y visual-evidence 0.2.2. Espesor, bisel, luz, transparencia, contacto, componentes y motion con alternativas Professional/Lite; criterios CQ01–CQ09 y U01–U10 existentes preservados. Candidato documental, render/medición/runtime e independiente pendientes. Registro frontendPremiumFinish en manifiesto.
+- Estado de versión: manifiesto 0.257.0, F08 0.160.0, candidato frontend 0.25.0. Inventario de 45 skills y 24 referencias, nueve perfiles y Code nativo preservado. Las pruebas de esta ronda, invocación nativa, comparación y revisión independiente no se han realizado.
 - Siguiente: conciliación transversal focalizada de las cuatro familias, fronteras de autoridad, activadores, versiones vigentes y evidencia afectada; identificar discrepancias residuales AUD02/AUD07 y proponer corrección mínima. No repetir revisión de blobs intactos sin dependencia material. Después preparar F08.11 sobre objeto fijado, casos existentes, oráculos calibrados, perfiles y capacidades nativas realmente expuestos, diferenciando carga, consulta, aplicación, comportamiento, seguridad, coste y dictamen independiente. F08.12 exige decisión de consolidación según resultados; no se supera por publicación documental. No instalar, activar, ampliar catálogo ni transferir PASS históricos; F09/F11 conservan dependencias y puertas.
 
 ## Estado operativo histórico y siguientes puertas — 2026-11-27

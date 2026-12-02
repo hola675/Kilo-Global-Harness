@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.256.0",
+    "version": "0.257.0",
     "last_modified": "2026-12-02"
   },
   "id": "kilo-global-harness-team",
@@ -3519,7 +3519,7 @@
     }
   },
   "f08Candidate": {
-    "version": "0.159.0",
+    "version": "0.160.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
     "status": "AUTHOR_FRONTEND_SEMANTIC_DELTA_INDEPENDENT_PENDING",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.24.0",
+      "version": "0.25.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4132,7 +4132,7 @@
             "B09"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.7.0",
+          "version": "0.7.1",
           "path": "team/skills/design-system/SKILL.md",
           "references": [
             "team/skills/design-system/references/crystal-world.md",
@@ -8593,6 +8593,75 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "frontendPremiumFinish": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-02",
+      "baseRevision": "9f6905eeb2416607ab486f2e777ced1363e4d137",
+      "baseTree": "e011980a6bd055f20737717c8189ee2d7e78acab",
+      "status": "AUTHOR_ART_DIRECTION_REFINEMENT_INDEPENDENT_PENDING",
+      "scope": "Operator-requested refinement of Crystal Premium finish, material, motion and corresponding implementation/evidence; no UI product or new runtime",
+      "reviewed": [
+        {
+          "path": "team/skills/design-system/SKILL.md",
+          "previousVersion": "0.7.0",
+          "version": "0.7.1",
+          "baseBlob": "ad9385dc1c6f9ae62523805884604684d2551493",
+          "result": "REFINED"
+        },
+        {
+          "path": "team/skills/design-system/references/crystal-world.md",
+          "previousVersion": "0.3.2",
+          "version": "0.4.0",
+          "baseBlob": "d64b8d5b4708fee4f8221bf121e2d277aa91b63d",
+          "result": "REFINED"
+        },
+        {
+          "path": "team/skills/frontend-engineering/references/platform-and-components.md",
+          "previousVersion": "0.3.1",
+          "version": "0.3.2",
+          "baseBlob": "00d8fd6c46dda3485396745ee2810f2c24fcc0bb",
+          "result": "REFINED"
+        },
+        {
+          "path": "team/skills/visual-ui-review/references/visual-evidence.md",
+          "previousVersion": "0.2.1",
+          "version": "0.2.2",
+          "baseBlob": "9c6c4394611f7f4f6c8733b356e6b9ca072d1369",
+          "result": "REFINED"
+        }
+      ],
+      "criteria": [
+        "optical thickness and bevel",
+        "directional specular reflection",
+        "controlled tint/transparency",
+        "contact and ambient shadows",
+        "distinctive composition and component finish",
+        "contextual interruptible motion",
+        "accessible and compatible fallback"
+      ],
+      "existingCases": [
+        "U04",
+        "U06",
+        "U09",
+        "U10"
+      ],
+      "existingVisualCriteria": "CQ01–CQ09",
+      "preserved": [
+        "functional and security guarantees",
+        "all 45 skills and 24 references",
+        "9 profiles",
+        "U01–U10 contract",
+        "CQ01–CQ09 table",
+        "roadmap phase gates and expansion hold"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "render": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "performance": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "frontendSemanticReview": {
       "version": "0.1.0",

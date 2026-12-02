@@ -1,5 +1,5 @@
 # Crystal World — gramática de materiales, iluminación y profundidad
-Versión del archivo: 0.3.2 | Última modificación: 2026-12-02
+Versión del archivo: 0.4.0 | Última modificación: 2026-12-02
 
 Dirección artística propia, contextual y adaptable; no librería ni marca universal. Preferencia para creación visual autorizada: riqueza cromática, profundidad tangible, superficies pulidas y luminosidad intencional. No aspecto neutro genérico. Preservar el contexto operativo, marca aprobada y accesibilidad. No simular refracción física real si solo es aproximación CSS.
 
@@ -85,3 +85,40 @@ Registrar en el contrato de diseño ya existente (no abrir archivos por pantalla
 
 ## Crystal Components y Crystal Motion — implementación contextual
 Reutilizar primitives existentes. Definir por componente anatomía, roles semánticos, estados alcanzables, teclado, densidad y fallback. Botones: etiqueta real y foco; tarjetas: no convertir toda superficie en control si contiene acciones anidadas; navegación: activo semántico y retorno; formularios: etiqueta persistente y error asociado; tablas: encabezados, cifras alineadas y selección distinguible. Separar tema, material y estado sin clonar lógica. Motion: tokens de duración y easing por función, respuesta inmediata para acción, transición breve para continuidad, ambientación opcional; cancelar movimiento decorativo con prefers-reduced-motion y mantener estado final visible. Medir en destino si material; sin evidencia NOT_VERIFIED. No añadir motor ni dependencia por defecto.
+
+## Crystal Premium Finish — acabado óptico, relieve y movimiento (0.1.0)
+Protocolo original para superficies Premium de Mundo de Cristal cuando identidad, alcance, soporte y presupuesto lo permitan. Intensifica la dirección artística, no amplía el contrato funcional, no obliga a efectos universales ni requiere motor 3D, biblioteca, dependencia o proveedor de assets. Seleccionar por tarea: Focal para riqueza expresiva, Quiet para refinamiento de estructura, Solid Readable para datos/acciones críticas. Una pieza refinada se distingue de una tarjeta plana con blur por el conjunto de iluminación, espesor, contacto, composición y respuesta, no por cantidad de efectos.
+
+### 1. Firma material y escena
+Definir una dirección de luz principal y una luz ambiental/acento, perspectiva, familia de radios y biseles, jerarquía de elevación y relación cromática propia de la marca. Componer zonas de descanso, profundidad ambiental, una pieza protagonista y planos secundarios; usar asimetría o ritmo editorial si ayuda al producto. Evitar mosaico uniforme de tarjetas, exceso de píldoras, reflejos idénticos, bordes blancos repetidos y neón sin función. En una UI operativa la zona de datos puede ser sólida y refinada con relieve en cabecera, navegación y controles; no convertir el panel de trabajo en una portada publicitaria. Mantener una familia visual coherente para recursos volumétricos, iconos, tipografía y botones.
+
+### 2. Gramática de superficie
+| Elemento óptico | Decisión de producción | Comprobación visible |
+|---|---|---|
+| Cuerpo de cristal | Tinte de marca y transparencia controlada; fondo base legible antes de enriquecer | Se reconoce material sin perder lectura ni simular un panel vacío |
+| Espesor y bisel | Contorno exterior fino, luz interior y arista secundaria o sombra interna según geometría; evitar doble línea pesada | Borde con espesor aparente y esquinas continuas, sin halo sucio |
+| Reflejo especular | Brillo localizado en arista o zona fuera del contenido, coherente con la dirección de luz | Reflejo nítido y controlado, no una mancha sobre texto |
+| Luz transmitida | Gradiente tintado, difusión suave y acento localizado detrás de material si resulta útil; simulación visual, no refracción física certificada | Separación perceptible entre fondo, cristal y contenido |
+| Contacto y elevación | Sombra de contacto próxima y sombra ambiental más amplia, coherentes con altura e iluminación; variar por plano | El objeto se asienta o flota intencionalmente, sin efecto pegatina |
+| Detalle y acabado | Microcontraste, brillo del borde, alineación exacta, proporción y espaciado; evitar ruido/grano que comprometa lectura | Silueta limpia y acabado pulido a tamaño real, también con fondo claro/oscuro |
+
+No exigir seis capas CSS ni un efecto por cada fila. Usar tokens de material por proyecto (cuerpo, tinte, arista iluminada, arista de sombra, reflejo, contacto, elevación, difusión y motion) solo cuando reduzcan duplicación; separar color/tema, superficie, estado y foco. Diferenciar plano visual de stacking y orden de interacción. En claro preferir cuerpo luminoso tintado, borde visible y sombra de contacto suave; en oscuro profundidad cromática, reflejo fino y sombra separada del fondo, no invertir imágenes ni aplastar negros. Evaluar fondos extremos y estados reales, no inferir contraste desde alpha o token aislado. Si la transparencia no es segura, estabilizar superficie debajo de contenido y conservar identidad en el marco.
+
+### 3. Componentes con acabado de producto
+- Hero y pieza focal: composición con aire, recorte deliberado, escena/objeto coherente y texto real; volumen, brillo de borde y sombra ambiental sin competir con la acción principal.
+- Barra lateral, cabecera y tarjetas: planos diferenciados por elevación y material, divisiones precisas, iconos de familia coherente; reservar reflejos expresivos a puntos de jerarquía, no repetirlos mecánicamente.
+- Botones: cuerpo con relieve sutil, arista iluminada, foco semántico independiente del reflejo y respuesta de presión inmediata; estado pressed no simula ejecución ni confirmación. No mover objetivo táctil/teclado.
+- Campos, tablas y paneles: superficie de lectura estable con marco, borde de interacción y selección diferenciada; tratar cifras y etiquetas como contenido principal, sin blur detrás de cada fila.
+- Diálogo y overlays: separación clara del plano inferior, espesor y luz congruentes; modalidad, fondo bloqueado y foco efectivo según contrato, no por apariencia.
+- Iconos y escenas: distinguir ilustración 3D decorativa de símbolo funcional; preservar perspectiva, escala, bisel, alfa, sombra de contacto, reconocimiento en tamaño objetivo y derechos de uso. No inventar asset ni reemplazar interfaz por raster.
+
+### 4. Crystal Motion — animación con acabado y continuidad
+Definir roles de movimiento, no un timeline ornamental universal. Feedback de interacción inmediato; duración de transición elegida por tarea, distancia y frecuencia. Como hipótesis de partida ajustable, microrespuesta 90–160 ms, transición local 160–260 ms, cambio de panel 220–360 ms; sin retrasar efecto ni convertir estos rangos en requisito, benchmark o prueba. Preferir aceleración/desaceleración natural, continuidad de origen/destino y entrada/salida breve; una curva más expresiva solo cuando no compromete control. Evitar rebote en operaciones críticas, animaciones repetidas de entrada, shimmer perpetuo, parallax obligatorio, flashes y reflejos que atraviesen texto.
+- Interacción: respuesta visual inmediata de hover (si existe), press, foco y selección; el desplazamiento aparente no cambia zona activa. No depender de hover ni animar el indicador de foco hasta hacerlo imperceptible.
+- Continuidad: transición de panel o detalle que explique cambio espacial, con cancelación y estado final coherente ante navegación rápida, interrupción o resize; conservar identidad, selección y pendientes, no disparar operaciones desde montaje o fin de animación.
+- Ambiente: respiración luminosa o movimiento de escena solo en zonas focales, opcional, no esencial, detener fuera de vista cuando el mecanismo existente lo permita y respetar pausa/reducción aplicables; sin bucle costoso por tarjeta.
+- Reducción: presentar estado final legible y todas las acciones sin movimiento decorativo, sin JS cuando sea compatible con contrato del medio, y sin filtros cuando el motor no los soporte. No ocultar contenido por fallo de animación. Medir fluidez, latencia y recursos sobre entorno representativo; sin evidencia no declarar rendimiento.
+
+### 5. Equivalencia visual adaptable y aceptación
+Premium conserva riqueza material visible en zonas elegibles: al menos una superficie representativa debe mostrar volumen, aristas, luz, contacto y coherencia con la marca, si esa dirección fue aprobada y es viable. Professional retiene firma, bordes y elevación, reduce difusión y ambiente; Lite conserva paleta, tipografía, geometría, contraste y respuesta funcional con recursos sólidos y simples. No son licencias, temas ni niveles de funcionalidad. Si un destino no soporta un efecto, elegir la alternativa que conserve mejor el carácter y registrar motivo; no degradar todo el producto al perfil más limitado por comodidad.
+Antes de extender una dirección a otras superficies, contrastar una muestra representativa autorizada de composición, material, lectura y estados. Usar CQ01–CQ09 de visual-evidence por garantía: identidad y composición, aristas/contacto/luz, texto y contraste compuesto, recursos a tamaño real, interacción y reanudación, reflow y fallback, motion y coste. Comparar misma marca, contenido y estados con condiciones identificadas; no aprobar por cantidad de blur, captura aislada, tokens declarados o puntuación estética. Si hay defecto material corregir delta y revalidar; si falta render, interacción, medición o revisión independiente, registrar límite correspondiente. No añadir laboratorio, suite, puerta de certificación ni requisito de instalación por este protocolo.
