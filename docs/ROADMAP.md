@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.192.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.193.0 | Última modificación: 2026-12-02
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -13,7 +13,7 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F05 Equipo mínimo | F04 (alcance limitado) | DONE_POC_LIMITED | arquitectura, frontend, backend, datos, plataforma, investigación, calidad, seguridad, editorial; reutilizar general/explore; cada rol prueba herramientas positivas/negativas, techos de sesión y resultado; profundidad inicial 1; modelos nativos |
 | F06 Skills base propias | F04 | DONE_POC_LIMITED | 13 skills, evidencia parcial R1/R2/R5, revisión estática reportada y Q7/Q13 superados en alcance limitado; brechas explícitas transferidas a F07/F09/F12, sin instalación global |
 | F07 Coordinación avanzada | F05,F06 | DONE_POC_LIMITED | Ocho subfases cerradas en alcance limitado; consolidación documental APTO reportada, B01–B10 pendientes según destino. No certifica coordinación integral, permisos efectivos, cese ni persistencia. Sin instalación/release. |
-| F08 Skills especializadas | F05,F06 | IN_PROGRESS | 45 skills candidatas, nueve perfiles y Code nativo; conciliación documental focalizada y política 0.25.0. AUD02/AUD07 abiertos; F08.11 evaluación independiente/funcional y F08.12 consolidación pendientes. |
+| F08 Skills especializadas | F05,F06 | IN_PROGRESS | 45 skills candidatas, nueve perfiles y Code nativo; ronda de contraste especializado de autor registrada, política 0.25.0. Pendiente conciliación semántica transversal AUD02/AUD07, F08.11 evaluación independiente/funcional y F08.12 consolidación; no instalable. |
 | F09 MCP y plugins existentes | F02,F05 | PENDING | inventario nativo/desktop_*/MCP externo/plugins de motor; procedencia, conexión, exposición e invocación real por rol; perfiles opt-in sin duplicados |
 | F10 MCP propios / extensiones | F07,F09,F11 | PENDING | gate de necesidad con resultados F07/F09/F11; cerrar NO_NECESARIO si nativo/archivos cubren; si no, PoC mínimo, SDK compatible, pruebas y fallback; sin fork ni tokens internos |
 | F11 Team Learning | F06,F07 | PENDING | metaskill primero, activar tras prueba; usar eventos/resultados existentes, observación semántica, deduplicación, staging, eval, aprobación; pruebas multi-root, privacidad y fallo no bloqueante |
@@ -21,12 +21,24 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
 
-## Estado operativo vigente — 2026-12-01
+## Estado operativo vigente — 2026-12-02
 Consultar [manifiesto](../registry/manifest.json), f08Candidate, como registro estructurado de estado actual. El historial que sigue conserva fechas, versiones y evidencia del momento, no constituye inventario de versiones vigentes.
 
 - Inventario F08: 13 comunes, 21 especializadas, cinco contextuales y seis complementarias; 45 definiciones, 24 referencias internas, nueve perfiles candidatos y Code nativo sin override. Conciliaciones del catálogo, equipo, política, contratos y activación registradas en manifiesto; política 0.25.0, contratos 0.5.0 e integración Kilo 0.14.0.
 - Auditoría documental estructural de autor: correspondencia de versiones de las 45 skills mediante reutilización de evidencia identificada por blob (44 intactas) y lectura de la excepción corregida; nueve perfiles mediante ocho blobs intactos y lectura de Lumen actualizado; 24 referencias recuperadas y contrastadas por blob, cabecera y enlaces relativos directos; 13 documentos/perfiles de gobernanza y entrada inspeccionados por rutas/enlaces. No es una auditoría semántica completa ni revisión independiente. No repetir estas comprobaciones en versiones intactas sin motivo material.
-- Siguiente: resolver A03-R4 y las brechas semánticas AUD02/AUD07 con contraste focalizado de cuerpos/referencias y fronteras no cubiertas, antes de dictamen independiente y evaluación F08.11. Preparar la evaluación sobre un objeto concreto fijado, reutilizando casos existentes, distinguiendo carga, aplicación, comportamiento, seguridad, coste y aceptación. F08.12 no se da por superada por publicación documental. No iniciar activación global, instalar, ampliar catálogo ni transferir PASS históricos; F09/F11 conservan sus dependencias y puertas.
+- Contraste semántico especializado de autor (A03-R4 y deltas posteriores): seis intervenciones registradas en f08Candidate, con alcance y base exactos por registro. No equivalen a auditoría exhaustiva ni dictamen independiente.
+
+| Familia | Evidencia publicada / registro | Resultado documental |
+|---|---|---|
+| Atlas/Nexo — arquitectura/backend/integración | `95bcc264e2148e766ba871fd3c8e64ba7ad247f8` / architectureBackendSemanticReview | Retry, autoridad y alcance de evaluación |
+| Prisma — datos | `b046d77035d3382e290d5ecfd178e3d006fa6d79` / dataSemanticReview | Barrera de retorno, resync y réplica atrasada |
+| Forja — plataforma | `5d06b7103ed61523d93124de88ea04e4b69d90e5` / platformSemanticReview | Interrupción, artefacto final y recuperación |
+| Veritas/Bastión — calidad/seguridad | `a29c023a512c53a6ae9c69b2ec3516c78ccba21b` / qualitySecuritySemanticReview | Oráculo, independencia, procedencia y vigencia |
+| Faro/Ágora — investigación/editorial | `61b7ade216b9173485800829996c2063ddbc26c4` / researchEditorialSemanticReview | Evidencia recuperable, estados y comunicación |
+| Lumen — frontend | frontendSemanticReview (base 61b7ade216b9173485800829996c2063ddbc26c4; revisión que contiene este roadmap) | Identidad de pendientes, adaptación, accesibilidad y sensibilidad visual |
+
+- Estado de versión: manifiesto 0.256.0, F08 0.159.0, candidato frontend 0.24.0. Inventario de 45 skills y 24 referencias, nueve perfiles y Code nativo preservado. Las pruebas de esta ronda, invocación nativa, comparación y revisión independiente no se han realizado.
+- Siguiente: conciliación transversal focalizada de las cuatro familias, fronteras de autoridad, activadores, versiones vigentes y evidencia afectada; identificar discrepancias residuales AUD02/AUD07 y proponer corrección mínima. No repetir revisión de blobs intactos sin dependencia material. Después preparar F08.11 sobre objeto fijado, casos existentes, oráculos calibrados, perfiles y capacidades nativas realmente expuestos, diferenciando carga, consulta, aplicación, comportamiento, seguridad, coste y dictamen independiente. F08.12 exige decisión de consolidación según resultados; no se supera por publicación documental. No instalar, activar, ampliar catálogo ni transferir PASS históricos; F09/F11 conservan dependencias y puertas.
 
 ## Estado operativo histórico y siguientes puertas — 2026-11-27
 

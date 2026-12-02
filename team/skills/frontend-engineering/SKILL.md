@@ -2,8 +2,8 @@
 name: frontend-engineering
 description: "Construye, refactoriza y optimiza interfaces web o WebView en su stack real: HTML semántico, CSS moderno compatible, componentes, estado, contratos de datos, TypeScript cuando aplique, assets y rendimiento. Usar al implementar cambios materiales de frontend o corregir compatibilidad. No cargar para diseño conceptual sin código, edición textual, backend aislado o migraciones de stack no autorizadas."
 metadata:
-  version: "0.6.0"
-  last_modified: "2026-11-29"
+  version: "0.6.1"
+  last_modified: "2026-12-02"
 ---
 
 # Ingeniería frontend moderna, compatible y expresiva
@@ -18,7 +18,7 @@ Lumen implementa interfaz funcional dentro del alcance; no sustituye requisitos,
 
 ## 2. Construir comportamiento y componentes
 - Componer por responsabilidad y contrato; mantener API pública pequeña y separar estado de interacción, datos remotos y estado derivado cuando tengan ciclos distintos. No copiar estado derivable ni introducir stores, effects, memoización o componentes genéricos sin necesidad. Validar entradas externas en frontera; tipado estático no acredita validación runtime.
-- Respetar autoridad de servidor/núcleo: ocultar botón no concede ni revoca permiso. Contemplar carga, vacío, error, éxito, desconexión, conflicto y datos antiguos según contrato. Proteger carreras y respuestas obsoletas; no simular éxito, reintentar efectos inciertos ni inventar idempotencia. Cancelar observación de solicitud no cancela necesariamente operación remota. Mantener entradas útiles cuando seguro.
+- Respetar autoridad de servidor/núcleo: ocultar botón no concede ni revoca permiso. Contemplar carga, vacío, error, éxito, desconexión, conflicto y datos antiguos según contrato. Proteger carreras y respuestas obsoletas; no simular éxito, reintentar efectos inciertos ni inventar idempotencia. Cancelar observación de solicitud, desmontar componente o reiniciar WebView no cancela necesariamente operación remota. Mantener identidad y pendientes de cada efecto mediante mecanismo de dominio autorizado, no solo estado de componente; no habilitar repetición por ausencia local de registro. Separar proyección confirmada e intención pendiente, revalidar autoridad al recuperar sesión y respetar barrera de retorno tras restauración. Mantener entradas útiles cuando seguro.
 - Usar HTML nativo apropiado, nombres accesibles, teclado y foco; para widgets complejos respetar patrón comprobado y alternativas. Preferir layout flexible y componentes que respondan al espacio real; probar zoom, contenido largo, orientación y densidad pertinente. No asumir que una captura verifica interacción.
 
 ## 2.1. Traducir dirección visual en implementación

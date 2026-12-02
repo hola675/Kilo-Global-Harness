@@ -1,5 +1,5 @@
 # Crystal World — gramática de materiales, iluminación y profundidad
-Versión del archivo: 0.3.1 | Última modificación: 2026-11-29
+Versión del archivo: 0.3.2 | Última modificación: 2026-12-02
 
 Dirección artística propia, contextual y adaptable; no librería ni marca universal. Preferencia para creación visual autorizada: riqueza cromática, profundidad tangible, superficies pulidas y luminosidad intencional. No aspecto neutro genérico. Preservar el contexto operativo, marca aprobada y accesibilidad. No simular refracción física real si solo es aproximación CSS.
 
@@ -19,7 +19,7 @@ No es z-index, orden de foco ni obligación de seis capas CSS. Simular espesor c
 - Premium: composición rica, color protagonista, materiales translúcidos y detalles de luz cuando soportados; recursos optimizados. No confundir premium con blur generalizado o neón constante.
 - Professional: acentos vivos, superficies estables en tablas/formularios, profundidad contenida; ritmo de uso repetido y texto prioritario.
 - Lite: identidad mediante geometría, color sRGB, bordes, superficies sólidas y sombras simples; reducir transparencias, animación y coste. No convertirlo en tema gris por defecto. Fallback conserva acciones e información incluso sin filtros.
-En cada perfil mantener mismo contrato funcional y semántico. Paletas/temas de marca pueden cambiar independientemente. Mantener modo opaco explícito; respetar movimiento reducido, preferencias disponibles y alto contraste/colores forzados cuando pertinente. No depender solo de una media query de transparencia.
+En cada perfil mantener mismo contrato funcional y semántico, incluida identidad de operaciones pendientes, autoridad, recuperación y acceso efectivo. Un cambio de material, tema o perfil no debe reiniciar efectos ni transformar incertidumbre en confirmación; preferencias accesibles y seguridad prevalecen sobre decoración. Paletas/temas de marca pueden cambiar independientemente. Mantener modo opaco explícito; respetar movimiento reducido, preferencias disponibles y alto contraste/colores forzados cuando pertinente. No depender solo de una media query de transparencia.
 
 ## Componentes y verificación
 Botón: jerarquía de acción, relieve claro, estado foco/press/disabled/carga; no hacer texto brillante ilegible. Campo: superficie estable, etiqueta, borde/foco/error y ayuda. Tarjeta: contraste de plano sin ocultar contenido. Diálogo: distinguir overlay y contenido; no impedir foco/teclado. Tabla: lectura alineada, fila/selección y encabezado inequívocos, no blur por fila. Navegación: ubicación y activo identificables. Gráficos: leyenda/etiquetas, contraste y redundancia semántica; no confiar en color aislado.

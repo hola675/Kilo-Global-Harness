@@ -1,5 +1,5 @@
 # Evidencia visual, comparación y gravedad
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-29
+Versión del archivo: 0.2.1 | Última modificación: 2026-12-02
 
 Referencia de visual-ui-review. Las capturas son evidencia de representación en condiciones concretas; no de interacción, autorización, accesibilidad completa ni rendimiento.
 
@@ -15,7 +15,7 @@ Identificar revisión, referencia y aprobación, ruta/componente, viewport/DPR, 
 | Comparación de imágenes | Diferencia respecto a referencia comparable | Que referencia o resultado sean correctos |
 | Medición de rendimiento | Métrica y escenario registrados | Otros equipos/cargas sin prueba |
 
-Para visual regression estabilizar datos, fuentes, animaciones y estado de forma controlada sin ocultar defecto; registrar motor/plataforma y resolver diferencias legítimas. Umbrales de diferencia solo justificados por ruido observado y oráculo; no ampliar tolerancia o reemplazar baseline sin aceptación. Probar una muestra válida y una defectuosa conocida antes de confiar en detección de defecto material. Usar Playwright, herramientas de diseño o inspector solo si expuestos y autorizados; no instalar ni enviar datos a un MCP por comodidad.
+Para visual regression estabilizar datos, fuentes, animaciones y estado de forma controlada sin ocultar defecto; registrar motor/plataforma y resolver diferencias legítimas. Umbrales de diferencia solo justificados por ruido observado y oráculo; no ampliar tolerancia o reemplazar baseline sin aceptación. Probar una muestra válida y una defectuosa conocida bajo el mismo criterio, oráculo y condiciones materiales comparables antes de confiar en detección de defecto material; el fallo debe corresponder al defecto previsto, no a fixture, fuente o motor distintos. Si no se acredita sensibilidad, delimitar comparación y no declarar PASS completo de criterio que la exige. Usar Playwright, herramientas de diseño o inspector solo si expuestos y autorizados; no instalar ni enviar datos a un MCP por comodidad.
 
 ## Rúbrica visual original
 | Dimensión | Qué observar |
@@ -49,4 +49,4 @@ Aplicar únicamente dimensiones pertinentes al contrato aprobado. No exigir est�
 | CQ09 | Motion y coste | Animación que bloquea tarea, movimiento no reducible, efectos fuera de presupuesto | Interacción, preferencias y medición en entorno objetivo |
 
 ### Decisión y corrección
-Registrar por criterio: revisión exacta, aplicabilidad, contrato, entorno, evidencia, observado, esperado, impacto, gravedad y estado PASS/FAIL/NOT_VERIFIED/NOT_RUN/BLOCKED o N/A justificado. Riesgo inferido no es defecto observado; recomendación estética no es FAIL sin contrato. No agregar puntuaciones para compensar fallos. Fallo material funcional, seguridad o accesibilidad bloquea aceptación; fallo material visual contractual bloquea aceptación visual. Criterio obligatorio sin evidencia impide declarar aceptación completa. Code resuelve discrepancias y asigna corrección mínima; Veritas revalida delta y regresiones pertinentes sin alterar objeto, pruebas ni baseline. No crear capturas ficticias ni exigir herramientas nuevas.
+Registrar por criterio: revisión exacta, aplicabilidad, contrato, entorno, evidencia, observado, esperado, impacto, gravedad y estado PASS/FAIL/NOT_VERIFIED/NOT_RUN/BLOCKED o N/A justificado. Riesgo inferido no es defecto observado; recomendación estética no es FAIL sin contrato. No agregar puntuaciones para compensar fallos. Fallo material funcional, seguridad o accesibilidad bloquea aceptación; fallo material visual contractual bloquea aceptación visual. Criterio obligatorio sin evidencia impide declarar aceptación completa. Code resuelve discrepancias y asigna corrección mínima; Veritas revalida delta y regresiones pertinentes sin alterar objeto, pruebas ni baseline; fijar criterios, referencia y condiciones además del objeto, comprobar identidad nativa y ausencia de autoría de ese delta cuando se exija independencia. Para CQ07/CQ08, si material, observar pendientes por identidad, transición de perfil, reanudación, conciliación y ausencia de efectos duplicados; captura no acredita estas garantías. Si falta capacidad independiente, mantener puerta afectada pendiente o BLOCKED, sin sustituir por autoinspección. No crear capturas ficticias ni exigir herramientas nuevas.

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.314.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.315.0 | Última modificación: 2026-12-02
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1129,3 +1129,6 @@ Cuatro habilidades, cuatro referencias y contrato QS01–QS16 contrastados. test
 
 ## F08 — contraste semántico de Faro y Ágora: investigación y editorial
 Dos cuerpos completos, pasajes focalizados de referencias A–J y contrato RE01–RE08 contrastados. technical-documentation y editorial-writing 0.12.1, referencias 0.11.2: autoridad de Code, dictamen independiente, procedencia recuperable por receptor autorizado, retry y recuperación conforme garantías previas, estados vinculados a revisión/método/actor y publicación documental diferenciada de release. Oráculos y enlaces de fuentes preservados; no nueva consulta externa ni auditoría exhaustiva de referencias. Candidato investigación/editorial 0.24.0, F08 0.158.0, manifiesto 0.255.0. Revisión focalizada de autor, independiente pendiente y runtime NOT_RUN; AUD02/AUD07 abiertos, expansión suspendida. Sigue delta frontend y conciliación transversal. Sin nuevos componentes, permisos, instalación o ejecución.
+
+## F08 — contraste semántico de Lumen y actualización del roadmap (2026-12-02)
+Cinco cuerpos completos y pasajes focalizados de siete referencias, contrato U01–U10 contrastado. UX 0.4.1/interaction-contract 0.2.1 y frontend-engineering 0.6.1/platform-and-components 0.3.1 refuerzan identidad pendiente, recuperación, autoridad y cambios de representación; crystal-world 0.3.2, accessible-interaction 0.1.1 y visual-evidence 0.2.1 alinean perfiles, estados accesibles, oráculos e independencia. Tres cuerpos y dos referencias de diseño preservados. Roadmap 0.193.0 sincroniza seis intervenciones documentales y próximo contraste transversal; candidato frontend 0.24.0, F08 0.159.0, manifiesto 0.256.0. Revisión de autor focalizada; independiente pendiente y runtime NOT_RUN, AUD02/AUD07 abiertos, F08.11/F08.12 pendientes, expansión suspendida. No instalación ni release.

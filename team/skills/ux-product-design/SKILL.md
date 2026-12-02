@@ -2,8 +2,8 @@
 name: ux-product-design
 description: "Diseña y mejora recorridos de producto, navegación, formularios y flujos de trabajo: tareas reales, jerarquía de información, estados, decisiones, prevención de errores y recuperación accesible. Usar al definir o cambiar materialmente cómo una persona cumple un objetivo en una interfaz. No cargar para ajustes de estilo aislados, corrección textual sin efecto de interacción, requisitos sin diseño de flujo ni cambios internos sin impacto de usuario."
 metadata:
-  version: "0.4.0"
-  last_modified: "2026-11-29"
+  version: "0.4.1"
+  last_modified: "2026-12-02"
 ---
 
 # Diseño de producto orientado a tareas
@@ -29,7 +29,7 @@ En una superficie nueva o rediseño material, concreta antes del código: actor,
 Diseña los estados realmente alcanzables: inicial, vacío, carga, edición, validación, éxito, rechazo, desconexión, datos desactualizados, sin permiso, conflicto, resultado incierto o recuperación cuando apliquen. Para flujo con persistencia, latencia o efectos consulta [contrato de interacción](references/interaction-contract.md). Para cambio local basta describir estados afectados.
 - Cada transición material tiene evento, precondición, autoridad que confirma el resultado, información visible, acciones permitidas y salida segura. No conviertas una espera, timeout, cierre de pantalla o respuesta parcial en éxito, fallo definitivo o cancelación. No expongas detalles sensibles en errores.
 - Diferencia dato inválido corregible, operación no autorizada, indisponibilidad técnica y resultado incierto. Conserva entradas seguras, muestra el siguiente paso apropiado y ofrece acceso a estado confirmado si existe. No presentar control deshabilitado como enforcement ni prometer reintento seguro, cancelación, sincronización u operación offline sin contrato.
-- Evita doble envío y reintentos ciegos: la UI puede proteger la interacción, pero requiere garantía de dominio para evitar duplicados. Si falta reconciliación, impide que la UI induzca una segunda operación con efecto; deriva a Code la dependencia de contrato y mantén el resultado pendiente. No ejecutar efectos reales para demostrar un diseño.
+- Evita doble envío y reintentos ciegos: la UI puede proteger la interacción, pero requiere garantía de dominio para evitar duplicados. Conserva identidad y estado de cada operación incierta, incluso al navegar, cambiar representación o recuperar sesión según contrato. No habilites reenvío de la misma intención salvo ausencia de efecto acreditada sin ejecutor previo capaz de producirlo o deduplicación efectiva de la misma identidad/intención vigente, con autorización actual; no crear otra identidad para eludir incertidumbre. Si falta reconciliación, bloquea la acción afectada y deriva a Code; permite tareas independientes autorizadas que no comprometan esa garantía. No ejecutar efectos reales para demostrar un diseño.
 
 ## 4. Validar experiencia y entregar
 - Formula tareas representativas y observaciones concretas: completar, corregir, regresar, distinguir resultado y recuperar sin perder datos autorizados. Para cada riesgo material verifica alternativas válidas y negativas; revisa estados y rutas de salida antes de pulir presentación. Criterios de accesibilidad y diseño visual no se sustituyen por esta skill; usa procedimientos pertinentes si disponibles, sin cadena obligatoria.

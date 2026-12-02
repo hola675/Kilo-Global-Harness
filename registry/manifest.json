@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.255.0",
-    "last_modified": "2026-12-01"
+    "version": "0.256.0",
+    "last_modified": "2026-12-02"
   },
   "id": "kilo-global-harness-team",
   "targetHarnessVersion": "1.0.0",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.158.0",
+    "version": "0.159.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_RESEARCH_EDITORIAL_SEMANTIC_DELTA_INDEPENDENT_PENDING",
+    "status": "AUTHOR_FRONTEND_SEMANTIC_DELTA_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Contraste semántico de deltas frontend, luego conciliación transversal y preparación F08.11; AUD02/AUD07 abiertos",
+    "next": "Conciliación semántica transversal de cuatro familias y fronteras, luego preparación F08.11; AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4057,7 +4057,7 @@
       "effectiveReferenceAccess": "NOT_VERIFIED"
     },
     "frontendCandidate": {
-      "version": "0.23.0",
+      "version": "0.24.0",
       "last_modified": "2026-11-29",
       "baseRevision": "45d0c25c1b30d47ab603d3659caccbc1bdb7eb9e",
       "contract": "tests/F08-FRONTEND.md",
@@ -4077,7 +4077,7 @@
             "B08"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.4.0",
+          "version": "0.4.1",
           "path": "team/skills/ux-product-design/SKILL.md",
           "references": [
             "team/skills/ux-product-design/references/interaction-contract.md"
@@ -4106,7 +4106,7 @@
             "B09"
           ],
           "implementation": "LIMITED_POC_ACCEPTED_CANDIDATE",
-          "version": "0.6.0",
+          "version": "0.6.1",
           "path": "team/skills/frontend-engineering/SKILL.md",
           "references": [
             "team/skills/frontend-engineering/references/platform-and-components.md"
@@ -8593,6 +8593,144 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "frontendSemanticReview": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-02",
+      "baseRevision": "61b7ade216b9173485800829996c2063ddbc26c4",
+      "baseTree": "20a51b87073e5f618ab19c0d56b0eb1bf9805392",
+      "status": "AUTHOR_FOCUSED_SEMANTIC_FAMILY_REVIEW_COMPLETE_INDEPENDENT_PENDING",
+      "scope": "Five full skill bodies, seven reference section inventories and focused passages, U01–U10 and previous cross-family deltas; not exhaustive re-reading of all reference bodies or external source validation",
+      "reviewed": [
+        {
+          "path": "team/skills/ux-product-design/SKILL.md",
+          "previousVersion": "0.4.0",
+          "version": "0.4.1",
+          "baseBlob": "09e05fce87771dec61469558787d6cde6ce6536f",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/ux-product-design/references/interaction-contract.md",
+          "previousVersion": "0.2.0",
+          "version": "0.2.1",
+          "baseBlob": "bd3a5a68921011515f9cb8b0bf327de14e43ec4a",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/frontend-engineering/SKILL.md",
+          "previousVersion": "0.6.0",
+          "version": "0.6.1",
+          "baseBlob": "a872cfede384347ebc6c71e81cc0b922a7f77de6",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/frontend-engineering/references/platform-and-components.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "c046cee459f25138f57f1d9d5fde5723621011fd",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/design-system/references/crystal-world.md",
+          "previousVersion": "0.3.1",
+          "version": "0.3.2",
+          "baseBlob": "8f41c6a07cde4cedb43ac06577a0622cf3279d77",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/accessibility/references/accessible-interaction.md",
+          "previousVersion": "0.1.0",
+          "version": "0.1.1",
+          "baseBlob": "a3b76ceffbe8a12d255f6b475ac99f4407eec40b",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/visual-ui-review/references/visual-evidence.md",
+          "previousVersion": "0.2.0",
+          "version": "0.2.1",
+          "baseBlob": "8ba6fd06e1827878ee1fb6bab1ddcfd9c2a2c707",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/design-system/SKILL.md",
+          "version": "0.7.0",
+          "blob": "ad9385dc1c6f9ae62523805884604684d2551493",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/accessibility/SKILL.md",
+          "version": "0.3.0",
+          "blob": "c7a45b6155383ca91b56623602d06f6a32dd5872",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/visual-ui-review/SKILL.md",
+          "version": "0.5.0",
+          "blob": "b64fd117650a9a9e8b0cdaea83cedc425e4e1dc6",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/design-system/references/color-type-assets.md",
+          "version": "0.2.0",
+          "blob": "29c1bc8dcaeb48f4ee0946ca21a016a96608585f",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/design-system/references/design-intelligence.md",
+          "version": "0.2.1",
+          "blob": "c3c21498dc836282b6f5a5e306f259e6c3aca812",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "tests/F08-FRONTEND.md",
+          "version": "0.1.2",
+          "blob": "c90296ecd9c21a1f196d11fb6cac888a28b8fff4",
+          "result": "PRESERVED"
+        }
+      ],
+      "findings": [
+        {
+          "id": "UX-S01",
+          "correction": "Preserve multiple pending identities across lifecycle; align safe retry, authority and restoration return barrier; allow independent authorized work",
+          "cases": [
+            "U01",
+            "U03",
+            "U09"
+          ]
+        },
+        {
+          "id": "UX-S02",
+          "correction": "Preserve state/authority across Crystal World profile and theme changes; accessible communication and real recovery actions",
+          "cases": [
+            "U02",
+            "U04",
+            "U06"
+          ]
+        },
+        {
+          "id": "UX-S03",
+          "correction": "Calibrate visual comparison with same oracle and conditions, distinguish independent review and actual effect from representation",
+          "cases": [
+            "U06",
+            "U09",
+            "U10"
+          ]
+        }
+      ],
+      "preserved": [
+        "U01–U10 contract",
+        "CQ01–CQ09 table",
+        "design-system, accessibility and visual-ui-review skill bodies",
+        "color-type-assets and design-intelligence references",
+        "nine agents and permissions",
+        "45 skill inventory",
+        "phase gates and expansion hold"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "researchEditorialSemanticReview": {
       "version": "0.1.0",
