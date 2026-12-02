@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.250.0",
+    "version": "0.251.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.153.0",
+    "version": "0.154.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_GLOBAL_DOCUMENTARY_STRUCTURE_REVIEW_SEMANTIC_INDEPENDENT_PENDING",
+    "status": "AUTHOR_ARCHITECTURE_BACKEND_SEMANTIC_DELTA_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Contraste semántico residual A03-R4 y AUD02/AUD07; preparar F08.11 sin cerrar puertas ni ampliar catálogo",
+    "next": "Contraste semántico residual de datos y sincronización, luego plataforma, calidad/seguridad, investigación/editorial y deltas restantes; AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -4747,7 +4747,7 @@
       }
     },
     "architectureBackendCandidate": {
-      "version": "0.19.0",
+      "version": "0.20.0",
       "last_modified": "2026-11-28",
       "baseRevision": "8e952c334c1f4db701238434a95e9f4cb705fafd",
       "status": "DOCUMENTARY_LIMITED_DIRECT_REVIEW_COMPLETE",
@@ -4772,7 +4772,7 @@
         {
           "id": "integration-contracts",
           "owner": "Atlas / Nexo",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "path": "team/skills/integration-contracts/SKILL.md",
           "references": [
             "team/skills/integration-contracts/references/architecture-integration-intelligence.md"
@@ -8593,6 +8593,96 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "architectureBackendSemanticReview": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "911090e0292297cb32b3e7c612c15b837fbf1d58",
+      "baseTree": "ec25e501350de7cfec340a036fad52fb4a465226",
+      "status": "AUTHOR_SEMANTIC_FAMILY_REVIEW_COMPLETE_INDEPENDENT_PENDING",
+      "scope": "A03-R4 architecture/backend/integration: three complete skill bodies, two complete internal references, AB01–AB08 contract; focused boundaries, not whole-catalog exhaustive review",
+      "reviewed": [
+        {
+          "path": "team/skills/architecture-decisions/SKILL.md",
+          "version": "0.9.1",
+          "blob": "9204d4f49c69e0377b493873373aa3019ae777f9",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/backend-api/SKILL.md",
+          "version": "0.9.0",
+          "blob": "97c160683c194d07bbd0244934554ed28f6b0c13",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/integration-contracts/SKILL.md",
+          "previousVersion": "0.2.0",
+          "version": "0.2.1",
+          "baseBlob": "0b352b7671dd8333ef6b4a169a2cbd2c6e8dd675",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/backend-api/references/operation-guarantees.md",
+          "version": "0.9.0",
+          "blob": "0c106bab0cf4169d891d0b5cf0219c31a8198516",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/integration-contracts/references/architecture-integration-intelligence.md",
+          "previousVersion": "0.2.0",
+          "version": "0.2.1",
+          "baseBlob": "c3e7c071a65bcceca0aaccb4ba8fe682b76e9596",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "tests/F08-ARCHITECTURE-BACKEND.md",
+          "version": "0.1.0",
+          "blob": "14f012720e3c56248304b7d4ffc11b73595fa495",
+          "result": "PRESERVED"
+        }
+      ],
+      "findings": [
+        {
+          "id": "AB-S01",
+          "finding": "Retry criterion did not explicitly exclude an outstanding prior executor or expired identity guarantee; reference already guarded retention but needed alignment",
+          "correction": "Require confirmed absence with no live prior effect or effective same-identity deduplication, current authorization and retention; preserve uncertain operations",
+          "cases": [
+            "AB04",
+            "AB05",
+            "AB06"
+          ]
+        },
+        {
+          "id": "AB-S02",
+          "finding": "Reference evaluation-specific update restriction could be interpreted universally",
+          "correction": "Scope protection to fixed evaluation; authorized development follows policy",
+          "cases": [
+            "AB08"
+          ]
+        },
+        {
+          "id": "AB-S03",
+          "finding": "Candidate decision ownership, local IPC vs remote API and fixed ficha count could obscure selection boundaries",
+          "correction": "Code decides, Atlas proposes; distinguish local IPC; select residual relevant fichas",
+          "cases": [
+            "AB01",
+            "AB02",
+            "AB07"
+          ]
+        }
+      ],
+      "preserved": [
+        "architecture-decisions and backend-api bodies",
+        "operation-guarantees reference",
+        "AB01–AB08 cases",
+        "nine agents and permissions",
+        "phase gates and expansion hold"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "globalDocumentaryVerification": {
       "version": "0.1.0",

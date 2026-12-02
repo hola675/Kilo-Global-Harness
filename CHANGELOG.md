@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.309.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.310.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1114,3 +1114,6 @@ Política 0.25.0: selección residual entre cuatro familias, evidencia nativa, a
 
 ## F08 — verificación documental estructural global
 Inventario vigente 45/45 y versiones conciliadas mediante continuidad de 44 blobs y lectura de architecture-decisions 0.9.1; nueve perfiles por ocho blobs intactos y lectura de Lumen 0.4.3. 24 referencias recuperadas con cabecera versionada, 13 documentos/perfiles de gobernanza/entrada recuperados, 153 ocurrencias de enlaces Markdown relativos con destino existente (sin comprobación de anclas ni enlaces externos). README 0.6.0 y roadmap 0.192.0 actualizan estado vigente sin reescribir historia. Manifiesto 0.250.0, F08 0.153.0. Auditoría de autor estructural, no lectura semántica exhaustiva, no runtime ni revisión independiente. AUD02/AUD07 y expansión suspendida; siguiente contraste semántico residual A03-R4 y preparación de F08.11. Sin cambios de habilidades, referencias, roles, política, casos, permisos, legacy ni laboratorio local.
+
+## F08-A03-R4 — contraste semántico de arquitectura, backend e integración
+Tres habilidades y dos referencias completas contrastadas con AB01–AB08. integration-contracts y architecture-integration-intelligence 0.2.1: retry solo con ausencia acreditada sin ejecutor anterior o deduplicación efectiva de misma identidad/intención vigente; protección de evaluaciones fijadas sin prohibir evolución autorizada; Code decide, Atlas propone, IPC local diferenciado y selección residual. architecture-decisions 0.9.1, backend-api 0.9.0, operation-guarantees 0.9.0 y contrato de evaluación intactos. Candidato arquitectura/backend 0.20.0, F08 0.154.0, manifiesto 0.251.0. Revisión de autor de esta familia, no dictamen independiente ni ejecución; AUD02/AUD07 y expansión suspendida. Siguiente datos/sincronización y restantes deltas semánticos.
