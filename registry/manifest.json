@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.248.0",
+    "version": "0.249.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.151.0",
+    "version": "0.152.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_TEAM_SKILL_RECONCILIATION_INDEPENDENT_PENDING",
+    "status": "AUTHOR_POLICY_CONTRACT_ACTIVATION_RECONCILIATION_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Conciliación documental de política, contratos y activación; conservar auditoría semántica A03-R4 y AUD02/AUD07 pendientes",
+    "next": "Verificación documental global; conservar auditoría semántica A03-R4 y AUD02/AUD07 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -6725,15 +6725,15 @@
       "installable": false
     },
     "commonRefinementCandidate": {
-      "version": "0.9.0",
+      "version": "0.10.0",
       "last_modified": "2026-12-01",
       "baseRevision": "cae1f7f9ca1791f66c4ca2500f0319ada355beb0",
       "status": "DOCUMENTARY_REFINEMENT_COMPLETE_INDEPENDENT_PENDING",
       "recordScope": "current candidate inventory after focused specialist reconciliation; historical evidence retained without PASS transfer",
       "policy": {
         "path": "team/policies/AGENTS.md",
-        "version": "0.24.0",
-        "previousVersion": "0.23.0"
+        "version": "0.25.0",
+        "previousVersion": "0.24.0"
       },
       "skills": [
         {
@@ -8593,6 +8593,61 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "policyContractActivationReconciliation": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "a4b2e7ea13a829c99ac3361e20a284c96a213888",
+      "baseTree": "e6bae4ed0ae507e055ee6a52f47bfb79e5a8b640",
+      "status": "AUTHOR_FOCUSED_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING",
+      "scope": "Policy 0.24.0, logical contract v0.1, Kilo integration historical activation guidance, coordination skills and current candidate catalogue; no exhaustive reference audit",
+      "files": [
+        {
+          "path": "team/policies/AGENTS.md",
+          "previousVersion": "0.24.0",
+          "version": "0.25.0",
+          "baseBlob": "d5a68744a8fa611f29b6066c132d2459f4bc156e"
+        },
+        {
+          "path": "team/contracts/README.md",
+          "previousVersion": "0.4.0",
+          "version": "0.5.0",
+          "baseBlob": "05a8a7550fdc9bc80c5cda53397ac589d018ce77"
+        },
+        {
+          "path": "integration/kilo/README.md",
+          "previousVersion": "0.13.0",
+          "version": "0.14.0",
+          "baseBlob": "cb023f057c5ea79381f29ed4debc167462ff08aa"
+        }
+      ],
+      "findings": [
+        {
+          "id": "PC01",
+          "correction": "Residual skill selection, native evidence and operator authority; foreground only without independent useful work"
+        },
+        {
+          "id": "PC02",
+          "correction": "Align logical contract with stable partial acceptance, resource ownership, uncertainty and handoff evidence; retain logical schema v0.1"
+        },
+        {
+          "id": "PC03",
+          "correction": "Separate historical activation evidence, discovery, authorization, native application and future activation gates"
+        }
+      ],
+      "preserved": [
+        "45 skills",
+        "nine profiles and their permissions",
+        "all evaluation cases",
+        "historical records and phase gates",
+        "local AI laboratory",
+        "legacy"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "teamSkillReconciliation": {
       "version": "0.1.0",

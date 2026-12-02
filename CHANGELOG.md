@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.307.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.308.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1108,3 +1108,6 @@ Contraste de 45 cabeceras, activadores y responsabilidades iniciales, 30 enlaces
 
 ## F08 — conciliación integral de Code y los nueve especialistas
 Contraste focalizado de diez identidades y cuatro familias (45 IDs verificados contra árbol Git), política 0.24.0 y routing 0.6.0. Inventario de agentes 0.21.0 documenta selección por resultado y brecha, habilidades compartidas y transferencia sin cargas ni permisos automáticos. Lumen 0.4.3 corrige ambigüedad residual de aceptación en el retorno; nueve frontmatters y ocho perfiles intactos. F08 0.151.0, manifiesto 0.248.0, siguiente revisión documental de política/contratos/activación; auditoría semántica pendiente preservada. 45 skills, política, contratos, casos y laboratorio sin cambios. AUD02/AUD07 abiertos, revisión independiente pendiente, runtime NOT_RUN, sin instalación ni promoción.
+
+## F08 — conciliación de política, contratos y activación
+Política 0.25.0: selección residual entre cuatro familias, evidencia nativa, autonomía dentro de autorización, concurrencia útil y aceptación parcial estable. Contratos 0.5.0: semántica de dependencias, retorno, exclusividad, incertidumbre y revisión, sin cambio del contrato lógico v0.1. Integración Kilo 0.14.0: criterio documental de activación futura y separación de evidencia histórica; sin modificación de configuración. Candidata común 0.10.0, F08 0.152.0, manifiesto 0.249.0. 45 skills, nueve perfiles/permisos, casos, puertas y laboratorio preservados; auditoría semántica AUD02/AUD07 y revisión independiente pendientes, runtime NOT_RUN, sin instalación ni promoción. Siguiente verificación documental global.
