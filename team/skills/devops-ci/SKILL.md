@@ -2,8 +2,8 @@
 name: devops-ci
 description: "Diseña, implementa y revisa compilación reproducible, pipelines CI/CD, artefactos, distribución y despliegue: dependencias fijadas, permisos, procedencia, gates, entornos, recuperación y cadena de suministro. Usar ante cambios o fallos materiales de build, dependencias, workflow, empaquetado transversal o entrega. No cargar para diagnóstico local ajeno a build/dependencias, lógica de negocio, instalación no autorizada ni elegir infraestructura por moda."
 metadata:
-  version: "0.5.0"
-  last_modified: "2026-11-30"
+  version: "0.5.1"
+  last_modified: "2026-12-01"
 ---
 
 # Entrega reproducible y segura
@@ -19,10 +19,10 @@ Fijar versiones y resolución según ecosistema, usar lockfiles sin regenerarlos
 
 ## 3. Confianza y permisos
 Separar entradas no confiables de jobs privilegiados y secretos. En GitHub Actions fijar acciones de terceros a SHA completo de procedencia comprobada, mínimo permiso por job, y revisar triggers (incluidos pull_request_target/workflow_run) para no ejecutar código de PR no confiable con credenciales, artefactos o cachés privilegiados. Tratar título/branch/input como datos, no interpolarlos directamente en script. No imprimir secretos ni confiar solo en masking. Revisar runners persistentes, contaminación entre jobs, permisos OIDC y entorno de despliegue si aplica. No exponer claves a pruebas ni generar credenciales.
-Separar construcción de publicación/despliegue; promover artefacto verificado, no reconstruir silenciosamente desde otra revisión. Exigir autorización específica vigente para activar publicación, firma con claves, despliegue o migración productiva; no crear trigger que los ejecute implícitamente sin aprobación.
+Separar construcción de publicación/despliegue; promover artefacto exacto verificado, con origen confiable, revisión, target, digest y aprobación vigentes; si firma o empaquetado modifica bytes, tratar salida final como objeto distinto, comprobar procedencia desde entrada aceptada, identidad, firma y verificaciones afectadas antes de promover. No reconstruir silenciosamente ni trasladar PASS a otro objeto. Exigir autorización específica vigente para activar publicación, firma con claves, despliegue o migración productiva; no crear trigger que los ejecute implícitamente sin aprobación.
 
 ## 4. Transición y recuperación
-Elegir entrega simple, staged, rolling o canary solo por requisito operativo y soporte, no universal. Definir compatibilidad de datos, precondiciones, salud funcional, condición de parada y recuperación, con Prisma/Nexo; revertir binario no revierte efectos de datos. Proteger versiones previas autorizadas y no borrar artefactos ajenos. Separar plan, simulación, ejecución y resultados observados; no prometer downtime cero, SLO o rollback sin prueba representativa.
+Elegir entrega simple, staged, rolling o canary solo por requisito operativo y soporte, no universal. Definir compatibilidad de datos, precondiciones, salud funcional, condición de parada y recuperación, con Prisma/Nexo; verificar identidad, estado real y exclusión del escritor previo tras interrupción, o repetición segura efectiva con identidad estable, antes de reintentar una publicación, migración o despliegue; mantener bloqueado el alcance incierto. Tras restauración aplicar barrera de retorno de datos antes de habilitar consumidores; revertir binario no revierte efectos de datos. Proteger versiones previas autorizadas y no borrar artefactos ajenos. Separar plan, simulación, ejecución y resultados observados; no prometer downtime cero, SLO o rollback sin prueba representativa.
 
 ## 5. Verificar y entregar
 Validar YAML/expresiones/semántica y permisos con medios existentes autorizados; no instalar linter por defecto. Contrastar eventos, rama/revisión, versiones, exit codes, escenarios de PR no confiable, ausencia de secretos y gates. Verificar artefactos y pruebas por target si ejecutados; no declarar release por análisis estático. Entregar archivos, identidad de build, resultados/omisiones, riesgos y recuperación a Code. No auto-certificar.

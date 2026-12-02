@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.311.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.312.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1120,3 +1120,6 @@ Tres habilidades y dos referencias completas contrastadas con AB01–AB08. integ
 
 ## F08 — contraste semántico de Prisma: datos, migraciones y sincronización
 Tres skills, tres referencias completas y contrato D01–D13 contrastados. modeling-intelligence 0.8.1 precisa autoridad de Code y límite de réplica atrasada. data-migrations/migration-recovery 0.3.1 incorporan barrera de retorno tras restaurar permisos, bajas, retenciones y efectos; local-first-sync/sync-intelligence 0.2.1 alinean retry con autoridad y deduplicación, separan proyección confirmada e intención pendiente durante resync. database-modeling 0.8.1 y casos intactos. Candidato datos 0.13.0, F08 0.155.0, manifiesto 0.252.0. Revisión semántica de autor focalizada, independiente pendiente y runtime NOT_RUN; AUD02/AUD07 abiertos y expansión suspendida. Sigue plataforma e infraestructura. Sin nuevos componentes, permisos ni instalación.
+
+## F08 — contraste semántico de Forja: plataforma e infraestructura
+Cinco skills, cinco referencias completas y contrato PL01–PL14 contrastados. native-platforms 0.3.1 precisa ciclo de vida, retry y actualización segura. windows-powershell/windows-automation 0.3.1 refuerzan conciliación y exclusividad tras interrupción. linux-infrastructure/linux-operations 0.5.1 alinean retorno operativo con barrera de datos y autoridad de Code. devops-ci/delivery-intelligence 0.5.1 precisan identidad final firmada, procedencia, revalidación y recuperación sin duplicación. desktop-tauri 0.3.0 y performance-profiling 0.2.1 con referencia 0.2.0 intactos; PL01–PL14 preservados. Candidato plataforma 0.13.0, F08 0.156.0, manifiesto 0.253.0. Revisión semántica de autor focalizada, runtime NOT_RUN e independiente pendiente; AUD02/AUD07 abiertos y expansión suspendida. Sigue calidad/seguridad. Sin nuevos componentes, permisos, instalación ni despliegue.

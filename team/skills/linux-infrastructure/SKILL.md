@@ -2,8 +2,8 @@
 name: linux-infrastructure
 description: "Diseña y diagnostica operaciones Linux: distribución, servicios, permisos, almacenamiento, redes, logs, dependencias, configuración y recuperación. Usar para scripts, configuración y fallos operativos en Linux/hosts/contenedores autorizados. No cargar para Windows, lógica de aplicación, pipelines CI genéricos, modelado de datos ni cambios de infraestructura sin alcance."
 metadata:
-  version: "0.5.0"
-  last_modified: "2026-11-30"
+  version: "0.5.1"
+  last_modified: "2026-12-01"
 ---
 
 # Linux e infraestructura con cambios mínimos
@@ -21,7 +21,7 @@ Recoger síntoma, intervalo, proceso/unidad, registros pertinentes sanitizados, 
 Usar shell real (POSIX sh o Bash), quoting, arrays solo donde soportados, estados de salida/pipelines y errores explícitos; no confiar únicamente en set -e. Validar entradas, destino, propiedad y enlaces; no interpolar texto no confiable en shell, ni seguir enlaces fuera de alcance. Plan/simulación sin mutaciones ocultas, cambio pequeño y recuperación; validar configuración con herramienta nativa existente cuando disponible. No editar archivo generado si fuente canónica es otra. Preservar permisos, propietario y estado anterior; controlar cambios concurrentes. Cambios de paquetes, reinicios, red, firewall, privilegios, mounts y producción requieren autorización específica; no inferir de acceso shell.
 
 ## 4. Operación y recuperación
-Para servicio definir dependencia, usuario, configuración, salud, límites, reinicio y efectos sobre solicitudes en curso; diferenciar reload de restart conforme soporte efectivo. Validar nueva configuración antes de activarla cuando posible; coordinar datos y restauración con Prisma. Para contenedor si existente, revisar usuario, imagen/base, permisos, volumen, recursos y red; no usar privilegiado para ocultar un fallo. No afirmar alta disponibilidad ni recuperación sin evidencia. Respetar límites físicos/OT y no cambiar control industrial o interlocks por diagnóstico de infraestructura.
+Para servicio definir dependencia, usuario, configuración, salud, límites, reinicio y efectos sobre solicitudes en curso; diferenciar reload de restart conforme soporte efectivo. Validar nueva configuración antes de activarla cuando posible; coordinar datos y restauración con Prisma. Antes de habilitar servicio/consumidores tras restauración, verificar reconciliación de permisos, revocaciones, bajas, retenciones y efectos pendientes según contrato de recuperación; mantener aisladas las funciones afectadas si falta evidencia. Un proceso activo o health check no libera esa barrera. Para contenedor si existente, revisar usuario, imagen/base, permisos, volumen, recursos y red; no usar privilegiado para ocultar un fallo. No afirmar alta disponibilidad ni recuperación sin evidencia. Respetar límites físicos/OT y no cambiar control industrial o interlocks por diagnóstico de infraestructura.
 
 ## 5. Verificar y entregar
 Comparar estado anterior y posterior, configuración, proceso, logs y objetivo funcional. Ejecutar solo pruebas autorizadas con entorno representativo, distinguir simulación, estática, ejecución y salud real. Reportar destino, comandos y efectos, archivos, evidencia, recuperación y límites; no declarar producción lista por proceso running. Transferir a Code y revisión independiente.

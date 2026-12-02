@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.252.0",
+    "version": "0.253.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.155.0",
+    "version": "0.156.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "AUTHOR_DATA_SEMANTIC_DELTA_INDEPENDENT_PENDING",
+    "status": "AUTHOR_PLATFORM_SEMANTIC_DELTA_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "Contraste semántico residual de plataforma e infraestructura, luego calidad/seguridad, investigación/editorial y deltas restantes; AUD02/AUD07 abiertos",
+    "next": "Contraste semántico residual de calidad y seguridad, luego investigación/editorial y deltas restantes; AUD02/AUD07 abiertos",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -5333,7 +5333,7 @@
       }
     },
     "platformCandidate": {
-      "version": "0.12.0",
+      "version": "0.13.0",
       "last_modified": "2026-11-30",
       "baseRevision": "a453fc68e380d445a873dbe4fdfa026924f6bf86",
       "status": "DOCUMENTARY_COMPLETE_INDEPENDENT_REVIEW_PENDING",
@@ -5357,7 +5357,7 @@
         {
           "id": "windows-powershell",
           "owner": "Forja",
-          "version": "0.3.0",
+          "version": "0.3.1",
           "path": "team/skills/windows-powershell/SKILL.md",
           "references": [
             "team/skills/windows-powershell/references/windows-automation.md"
@@ -5369,7 +5369,7 @@
         {
           "id": "linux-infrastructure",
           "owner": "Forja",
-          "version": "0.5.0",
+          "version": "0.5.1",
           "path": "team/skills/linux-infrastructure/SKILL.md",
           "references": [
             "team/skills/linux-infrastructure/references/linux-operations.md"
@@ -5381,7 +5381,7 @@
         {
           "id": "devops-ci",
           "owner": "Forja",
-          "version": "0.5.0",
+          "version": "0.5.1",
           "path": "team/skills/devops-ci/SKILL.md",
           "references": [
             "team/skills/devops-ci/references/delivery-intelligence.md"
@@ -8593,6 +8593,132 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "platformSemanticReview": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "b046d77035d3382e290d5ecfd178e3d006fa6d79",
+      "baseTree": "5f845a0bdc4981799f4d46c68a0cf94cdcb60f42",
+      "status": "AUTHOR_SEMANTIC_FAMILY_REVIEW_COMPLETE_INDEPENDENT_PENDING",
+      "scope": "Five full platform skill bodies, five complete references and PL01–PL14 contract; focused boundaries against data, integration and policy, not runtime or external version audit",
+      "reviewed": [
+        {
+          "path": "team/skills/desktop-tauri/SKILL.md",
+          "version": "0.3.0",
+          "blob": "d97ced50504b2a2bf4da7ce8166549653a4969b7",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/desktop-tauri/references/native-platforms.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "9842666f23f6284a51fbf0683c8641c569172a41",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/windows-powershell/SKILL.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "ac6f4d73f0a68b0dccb996cac997a1c064b1332f",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/windows-powershell/references/windows-automation.md",
+          "previousVersion": "0.3.0",
+          "version": "0.3.1",
+          "baseBlob": "34592a9bb2e7797b5d05f25c9936772703d325dd",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/linux-infrastructure/SKILL.md",
+          "previousVersion": "0.5.0",
+          "version": "0.5.1",
+          "baseBlob": "539bfcf38f8c73e4b0598ffca7f45ab35fb42e49",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/linux-infrastructure/references/linux-operations.md",
+          "previousVersion": "0.5.0",
+          "version": "0.5.1",
+          "baseBlob": "28845e300af55ff3597eb98b1cb0be9f2caca01b",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/devops-ci/SKILL.md",
+          "previousVersion": "0.5.0",
+          "version": "0.5.1",
+          "baseBlob": "00114122928b8f12affc1e39566cf2904e340450",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/devops-ci/references/delivery-intelligence.md",
+          "previousVersion": "0.5.0",
+          "version": "0.5.1",
+          "baseBlob": "c4af104fd6badeaf054a8785aa159538cb85dff7",
+          "result": "CORRECTED"
+        },
+        {
+          "path": "team/skills/performance-profiling/SKILL.md",
+          "version": "0.2.1",
+          "blob": "1897314c92001bc3e1d9559e391d30870ec5825d",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "team/skills/performance-profiling/references/performance-intelligence.md",
+          "version": "0.2.0",
+          "blob": "22cbe1c07f35b9e0b96c99f6f60025de2d5a22e5",
+          "result": "PRESERVED"
+        },
+        {
+          "path": "tests/F08-PLATFORM.md",
+          "version": "0.2.0",
+          "blob": "f43a9729230eb8946de2451a16f9207d0bc52b32",
+          "result": "PRESERVED"
+        }
+      ],
+      "findings": [
+        {
+          "id": "PL-S01",
+          "correction": "Reconcile previous executor and uncertain effect across native lifecycle, Windows journal, Linux interruptions and deployment; no retry by cancellation or missing response alone",
+          "cases": [
+            "PL02",
+            "PL05",
+            "PL13"
+          ]
+        },
+        {
+          "id": "PL-S02",
+          "correction": "Align host readiness and deployment recovery with Prisma return barrier; distinguish running/health from restored security and data guarantees; Code decides within authorization",
+          "cases": [
+            "PL06",
+            "PL08",
+            "PL13",
+            "PL14"
+          ]
+        },
+        {
+          "id": "PL-S03",
+          "correction": "Explicit final signed artifact identity, provenance and affected verification; avoid unsafe downgrade and preserve supported native update paths",
+          "cases": [
+            "PL07",
+            "PL08",
+            "PL12"
+          ]
+        }
+      ],
+      "preserved": [
+        "desktop-tauri and performance-profiling skill bodies",
+        "performance-intelligence reference",
+        "PL01–PL14 cases",
+        "nine profiles and permissions",
+        "45 skill inventory",
+        "phase gates and expansion hold"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "comparison": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "dataSemanticReview": {
       "version": "0.1.0",

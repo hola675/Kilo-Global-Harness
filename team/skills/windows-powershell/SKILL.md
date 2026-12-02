@@ -2,8 +2,8 @@
 name: windows-powershell
 description: "Diseña, revisa y diagnostica automatización y conectividad Windows, CMD y PowerShell: versiones 5.1/7, rutas, procesos, errores, códigos nativos, permisos, instalación, inventario, simulación y recuperación selectiva. Usar para scripts o diagnóstico Windows con impacto operativo. No cargar para lógica de aplicación, CI genérico, Linux, ni cambios de red o sistema no autorizados."
 metadata:
-  version: "0.3.0"
-  last_modified: "2026-11-30"
+  version: "0.3.1"
+  last_modified: "2026-12-01"
 ---
 
 # Windows y automatización PowerShell verificable
@@ -18,7 +18,7 @@ Identificar Windows, arquitectura, usuario, privilegios, shell efectivo, versió
 Entradas validadas y rutas absolutas/literales donde proceda, quoting por shell, Unicode, espacios y codificación explícita compatible. No usar evaluación de texto no confiable como comando; invocar ejecutable identificado con argumentos separados y comprobar su código de salida inmediatamente según contrato (no todo no-cero es fallo universal). Tratar errores terminantes/no terminantes, salida y exit code por separado; ErrorActionPreference no sustituye control de procesos nativos en 5.1. No usar sintaxis o API exclusiva de 7 si se requiere 5.1. Mantener mensajes y estados veraces; no imprimir secretos.
 
 ## 3. Diseñar cambios controlados
-Separar diagnóstico, simulación, aplicación y verificación; retirada/restauración solo si hay propiedad y recuperación claras. ShouldProcess/WhatIf o simulación explícita deben abarcar todas las mutaciones, incluidas llamadas externas, no asumir propagación. Inventariar estado anterior, propietario, rutas, hashes y efectos; guardar respaldo verificado cuando material y controlar colisiones y cambios concurrentes. Antes de tocar archivos validar rutas y reparse points/enlaces; no seguirlos fuera del alcance ni borrar por patrón amplio. No sobrescribir cambios ajenos ni retirar componentes no acreditados como propios. Reejecución idempotente o recuperación explícita; detener ante discrepancia, sin auto-limpieza destructiva.
+Separar diagnóstico, simulación, aplicación y verificación; retirada/restauración solo si hay propiedad y recuperación claras. ShouldProcess/WhatIf o simulación explícita deben abarcar todas las mutaciones, incluidas llamadas externas, no asumir propagación. Inventariar estado anterior, propietario, rutas, hashes y efectos; guardar respaldo verificado cuando material y controlar colisiones y cambios concurrentes. Antes de tocar archivos validar rutas y reparse points/enlaces; no seguirlos fuera del alcance ni borrar por patrón amplio. No sobrescribir cambios ajenos ni retirar componentes no acreditados como propios. Reejecución idempotente o recuperación explícita; ante interrupción comprobar estado real, identidad, propiedad y cese del ejecutor anterior o garantía efectiva de repetición segura con identidad estable. Si no se puede acreditar, bloquear el recurso afectado; no repetir ni limpiar por incertidumbre. Detener ante discrepancia, sin auto-limpieza destructiva.
 
 ## 4. Diagnosticar por capas
 Para red separar proceso, interfaz/ruta, DNS, puerto, proxy (sistema, aplicación, variables, reglas), TLS/CA y protocolo. Considerar VPN, túneles, adaptadores y proxy por proceso cuando presentes; no cambiar rutas, proxy, ICS, firewall, DNS, certificados o servicios por ensayo indiscriminado. No deshabilitar controles ni exponer credenciales. Para proceso/servicio distinguir estado, binario efectivo, permisos, dependencia y prueba funcional. Preferir inspección de bajo impacto y corrección mínima autorizada; rollback y postcondiciones antes de aplicar.
