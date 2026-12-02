@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.306.0 | Última modificación: 2026-12-01
+Versión del archivo: 0.307.0 | Última modificación: 2026-12-01
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1105,3 +1105,6 @@ Seis candidatas 0.2.1: selector por pregunta residual, creatividad condicionada 
 
 ## F08 — conciliación global de habilidades
 Contraste de 45 cabeceras, activadores y responsabilidades iniciales, 30 enlaces relativos directos por ruta; 44/45 versiones concordaban antes. architecture-decisions 0.9.1 aclara frontera semántica con business-domain-intelligence, corrige registro común obsoleto y alinea ambos registros vigentes sin transferir evidencia histórica. Catálogo de especializadas por ámbito, diez fronteras y selector transversal sin dependencia runtime. 44 skills restantes intactas. Candidata común 0.9.0, arquitectura/backend 0.19.0, catálogo 0.161.0, F08 0.150.0, manifiesto 0.247.0. Revisión focalizada del autor, no auditoría semántica exhaustiva; casos y puertas conservados, runtime NOT_RUN, independiente pendiente, AUD02/AUD07 abiertos, sin expansión, instalación ni certificación.
+
+## F08 — conciliación integral de Code y los nueve especialistas
+Contraste focalizado de diez identidades y cuatro familias (45 IDs verificados contra árbol Git), política 0.24.0 y routing 0.6.0. Inventario de agentes 0.21.0 documenta selección por resultado y brecha, habilidades compartidas y transferencia sin cargas ni permisos automáticos. Lumen 0.4.3 corrige ambigüedad residual de aceptación en el retorno; nueve frontmatters y ocho perfiles intactos. F08 0.151.0, manifiesto 0.248.0, siguiente revisión documental de política/contratos/activación; auditoría semántica pendiente preservada. 45 skills, política, contratos, casos y laboratorio sin cambios. AUD02/AUD07 abiertos, revisión independiente pendiente, runtime NOT_RUN, sin instalación ni promoción.

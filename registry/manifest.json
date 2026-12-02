@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.247.0",
+    "version": "0.248.0",
     "last_modified": "2026-12-01"
   },
   "id": "kilo-global-harness-team",
@@ -3519,10 +3519,10 @@
     }
   },
   "f08Candidate": {
-    "version": "0.150.0",
+    "version": "0.151.0",
     "last_modified": "2026-12-01",
     "baselineRevision": "1f9538116ecdf5720d6d344132ffa6a15fdaa82f",
-    "status": "COMMON_REFINEMENT_DOCUMENTARY_COMPLETE_REVIEW_PENDING",
+    "status": "AUTHOR_TEAM_SKILL_RECONCILIATION_INDEPENDENT_PENDING",
     "sourcePath": "docs/INVESTIGACION-SKILLS.md",
     "sourceSection": "F08.1–F08.2 — método y primer contraste",
     "existingSkillAuthoring": "0.1.0 unchanged",
@@ -3711,7 +3711,7 @@
     "functionalEvaluation": "NOT_RUN",
     "externalCompatibility": "NOT_VERIFIED",
     "independentReview": "PENDING",
-    "next": "F08-A03-R4: backend-api e integration-contracts y referencias",
+    "next": "Conciliación documental de política, contratos y activación; conservar auditoría semántica A03-R4 y AUD02/AUD07 pendientes",
     "fullRuntimeCertification": false,
     "researchExpansion": {
       "date": "2026-11-28",
@@ -8593,6 +8593,184 @@
         "comparison": "NOT_RUN",
         "installable": false
       }
+    },
+    "teamSkillReconciliation": {
+      "version": "0.1.0",
+      "last_modified": "2026-12-01",
+      "baseRevision": "3e30d15e2f2e5b82ec7c6757bfe0560f26a3ee08",
+      "baseTree": "1dbb36838436a9271b994428707c6ac8d8e9d464",
+      "status": "AUTHOR_FOCUSED_DOCUMENTARY_RECONCILIATION_INDEPENDENT_PENDING",
+      "scope": "Native Code policy and leadership evidence; nine profile frontmatters and focused responsibilities, skill selection and handoff; catalogue 45 IDs checked against tree; not exhaustive semantic or runtime audit",
+      "leader": "native Code; no override",
+      "catalogueVersion": "0.161.0",
+      "policyVersion": "0.24.0",
+      "inventory": {
+        "identities": 10,
+        "specialists": 9,
+        "common": 13,
+        "specialized": 21,
+        "contextual": 5,
+        "complementary": 6,
+        "total": 45
+      },
+      "profiles": [
+        {
+          "id": "team-architect",
+          "version": "0.3.0",
+          "baseBlob": "11e1f967a4583734e0193de1dc4f287c37b53756",
+          "changed": false,
+          "declared": {
+            "edit": "ask",
+            "bash": "ask",
+            "webfetch": "ask",
+            "websearch": "ask",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-frontend",
+          "version": "0.4.3",
+          "baseBlob": "5fa68dc2c1a9445d54b86b7e5f3a403b2317f78f",
+          "changed": true,
+          "declared": {
+            "edit": "allow",
+            "bash": "ask",
+            "webfetch": "deny",
+            "websearch": "deny",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-backend",
+          "version": "0.3.0",
+          "baseBlob": "07dfd4a36f0d54cb24106a02673df13debaff243",
+          "changed": false,
+          "declared": {
+            "edit": "allow",
+            "bash": "ask",
+            "webfetch": "deny",
+            "websearch": "deny",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-data",
+          "version": "0.3.1",
+          "baseBlob": "1aa762a5f582fca7395f3bfa2d60bac5108b236b",
+          "changed": false,
+          "declared": {
+            "edit": "allow",
+            "bash": "ask",
+            "webfetch": "deny",
+            "websearch": "deny",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-platform",
+          "version": "0.3.1",
+          "baseBlob": "d90bc079e3c08012594339f2ab05ae738a455536",
+          "changed": false,
+          "declared": {
+            "edit": "allow",
+            "bash": "ask",
+            "webfetch": "deny",
+            "websearch": "deny",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-quality",
+          "version": "0.3.0",
+          "baseBlob": "ec1a2c4a05bd857c2500bd7671e2201bb515cf03",
+          "changed": false,
+          "declared": {
+            "edit": "deny",
+            "bash": "ask",
+            "webfetch": "deny",
+            "websearch": "deny",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-security",
+          "version": "0.4.0",
+          "baseBlob": "c406c80f7c2f961b795de470da3590f05c85423c",
+          "changed": false,
+          "declared": {
+            "edit": "deny",
+            "bash": "ask",
+            "webfetch": "ask",
+            "websearch": "ask",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-research",
+          "version": "0.3.0",
+          "baseBlob": "46360037914fcccc0dd457734879616b583dc80d",
+          "changed": false,
+          "declared": {
+            "edit": "deny",
+            "bash": "deny",
+            "webfetch": "ask",
+            "websearch": "ask",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        },
+        {
+          "id": "team-editorial",
+          "version": "0.3.0",
+          "baseBlob": "3de6d7cd939506da518371945caed7f101b69ec6",
+          "changed": false,
+          "declared": {
+            "edit": "allow",
+            "bash": "deny",
+            "webfetch": "deny",
+            "websearch": "deny",
+            "task": "deny",
+            "external_directory": "deny"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "id": "TS01",
+          "correction": "Development-only cross-family responsibility view; no skill packs or exclusive permission assignment"
+        },
+        {
+          "id": "TS02",
+          "correction": "Lumen handoff distinguishes independent verdict from Code acceptance"
+        },
+        {
+          "id": "TS03",
+          "correction": "Advance documentary next pointer without closing semantic backlog"
+        }
+      ],
+      "preserved": [
+        "45 skills",
+        "nine profile frontmatters",
+        "eight profile bodies",
+        "policy",
+        "contracts",
+        "cases",
+        "legacy",
+        "local AI lab",
+        "historical evidence and gates"
+      ],
+      "nativeLoad": "NOT_RUN",
+      "application": "NOT_RUN",
+      "runtime": "NOT_RUN",
+      "independentReview": "PENDING",
+      "installable": false
     },
     "globalSkillReconciliation": {
       "version": "0.1.0",
