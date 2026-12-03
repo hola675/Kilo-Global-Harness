@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.319.0 | Última modificación: 2026-12-02
+Versión del archivo: 0.320.0 | Última modificación: 2026-12-03
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1144,3 +1144,7 @@ Contrato tests/F08-EVALUATION.md 0.1.0: candidato fuente 189b976d711529ea089efa9
 
 ## F08.11 — auxiliar de preflight de solo lectura (2026-12-02)
 Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, contenido 80 fuentes y 79 rutas de laboratorio opcionales, SHA256 bytes y binarios explícitos sin ejecutar, límites de rutas y CRLF; sin instalación/escritura. Seis unitarias PASS en Node 22.16.0 Linux (fixtures), Windows/laboratorio real NOT_RUN. Contrato 0.1.1, scripts 0.20.0, roadmap 0.197.0, manifiesto 0.260.0, F08 0.163.0. P1–P6 sin certificar, AUD01/AUD02/AUD07 abiertos, evaluación independiente pendiente; fuente y 197 casos preservados. Sin nuevos componentes runtime, release ni activación.
+
+
+## 2026-12-03 — propuesta de ingeniería local persistente
+- Skills/roadmap: borrador documental local-development-testing 0.1.0 y evaluación LDT01–LDT12 fuera de catálogo; contraste de fronteras y fuentes, DEV/TEST, recuperación, pruebas rápidas, offline y MCP opcional. Promoción condicionada a F08.12 y revisión; no cambia inventario, candidato fijo, permisos, manifiesto, integración ni instalación. Casos NOT_RUN.

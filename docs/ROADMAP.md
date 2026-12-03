@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.197.0 | Última modificación: 2026-12-02
+Versión del archivo: 0.198.0 | Última modificación: 2026-12-03
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## Propuesta transversal — entornos locales persistentes (2026-12-03)
+
+[local-development-testing 0.1.0](proposals/local-development-testing/EVALUATION.md): borrador documental fuera del catálogo, basado en necesidad observada en Estancia y petición del operador. Preparación y reutilización DEV/TEST, datos recuperables, ejecución rápida, corrección y complementos MCP opcionales. F08.12 contrasta necesidad frente al catálogo vigente y decide promoción/consolidación/retirada; F09 prueba capacidades autorizadas; F10 permanece condicionado; F12 mide integración y coste. Mantener expansionHold, 45 skills, candidato fijo y 197 IDs intactos; evaluación propuesta LDT01–LDT12 NOT_RUN, revisión independiente pendiente. No instalar ni activar.
 
 ## Estado operativo vigente — 2026-12-02
 Consultar [manifiesto](../registry/manifest.json), f08Candidate, como registro estructurado de estado actual. El historial que sigue conserva fechas, versiones y evidencia del momento, no constituye inventario de versiones vigentes.
