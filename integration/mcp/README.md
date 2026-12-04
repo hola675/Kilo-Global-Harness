@@ -1,7 +1,7 @@
 # Estrategia MCP y plugins
-Versión del archivo: 0.4.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.5.0 | Última modificación: 2026-12-04
 
-F09.1: [inventario y priorización](F09-CAPABILITIES.md) 0.2.0. F09.2: [exposición reportada del host](F09-HOST-OBSERVATION.md) 0.1.0; sin invocaciones ni conexiones verificadas. F09.3-A piloto nativo de procesos preparado, NOT_RUN; pilotos externos y F09.4 perfiles/retirada pendientes. No instalar ni modificar permisos desde este documento.
+F09.1: [inventario y priorización](F09-CAPABILITIES.md) 0.3.0. F09.2: [exposición reportada del host](F09-HOST-OBSERVATION.md) 0.2.0; inventario sin invocaciones. F09.3-A lifecycle nativo PASS_REPORTED_LIMITED; F09.3-B contraste de navegador preparado NOT_RUN; pilotos externos y F09.4 perfiles/retirada pendientes. No instalar ni modificar permisos desde este documento.
 
 F09: primero inventariar herramientas nativas, gateway interno desktop_* (sin tocar autenticación), MCP estándar existentes y plugins de motor. Separar plugins Desktop (kernel/main/web, contribución kilo.core/tool) de plugins CLI (hooks/config). Marketplace usa API del CLI; preferir integración soportada y verificar herramientas por chat/agente. Para cada servidor: nombre, origen oficial, versión fijada, transport, capacidades, ámbito, dependencias, permiso, estado de conexión, llamada inocua y agentes autorizados. No registrar secretos. No instalar catálogo entero ni confiar solo en marketplace o tool annotations.
 Candidatos sujetos a revisión: GitHub oficial (repositorios), Playwright (navegador/pruebas), Chrome DevTools (diagnóstico), shadcn (componentes), documentación técnica (fuentes oficiales), diseño/imagen según herramientas ya instaladas y autorizadas, análisis de código/LSP y DB solo si requeridos. Reutilizar MCP ya presentes. Elegir un navegador principal por tarea; no duplicar Playwright/DevTools si no hay beneficio.

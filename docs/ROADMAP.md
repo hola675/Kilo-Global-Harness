@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.210.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.211.0 | Última modificación: 2026-12-04
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -14,12 +14,16 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F06 Skills base propias | F04 | DONE_POC_LIMITED | 13 skills, evidencia parcial R1/R2/R5, revisión estática reportada y Q7/Q13 superados en alcance limitado; brechas explícitas transferidas a F07/F09/F12, sin instalación global |
 | F07 Coordinación avanzada | F05,F06 | DONE_POC_LIMITED | Ocho subfases cerradas en alcance limitado; consolidación documental APTO reportada, B01–B10 pendientes según destino. No certifica coordinación integral, permisos efectivos, cese ni persistencia. Sin instalación/release. |
 | F08 Skills especializadas | F05,F06 | IN_PROGRESS | 45 skills candidatas, nueve perfiles y Code nativo; contraste especializado y transversal focalizado de autor registrado, política 0.25.1. AUD01/AUD02/AUD07 abiertos; F08.11 cinco recorridos con evidencia reportada de alcance limitado; preflight y revisión integral pendientes; F08.12 preparación documental A–D completada, promoción pendiente de garantías y contraste; no instalable. |
-| F09 MCP y plugins existentes | F02,F05 | IN_PROGRESS | F09.1 inventario preparado; F09.2 exposición reportada de alcance limitado; F09.3-A piloto nativo preparado NOT_RUN, MCP externos por brecha; F09.4 decisión de perfiles opt-in pendiente; sin instalación/activación |
+| F09 MCP y plugins existentes | F02,F05 | IN_PROGRESS | F09.1 inventario preparado; F09.2 exposición reportada de alcance limitado; F09.3-A lifecycle nativo PASS_REPORTED_LIMITED, F09.3-B contraste de navegador preparado, MCP externos por brecha; F09.4 decisión de perfiles opt-in pendiente; sin instalación/activación |
 | F10 MCP propios / extensiones | F07,F09,F11 | PENDING | gate de necesidad con resultados F07/F09/F11; cerrar NO_NECESARIO si nativo/archivos cubren; si no, PoC mínimo, SDK compatible, pruebas y fallback; sin fork ni tokens internos |
 | F11 Team Learning | F06,F07 | PENDING | metaskill primero, activar tras prueba; usar eventos/resultados existentes, observación semántica, deduplicación, staging, eval, aprobación; pruebas multi-root, privacidad y fallo no bloqueante |
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F09.3-A — Ciclo de proceso nativo contrastado (2026-12-04)
+
+Operador reporta background_process start ready, status ready, logs marcador F09_NATIVE_READY, stop propio y status stopped para misma identidad. Una instancia Node sintética, timeout de ready 15 s, salida natural de respaldo 60 s no ejercitada, sin instalación/red/escritura explícita del producto. Código de salida y duración no informados; cese OS independiente, protección de procesos ajenos, reinicio y persistencia entre sesiones no verificados. [Registro](../integration/mcp/F09-HOST-OBSERVATION.md) 0.2.0: PASS_REPORTED_LIMITED C03/C12, indicios M01/M09 sin PASS integral. Evitar MCP de procesos por defecto. F09.3-B contraste de navegador/runner existente preparado, NOT_RUN, sin instalación; apertura URL no equivale a automatización DOM. Playwright MCP solo ante brecha, con autorización y versión fija; restantes pilotos y perfiles pendientes. F08, catálogo y manifiesto intactos.
 
 ## F09.2 — Exposición observada y prioridad nativa (2026-12-04)
 
