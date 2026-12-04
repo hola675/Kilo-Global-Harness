@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.198.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.199.0 | Última modificación: 2026-12-03
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -14,12 +14,16 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F06 Skills base propias | F04 | DONE_POC_LIMITED | 13 skills, evidencia parcial R1/R2/R5, revisión estática reportada y Q7/Q13 superados en alcance limitado; brechas explícitas transferidas a F07/F09/F12, sin instalación global |
 | F07 Coordinación avanzada | F05,F06 | DONE_POC_LIMITED | Ocho subfases cerradas en alcance limitado; consolidación documental APTO reportada, B01–B10 pendientes según destino. No certifica coordinación integral, permisos efectivos, cese ni persistencia. Sin instalación/release. |
 | F08 Skills especializadas | F05,F06 | IN_PROGRESS | 45 skills candidatas, nueve perfiles y Code nativo; contraste especializado y transversal focalizado de autor registrado, política 0.25.1. AUD01/AUD02/AUD07 abiertos; F08.11 contrato preparado y auxiliar de preflight implementado/probado en fixtures Linux; preflight local/evaluación/revisión pendientes; F08.12 consolidación pendiente; no instalable. |
-| F09 MCP y plugins existentes | F02,F05 | PENDING | inventario nativo/desktop_*/MCP externo/plugins de motor; procedencia, conexión, exposición e invocación real por rol; perfiles opt-in sin duplicados |
+| F09 MCP y plugins existentes | F02,F05 | IN_PROGRESS | F09.1 inventario y priorización documental preparados; F09.2 observación host y F09.3 pilotos pendientes; F09.4 decisión de perfiles opt-in, sin duplicados; sin instalación/activación |
 | F10 MCP propios / extensiones | F07,F09,F11 | PENDING | gate de necesidad con resultados F07/F09/F11; cerrar NO_NECESARIO si nativo/archivos cubren; si no, PoC mínimo, SDK compatible, pruebas y fallback; sin fork ni tokens internos |
 | F11 Team Learning | F06,F07 | PENDING | metaskill primero, activar tras prueba; usar eventos/resultados existentes, observación semántica, deduplicación, staging, eval, aprobación; pruebas multi-root, privacidad y fallo no bloqueante |
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F09.1 — Preparación en paralelo (2026-12-03)
+
+[Inventario y priorización](../integration/mcp/F09-CAPABILITIES.md) 0.1.0: doce capacidades semánticas, contraste de fuentes fijadas Desktop/CLI y tres MCP oficiales, selección nativo primero y diez controles de piloto propuestos. F09.2 observación no mutante de host, F09.3 pilotos y F09.4 perfiles/retirada pendientes. Sin conexión, permisos, configuración o instalación nuevos. F08.11 continúa sin cambios de candidato; F10 sigue condicional. El registro de fase del manifiesto se conserva como baseline documental hasta consolidación del delta, no certificación.
 
 ## Propuesta transversal — entornos locales persistentes (2026-12-03)
 

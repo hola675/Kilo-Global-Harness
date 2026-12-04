@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.320.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.321.0 | Última modificación: 2026-12-03
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1148,3 +1148,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-03 — propuesta de ingeniería local persistente
 - Skills/roadmap: borrador documental local-development-testing 0.1.0 y evaluación LDT01–LDT12 fuera de catálogo; contraste de fronteras y fuentes, DEV/TEST, recuperación, pruebas rápidas, offline y MCP opcional. Promoción condicionada a F08.12 y revisión; no cambia inventario, candidato fijo, permisos, manifiesto, integración ni instalación. Casos NOT_RUN.
+
+
+## 2026-12-03 — F09.1 inventario y priorización documental
+- Integración/roadmap: preparación F09 en paralelo, 12 capacidades y 10 controles de piloto propuestos; fuentes oficiales fijadas, nativo primero, DEV/TEST y límites de permisos, sin servidores activados. F09.2–F09.4 pendientes; preservados F08 y manifiesto base, sin certificación ni instalación.

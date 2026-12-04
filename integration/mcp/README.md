@@ -1,5 +1,7 @@
 # Estrategia MCP y plugins
-Versión del archivo: 0.2.0 | Última modificación: 2026-11-24
+Versión del archivo: 0.3.0 | Última modificación: 2026-12-03
+
+Preparación F09.1: [inventario y priorización de capacidades](F09-CAPABILITIES.md) 0.1.0. F09.2 observación host, F09.3 pilotos autorizados y F09.4 perfiles/retirada siguen pendientes. No instalar ni modificar permisos desde este documento.
 
 F09: primero inventariar herramientas nativas, gateway interno desktop_* (sin tocar autenticación), MCP estándar existentes y plugins de motor. Separar plugins Desktop (kernel/main/web, contribución kilo.core/tool) de plugins CLI (hooks/config). Marketplace usa API del CLI; preferir integración soportada y verificar herramientas por chat/agente. Para cada servidor: nombre, origen oficial, versión fijada, transport, capacidades, ámbito, dependencias, permiso, estado de conexión, llamada inocua y agentes autorizados. No registrar secretos. No instalar catálogo entero ni confiar solo en marketplace o tool annotations.
 Candidatos sujetos a revisión: GitHub oficial (repositorios), Playwright (navegador/pruebas), Chrome DevTools (diagnóstico), shadcn (componentes), documentación técnica (fuentes oficiales), diseño/imagen según herramientas ya instaladas y autorizadas, análisis de código/LSP y DB solo si requeridos. Reutilizar MCP ya presentes. Elegir un navegador principal por tarea; no duplicar Playwright/DevTools si no hay beneficio.
