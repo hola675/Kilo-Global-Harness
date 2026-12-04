@@ -1,5 +1,5 @@
 # F08.12 — Consolidación inicial de evidencia y brechas
-Versión del archivo: 0.1.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.2.0 | Última modificación: 2026-12-04
 
 Estado: IN_PROGRESS / AUTHOR_TRIAGE_ONLY. Fuente candidata fijada 189b976d711529ea089efa98c7c0b7d790ba2e7d; contrato [F08.11](F08-EVALUATION.md) 0.1.1 en main. Revisión documental de entrada 74d6b3165c708141cfebdbd25d7ca72dadc2b5df. Este inventario de disposiciones no es dictamen independiente ni certificación. No cambia los 197 criterios, sus oráculos, el catálogo 45 ni expansionHold. No hay nueva ejecución en esta intervención.
 
@@ -363,3 +363,29 @@ Total: 197/197 identificadores inventariados; 80 con indicio parcial y 117 pendi
 4. F09.2: observar catálogo efectivo del host sin instalar ni tocar perfil administrado; pilotos F09.3 según brecha. F11/F10/F12–F14 mantienen sus puertas. Registrar cambios en candidato nuevo solo tras decidir delta y revalidar dependientes.
 
 Siguiente entregable: dictamen focal de consolidación sobre brechas no compensables y propuesta de delta mínimo de eficiencia, con fuentes exactas y estados separados; no declarar F08.11/F08.12 cerradas por publicar este inventario.
+
+## F08.12-D — Decisión preliminar y transición operativa (2026-12-04)
+
+Estado: AUTHOR_DECISION_PREPARED / PROMOTION_BLOCKED_PENDING_EVIDENCE. Base de decisión d782f53a458b932993bfeaadb3a08ab947fc1f4b. No es dictamen independiente ni cierre de F08.11/F08.12. Conservar el catálogo candidato de 45 y sus fronteras; no retirar por cuota ni declarar que todas las skills son necesarias o certificadas. Preservar 80 fuentes protegidas, 24 referencias, nueve perfiles, Code nativo y 197 IDs con su disposición vigente. No cambiar permisos, configuración, manifiesto ni expansión.
+
+| Objeto | Decisión de autor | Condición antes de promoción |
+|---|---|---|
+| Catálogo base 45 | Conservar como candidato fijo | P1–P6 y AUD01/AUD02/AUD07 según criterios obligatorios; dictamen independiente y decisión autorizada |
+| EFF (seis deltas) | Conservar patch fuera del catálogo, sin aplicar | Contraste focal de EFF01–EFF06 y revisión de alcance, independencia, ausencia de regresión y coste; aplicar únicamente en staging autorizado tras preflight |
+| LDT 0.2.0 | Conservar propuesta fuera del catálogo, no skill 46 | Contraste aislado LDT01–LDT12 según piloto y valor diferencial frente al catálogo base; elegir integrar, consolidar o retirar con evidencia |
+| F09.2 | Observación no mutante desbloqueada en su propio alcance, sin activación | Catálogo/estado efectivamente observables; integrar observación G02, no duplicar auditorías |
+| F11/F10/F12–F14 | Dependencias y condiciones vigentes | No adelantar activación, MCP propios, instalación ni release |
+
+### Control estático adicional ejecutado
+
+Patch de eficiencia blob 737320ea99e9cf12f304d9519d5dd1caea4895a0, recuperado de Git en la revisión de entrada. Reproducción textual estricta de 12 hunks en seis SKILL.md: comprobar rutas y encabezados old/new, coordenadas y tamaños old/new, contexto y eliminaciones exactas contra contenido recuperado, ausencia de solapamiento, 2 hunks por archivo, 2 líneas eliminadas de metadata y 4 añadidas por archivo, frontmatter restante idéntico tras normalizar solo versión/fecha. 6/6 y 12/12 PASS de reproducción; no se ejecutó git apply, no se escribieron skills candidatas en catálogo ni se evaluó runtime. No confundir prueba del mecanismo textual con validación semántica independiente o mejora medible.
+
+### Acción siguiente: G01 y G02 / F09.2
+
+Operador: usar checkout conocido y laboratorio ya autorizado. No crear otro. Comprobar raíz y estado de trabajo, revisión de auxiliar y ausencia de escritores en rutas protegidas. Usar el auxiliar de preflight existente conforme a [scripts/README](../scripts/README.md#f0811--verificación-local-no-mutante-010): `node scripts/Verificar-F08-Preflight.mjs --lab "RUTA_ABSOLUTA_DEL_WORKSPACE_AUTORIZADO"` y, si están verificadas, añadir `--cli` y `--desktop` con rutas absolutas reales a ejecutables empaquetados. No inferir desde PATH, no ejecutar binarios para esta comprobación, no pasar credenciales. Sin ambos binarios, observación incompleta (exit 2 si no hay diferencias; exit 1 si diferencia/bloqueo). Registrar identidad de fuente/copia, propiedad y límites por separado; el auxiliar no certifica ACL, extras, precedencia ni P1/P2. No restaurar o modificar si se observa deriva.
+
+En una sesión nueva Code del mismo laboratorio, ejecutar solo observación de capacidades expuestas y estado visible autorizado, integrando [G02](F08-GATE-RECONCILIATION.md) y [F09.2](../integration/mcp/F09-CAPABILITIES.md). No pedir a Code todos los SKILL.md, leer configuración privada, ejecutar comandos, delegar, instalar o conectar servidores en este primer recorrido. No repetir inventario anterior si hay evidencia vigente. Contrastar C01–C12 por capacidad, nombre exacto observable, mecanismo nativo/local/Desktop/MCP/plugin si sustentado, estado de conexión/exposición y permiso distinguibles, fuente visible y alternativa; declarar NOT_VERIFIED cuando falte evidencia. No afirmar efecto por presencia de herramienta. No realizar negativa de ask/deny en este inventario; si falta evidencia, usar después la prueba inocua condicionada a autorización y mecanismo nativo que establece G02. No resetear permisos ni eludir deny. Identificar modelo/runtime/raíz solo si se muestran, sin identificadores privados. Retorno compacto, sin logs, tokens ni argumentos sensibles. Code del host no debe recibir oráculos EFF/LDT de evaluador para el brazo autónomo.
+
+G03: una revisión transversal focal de esta decisión, matriz, puertas y evidencias existentes, separando procedencia de cada objeto y participación previa. G04: contraste EFF y LDT por separado, sujeto a autorización específica de staging y consumo; R/S general aplazada. No forzar estas actividades si faltan condiciones efectivas. Registrar brecha y continuar trabajo independiente desbloqueado.
+
+F08.12 conserva estado IN_PROGRESS; preparación documental A–D completada dentro de alcance, no promoción. No declarar 197 casos aprobados ni certificar las 45 por inventario. F09.2 es la siguiente acción operativa independiente, no sustituto del cierre F08. Mantener referencias y estados históricos; toda nueva revisión promovida requiere versión, identidad y revalidación de garantías afectadas.
