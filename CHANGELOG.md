@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.322.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.323.0 | Última modificación: 2026-12-03
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1156,3 +1156,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-03 — evidencia de smoke local Estancia
 - Calidad/roadmap: ocho pruebas básicas de navegador PASS_REPORTED por operador con capturas, límites de persistencia, conciliación simulada, compatibilidad y revisión explicitados. R6.2 evaluación visual habilitada en paralelo a pendientes R6.1-C; F08 y expansión del catálogo sin promoción. Sin modificar candidato, manifiesto, producto o permisos.
+
+
+## 2026-12-03 — candidato visual Estancia R6.2
+- Calidad/roadmap: evaluación estática reportada de Lumen y delta visual externo CSS, conservando HTML/JS, con análisis estático, servidor y aplicador de fixture comprobados. Regresión de navegador, controles geométricos, inspección y dictamen independiente pendientes. No modificar producto del operador, candidato fijo F08, skills, permisos ni manifiesto desde el repositorio.

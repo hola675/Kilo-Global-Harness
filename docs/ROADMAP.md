@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.200.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.201.0 | Última modificación: 2026-12-03
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,14 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08.11-R6.2 — Crystal World Premium Finish: candidato visual (2026-12-03)
+
+Evaluación estática de Lumen reportada por operador, con invocaciones de design-system, visual-ui-review y accessibility; Code consultó referencias. No se observó render ni se midieron contraste, foco, geometría o rendimiento en dicha intervención. Se preparó externamente un delta CSS de Estancia, versión de paquete 0.1.0, conservando byte a byte HTML y JavaScript de la muestra funcional previa, los contratos DOM y la lógica de IndexedDB. Luz, bisel, contacto, perfiles materiales, tarjetas, ajuste de identificadores largos, reflow y movimiento reducido son objetivos del delta, no resultados renderizados certificados.
+
+Controles del paquete externo: análisis sintáctico CSS y selectores PASS (336 reglas, 86 añadidas), identidad HTML/JS y sintaxis JavaScript PASS, autoprueba HTTP del verificador 0.1.1 PASS, aplicador focalizado sobre fixture Linux (preflight, copia exclusiva CSS, aplicación, reentrada y rechazo de deriva) PASS. ZIP verificado, sin publicar datos del operador ni incorporar producto al repositorio. Regresión S01–S08 y cuatro controles visuales complementarios V01–V04 preparados, NOT_RUN sobre el nuevo delta en navegador; inspección visual humana, contraste efectivo, teclado, movimiento, zoom, coste, targets 61/120 y revisión independiente pendientes. V01–V04 son controles de esta muestra, no sustituyen los IDs canónicos F08 ni el contrato CQ/U. La prueba histórica del smoke no se transfiere automáticamente al nuevo CSS. Aplicación local condicionada a aceptación de la muestra, con copia recuperable y sin escritores simultáneos.
+
+F08.11 sigue en curso; R6.3 podrá avanzar al resolver o registrar límites del contraste visual sin repetir diagnóstico. Mantener expansionHold, catálogo de 45 y manifiesto base; F09.2 pendiente. No atribuir el trabajo externo de implementación al especialista nativo.
 
 ## F08.11 — Estancia: contraste funcional focalizado (2026-12-03)
 
