@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.199.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.200.0 | Última modificación: 2026-12-03
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,12 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08.11 — Estancia: contraste funcional focalizado (2026-12-03)
+
+Evidencia aportada por operador: verificador local Estancia Smoke 0.1.0, Windows, navegador con UA Chrome 157, origen HTTP loopback de TEST, ocho casos PASS reportados (arranque, confirmación, rechazo, dos incertidumbres, recarga, conciliación independiente, replay/conflicto y selección de perfiles). Capturas del operador corroboran presentación de estados de simulación y resolución independiente. Previo control externo de sintaxis detectó defecto en app.js tras revisión estática; corrección mínima y comprobación de sintaxis reportadas. No trasladar PASS del smoke a cobertura completa de U01/U03, a F08.11, a revisión independiente formal ni a la habilidad nueva. No publicar capturas, rutas personales, datos de sesión o logs crudos. Fuente candidata fijada e inventario de 45 intactos.
+
+R6.1-C smoke básico PASS_REPORTED; concurrencia entre pestañas, fallos de almacenamiento, volumen superior a 1000 operaciones, accesibilidad renderizada y targets Chromium 61/120 pendientes. R6.2 puede avanzar en la misma muestra, con revisión visual focalizada antes de cambios y sin repetir preparación: identificar jerarquía de material, luz, profundidad, contraste, densidad, identificadores visibles, perfiles, reflow, foco y movimiento. Preservar estado/datos y comportamiento funcional; si hay delta, fijar objeto y revalidar regresiones afectadas. No confundir evidencia de selección de perfiles con calidad visual o rendimiento. F08.12 tratará la omisión del control sintáctico temprano y coste de coordinación con evidencia diferencial; F09.2 observación host continúa pendiente. Estados estructurados históricos del manifiesto no se promueven por este reporte.
 
 ## F09.1 — Preparación en paralelo (2026-12-03)
 

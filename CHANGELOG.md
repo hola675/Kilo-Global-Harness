@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.321.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.322.0 | Última modificación: 2026-12-03
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1152,3 +1152,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-03 — F09.1 inventario y priorización documental
 - Integración/roadmap: preparación F09 en paralelo, 12 capacidades y 10 controles de piloto propuestos; fuentes oficiales fijadas, nativo primero, DEV/TEST y límites de permisos, sin servidores activados. F09.2–F09.4 pendientes; preservados F08 y manifiesto base, sin certificación ni instalación.
+
+
+## 2026-12-03 — evidencia de smoke local Estancia
+- Calidad/roadmap: ocho pruebas básicas de navegador PASS_REPORTED por operador con capturas, límites de persistencia, conciliación simulada, compatibilidad y revisión explicitados. R6.2 evaluación visual habilitada en paralelo a pendientes R6.1-C; F08 y expansión del catálogo sin promoción. Sin modificar candidato, manifiesto, producto o permisos.
