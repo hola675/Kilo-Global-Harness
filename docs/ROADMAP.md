@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.205.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.206.0 | Última modificación: 2026-12-04
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08.12-A — Optimización operativa: delta preparado (2026-12-04)
+
+[Propuesta de eficiencia](proposals/f08-efficiency/README.md) 0.1.0 y patch reproducible por anclas de fuente: contraste focal de nueve skills, seis deltas propuestos (contrato, coordinación, implementación, selección de pruebas, oráculos y revisión). Routing, recuperación de contexto y optimización de recursos preservados por cobertura existente. Controles baratos tempranos, presupuesto contextual, no sondeos por demora, preflight proporcional, preservación de FAIL ante cambio de oráculo y agrupación de hallazgos. EFF01–EFF06 NOT_RUN, contraste independiente y ahorro medido pendientes. Patch fuera del catálogo, no aplicado; no cambia las 45 skills, manifiesto, perfiles, permisos, fuente fija ni expansionHold. F08.12-B prioriza brechas no compensables y evidencia vigente; preparación F09 sigue en paralelo.
 
 ## F08.11-R6.5 y comienzo de F08.12 — Consolidación (2026-12-04)
 

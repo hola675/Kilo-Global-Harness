@@ -1,0 +1,114 @@
+diff --git a/team/skills/team-task-contract/SKILL.md b/team/skills/team-task-contract/SKILL.md
+--- a/team/skills/team-task-contract/SKILL.md
++++ b/team/skills/team-task-contract/SKILL.md
+@@ -3,6 +3,6 @@
+ description: "Prepara y valida el contrato de una tarea delegada por Code: objetivo, entradas, alcance, autonomía, aceptación y retorno verificable. Usar antes de despachar una tarea no trivial o corregir un handoff incompleto. No cargar para trabajo directo ni para gestionar el orden o estado de ejecución."
+ metadata:
+-  version: "0.3.0"
+-  last_modified: "2026-11-29"
++  version: "0.3.1"
++  last_modified: "2026-12-04"
+ ---
+ 
+@@ -27,4 +27,6 @@
+ No despachar si faltan entradas esenciales, criterios materiales, dueño de escritura inequívoco o capacidad efectiva; corregir contrato o dejar bloqueada la unidad. Si falta detalle no esencial, usar supuesto explícito reversible y verificarlo. Para revisión independiente entregar objeto real (diff, revisión, diseño o texto) e invariantes; el objeto debe mantenerse estable durante el contraste o el retorno identificará su versión y el delta pendiente.
+ 
++En encargos de coste material, acordar antes del despacho un presupuesto operativo proporcional (unidades de trabajo, límites del operador y condiciones de parada observables; tiempo/llamadas solo cuando disponibles). Distinguir resultado obligatorio, trabajo opcional y criterio de retorno parcial. No convertir el presupuesto en autorización ni límite artificial del motor. Si se agota o una entrada no permite progresar, devolver evidencia vigente, pendiente concreto y siguiente acción segura; Code decide ampliar, reagrupar o detener. No omitir garantías ni repetir el encargo por rutina.
++
+ ## 3. Ejecución dentro del contrato
+ El especialista verifica su entrada, ejecuta su alcance y comprueba su propio resultado; no repite investigación conocida ni convoca otro revisor. Si descubre cambios ajenos, conserva esos cambios y no los atribuye a su trabajo. No altera archivos fuera del alcance aunque pueda hacerlo técnicamente. Comunica a Code una discrepancia material con referencia, evidencia y alternativa; puede continuar partes independientes y autorizadas. Si falta una capacidad, usar solo alternativa autorizada con la misma garantía o devolver bloqueo. La devolución de contexto no implica consultar directamente al usuario desde un hijo; Code resuelve o solicita autorización.
+diff --git a/team/skills/team-coordination/SKILL.md b/team/skills/team-coordination/SKILL.md
+--- a/team/skills/team-coordination/SKILL.md
++++ b/team/skills/team-coordination/SKILL.md
+@@ -3,6 +3,6 @@
+ description: "Coordina tareas delegadas concurrentes o dependientes: libera trabajo listo, protege recursos compartidos, procesa resultados y mensajes nativos y recupera fallos selectivos. Usar al ejecutar misiones N3/N4 o ante conflictos, bloqueos y retornos materiales. No cargar para trabajo directo ni delegación aislada sin necesidad de coordinación."
+ metadata:
+-  version: "0.4.1"
+-  last_modified: "2026-12-02"
++  version: "0.4.2"
++  last_modified: "2026-12-04"
+ ---
+ 
+@@ -28,4 +28,6 @@
+ No hacer polling, sleeps, preguntas de progreso ni relanzar por demora. Si no hay labor independiente, ceder al mecanismo nativo sin declarar cierre. Una notificación ausente o unknown no demuestra fallo o inactividad; consultar evidencia pertinente una vez cuando contradicción afecte una decisión, nunca en bucle. Si no hay prueba de cese del escritor, mantener exclusividad y bloquear solo el alcance en conflicto. La recuperación de contexto/reinicio queda fuera de esta skill salvo preservar referencias mínimas.
+ 
++Para una decisión material, reutilizar la última observación vigente; otra consulta exige un evento, cambio de condiciones o contradicción nueva que pueda alterar la decisión. Si la espera no permite trabajo útil, conservar estado y ceder al mecanismo nativo autorizado; no inventar bloqueo, actividad o cese por duración. Ante timeout confirmado, registrar salida y efectos, aislar la condición que lo produjo y replanificar solo la unidad afectada conforme a las garantías de recuperación. No ampliar automáticamente presupuesto, sondear ni iniciar otro escritor.
++
+ ## 4. Swarm: comunicación material
+ Si board_post/board_read están expuestos y autorizados, usar el tablero de la raíz correspondiente para hallazgos que cambien decisiones, dependencias o riesgos, no para narrar avances ni llevar un segundo estado. Identificar destinatarios conocidos; ALL solo si afecta al equipo completo. Usar tipos nativos INFO, ASK, RESULT, HOLD, VETO según esquema real: contexto/corrección, consulta, resultado candidato con evidencia, advertencia de espera, riesgo material. No inventar tipos. Indicar tarea, objeto/revisión, efecto y acción solicitada, sin secretos; usar reply_to para corregir o resolver aviso. Un aviso HOLD/VETO no es lock, orden, cancelación ni nueva autorización. Code decide la acción y resuelve contradicciones; respetar revisión independiente sin contaminarla con conclusiones del autor.
+diff --git a/team/skills/implementation-discipline/SKILL.md b/team/skills/implementation-discipline/SKILL.md
+--- a/team/skills/implementation-discipline/SKILL.md
++++ b/team/skills/implementation-discipline/SKILL.md
+@@ -3,6 +3,6 @@
+ description: "Implementa cambios de software completos, incrementales y mantenibles: inspecciona el flujo real, reutiliza capacidades, protege cambios ajenos, elimina duplicación justificada y verifica el delta. Usar al construir o modificar comportamiento no trivial, refactorizar o retirar código. No cargar para lectura, diseño sin implementación o ediciones triviales inequívocas."
+ metadata:
+-  version: "0.3.0"
+-  last_modified: "2026-11-28"
++  version: "0.3.1"
++  last_modified: "2026-12-04"
+ ---
+ 
+@@ -32,4 +32,6 @@
+ 
+ ## 5. Verificar el incremento y entregar
++Para cada cambio material en un artefacto ejecutable o de configuración interpretada, antes de entregar a un consumidor o solicitar revisión amplia, efectuar el control determinista básico más barato aplicable (parser/sintaxis, validación de formato, tipos o compilación incremental según el stack y el riesgo). Agrupar archivos del mismo incremento si el control conserva atribución de fallos. Corregir el error básico antes de escalar a pruebas más costosas; no interpretar que este control acredita comportamiento. Si la capacidad o autorización falta, devolver el estado explícito NOT_RUN/BLOCKED del control y no presentar el artefacto como ejecutable validado. No eludir permisos; una modificación material posterior invalida la comprobación afectada.
++
+ Después de cada incremento material, ejecutar la comprobación de menor coste que realmente cubra el criterio (prueba focalizada, tipos, lint, build, comprobación de contrato o integración según corresponda). Confirmar resultado, ámbito, casos ejecutados y entorno; cero casos, omitidos, mocks o salida incompleta no prueban comportamiento real. Ampliar al flujo dependiente y garantías transversales por impacto/riesgo, cambios compartidos, selección incierta o puerta de release. Reusar evidencia vigente vinculada al objeto, dependencias, criterio y entorno; no ejecutar suite completa por cada edición ni repetir prueba válida por rutina. No modificar aserciones para ocultar defecto; actualizar solo ante cambio de contrato autorizado o equivalencia de cobertura. No ocultar fallos observados, incluso previos.
+ Inspeccionar diff final y archivos nuevos/retirados en alcance; comprobar consumidores, referencias, errores y cambios ajenos según necesidad, sin atribuir integridad de archivos no rastreados a git diff. Verificar que requisitos obligatorios tienen implementación real y evidencia o estado pendiente. Si alguna garantía no se puede ejecutar, entregar resultado parcial con razón y riesgo, no PASS. Mantener código utilizable en alcance acordado o declarar limitación explícita. Devolver a Code archivos, decisiones, criterios y evidencia, pruebas no ejecutadas y bloqueos mediante contrato existente; no generar informe obligatorio ni autoaprobar revisión independiente. Commit, merge, instalación y publicación siguen reglas vigentes de Git/proyecto, no son efectos automáticos de esta skill.
+diff --git a/team/skills/focused-testing/SKILL.md b/team/skills/focused-testing/SKILL.md
+--- a/team/skills/focused-testing/SKILL.md
++++ b/team/skills/focused-testing/SKILL.md
+@@ -3,6 +3,6 @@
+ description: "Establece y mantiene la línea base de calidad desde el primer trabajo material en proyectos nuevos o existentes; audita y optimiza pruebas, conserva garantías y verifica cambios por impacto y evidencia vigente. Usar ante adopción sin marcador válido, pendientes o cambios materiales del sistema de calidad, selección/evolución no trivial de pruebas, redundancia, regresión, revisión o release. No cargar para consultas, comprobación conocida suficiente con línea base vigente ni auditorías repetidas por sesión."
+ metadata:
+-  version: "0.3.0"
+-  last_modified: "2026-11-28"
++  version: "0.3.1"
++  last_modified: "2026-12-04"
+ ---
+ 
+@@ -34,4 +34,6 @@
+ Ejecutar en paralelo solo pruebas con fixtures, datos, puertos, cachés, archivos generados y recursos aislados; ajustar concurrencia a evidencia de host y runner. Evitar saturación o duplicación de tareas entre Code, constructor y Veritas. No añadir sleeps/polling ni desactivar seguridad. Inspeccionar comandos antes de usar y evitar efectos externos no autorizados.
+ 
++Acotar preflight y selección al objeto, rutas y dependencias realmente necesarios, incluidos padres, propiedad, destinos, escritores y fronteras de seguridad cuando sean materiales; no recorrer árboles completos por comodidad. Ante timeout o contención, conservar salida y separar fallo de infraestructura de fallo de criterio; comprobar si existe una alternativa focal que mantenga todas las garantías antes de reejecutar. No reducir alcance de seguridad, ocultar casos ni declarar PASS parcial como completo para ahorrar tiempo. Medir ahorro solo con condiciones equivalentes.
++
+ ## 5. Comparación y aceptación
+ Comparar referencia y resultado posterior con misma selección semántica de garantías, entorno/versiones y condiciones equivalentes. Medir total real, casos, fallos, omisiones, duración, recursos y estabilidad cuando observables. Menor cantidad de casos no equivale a mayor calidad ni ahorro; si se comparan niveles distintos, justificar equivalencia y cobertura complementaria. No fijar porcentaje objetivo universal; declarar mejora medida, no estimada como hecho. Mantener optimización solo si preserva o mejora garantías, estabilidad y mantenibilidad sin saltarse puertas. Si no hay reducción segura, conservar sistema y registrar ausencia de cambio justificada.
+diff --git a/team/skills/test-automation/SKILL.md b/team/skills/test-automation/SKILL.md
+--- a/team/skills/test-automation/SKILL.md
++++ b/team/skills/test-automation/SKILL.md
+@@ -3,6 +3,6 @@
+ description: "Diseña y evalúa pruebas automatizadas discriminantes: oráculos, fixtures, límites de unidad/contrato/integración/E2E, negativos, concurrencia, flakiness, regresiones y compatibilidad. Usar para diseñar estrategia material de pruebas, crear/cambiar pruebas o evaluar su sensibilidad. No cargar para ejecutar una comprobación conocida, auditar globalmente la suite (focused-testing), revisar código sin brecha de pruebas o seleccionar infraestructura CI."
+ metadata:
+-  version: "0.7.1"
+-  last_modified: "2026-11-30"
++  version: "0.7.2"
++  last_modified: "2026-12-04"
+ ---
+ 
+@@ -24,4 +24,6 @@
+ Cuando viable reproducir defecto conocido en base o fixture aislado autorizado y verificar corrección con el mismo oráculo; un fallo de sintaxis/infraestructura no demuestra que la aserción detecte la causa. No revertir cambios ajenos ni borrar producto para forzar red. Considerar mutación focalizada, propiedades o fuzzing defensivo acotado solo si aportan evidencia y herramienta/entorno autorizados; no mutar objeto protegido ni probar producción. Si el oráculo no distingue una variante inválida, devolver propuesta de corrección y no declarar garantía acreditada. Un test verde, cobertura de líneas o snapshot actualizado no bastan. Ante flaky investigar condiciones, no repetir hasta verde ni relajar expectativa; registrar primer fallo y reproducción.
+ 
++Si una ejecución revela que el oráculo podría estar equivocado, preservar versión, entrada y resultado originales (incluido FAIL), sin convertirlo retrospectivamente en PASS. Elevar la discrepancia a Code con requisito previo y explicación comprobable; cuando sea material, exigir contraste independiente del criterio corregido antes de usarlo como evidencia de aceptación. Versionar el nuevo oráculo, fijar esperado antes de reejecutar, comprobar sensibilidad cuando corresponda y declarar ambas ejecuciones y la razón del cambio. El escritor autorizado modifica la prueba; el revisor no la edita. No cambiar un criterio por la salida observada ni perder cobertura única.
++
+ ## 5. Verificar y entregar
+ Comprobar descubrimiento, casos seleccionados/ejecutados/omitidos, resultado y efectos; cero casos, timeout, skip o xfail no equivalen a PASS de criterio obligatorio. Separar diseño, análisis estático, simulación y ejecución real. Entregar a Code garantías, oráculos, rutas, propuesta de escritor, comandos autorizados realmente ejecutados, versión, fixture y resultados PASS/FAIL/BLOCKED/NOT_RUN por criterio (NOT_VERIFIED si el método no acredita la garantía y N/A justificado sin contar como PASS), límites y regresiones. Reutilizar evidencia vigente según focused-testing; no duplicar quality-baseline.json ni alterar marcador como revisor. Code acepta.
+diff --git a/team/skills/code-review/SKILL.md b/team/skills/code-review/SKILL.md
+--- a/team/skills/code-review/SKILL.md
++++ b/team/skills/code-review/SKILL.md
+@@ -3,6 +3,6 @@
+ description: "Revisa código y deltas de forma independiente o como autoinspección explícita: requisitos, invariantes, diseño, contratos, consumidores, mantenibilidad, regresiones y evidencia. Usar ante revisión material de cambios, aceptación técnica, fiabilidad y gobernanza de calidad o hallazgos que requieren revalidación. No cargar para implementar correcciones, diagnóstico sin objeto estable, revisión visual especializada, auditoría de seguridad exclusiva ni cambios triviales con evidencia suficiente."
+ metadata:
+-  version: "0.5.1"
+-  last_modified: "2026-12-01"
++  version: "0.5.2"
++  last_modified: "2026-12-04"
+ ---
+ 
+@@ -24,4 +24,6 @@
+ Por cada hallazgo: revisión, ruta y rango verificable, requisito o invariante, condición realista, evidencia, consecuencia y criterio mínimo de corrección. Clasificar bloqueante, defecto no bloqueante según política/riesgo, incertidumbre y sugerencia; no inventar severidad por preferencia. No exigir cambios preexistentes ajenos salvo dependencia material de aceptación. Agrupar causas comunes sin duplicar; no llenar informe de trivialidades. Si no hay defectos materiales, decirlo dentro del alcance, no afirmar ausencia universal. No proporcionar secretos o payloads sensibles en evidencias.
+ 
++Entregar juntos los hallazgos materiales disponibles sobre la revisión estable, agrupados por causa y garantía, distinguiendo bloqueantes, no bloqueantes según política y mejoras fuera de alcance. No reservar hallazgos para rondas sucesivas ni prolongar la revisión por preferencias. Code decide correcciones y pendientes sin aceptar riesgos reservados al operador. Si aparece evidencia material nueva, comunicarla aunque se hubiera cerrado un lote; no silenciarla para cumplir presupuesto. La corrección posterior exige nueva identidad y revalidación del delta, no repetir toda la auditoría salvo dependencia o invalidación demostrada.
++
+ ## 5. Revalidar y entregar
+ Code devuelve defecto al constructor, confirma escritor liberado y fija nueva identidad; revisar corrección y dependencias afectadas, conservar evidencia previa válida. No autocorregir por shell ni reiniciar revisión completa salvo invalidación material. Entregar a Code alcance, hallazgos priorizados, evidencias, pruebas ejecutadas/no ejecutadas/reutilizadas, dictamen por criterio, riesgos y limitaciones, archivos modificados ninguno cuando revisor. PASS solo para criterio demostrado, favorable estático solo para alcance estático. Code acepta; no fusionar, publicar ni activar por dictamen.
