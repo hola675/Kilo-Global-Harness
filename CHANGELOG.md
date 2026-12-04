@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.325.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.326.0 | Última modificación: 2026-12-04
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1168,3 +1168,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-03 — contraste de datos R6.3
 - Calidad/roadmap: suite SQLite 18/18 y sintaxis 4/4 PASS_REPORTED, persistencia y recuperación sintéticas, revisión focal independiente y límites explícitos. Marcador PARTIAL, ajuste de oráculo posterior y timeout conservados; coste de coordinación pendiente de análisis. R6.4 habilitada en alcance focalizado; sin promoción de catálogo, instalación ni modificación del manifiesto.
+
+
+## 2026-12-04 — contraste de plataforma R6.4
+- Calidad/roadmap: parser PowerShell y suite sintética 15/15 PASS_REPORTED, ZIP, simulación, actualización/recuperación y conservación de datos; revisión focal, marcador PARTIAL y límites de plataforma/eficiencia explícitos. R6.5 habilitada en alcance acotado. Sin promoción de catálogo, cambios de permisos, instalación ni modificación de manifiesto.
