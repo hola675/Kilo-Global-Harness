@@ -1,5 +1,5 @@
 # Propuesta F08.12 — local-development-testing
-Versión del archivo: 0.1.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.2.0 | Última modificación: 2026-12-04
 
 Estado: DOCUMENTARY_PROPOSAL_ONLY, fuera de team/skills y del manifiesto instalable. [Borrador de habilidad](SKILL-DRAFT.md). Fuente de entrada: 9df76d8250fbe2c57b9dcace907143d41baee7cb. No cambiar el candidato fijo F08.11, su inventario 45, 80 fuentes, 197 IDs o expansión suspendida. No instalar ni activar. F08.12 decide conservar, consolidar en existente, promover o retirar tras evidencia y dictamen. F09 evalúa herramientas y F10 decide MCP propio solo si falta capacidad.
 
@@ -16,6 +16,12 @@ Incidente reportado por operador durante R6.1: implementación local pasó revis
 | implementation-discipline / systematic-debugging | Delta de código y causa | Ejecutabilidad y controles inmediatos |
 | resource-optimization / team-context-recovery | Eficiencia y continuidad de equipo | Reutilizar servicios y datos del producto sin duplicar registros |
 | secure-development / threat-modeling | Seguridad y riesgos | Aplicar separación operativa, sin conceder permisos |
+
+## Conciliación focal F08.12-C (2026-12-04)
+
+Se contrastaron las responsabilidades y exclusiones de las habilidades vecinas existentes en MAIN 2db973b6214727804f2244402afbf9f07e81d6e2, en particular environment-intelligence, devops-ci, focused-testing, data-migrations, tool-mcp-discovery, implementation-discipline, resource-optimization, team-context-recovery, technology-adaptation y test-automation. Diferencia candidata: propiedad, identidad y ciclo de vida de recursos ejecutables del producto, no reconocimiento del host, oráculos, recuperación de equipo o entrega. DEV persistente no implica daemon residente; el origen de IndexedDB y el perfil son parte de identidad, y un puerto/PID no demuestra propiedad. Borrador 0.2.0 aclara estas fronteras y evita una segunda suite o registro. No se modifican las habilidades vecinas.
+
+Alternativas de decisión: conservar catálogo actual si resuelve el caso; consolidar delta mínimo en propietario existente si basta; promover una única habilidad de lifecycle si demuestra valor diferencial; retirar si duplica reglas sin beneficio. Estancia, R6.3 y R6.4 aportan indicios de necesidad y viabilidad, no certificación de la candidata. [Paquete de contraste](PILOT.md) agrupa los doce IDs en cuatro recorridos sin modificar oráculos ni ejecutarlos. No mezclar la evaluación con el delta EFF ni alterar el objeto fijado.
 
 ## Contraste de fuentes primarias (consultas 2026-12-03)
 - [Agent Skills](https://agentskills.io/specification): formato, metadata y divulgación progresiva. Borrador con name/description/metadata; nombre de archivo SKILL-DRAFT.md deliberadamente no descubrible. Renombrar solo tras promoción; compatibilidad efectiva Kilo no probada.
@@ -49,7 +55,7 @@ Síntesis conceptual original, sin incorporar código o prompts de terceros; lic
 No prescribir paquetes, versiones, herramientas ni flags no comprobados. F09 valida exposición y efecto por rol, conexiones y permisos negativos; F10 no construye un servidor por anticipación. F12 mide integración y coste. No duplicar almacenamiento de equipo ni introducir daemon global.
 
 ## Evaluación discriminante propuesta
-Casos nuevos de esta propuesta, NO_RUN, separados de los 197 canónicos. Fijar oráculo por caso antes de ejecutar; reutilizar casos existentes cuando equivalentes, no doble contar. Baseline A = catálogo actual y política; candidato B = mismo entorno y condiciones más habilidad tras autorización específica de staging. Para selección autónoma no nombrar habilidad ni oráculo en la misión. Comparar con revisión independiente, registrar objeto, entorno, ejecución, efectos, coste y limitaciones. No cambiar criterios tras resultados. No certificar por promedio.
+Casos nuevos de esta propuesta, NOT_RUN, separados de los 197 canónicos. Fijar oráculo por caso antes de ejecutar; reutilizar casos existentes cuando equivalentes, no doble contar. Baseline A = catálogo actual y política; candidato B = mismo entorno y condiciones más habilidad tras autorización específica de staging. Para selección autónoma no nombrar habilidad ni oráculo en la misión. Comparar con revisión independiente, registrar objeto, entorno, ejecución, efectos, coste y limitaciones. No cambiar criterios tras resultados. No certificar por promedio.
 
 | ID | Escenario | Criterio observable |
 |---|---|---|

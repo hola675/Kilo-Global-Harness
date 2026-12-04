@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.207.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.208.0 | Última modificación: 2026-12-04
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08.12-C — Entornos locales persistentes: contraste preparado (2026-12-04)
+
+[Candidata local-development-testing](proposals/local-development-testing/SKILL-DRAFT.md) 0.2.0 y [evaluación](proposals/local-development-testing/EVALUATION.md) 0.2.0: conciliación focal de responsabilidades de diez habilidades vecinas, identidad de origen/almacén DEV, propiedad y salud del proceso, lifecycle bajo demanda y separación de oráculos/estado del equipo. [Paquete piloto](proposals/local-development-testing/PILOT.md) 0.1.0 agrupa LDT01–LDT12 en cuatro recorridos, con contraste aislado frente a catálogo vigente, sin mezclar EFF, sin crear laboratorio ni instalar. 12/12 IDs contrastados documentalmente, ejecución diferencial e independencia NOT_RUN; evidencia histórica no transferida. Promoción, consolidación o retirada condicionadas a valor diferencial, puertas obligatorias y revisión. Mantener 45 skills, fuente fija, manifiesto y expansionHold. G01/G02/G03 pendientes en host; F08.12-D decisión preliminar puede preparar síntesis sin cerrar garantías ni activar. F09.2 pendiente.
 
 ## F08.12-B — Reconciliación de garantías: fuente verificada (2026-12-04)
 

@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.329.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.330.0 | Última modificación: 2026-12-04
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1184,3 +1184,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-04 — F08.12-B reconciliación de garantías
 - Calidad: fuente protegida 80/80, contratos 6/6 e IDs 197/197 contrastados; plan residual G01–G04, sin cierre integral de puertas, sin cambios de catálogo, manifiesto, permisos o instalación.
+
+
+## 2026-12-04 — F08.12-C contraste de entornos locales
+- Skills: borrador LDT y evaluación 0.2.0, piloto 0.1.0; identidad DEV/TEST, fronteras, cuatro recorridos y doce criterios preservados, comparación NOT_RUN. Sin promoción, instalación, cambios de permisos, catálogo o manifiesto.
