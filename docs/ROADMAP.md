@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.204.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.205.0 | Última modificación: 2026-12-04
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,12 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08.11-R6.5 y comienzo de F08.12 — Consolidación (2026-12-04)
+
+Informe del operador R6.5: decisión de mantener pendiente la migración irreversible y no reemitir operación incierta; distingue respaldo de vigencia desconocida, autoridad local/externa, restauración aislada y corte autorizado. Dos delegaciones iniciales (datos/backend) y una revisión focalizada de seguridad; critical-reasoning y decision-intelligence invocadas según informe, otras habilidades reutilizadas sin acreditar nueva invocación. Sin escritura ni ejecución; no acredita investigación externa, Faro/Ágora, migración real ni ahorro de tiempo medido. Cierre operativo limitado de la misión. Las cinco familias se recorrieron, no se certificaron íntegramente.
+
+[F08.12 — matriz inicial](../tests/F08-CONSOLIDATION.md) 0.1.0: 80 disposiciones con evidencia parcial relacionada y 117 pendientes de contraste, 197/197 identificadores canónicos inventariados; ningún nuevo PASS canónico atribuido. P1–P6 y AUD01/AUD02/AUD07 pendientes de cierre integral; F08.11 mantiene brechas abiertas. F08.12 inicia triaje documental en paralelo a dichas brechas, sin aceptación. Priorizar controles no compensables, eficiencia, revisión independiente y evaluación diferencial de local-development-testing. No repetir pruebas por cuota, ni ampliar catálogo, modificar candidato fijo, manifiesto, permisos o instalación. F09.2 continúa pendiente.
 
 ## F08.11-R6.4 — Plataforma, distribución y recuperación: contraste focalizado (2026-12-04)
 

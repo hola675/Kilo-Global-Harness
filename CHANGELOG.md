@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.326.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.327.0 | Última modificación: 2026-12-04
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1172,3 +1172,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-04 — contraste de plataforma R6.4
 - Calidad/roadmap: parser PowerShell y suite sintética 15/15 PASS_REPORTED, ZIP, simulación, actualización/recuperación y conservación de datos; revisión focal, marcador PARTIAL y límites de plataforma/eficiencia explícitos. R6.5 habilitada en alcance acotado. Sin promoción de catálogo, cambios de permisos, instalación ni modificación de manifiesto.
+
+
+## 2026-12-04 — inicio de consolidación F08.12
+- Calidad/roadmap: R6.5 decisión e incertidumbre, revisión focal reportada; matriz inicial de 197 disposiciones con evidencia parcial o pendiente, P1–P6 y auditorías abiertas. Optimización y candidata local-development-testing condicionadas a contraste. No se altera catálogo, fuente fija, manifiesto ni permisos.
