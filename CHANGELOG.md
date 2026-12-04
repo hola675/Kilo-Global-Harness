@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.324.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.325.0 | Última modificación: 2026-12-03
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1164,3 +1164,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-03 — contraste visual y funcional R6.2-C
 - Calidad/roadmap: S01–S08 y V01–V04 PASS_REPORTED en Windows/Chrome 157; inspección estética favorable de capturas, limitaciones de accesibilidad, rendimiento, targets y aplicación local explícitas. R6.3 habilitada en alcance independiente; F08.11, expansión y manifiesto sin promoción.
+
+
+## 2026-12-03 — contraste de datos R6.3
+- Calidad/roadmap: suite SQLite 18/18 y sintaxis 4/4 PASS_REPORTED, persistencia y recuperación sintéticas, revisión focal independiente y límites explícitos. Marcador PARTIAL, ajuste de oráculo posterior y timeout conservados; coste de coordinación pendiente de análisis. R6.4 habilitada en alcance focalizado; sin promoción de catálogo, instalación ni modificación del manifiesto.
