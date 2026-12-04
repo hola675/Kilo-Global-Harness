@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.201.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.202.0 | Última modificación: 2026-12-03
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,12 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08.11-R6.2-C — Contraste visual y regresión de Estancia (2026-12-03)
+
+Operador aporta salida de verificador 0.1.1 en Windows, UA Chrome 157, origen HTTP loopback de TEST: S01–S08 PASS y V01–V04 PASS (materiales, reflow, diálogo/foco programático y datos intactos). Total 12 controles PASS_REPORTED sobre la muestra refinada, no 20 al duplicar la salida S. Capturas aportadas permiten apreciar luz ambiental, separación de planos, biseles, relieve, tarjetas separadas y estados textuales; el identificador largo conserva peso visual. Inspección estética favorable de las vistas aportadas, no medición de contraste compuesto ni revisión independiente integral. reducedMotion=false en reporte; teclado real, zoom, movimiento reducido, rendimiento y Chromium 61/120 NOT_VERIFIED. No acreditar aplicación del CSS al laboratorio activo sin salida del aplicador; el test fue sobre la copia de prueba. No publicar capturas, rutas, puertos ni transcripciones.
+
+Cierre limitado del contraste básico R6.2-C; no PASS integral de U02/U04–U07/U09 ni CQ01–CQ09, ni transferencia de resultados a otras marcas o dispositivos. R6.1 conserva pendientes de concurrencia, fallos de almacenamiento y volumen. R6.3 datos y servicios: avanzar con fixture sintético aislado y persistente dentro del laboratorio autorizado, motor real local disponible (SQLite candidato, no dependencia impuesta), identidad y autoridad explícitas, migración, recuperación en destino separado, deduplicación y efectos inciertos; fijar oráculos antes de ejecutar, escritor único, controles baratos inmediatos y revisión independiente. Selección autónoma sin nombres de habilidades ni solución prescrita; contrastar D01/D02/D04–D07/D10/D12/D13 y AB02/AB04–AB06 solo por garantías efectivamente observadas. No añadir replicación si no se requiere; D08/D09 y restantes mantienen disposición pendiente según alcance. No tocar Estancia ni fuentes protegidas. Sin cambios de catálogo, permisos, manifiesto ni activación; F09.2 sigue pendiente.
 
 ## F08.11-R6.2 — Crystal World Premium Finish: candidato visual (2026-12-03)
 

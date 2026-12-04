@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.323.0 | Última modificación: 2026-12-03
+Versión del archivo: 0.324.0 | Última modificación: 2026-12-03
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1160,3 +1160,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-03 — candidato visual Estancia R6.2
 - Calidad/roadmap: evaluación estática reportada de Lumen y delta visual externo CSS, conservando HTML/JS, con análisis estático, servidor y aplicador de fixture comprobados. Regresión de navegador, controles geométricos, inspección y dictamen independiente pendientes. No modificar producto del operador, candidato fijo F08, skills, permisos ni manifiesto desde el repositorio.
+
+
+## 2026-12-03 — contraste visual y funcional R6.2-C
+- Calidad/roadmap: S01–S08 y V01–V04 PASS_REPORTED en Windows/Chrome 157; inspección estética favorable de capturas, limitaciones de accesibilidad, rendimiento, targets y aplicación local explícitas. R6.3 habilitada en alcance independiente; F08.11, expansión y manifiesto sin promoción.
