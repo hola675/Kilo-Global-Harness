@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.206.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.207.0 | Última modificación: 2026-12-04
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08.12-B — Reconciliación de garantías: fuente verificada (2026-12-04)
+
+[Plan de reconciliación](../tests/F08-GATE-RECONCILIATION.md) 0.1.0: contraste remoto real de árboles completos, 80/80 fuentes protegidas (path/blob/modo), 6/6 contratos, 197/197 IDs, 45 skills, 24 referencias y nueve perfiles. Sin discrepancias de fuente; P1–P6 y AUD01/AUD02/AUD07 conservan pendientes de host, semántica e independencia. Cuatro recorridos residuales G01–G04 propuestos, reutilización de evidencia y negativa inocua condicionada a permiso efectivo; no resetear políticas, crear laboratorio o repetir auditorías por cuota. F08.12-C puede prepararse documentalmente en paralelo; promoción EFF/LDT y activación pendientes. Manifiesto, catálogo y expansionHold intactos.
 
 ## F08.12-A — Optimización operativa: delta preparado (2026-12-04)
 

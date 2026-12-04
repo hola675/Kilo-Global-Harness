@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.328.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.329.0 | Última modificación: 2026-12-04
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1180,3 +1180,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-04 — F08.12-A delta mínimo de eficiencia
 - Calidad/skills: propuesta fuera de catálogo con seis deltas verificables por anclas y seis controles EFF pendientes; nueve skills contrastadas focalmente, tres sin cambios. No se aplica patch, altera fuente fija, manifiesto, permisos o catálogo; revisión independiente, comparación y promoción pendientes.
+
+
+## 2026-12-04 — F08.12-B reconciliación de garantías
+- Calidad: fuente protegida 80/80, contratos 6/6 e IDs 197/197 contrastados; plan residual G01–G04, sin cierre integral de puertas, sin cambios de catálogo, manifiesto, permisos o instalación.
