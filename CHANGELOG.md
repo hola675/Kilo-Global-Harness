@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.334.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.335.0 | Última modificación: 2026-12-04
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1204,3 +1204,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-04 — F09.3-B selección de navegador
 - MCP: brecha de automatización reportada, candidato Playwright v0.0.86 y preflight documentado; dependencias alpha y límites de cliente/registro explícitos. Sin instalación, conexión, modificación de permisos ni promoción F08.
+
+
+## 2026-12-04 — F09.3-B1/B2 preflight y capacidades por rol
+- MCP: preflight npm/Chrome reportado, adquisición controlada preparada sin ejecución; mapa de capacidades de Code y nueve perfiles en mismo laboratorio, sin promoción ni cambio de permisos, catálogo o manifiesto.

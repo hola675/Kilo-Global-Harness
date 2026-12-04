@@ -1,5 +1,5 @@
 # F09.1 — Inventario y priorización de capacidades
-Versión del archivo: 0.4.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.5.0 | Última modificación: 2026-12-04
 
 Estado: F09_2_HOST_EXPOSURE_REPORTED_LIMITED / F09_3_A_PASS_REPORTED_LIMITED / F09_3_B_GAP_REPORTED_LIMITED. Dependencias F02 y F05 cerradas en alcance limitado; preparación en paralelo con F08 sin modificar su candidato fijo, 45 skills, perfiles, permisos ni expansionHold. No es inventario de herramientas instaladas, autorización de conexión, instalación o promoción. F09 conserva pruebas reales pendientes. Base del Harness: 61b5682a6078106a7f77ff2817eac97115da982c.
 
@@ -61,7 +61,10 @@ Autorizar individualmente servidor, versión fija, procedencia/licencia, depende
 
 No sustituir criterios F08 ni casos M históricos de otras fases; estos son identificadores locales de esta propuesta F09.3 (no canónicos de F08). F09 no se cierra con inventario documental o instalación: exige procedencia, versiones, exposición/invocación real, controles negativos y decisión de no duplicar.
 
-Resultado F09.3-A: PASS_REPORTED_LIMITED para start/ready/status/logs/stop/status stopped de una instancia Node sintética propia. M01/M09 reciben indicios parciales, no PASS integral; restantes M02–M08/M10 NOT_RUN en F09.3. Ver [resultado y contraste C04](F09-HOST-OBSERVATION.md#4-f093-a--resultado-de-ejecución-reportado-2026-12-04). Sin necesidad demostrada de MCP de procesos para ese ciclo básico; F09.3-B brecha de interacción reportada; [preflight Playwright](F09-PLAYWRIGHT-PILOT.md) 0.1.0 pendiente, sin instalación ni conexión externa.
+Resultado F09.3-A: PASS_REPORTED_LIMITED para start/ready/status/logs/stop/status stopped de una instancia Node sintética propia. M01/M09 reciben indicios parciales, no PASS integral; restantes M02–M08/M10 NOT_RUN en F09.3. Ver [resultado y contraste C04](F09-HOST-OBSERVATION.md#4-f093-a--resultado-de-ejecución-reportado-2026-12-04). Sin necesidad demostrada de MCP de procesos para ese ciclo básico; F09.3-B brecha de interacción reportada; [preflight Playwright](F09-PLAYWRIGHT-PILOT.md) 0.2.0 reportado; adquisición local pendiente, sin instalación ni conexión externa.
 
 ## 6. Relación con Estancia
 R6.1-C/R6.2-C: corrección sintáctica externa y smoke 8/8, regresión 8/8 y controles visuales 4/4 reportados por operador en Chrome 157. No acreditan automatización de navegador desde Code, targets 61/120 ni aplicación del CSS al laboratorio activo. El piloto propuesto usa HTTP loopback, origen temporal TEST, datos ficticios e IndexedDB real, sin dependencias externas ni cambios del producto; no presume equivalencia con file://, Chromium 61/120, concurrencia real o recuperación ante todos los fallos. Si el runner nativo satisface el criterio, C04 no exige MCP; si faltan interacción avanzada, diagnóstico o recuperación, evaluar brecha concreta. Conservar evidencia de cada prueba; Crystal World R6.2 requiere render y criterios originales. No publicar datos de entorno o transcripciones del operador. Preparación y piloto de la nueva skill siguen fuera del catálogo F08.
+
+## 7. Aprovechamiento por especialidad
+[Mapa de capacidades por rol](F09-ROLE-CAPABILITIES.md) 0.1.0: mismo laboratorio, recursos compartidos sin duplicar dependencias, contextos TEST propios, permisos mínimos por herramienta y rol, sin cambios al catálogo/perfiles. B1 metadatos npm y runtime reportados; B2 adquisición condicionada a autorización, B3 configuración/activación y pilotos separados. No convertir la disponibilidad general en autorización general.
