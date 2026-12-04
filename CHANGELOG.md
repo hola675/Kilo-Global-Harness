@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.335.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.336.0 | Última modificación: 2026-12-04
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1208,3 +1208,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-04 — F09.3-B1/B2 preflight y capacidades por rol
 - MCP: preflight npm/Chrome reportado, adquisición controlada preparada sin ejecución; mapa de capacidades de Code y nueve perfiles en mismo laboratorio, sin promoción ni cambio de permisos, catálogo o manifiesto.
+
+
+## 2026-12-04 — F09.3-B2 bloqueo de integridad
+- MCP: lock generado reportado, discrepancia SRI y FAIL independiente preservados. Referencia MAIN y metadatos/lock reportados coincidentes; B2-R1 contraste focal pendiente, sin instalación, activación ni cambio de catálogo.

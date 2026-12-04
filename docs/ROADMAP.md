@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.213.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.214.0 | Última modificación: 2026-12-04
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -14,12 +14,16 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F06 Skills base propias | F04 | DONE_POC_LIMITED | 13 skills, evidencia parcial R1/R2/R5, revisión estática reportada y Q7/Q13 superados en alcance limitado; brechas explícitas transferidas a F07/F09/F12, sin instalación global |
 | F07 Coordinación avanzada | F05,F06 | DONE_POC_LIMITED | Ocho subfases cerradas en alcance limitado; consolidación documental APTO reportada, B01–B10 pendientes según destino. No certifica coordinación integral, permisos efectivos, cese ni persistencia. Sin instalación/release. |
 | F08 Skills especializadas | F05,F06 | IN_PROGRESS | 45 skills candidatas, nueve perfiles y Code nativo; contraste especializado y transversal focalizado de autor registrado, política 0.25.1. AUD01/AUD02/AUD07 abiertos; F08.11 cinco recorridos con evidencia reportada de alcance limitado; preflight y revisión integral pendientes; F08.12 preparación documental A–D completada, promoción pendiente de garantías y contraste; no instalable. |
-| F09 MCP y plugins existentes | F02,F05 | IN_PROGRESS | F09.1 inventario preparado; F09.2 exposición reportada de alcance limitado; F09.3-A lifecycle nativo PASS_REPORTED_LIMITED, F09.3-B brecha de navegador reportada, B1 preflight Playwright reportado, B2 adquisición controlada pendiente, MCP externos por brecha; F09.4 decisión de perfiles opt-in pendiente; sin instalación/activación |
+| F09 MCP y plugins existentes | F02,F05 | IN_PROGRESS | F09.1 inventario preparado; F09.2 exposición reportada de alcance limitado; F09.3-A lifecycle nativo PASS_REPORTED_LIMITED, F09.3-B brecha de navegador reportada, B1 preflight Playwright reportado, B2 bloqueado antes de instalar, B2-R1 reconciliación de referencia preparada, MCP externos por brecha; F09.4 decisión de perfiles opt-in pendiente; sin instalación/activación |
 | F10 MCP propios / extensiones | F07,F09,F11 | PENDING | gate de necesidad con resultados F07/F09/F11; cerrar NO_NECESARIO si nativo/archivos cubren; si no, PoC mínimo, SDK compatible, pruebas y fallback; sin fork ni tokens internos |
 | F11 Team Learning | F06,F07 | PENDING | metaskill primero, activar tras prueba; usar eventos/resultados existentes, observación semántica, deduplicación, staging, eval, aprobación; pruebas multi-root, privacidad y fallo no bloqueante |
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F09.3-B2-R1 — Reconciliación de integridad (2026-12-04)
+
+Lock generado según informe; adquisición bloqueada antes de npm ci por discrepancia literal SRI, FAIL focal de Bastión preservado. [Piloto](../integration/mcp/F09-PLAYWRIGHT-PILOT.md) 0.2.1: referencia registrada en MAIN coincide con npm view y lock reportados, criterio discrepante de 87 caracteres Base64 frente a 88; reconciliación documental, no verificación tarball. Reutilizar lock exacto, contraste del delta con aprobación del operador y riesgos residuales; no repetir resolución, activar MCP ni modificar perfiles/skills. Marker raíz ausente reportado, fuera de alcance. B2-R1 pendiente, F08 intacto.
 
 ## F09.3-B1/B2 — Preflight reportado y aprovechamiento por rol (2026-12-04)
 
