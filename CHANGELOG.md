@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.331.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.332.0 | Última modificación: 2026-12-04
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1192,3 +1192,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-04 — F08.12-D decisión preliminar
 - Calidad/roadmap: preservar catálogo fijo y propuestas EFF/LDT; reproducción textual 12/12 hunks en 6/6 fuentes, sin aplicación ni runtime. Preparación A–D y transición G01/G02-F09.2; F08.12 IN_PROGRESS, gates y promoción pendientes. Sin cambios de manifiesto, permisos, catálogo o instalación.
+
+
+## 2026-12-04 — F09.2 exposición host reportada
+- MCP/plataforma: C01–C12 reconciliados con exposición de procesos, terminales, notebooks, Conda y navegador; conexión y permisos efectivos no verificados. F09.3-A piloto nativo preparado, sin ejecución ni instalación; G02 parcial y F08 sin promoción.
