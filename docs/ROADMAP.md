@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.225.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.226.0 | Última modificación: 2026-12-05
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,29 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## Continuidad prioritaria — laboratorio único y distribución global (2026-12-05)
+
+Decisión del operador: desarrollar, adquirir, instalar, configurar, integrar y probar localmente en el laboratorio F08/F09 existente antes de construir la distribución global completa. Mantener investigación/idoneidad, aprovechamiento máximo de capacidades nativas y existentes, complementariedad sin duplicación, especialización y permisos mínimos por agente, evaluación funcional proporcional y versionado. No crear laboratorios paralelos, instalar versiones experimentales globalmente ni copiar el Harness por proyecto. F12 puede utilizar fixtures/workspaces sintéticos independientes para probar separación dentro del entorno de pruebas autorizado, sin duplicar el Harness ni crear otra instalación de desarrollo. Ver [plan global](../integration/mcp/F09-GLOBAL-INTEGRATION.md) 0.1.2 y [plan maestro](PLAN-MAESTRO.md) 0.6.0.
+
+Punto de reanudación: F09.4 misión local de consolidación emitida sobre 91e16f9ad1e811022e5983fd692bd62c42d76b7d, resultado del operador pendiente. Las revisiones posteriores de MAIN incorporan diseño e investigación documental, no sustituyen la misión ni prueban ejecución local. Al recibir retorno, aceptar evidencia realmente nueva, reconciliar el delta y actualizar MAIN; continuar F09.5/6 en el mismo laboratorio con el inventario histórico y [catálogo ampliado](../integration/mcp/F09-RESEARCH-ECOSYSTEM.md). No repetir instalación/ejercicios superados ni solicitar de nuevo información ya aportada. Resolver incidencias concretas y ejecutar lotes autorizados hasta resultado consolidado; limitar solo capacidad afectada si existe bloqueo real.
+
+| Tramo operativo | Entregable | Estado |
+|---|---|---|
+| F09.4 | Consolidación de modos y capacidades ya operativas, retirada/fallback y evidencia | IN_PROGRESS; retorno pendiente |
+| F09.5 | Inventario de herramientas históricas/nuevas, función diferencial, compatibilidad y disposición | Investigación documental preparada; contraste local pendiente |
+| F09.6-A | Context7, Microsoft Learn, Serena y alternativas de código/memoria | PENDING; selección y prueba local por función |
+| F09.6-B | Tauri, Android/Mobile, DevTools y capacidades de diagnóstico | PENDING; fixtures/dev autorizados y dependencia de stack |
+| F09.6-C | Figma, imagen, shadcn/Storybook, accesibilidad y documentación | PENDING; elegir según stack y necesidad |
+| F09.6-D | Seguridad, API, datos, nube, observabilidad y demás candidatos históricos | PENDING; alcance y credenciales autorizados; aprovechar CLI/driver existentes |
+| F09.7 | Candidato integrado de capacidades y perfiles, dependencias fijadas, plan de merge/rollback | PENDING; staging local, no instalación global |
+| F08/F11 | Conciliar especialización pendiente y Team Learning; completar pruebas aplicables | F08 IN_PROGRESS, F11 PENDING |
+| F10 | MCP/plugins propios solo por necesidad residual F07/F09/F11 | PENDING condicional |
+| F12 | Prueba end-to-end del candidato completo, separación de proyectos, rendimiento, recuperación y contraste de plugins de contexto | PENDING |
+| F13 | Construir paquete e instalador global completo, simular, probar reversibilidad y desplegar una vez autorizado | PENDING |
+| F14 | Pilotos con Harness global y aceptación/release | PENDING |
+
+Orden operativo orientativo respetando dependencias canónicas. F08 y F09 aún no certificadas, F11/F10 mantienen sus puertas. Componentes opcionales no justificados o bloqueados pueden quedar diferidos/deshabilitados con disposición explícita; no promover garantías no demostradas. No modificar manifiesto fijo ni installable/release hasta conciliación autorizada.
 
 ## F09.5 — Investigación ampliada de MCP y plugins (2026-12-05)
 
