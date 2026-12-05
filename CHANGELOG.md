@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.336.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.337.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1212,3 +1212,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-04 — F09.3-B2 bloqueo de integridad
 - MCP: lock generado reportado, discrepancia SRI y FAIL independiente preservados. Referencia MAIN y metadatos/lock reportados coincidentes; B2-R1 contraste focal pendiente, sin instalación, activación ni cambio de catálogo.
+
+
+## 2026-12-05 — F09.3-B2-R1 adquisición reportada
+- MCP: PASS_REPORTED_LIMITED, 3 paquetes, lock/SRI y LICENSE reportados, cli.js identificado; límites de concurrencia, estado inicial, revisión independiente y riesgos alpha explícitos. B3-A preparación reversible, B3-B autorización y conexión pendientes. Sin activación, modificación de perfiles, catálogo o manifiesto.
