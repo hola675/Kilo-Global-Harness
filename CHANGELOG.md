@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.352.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.353.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1276,3 +1276,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — Optimización operativa de coordinación y rendimiento
 - Investigación de patrones multiagente y contraste de política/skills vigentes; plan diferencial O0–O5, despacho, concurrencia, calidad, contexto, métricas y escenarios F12. Roadmap/plan maestro actualizados, checkpoint F09.4 preservado. Sin mutación de perfiles, política fija, permisos ni ejecución local.
+
+
+## 2026-12-05 — F09.4 retorno y ejecución de inteligencia de código
+- Reconciliar paquete de deltas local v0.1.3 preparado no aplicado, cese parcial reportado y garantías generales pendientes; comprobar blobs protegidos remotos. Misión B de implementación directa F09.5/6-A, fuentes/releases y digest candidato CBM, Python compatible Serena, documentación remota, roles y pruebas focales. No ejecutar ni certificar instalaciones desde repositorio, sin promoción de manifiesto.

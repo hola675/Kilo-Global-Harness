@@ -1,5 +1,5 @@
 # F09.5–F14 — Roadmap ejecutable de investigación, instalación y utilización
-Versión del archivo: 0.1.2 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.3 | Última modificación: 2026-12-05
 
 Estado: EXECUTION_PLAN_PREPARED; F09.4 retorno pendiente. No ejecución, adquisición ni promoción en esta revisión. Referencias: [catálogo de ecosistema](F09-RESEARCH-ECOSYSTEM.md), [plan global](F09-GLOBAL-INTEGRATION.md), [roles](F09-ROLE-CAPABILITIES.md). Un laboratorio F08/F09 existente; dependencias locales compartidas dentro de él, fixtures sintéticos por necesidad, no nuevos laboratorios ni instalación global experimental. El retorno de F09.4 sobre 91e16f9ad1e811022e5983fd692bd62c42d76b7d sigue siendo el checkpoint. Revisiones posteriores de MAIN son insumos, no nuevas misiones locales simultáneas.
 
@@ -95,3 +95,6 @@ Codebase Memory (B05) y Serena (B03) son selección preferente del operador: gra
 
 ## 7. Addons complementarios
 [Investigación de addons](F09-ADDON-RESEARCH.md) 0.1.0 añade AD01–AD18 a las 37 líneas iniciales y ampliación P05–P12, sin duplicar capacidades ya registradas. CLI/módulos/bibliotecas/diagnóstico y adaptadores por stack, no otro tipo nativo de extensión Kilo ni instalación obligatoria. Pautas: reutilizar nativo primero, probar local, distribuir por rol, Pester/PSScriptAnalyzer para F13, sccache/nextest/cargo-deny para Rust, Bruno/Schemathesis para API y Gitleaks para secretos. El checkpoint F09.4 permanece; selección y versiones finales pendientes.
+
+## 8. Retorno A y ejecución B
+F09.4 retorno reconciliado, delta siete modos PREPARED_NOT_APPLIED, cese de listeners reportado; M07/M09/egreso pendientes. [Misión B](F09-B-CODE-INTELLIGENCE.md) 0.1.0 lista para ejecución local directa: B05 Codebase Memory v0.12.1 candidato con hash de asset, B03 Serena v2.1.0 Python <3.15, B01 Context7 remoto/paquete 4.9.4 candidato, B02 Microsoft Learn. Paralelizar tareas independientes, único escritor de config; registrar bloqueos acotados y seguir. No afirmar adquisición/runtime ni repetir ejercicios A. Checkpoint vigente F09.5/F09.6-A, no global.

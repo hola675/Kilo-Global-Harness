@@ -1,5 +1,5 @@
 # F09.3-B1 — Playwright MCP: selección y preflight
-Versión del archivo: 0.2.9 | Última modificación: 2026-12-05
+Versión del archivo: 0.2.10 | Última modificación: 2026-12-05
 
 Estado: CANDIDATE_SELECTED / PREFLIGHT_REPORTED_LIMITED / B2_BLOCKED_HISTORICAL / B2_R1_PASS_REPORTED_LIMITED / B3_A_R1_PARTIAL_ACCEPTANCE / B3_B1_PARTIAL_REPORTED / B3_B1_R1_BLOCKED_REPORTED / B3_B2_CONNECTION_PASS_REPORTED_LIMITED / B4_LOCAL_ROLE_SMOKE_PASS_REPORTED_LIMITED / C06_M02_M03_PASS_REPORTED_LIMITED. Entrada 579540d4d2936e33bffe3921b26872adf0fab602. Brecha C04 reportada en [F09.3-B](F09-HOST-OBSERVATION.md). No modifica catálogo F08 ni autorización de host.
 
@@ -105,3 +105,6 @@ M01 evidencia de catálogo/llamada positiva reportada; M02 interacción y efecto
 ## 15. C06 — Persistencia y separación de contextos (2026-12-05)
 
 Operador reporta Estancia en TEST sintético por MCP: reserva/recibo con referencia única conservados tras nueva navegación page.goto en misma pestaña/contexto, ausencia de la referencia en isolatedContext diferente con cinco registros demo intactos. IndexedDB estancia-local-operations v1, operations. Servidor temporal de una ruta con HTML/assets inline para proxy existente GET /; sin cambios a producto, proxy ni config Playwright. Cerrados contextos y restaurado servidor fixture según informe. M02 persistencia observada y M03 separación de almacenamiento entre contextos PASS_REPORTED_LIMITED; no afirmar durabilidad tras cierre/reinicio, acceso directo a DB, separación backend, Chromium 61/120 ni aislamiento de red general. M07 recuperación y M09 retirada integral pendientes; no repetir prueba. Veritas revisó distinción mismo-contexto/otro contexto, Bastión límites de datos, PASS reportado tras correcciones. No sondas externas ni nuevas dependencias. Continuar F09.4 con operación y retirada selectiva, preservar uso local y fuente fija.
+
+## 16. Retorno F09.4 — retirada parcial reportada
+Operador informa capturas TEST locales, contextos cerrados y ausencia de listeners 8931/8932 al cierre. Evidencia de cese de esos recursos reportada; no prueba de retirada integral de MCP/configuración ni de otros procesos. M02/M03 PASS_REPORTED_LIMITED se mantienen separados, sin repetir. M07, M09 general, egreso externo NOT_RUN. Mantener herramienta para TEST y continuar F09.5/6 sin promoción.
