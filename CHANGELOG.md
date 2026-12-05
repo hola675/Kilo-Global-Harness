@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.344.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.345.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1244,3 +1244,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — F09 C07 Git/GitHub
 - Integración: lectura gh existente PASS_REPORTED_LIMITED, MCP duplicado no necesario para el alcance; cuatro modos locales revisados, permisos conservados, runtime delegado pendiente y credencial amplia como límite. C06 y consolidación F09.4 siguientes. Sin cambios al manifiesto fijo ni promoción global.
+
+
+## 2026-12-05 — F09 C06/C07/C08 operación nativa
+- Integración: Forja lectura gh delegada, IndexedDB persistencia y separación de contextos TEST PASS_REPORTED_LIMITED, SQLite evidencia previa y documentación nativa reutilizadas. Siete modos locales con instrucciones revisadas, permisos conservados. F09.4 consolidación/retirada y recuperación pendientes, sin egreso externo verificado ni promoción de manifiesto fijo.
