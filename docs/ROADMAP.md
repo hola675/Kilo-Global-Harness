@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.229.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.230.0 | Última modificación: 2026-12-05
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F08/F09/F11/F12 — Optimización operativa del equipo (2026-12-05)
+
+[Estudio y plan diferencial](OPTIMIZACION-OPERATIVA-EQUIPO.md) 0.1.0: contraste de fuentes Anthropic/OpenAI/Kilo y política/skills existentes. Reutilizar N1–N4, DAG, Task/Swarm y escritor único; despacho inmediato por dependencias, concurrencia adaptativa (2–3 hijos útiles hipótesis inicial, no límite de motor), aceptación incremental, recuperación localizada, contexto y verificación focales. O0 estudio preparado, O1 aplicar reglas vigentes en lotes tras retorno F09.4, O2 deltas mínimos autorizados F08 si brecha, O3 F11/F10, O4 medición diferencial F12 y O5 distribución F13/F14. Métricas y oráculos definidos, runtime NOT_RUN; no duplicar política ni modificar manifiesto, catálogo o misión activa.
 
 ## F09/F12/F13 — Addons y complementos de ingeniería (2026-12-05)
 

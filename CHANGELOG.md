@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.351.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.352.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1272,3 +1272,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — Investigación de addons F09/F12/F13
 - Catálogo AD01–AD18 de complementos CLI, módulos, librerías, diagnóstico y adaptadores, prueba mínima/roles y distribución. Roadmap y plan global actualizados, selección de MCP/plugins anterior preservada; sin instalación, ejecución local ni promoción de manifiesto.
+
+
+## 2026-12-05 — Optimización operativa de coordinación y rendimiento
+- Investigación de patrones multiagente y contraste de política/skills vigentes; plan diferencial O0–O5, despacho, concurrencia, calidad, contexto, métricas y escenarios F12. Roadmap/plan maestro actualizados, checkpoint F09.4 preservado. Sin mutación de perfiles, política fija, permisos ni ejecución local.
