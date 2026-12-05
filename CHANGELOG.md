@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.341.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.342.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1232,3 +1232,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — F09.3-B3-B1-R1 bloqueo de validación
 - MCP: BLOCKED reportado, distinción histórica PE/CLI recuperada, seguridad de comandos y vínculo build pendientes. Suspensión de ruta dinámica sin repetir diagnóstico; config disabled preservada según informe. Preparación F11 independiente propuesta, sin promoción F08, activación ni cambios de catálogo/manifiesto.
+
+
+## 2026-12-05 — F09 reanudación operativa
+- MCP: prioridad del operador configuración/activación/uso y modos existentes, misión única con prueba funcional focal, permisos exactos y retorno consolidado. Se preservan bloqueos históricos y límites; sin ejecución local, promoción F08 ni cambios de manifiesto.
