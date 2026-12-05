@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.223.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.224.0 | Última modificación: 2026-12-05
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F09/F12/F13 — Distribución global del Harness (2026-12-05)
+
+Decisión del operador: instalación única global de agentes, skills, política, MCP y plugins compatibles para todos los proyectos. [Plan global](../integration/mcp/F09-GLOBAL-INTEGRATION.md) 0.1.0, estrategia 0.12.0: 13 MCP históricos inventariados como referencia (8 local, 5 remote), no copiar ni activar automáticamente; terminar F09.4 en curso, luego F09.5–F09.7 propuestas (inventario/detección, integración por lotes y candidato global), F11/F10 según puertas, F12 pruebas multi-workspace y F13 distribución Windows reversible; F14 release. No instalar globalmente todavía, no duplicar por proyecto, no cambiar fuente fija F08/manifiesto ni dependencias de fase.
 
 ## F09 — C06/C07/C08 operativos y consolidación (2026-12-05)
 

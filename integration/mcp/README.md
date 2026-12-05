@@ -1,5 +1,5 @@
 # Estrategia MCP y plugins
-Versión del archivo: 0.11.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.12.0 | Última modificación: 2026-12-05
 
 F09.1: [inventario y priorización](F09-CAPABILITIES.md) 0.5.3. F09.2: [exposición reportada del host](F09-HOST-OBSERVATION.md) 0.3.0; inventario sin invocaciones. F09.3-A lifecycle nativo PASS_REPORTED_LIMITED; F09.3-B brecha reportada y [preflight Playwright](F09-PLAYWRIGHT-PILOT.md) reportado, adquisición, conexión e interacción local Lumen/Veritas PASS_REPORTED_LIMITED; F09.4 parcial, aislamiento externo y retirada no verificados. C07 Git/GitHub lectura por gh existente PASS_REPORTED_LIMITED, MCP adicional no necesario para ese alcance; Forja lectura delegada PASS_REPORTED_LIMITED. C06 IndexedDB persistencia y separación TEST reportadas, SQLite evidencia previa reutilizada, C08 documentación nativa; siete modos locales actualizados sin ampliar permisos. Siguiente consolidación F09.4, recuperación/retirada y capacidades condicionales por necesidad; sin instalación global.
 
@@ -17,3 +17,6 @@ Especificación de herramientas y esquema JSON, errores estructurados, idempoten
 Fuentes: https://kilo.ai/docs/automate/mcp/using-in-kilo-code ; https://modelcontextprotocol.io ; https://ts.sdk.modelcontextprotocol.io/ ; https://github.com/anthropics/skills/tree/main/skills/mcp-builder ; https://github.com/microsoft/playwright-mcp ; https://github.com/ChromeDevTools/chrome-devtools-mcp ; https://github.com/github/github-mcp-server . Validar versiones concretas en fase.
 
 [Matriz de capacidades por rol](F09-ROLE-CAPABILITIES.md) 0.2.3: un laboratorio común, permisos efectivos reportados para dos roles en TEST; otros roles y promoción pendientes. No activar MCP general para todos los perfiles.
+
+## Distribución global
+[Plan F09/F12/F13 de integración global](F09-GLOBAL-INTEGRATION.md) 0.1.0: decisión del operador de instalar una vez para todos los proyectos, inventario sanitizado de 13 MCP históricos, perfiles y secuencia de recuperación, staging, pruebas multi-workspace, instalación/actualización/retirada F13. F09.4 en curso; no instalar todavía ni copiar configuración por proyecto. Plugins separados de MCP; fuente fija F08/manifiesto sin cambios.
