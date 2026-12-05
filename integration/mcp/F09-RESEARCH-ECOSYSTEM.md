@@ -1,5 +1,5 @@
 # F09.5 — Investigación de ecosistema MCP, plugins y complementos
-Versión del archivo: 0.1.1 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.2 | Última modificación: 2026-12-05
 
 Estado: RESEARCH_CANDIDATES_ONLY. Investigación documental de repositorios públicos y guías de autor observados el 2026-12-05. No fijación de versiones, revisión exhaustiva de licencias, auditoría de código, instalación, conexión, ni prueba Windows/Kilo en esta ronda. Orden y selección propuestos, no aprobación global. Completar F09.4 antes de ejecutar. Complementa [plan global](F09-GLOBAL-INTEGRATION.md), no reemplaza inventario histórico ni altera F08.
 
@@ -45,3 +45,6 @@ Cada lote produce decisión reutilizar/instalar/complementar/diferir, versión y
 
 ## Contraste adicional y ejecución
 [Roadmap ejecutable](F09-EXECUTION-ROADMAP.md) 0.1.0: cobertura de candidatos históricos y nuevos por lote, adquisición/configuración, roles, oráculo, estado y transición local/global. Actualización de fuentes 2026-12-05: Semgrep MCP independiente deprecado, Serena un proyecto activo por instancia, Tauri bridge dev, Mobile ADB, DevTools privacidad, Repomix avisos, Context Mode ELv2, OSV DB offline. No nuevas pruebas ni instalación. Pautas y orden vinculantes del plan global prevalecen; A–E/P del nuevo roadmap concretan F09.4–F09.6/F11/F12.
+
+## Selección del operador y plugins
+Codebase Memory y Serena preferentes, CodeGraph AI y Colby como referencias alternativas. [Estudio de plugins](F09-PLUGIN-RESEARCH.md) 0.1.0: contraste estático de Hooks del SDK Kilo fijado, candidatos de métricas, contexto, CLI, secretos, recuperación y observación; priorizar Context Mode como evaluación F12, no instalar simultáneamente DCP. Ver compatibilidad y licencias exactas, no confundir OpenCode V2/TUI con Kilo Desktop.
