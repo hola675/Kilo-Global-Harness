@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.226.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.227.0 | Última modificación: 2026-12-05
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F09.5–F14 — Roadmap ejecutable por capacidad (2026-12-05)
+
+[Roadmap de ejecución](../integration/mcp/F09-EXECUTION-ROADMAP.md) 0.1.0, [investigación](../integration/mcp/F09-RESEARCH-ECOSYSTEM.md) 0.1.1 y [plan global](../integration/mcp/F09-GLOBAL-INTEGRATION.md) 0.1.3: lotes A–E/P con adquisición, configuración, roles, pruebas de aceptación y disposición por capacidad histórica/nueva. Hallazgos de fuente oficial: Semgrep MCP antiguo deprecado, Serena stateful por proyecto, Tauri bridge dev, ADB Android, DevTools telemetría/CrUX, Repomix avisos, Context Mode ELv2, OSV DB offline. Versiones/licencias finales, pruebas y ejecución local pendientes; plan documental únicamente. Punto de reanudación F09.4 intacto; al recibir retorno continuar por lotes sin repetir pruebas. F12 candidato completo y plugins seleccionados, F13 paquete global, F14 pilotos.
 
 ## Continuidad prioritaria — laboratorio único y distribución global (2026-12-05)
 

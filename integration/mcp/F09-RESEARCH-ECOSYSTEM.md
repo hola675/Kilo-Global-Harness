@@ -1,5 +1,5 @@
 # F09.5 — Investigación de ecosistema MCP, plugins y complementos
-Versión del archivo: 0.1.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.1 | Última modificación: 2026-12-05
 
 Estado: RESEARCH_CANDIDATES_ONLY. Investigación documental de repositorios públicos y guías de autor observados el 2026-12-05. No fijación de versiones, revisión exhaustiva de licencias, auditoría de código, instalación, conexión, ni prueba Windows/Kilo en esta ronda. Orden y selección propuestos, no aprobación global. Completar F09.4 antes de ejecutar. Complementa [plan global](F09-GLOBAL-INTEGRATION.md), no reemplaza inventario histórico ni altera F08.
 
@@ -22,7 +22,7 @@ Estado: RESEARCH_CANDIDATES_ONLY. Investigación documental de repositorios púb
 | [Figma MCP](https://github.com/figma/mcp-server-guide) | Diseño existente, componentes/tokens/assets a código | Lumen/Ágora | P2: opt-in cuenta/diseño autorizado, preservar Crystal World, no sustituye implementación |
 | [shadcn MCP](https://github.com/shadcn-ui/ui/blob/main/apps/v4/content/docs/(root)/mcp.mdx) | Descubrimiento de registries/componentes | Lumen | P2: solo stacks compatibles, CLI alternativa, inspeccionar dependencias y cambios antes de agregar |
 | [Storybook MCP](https://github.com/storybookjs/mcp) | Conocimiento de componentes y stories | Lumen/Veritas | P2: si proyecto tiene Storybook o necesidad de biblioteca UI, addon dev por proyecto |
-| [Semgrep MCP](https://github.com/semgrep/mcp) | Análisis estático de vulnerabilidades | Bastión/Veritas | P2: CLI y reglas locales primero, complementar Snyk, revisar estado de paquete y privacidad |
+| [Semgrep oficial](https://github.com/semgrep/semgrep) (CLI/MCP) | Análisis estático de vulnerabilidades | Bastión/Veritas | P2: CLI y reglas locales primero; repositorio MCP antiguo deprecado, usar integración mantenida del binario si aporta |
 | [OSV-Scanner](https://github.com/google/osv-scanner) (CLI) | Vulnerabilidades de dependencias, modo offline con DB previa | Bastión/Forja | P2: comparar Snyk, lockfiles, fecha DB y actualizaciones |
 | [Syft](https://github.com/anchore/syft) + [Grype](https://github.com/anchore/grype) (CLI) | SBOM SPDX/CycloneDX y escaneo de componentes | Bastión/Forja | P2: F13/F14 distribución, no duplicar escáneres equivalentes |
 | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) (diagnóstico) | Protocolo, catálogo, errores de servidor | Forja/Bastión | P1: herramienta de soporte bajo demanda, no servidor agregado a agentes; no repetir pruebas MCP superadas |
@@ -42,3 +42,6 @@ P1/P2 son prioridades de evaluación, no aprobaciones. Los otros MCP históricos
 ## Ejecución por lotes, después de F09.4
 A: Context7/Serena y Tauri MCP, Mobile MCP según entorno TEST disponible; C05 DevTools, axe-core y herramienta de diagnóstico Inspector cuando necesaria. B: documentación/artefactos (MarkItDown, Repomix), diseño (Figma/shadcn/Storybook) y análisis estructural/seguridad (ast-grep, Semgrep, OSV, SBOM) según casos. C: históricos restantes y servicios especializados solo con destinos reales autorizados. D: plugins de contexto, medición/observación después de baseline de F11/F12; uno por vez. No repetir pilotos existentes ni instalar herramientas que pierdan contraste contra nativo.
 Cada lote produce decisión reutilizar/instalar/complementar/diferir, versión y licencia verificadas, configuración global candidata, permisos exactos por rol, una prueba pertinente y coste/fallback. F09.7 prepara distribución; F12 multi-workspace; F13 instalación global autorizada. Dependencia de un proyecto (bridge Tauri, addon Storybook, tests axe) no es copia del Harness global. Ninguna compatibilidad, seguridad o mejora cuantitativa se declara probada por esta investigación.
+
+## Contraste adicional y ejecución
+[Roadmap ejecutable](F09-EXECUTION-ROADMAP.md) 0.1.0: cobertura de candidatos históricos y nuevos por lote, adquisición/configuración, roles, oráculo, estado y transición local/global. Actualización de fuentes 2026-12-05: Semgrep MCP independiente deprecado, Serena un proyecto activo por instancia, Tauri bridge dev, Mobile ADB, DevTools privacidad, Repomix avisos, Context Mode ELv2, OSV DB offline. No nuevas pruebas ni instalación. Pautas y orden vinculantes del plan global prevalecen; A–E/P del nuevo roadmap concretan F09.4–F09.6/F11/F12.

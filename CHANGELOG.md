@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.348.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.349.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1260,3 +1260,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — Ratificación de laboratorio único y continuidad global
 - Gobierno: desarrollo, instalación/configuración local y pruebas en el laboratorio existente antes de construir/distribuir el Harness global completo; investigación, idoneidad, complementariedad y permisos por especialidad como pautas permanentes. Roadmap y plan maestro conciliados, checkpoint F09.4 pendiente de retorno; F09.5/6 siguientes. No se modifica entorno, manifiesto fijo ni autorización de release.
+
+
+## 2026-12-05 — Roadmap ejecutable de integraciones F09–F14
+- Investigación focal de fuentes oficiales y actualización Semgrep; planificación por capacidad A–E/P, adquisición, roles, oráculos, registro, offline/online y transición local/global. Checkpoint F09.4 intacto; no adquisición, ejecución ni cambios de manifiesto/permisos.
