@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.346.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.347.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1252,3 +1252,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — Distribución global F09/F12/F13
 - Diseño: una instalación de usuario para todos los proyectos, referencia sanitizada 13 MCP históricos, recuperación por necesidad, plugins diferenciados, candidato global y pruebas multi-workspace, instalador/rollback F13. F09.4 en curso; sin instalación global, promoción F08 ni cambio de manifiesto.
+
+
+## 2026-12-05 — Investigación de ecosistema F09.5
+- Catálogo de candidatos externos con fuentes de autor, función, roles, disposición y dependencias; integración global y roadmap actualizados. Investigación, no instalación, fijación de versiones ni cambios de permisos/manifiesto.

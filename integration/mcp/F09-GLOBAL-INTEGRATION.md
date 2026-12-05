@@ -1,5 +1,5 @@
 # F09/F12/F13 — Integración y distribución global del Harness
-Versión del archivo: 0.1.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.1 | Última modificación: 2026-12-05
 
 Estado: GLOBAL_DESIGN_PREPARED / LOCAL_F09_4_IN_PROGRESS / GLOBAL_INSTALL_NOT_AUTHORIZED. Decisión del operador: una instalación global reutilizable en Windows, no una copia del Harness ni de sus dependencias en cada proyecto. Completar misión F09.4 en curso antes de iniciar las siguientes. Este contrato complementa el [plan maestro](../../docs/PLAN-MAESTRO.md), [integración Kilo](../kilo/README.md), [capacidades F09](F09-CAPABILITIES.md) y [roles](F09-ROLE-CAPABILITIES.md). No modifica fuentes fijas F08, manifiesto, permisos ni entorno local.
 
@@ -41,3 +41,6 @@ G5 — F13: Administrar-KiloTeam.ps1 Diagnostico/Simular/Instalar/Verificar/Actu
 
 ## 4. Criterio de uso y cierre
 Cada capacidad tiene propietario, funciones concretas, dependencia/versión, permiso, destino autorizado, activación, evidencia y fallback/retirada. Una prueba positiva pertinente y negativo relevante, reutilizar resultados existentes, sin repetir por cuota. Distinguir instalado, registrado globalmente, habilitado, conectado, expuesto, permitido e invocado. Para MCP opcionales globalmente registrados, default disabled hasta alcance aprobado cuando corresponda; no confundir disponibilidad global con conexión permanente. Sin egress demostrado no habilitar perfiles de datos reales que lo requieran. Los plugins no son MCP; preferir nativo, adquirir solo candidatos con beneficio y revisar efectos de arranque. No exigir que todos estén activos para concluir integración. Consolidar F09 con disposiciones explícitas, pendientes que limitan promoción y pruebas F12/F13, no cambiar estado de release ni installable hasta puertas correspondientes.
+
+## 5. Investigación ampliada de ecosistema
+[Catálogo de investigación F09.5](F09-RESEARCH-ECOSYSTEM.md) 0.1.0: candidatos MCP, CLI, bibliotecas y plugins adicionales para Tauri, Android, semántica, diseño, accesibilidad, seguridad y contexto. Selección preliminar, no instalación ni compatibilidad certificada. Incorporar como insumo G1/G2 después de F09.4; plugins de contexto/observación condicionados a F11/F12, sin reemplazar Code.
