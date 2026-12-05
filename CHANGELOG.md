@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.338.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.339.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1220,3 +1220,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — F09.3-B3-A contraste del delta
 - MCP: identidad y revisión focal reportadas, READY_FOR_APPROVAL conservado como retorno; aceptación PARTIAL por esquema nativo, origen, precedencia, aislamiento y restauración/concurrencia. B3-A-R1 focal preparado, B3-B bloqueado. Sin activación ni cambios de perfiles, catálogo o manifiesto.
+
+
+## 2026-12-05 — F09.3-B3-A-R1 conciliación nativa
+- MCP: delta nativo conforme documentalmente, origen local y baseline reportados; límites de precedencia, copia y aislamiento explícitos. B3-B1 edición inerte condicionada, B3-B2 activación bloqueada hasta controles efectivos y autorización separada. Sin modificación de perfiles, catálogo o manifiesto.
