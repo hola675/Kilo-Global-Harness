@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.337.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.338.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1216,3 +1216,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — F09.3-B2-R1 adquisición reportada
 - MCP: PASS_REPORTED_LIMITED, 3 paquetes, lock/SRI y LICENSE reportados, cli.js identificado; límites de concurrencia, estado inicial, revisión independiente y riesgos alpha explícitos. B3-A preparación reversible, B3-B autorización y conexión pendientes. Sin activación, modificación de perfiles, catálogo o manifiesto.
+
+
+## 2026-12-05 — F09.3-B3-A contraste del delta
+- MCP: identidad y revisión focal reportadas, READY_FOR_APPROVAL conservado como retorno; aceptación PARTIAL por esquema nativo, origen, precedencia, aislamiento y restauración/concurrencia. B3-A-R1 focal preparado, B3-B bloqueado. Sin activación ni cambios de perfiles, catálogo o manifiesto.
