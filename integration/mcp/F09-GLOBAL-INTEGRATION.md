@@ -1,5 +1,5 @@
 # F09/F12/F13 — Integración y distribución global del Harness
-Versión del archivo: 0.1.3 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.4 | Última modificación: 2026-12-05
 
 Estado: GLOBAL_DESIGN_PREPARED / LOCAL_F09_4_IN_PROGRESS / GLOBAL_INSTALL_NOT_AUTHORIZED. Decisión del operador: una instalación global reutilizable en Windows, no una copia del Harness ni de sus dependencias en cada proyecto. Completar misión F09.4 en curso antes de iniciar las siguientes. Este contrato complementa el [plan maestro](../../docs/PLAN-MAESTRO.md), [integración Kilo](../kilo/README.md), [capacidades F09](F09-CAPABILITIES.md) y [roles](F09-ROLE-CAPABILITIES.md). No modifica fuentes fijas F08, manifiesto, permisos ni entorno local.
 
@@ -52,3 +52,6 @@ Checkpoint operativo: esperar únicamente el retorno de F09.4 ya emitido contra 
 
 ## 7. Plan ejecutable por herramienta
 [Roadmap de ejecución](F09-EXECUTION-ROADMAP.md) 0.1.0: inventario de capacidades nativas, 13 MCP históricos, candidatos nuevos, complementos y plugins, asignación por rol, adquisición/configuración y pruebas focales. A consolidación, B inteligencia de código/documentación, C multiplataforma/diagnóstico, D diseño/calidad/documentos, E seguridad/API/cloud y especializados, P optimización del motor posterior. F09.5 contrasta versiones/licencias/alternativas y F09.6 ejecuta por lote en el mismo laboratorio después del retorno F09.4. No se exige instalar candidatos sin necesidad ni se modifica checkpoint o puertas globales.
+
+## 8. Complementos de ingeniería y plugins
+[Addons](F09-ADDON-RESEARCH.md) 0.1.0 y [plugins](F09-PLUGIN-RESEARCH.md) 0.1.0 complementan el perfil global. Distribución de CLI, módulos y librerías según licencia/propiedad, adaptadores dev por stack, sin envolver cada comando en MCP ni duplicar dependencias. F09.5/6 evalúa e integra localmente; F12 mide y verifica; F13 distribuye solo componentes aceptados. Codebase Memory y Serena preferentes, Context Mode candidato prioritario de optimización F12 y DCP alternativa. No cambiar checkpoint ni permisos.

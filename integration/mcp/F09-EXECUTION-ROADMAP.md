@@ -1,5 +1,5 @@
 # F09.5–F14 — Roadmap ejecutable de investigación, instalación y utilización
-Versión del archivo: 0.1.1 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.2 | Última modificación: 2026-12-05
 
 Estado: EXECUTION_PLAN_PREPARED; F09.4 retorno pendiente. No ejecución, adquisición ni promoción en esta revisión. Referencias: [catálogo de ecosistema](F09-RESEARCH-ECOSYSTEM.md), [plan global](F09-GLOBAL-INTEGRATION.md), [roles](F09-ROLE-CAPABILITIES.md). Un laboratorio F08/F09 existente; dependencias locales compartidas dentro de él, fixtures sintéticos por necesidad, no nuevos laboratorios ni instalación global experimental. El retorno de F09.4 sobre 91e16f9ad1e811022e5983fd692bd62c42d76b7d sigue siendo el checkpoint. Revisiones posteriores de MAIN son insumos, no nuevas misiones locales simultáneas.
 
@@ -92,3 +92,6 @@ F09.7: candidato local integrado, configuración/lockfiles y matriz de roles por
 
 ## 6. Selección de inteligencia de código y plugins
 Codebase Memory (B05) y Serena (B03) son selección preferente del operador: grafo/impacto y navegación/edición semántica, respectivamente. CodeGraph no es instalación prevista de entrada. Validar precisión, actualización, raíz, recursos y complementariedad en laboratorio. [Investigación específica de plugins](F09-PLUGIN-RESEARCH.md) 0.1.0 amplía P01–P04 con P05–P12; Context Mode primera evaluación después de baseline F12, DCP alternativa; métricas nativas primero y aprendizaje F11 sin duplicar memoria. Nuevas filas son candidatos/referencias, no ocho instalaciones exigidas; el checkpoint F09.4 no cambia.
+
+## 7. Addons complementarios
+[Investigación de addons](F09-ADDON-RESEARCH.md) 0.1.0 añade AD01–AD18 a las 37 líneas iniciales y ampliación P05–P12, sin duplicar capacidades ya registradas. CLI/módulos/bibliotecas/diagnóstico y adaptadores por stack, no otro tipo nativo de extensión Kilo ni instalación obligatoria. Pautas: reutilizar nativo primero, probar local, distribuir por rol, Pester/PSScriptAnalyzer para F13, sccache/nextest/cargo-deny para Rust, Bruno/Schemathesis para API y Gitleaks para secretos. El checkpoint F09.4 permanece; selección y versiones finales pendientes.

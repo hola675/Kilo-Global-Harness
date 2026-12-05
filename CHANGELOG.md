@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.350.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.351.0 | Última modificación: 2026-12-05
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1268,3 +1268,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — Selección de inteligencia de código y estudio de plugins
 - Codebase Memory y Serena seleccionados como preferentes, CodeGraph referencia. Contraste de SDK fijado y catálogo de plugins P01–P12, prioridad de evaluación Context Mode/DCP, métricas, seguridad y aprendizaje. Investigación documental, sin instalaciones, permisos o promoción del manifiesto fijo.
+
+
+## 2026-12-05 — Investigación de addons F09/F12/F13
+- Catálogo AD01–AD18 de complementos CLI, módulos, librerías, diagnóstico y adaptadores, prueba mínima/roles y distribución. Roadmap y plan global actualizados, selección de MCP/plugins anterior preservada; sin instalación, ejecución local ni promoción de manifiesto.
