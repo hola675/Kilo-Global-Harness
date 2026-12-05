@@ -1,7 +1,7 @@
 # F09.1 — Inventario y priorización de capacidades
-Versión del archivo: 0.5.0 | Última modificación: 2026-12-04
+Versión del archivo: 0.5.1 | Última modificación: 2026-12-05
 
-Estado: F09_2_HOST_EXPOSURE_REPORTED_LIMITED / F09_3_A_PASS_REPORTED_LIMITED / F09_3_B_GAP_REPORTED_LIMITED. Dependencias F02 y F05 cerradas en alcance limitado; preparación en paralelo con F08 sin modificar su candidato fijo, 45 skills, perfiles, permisos ni expansionHold. No es inventario de herramientas instaladas, autorización de conexión, instalación o promoción. F09 conserva pruebas reales pendientes. Base del Harness: 61b5682a6078106a7f77ff2817eac97115da982c.
+Estado: F09_2_HOST_EXPOSURE_REPORTED_LIMITED / F09_3_A_PASS_REPORTED_LIMITED / F09_3_B_PLAYWRIGHT_LOCAL_PASS_REPORTED_LIMITED. Dependencias F02 y F05 cerradas en alcance limitado; preparación en paralelo con F08 sin modificar su candidato fijo, 45 skills, perfiles, permisos ni expansionHold. No es inventario de herramientas instaladas, autorización de conexión, instalación o promoción. F09 conserva pruebas reales pendientes. Base del Harness: 61b5682a6078106a7f77ff2817eac97115da982c.
 
 ## 1. Necesidad y orden
 La propuesta [local-development-testing](../../docs/proposals/local-development-testing/EVALUATION.md) aporta el ciclo de vida DEV/TEST. F09 acredita herramientas que permiten ejecutarlo; no implementa bases de datos del producto ni sustituye runners, configuración de proyecto, skill de descubrimiento o pruebas. F10 solo decide MCP propio tras F07/F09/F11. Separar capacidad semántica, herramienta, conexión, exposición, autorización e invocación con efecto. Reutilizar primero nativo suficiente y capacidades ya comprobadas; no instalar por popularidad.
@@ -68,3 +68,7 @@ R6.1-C/R6.2-C: corrección sintáctica externa y smoke 8/8, regresión 8/8 y con
 
 ## 7. Aprovechamiento por especialidad
 [Mapa de capacidades por rol](F09-ROLE-CAPABILITIES.md) 0.1.0: mismo laboratorio, recursos compartidos sin duplicar dependencias, contextos TEST propios, permisos mínimos por herramienta y rol, sin cambios al catálogo/perfiles. B1 metadatos npm y runtime reportados; B2 adquisición condicionada a autorización, B3 configuración/activación y pilotos separados. No convertir la disponibilidad general en autorización general.
+
+## 8. Avance operativo F09.3-B/F09.4 (2026-12-05)
+
+[Playwright](F09-PLAYWRIGHT-PILOT.md) 0.2.8 y [roles](F09-ROLE-CAPABILITIES.md) 0.2.1: C04 cubierto en TEST sintético local por MCP para Lumen/Veritas, M01/M02/M04/M10 evidencia limitada, persistencia/M03/M07/M09 y egreso externo pendientes. No duplicar Playwright con DevTools sin C05 distinto; snapshots no acreditan captura visual ni consola/red. C07 siguiente prioridad por uso transversal en proyectos: detectar integración Git/GitHub real disponible, contrastar una operación de lectura necesaria en repo autorizado; si suficiente, no instalar; si falta, seleccionar GitHub MCP oficial con versión fija, mecanismo soportado y autorización/credencial mínima, sin registrar secretos. Actualizar modos existentes solo para herramientas concretas necesarias y comprobar uso; no agregar acceso general. C06 motor/driver nativo primero. F09 sigue IN_PROGRESS, manifiesto fijo sin promoción.
