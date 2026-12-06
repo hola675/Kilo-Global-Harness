@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.232.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.233.0 | Última modificación: 2026-12-05
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F09.6-A — Pruebas directas recuperadas y desbloqueo del host (2026-12-05)
+
+B01–B05 PASS_REPORTED_LIMITED según retorno, B06 diferido. Serena A única entrada habilitada reportada, cinco restantes disabled; sesión raíz C:\, Atlas BLOCKED, host Kilo NOT_RUN. [Contrato B](../integration/mcp/F09-B-CODE-INTELLIGENCE.md) 0.1.2 aclara autorización de modificar modos locales F09 y permisos exactos, no MAIN/F08 ni global; abrir F09-Candidate como workspace propio, usar mecanismo nativo comprobado, completar uso delegado. Avisos/licencias/egreso/recuperación pendientes, posible exposición incidental de secreto tratada sin publicar valor. No repetir smokes, F09 IN_PROGRESS. Inventario 0.5.6, roles 0.2.5, ejecución 0.1.5.
 
 ## F09.6-A — B03 Serena MCP directo (2026-12-05)
 

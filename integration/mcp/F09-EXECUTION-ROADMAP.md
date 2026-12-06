@@ -1,5 +1,5 @@
 # F09.5–F14 — Roadmap ejecutable de investigación, instalación y utilización
-Versión del archivo: 0.1.4 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.5 | Última modificación: 2026-12-05
 
 Estado: EXECUTION_PLAN_PREPARED; F09.4 retorno pendiente. No ejecución, adquisición ni promoción en esta revisión. Referencias: [catálogo de ecosistema](F09-RESEARCH-ECOSYSTEM.md), [plan global](F09-GLOBAL-INTEGRATION.md), [roles](F09-ROLE-CAPABILITIES.md). Un laboratorio F08/F09 existente; dependencias locales compartidas dentro de él, fixtures sintéticos por necesidad, no nuevos laboratorios ni instalación global experimental. El retorno de F09.4 sobre 91e16f9ad1e811022e5983fd692bd62c42d76b7d sigue siendo el checkpoint. Revisiones posteriores de MAIN son insumos, no nuevas misiones locales simultáneas.
 
@@ -101,3 +101,6 @@ F09.4 retorno reconciliado, delta siete modos PREPARED_NOT_APPLIED, cese de list
 
 ## 9. B03 avance local
 Serena MCP directo dos raíces PASS_REPORTED_LIMITED, revisión seguridad PARTIAL, host Kilo NOT_RUN, seis servidores disabled. Candidato local existente, no commit/PR. [Continuidad B](F09-B-CODE-INTELLIGENCE.md) 0.1.1: completar habilitación TEST condicionada a límites materiales, prueba desde rol real, recuperar evidencia de B05/B01/B02/B04 y continuar sin repetir smoke; B06 diferido. F09 IN_PROGRESS.
+
+## 10. Cierre directo B, host pendiente
+B01–B05 directos PASS_REPORTED_LIMITED, B06 DEFERRED; Serena A única entrada enabled reportada, Kilo NOT_RUN, Atlas BLOCKED por alcance/raíz. [Contrato B](F09-B-CODE-INTELLIGENCE.md) 0.1.2 corrige alcance de modos locales y ordena abrir F09-Candidate como workspace efectivo, permisos por rol mínimos y prueba nativa sin repetir smokes. F09 IN_PROGRESS, no promover manifiesto.
