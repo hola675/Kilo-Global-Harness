@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.231.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.232.0 | Última modificación: 2026-12-05
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## F09.6-A — B03 Serena MCP directo (2026-12-05)
+
+Retorno local: F09-Candidate creado, B03 dos raíces con homes separados, contexto ide, dos tools de lectura y negativos de símbolo PASS_REPORTED_LIMITED; lock offline PASS reportado, Veritas sin defectos materiales, Bastión PARTIAL. Posibles residuos globales uv/Serena NOT_VERIFIED; no inspección/limpieza global. Seis entradas disabled, host Kilo NOT_RUN, no commit/PR local. [Continuidad B](../integration/mcp/F09-B-CODE-INTELLIGENCE.md) 0.1.1, inventario 0.5.5, roadmap ejecutable 0.1.4. Siguiente: habilitación TEST condicionada y prueba desde rol nativo sin repetir smoke, recuperar resultados Forja de CBM/documentación/ast-grep y continuar independientes; Repomix diferido. F09 IN_PROGRESS; candidato fijo/manifiesto intactos.
 
 ## F09.4 retorno reconciliado — inicio de F09.5/F09.6-A (2026-12-05)
 
