@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.237.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.238.0 | Última modificación: 2026-12-07
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -932,3 +932,6 @@ Dirección artística derivada de imágenes del operador y exportación Vecidya 
 ## Consolidación de fuentes globales (2026-12-07)
 
 [Consolidación](CONSOLIDACION-GLOBAL-PILOTO.md): ocho perfiles y cinco skills locales incorporados con identificadores globales candidatos, política y catálogos adaptados. Plantilla MCP global inerte, materialización de launchers/locks y configuración local pendientes. F08 histórico preservado; instalación global piloto todavía NOT_RUN.
+
+## Continuación de consolidación global (2026-12-07)
+Fast-forward de `work/global-mcp-resolution` a `6c307bbd6fc0f084197acb027af6bf2feb32283c` conservó `.kilo/`. `uv.lock`/`pyproject.toml` Serena se recuperaron por copia directa con SHA256 exacto; GlobalMcpContext 0.1.1 tests y parser PASS. Launcher Serena usa `planning` + proyecto central `read_only:true`, sin LSP ni escrituras en repositorios; MCP sigue disabled hasta catálogo/host. El administrador piloto aún no existe; es el siguiente paso tras cerrar PR #180.

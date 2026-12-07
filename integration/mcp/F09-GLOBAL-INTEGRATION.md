@@ -1,5 +1,5 @@
 # F09/F12/F13 — Integración y distribución global del Harness
-Versión del archivo: 0.1.8 | Última modificación: 2026-12-07
+Versión del archivo: 0.1.9 | Última modificación: 2026-12-07
 
 Estado: GLOBAL_PILOT_AUTHORIZED_NOT_INSTALLED / LOCAL_F09_IN_PROGRESS / GLOBAL_RUNTIME_NOT_RUN. Decisión del operador: una instalación global reutilizable en Windows, no una copia del Harness ni de sus dependencias en cada proyecto. El piloto global se adelanta como excepción documentada; F09/F08 y las puertas de release final permanecen abiertas. Este contrato complementa el [plan maestro](../../docs/PLAN-MAESTRO.md), [integración Kilo](../kilo/README.md), [capacidades F09](F09-CAPABILITIES.md) y [roles](F09-ROLE-CAPABILITIES.md). No modifica fuentes fijas F08, manifiesto, permisos ni entorno local.
 
@@ -64,3 +64,6 @@ Retorno F09.4 recibido; [misión B](F09-B-CODE-INTELLIGENCE.md) registra pruebas
 
 ## 11. Reconciliación local y resolución dinámica — 2026-12-07
 El candidato aporta manifests/locks de Serena, Context7 y ast-grep; la configuración estructural pasa JSON y sus seis entradas están bajo `mcp`. La evidencia del árbol de agentes/skills es anterior a MAIN y no se reimporta. No se publican valores de entorno locales ni se adoptan estados `enabled`. Se prepararon `GlobalMcpContext.psm1` y `Start-GlobalMcp.ps1`: raíz desde CWD nativo sin override, Serena home por hash, Codebase Memory cache/rendezvous por raíz. La razón para separar también el daemon/cache es que `CBM_ALLOWED_ROOT` no filtra consultas ni catálogo de proyectos. Los locks npm Context7 y ast-grep están portados; el `uv.lock` Serena permanece local, y la revisión de licencias/vulnerabilidades transitivas sigue pendiente. Playwright no está en este candidato. Pruebas unitarias del resolver, parseo, JSON y rechazo cerrado pasan; host, catálogo, dos raíces, daemon y uso por rol NOT_RUN. No se instaló ni arrancó ningún MCP.
+
+## 12. Continuación tras fast-forward — 2026-12-07
+Se recuperaron `uv.lock` y `pyproject.toml` Serena por copia directa y se comprobó el hash especificado. Las pruebas 0.1.1 nuevas pasan en PowerShell 7. El launcher ahora inicializa Serena solo en estado global por proyecto con modo `planning`, `project.yml` `read_only:true`, sin servidores LSP automáticos y con rechazo de overrides inseguros. El PR debe actualizarse/revisarse antes de integración; MCP opcionales permanecen deshabilitados y no bloquean el núcleo global.

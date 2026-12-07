@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.2",
+  "version": "0.1.3",
   "last_modified": "2026-12-07",
   "status": "TEMPLATE_NOT_LOADABLE",
   "instructions": "Plantilla de consolidación; resolver ejecutables/launchers de propiedad del Harness en la instalación global. No copiar este objeto a kilo.jsonc ni activar entradas sin validación nativa. Los nombres kgh-* son candidatos y requieren verificación de catálogo/ACL.",
@@ -32,6 +32,7 @@
         "KGH_SERENA_EXECUTABLE": "@KGH_SERENA_EXECUTABLE@",
         "KGH_SERENA_EXECUTABLE_SHA256": "@KGH_SERENA_EXECUTABLE_SHA256@",
         "PYRIGHT_PYTHON_FORCE_VERSION": "1.1.403",
+        "SERENA_USAGE_REPORTING": "false",
         "UV_OFFLINE": "true",
         "UV_PYTHON_DOWNLOADS": "never"
       },
@@ -140,8 +141,9 @@
       "nodejsWheel": "24.19.0",
       "uv": "0.13.8",
       "serenaGitCommit": "5e4f5cd173c7ff3eed37ee3f1de6c266b937c5dc",
-      "uvLockStatus": "candidate-local; SHA256 recorded in consolidation evidence, not copied because lab project metadata and transitive license review remain unresolved",
-      "requirements": "use locked environment; derive private SERENA_HOME from active root; force pinned Pyright, offline/no Python downloads; choose root at launch; verify narrow catalog and initialization"
+      "uvLockStatus": "copied byte-for-byte with source SHA256 verified; project is package=false and uses a public pinned Git commit; full transitive license review remains pending",
+      "readOnly": "Serena base_modes=planning plus per-project read_only=true; source-edit tools are read-only; project data/config remains under private hash-keyed SERENA_HOME, never inside the project; empty language_servers prevents implicit LSP downloads",
+      "requirements": "use locked environment; derive private SERENA_HOME from active root; disable usage reporting; force pinned Pyright, offline/no Python downloads; select root explicitly; refuse modified/unsafe policy files and reparse links; host tool catalog remains unverified"
     },
     "codebase-memory": {
       "version": "0.12.1",
@@ -190,7 +192,6 @@
     "native use and rollback verified"
   ],
   "missingInputs": [
-    "portable checked-in Serena uv.lock; candidate source hash is recorded in the pilot consolidation document",
     "full lock-tree license/vulnerability review before packaging any third-party dependencies",
     "verify exact effective MCP catalog, per-role ACL, per-root CBM daemon/cache isolation, and native-root behavior on the host",
     "F09.4 exact local delta package was not found; do not promote laboratory-only settings"
