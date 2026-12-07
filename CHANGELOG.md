@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.367.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.368.0 | Última modificación: 2026-12-07
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1319,3 +1319,6 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-07 — Cobertura completa del núcleo global
 - Manager 0.1.1/Test 0.2.1: incorporar 24 referencias internas mediante inventario explícito, 79 fuentes, guardas de rutas y pruebas de hashes/ausencia. Tests nuevos Windows NOT_RUN, PASS histórico de 55 fuentes preservado. PR #180/#182 integrados; instalación real y carga de política pendientes.
+
+## 2026-12-07 — Instalación global del núcleo autorizada
+- Tras PR #183, Diagnose/Simular exit 0, Instalar -Confirmar y Verificar PASS con manifest 79/79 en raíz XDG global; no se escribió en proyectos, JSONC o perfil Desktop administrado. Kilo CLI del binario activo listó 9/9 agentes desde dos CWD. Desktop UI no ofreció terminal/listado de skills, por lo que discovery efectivo de skills/referencias/AGENTS sigue NOT_RUN. MCP opcionales disabled; no repetir pruebas MCP.

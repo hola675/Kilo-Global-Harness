@@ -1,7 +1,7 @@
 # F09/F12/F13 — Integración y distribución global del Harness
-Versión del archivo: 0.1.12 | Última modificación: 2026-12-07
+Versión del archivo: 0.1.14 | Última modificación: 2026-12-07
 
-Estado: GLOBAL_PILOT_AUTHORIZED_NOT_INSTALLED / LOCAL_F09_IN_PROGRESS / GLOBAL_RUNTIME_NOT_RUN. Decisión del operador: una instalación global reutilizable en Windows, no una copia del Harness ni de sus dependencias en cada proyecto. El piloto global se adelanta como excepción documentada; F09/F08 y las puertas de release final permanecen abiertas. Este contrato complementa el [plan maestro](../../docs/PLAN-MAESTRO.md), [integración Kilo](../kilo/README.md), [capacidades F09](F09-CAPABILITIES.md) y [roles](F09-ROLE-CAPABILITIES.md). No modifica fuentes fijas F08, manifiesto, permisos ni entorno local.
+Estado: CORE_INSTALLED_DESKTOP_DISCOVERY_PARTIAL / OPTIONAL_MCP_DISABLED / LOCAL_F09_IN_PROGRESS. Piloto global de usuario instalado para todos los proyectos, sin duplicar el Harness. F09/F08 y las puertas de release final permanecen abiertas; no equivale a certificación integral ni release 1.0.0. No se modifican fuentes fijas F08, manifiesto canónico, credenciales ni perfiles administrados.
 
 ## 1. Arquitectura y alcance
 - Distribución de usuario, sin admin por defecto: Code nativo, nueve especialistas, catálogo versionado de skills/política, registro de capacidades, configuraciones MCP, plugins compatibles y administración Windows. No fork, líder duplicado ni motor paralelo.
@@ -70,3 +70,6 @@ Se recuperaron `uv.lock` y `pyproject.toml` Serena por copia directa y se compro
 
 ## 13. Administrador piloto disponible — 2026-12-07
 PR #180 está integrado en MAIN. `Administrar-KiloTeam-Piloto.ps1` 0.1.0 y la suite sintética 0.2.0 están disponibles; el diagnóstico global real devolvió `SAFE_TO_SIMULATE`, pero no se llamó Instalar. El administrador solo gestiona agentes/skills/política globales y no activa MCP. Instalación física y verificación de carga continúan NOT_RUN.
+
+## 14. Instalación del núcleo y aceptación parcial — 2026-12-07
+PR #183 e9b47a está integrado en MAIN. Administrar 0.1.1/Test 0.2.1 y los 79 hashes del manifest PASS. Instalar -Confirmar y Verificar se ejecutaron en el root XDG global: 9 agentes, 45 skills, 24 referencias y AGENTS.md. El binario Kilo activo resolvió 9/9 agentes desde dos CWD. No hay terminal/listado de skills en Kilo Desktop accesible desde esta sesión; no afirmar descubrimiento Desktop de skills/referencias/política. MCP Serena/CBM/Context7/Learn/Playwright permanecen disabled; no iniciar integraciones opcionales para la prueba del núcleo.

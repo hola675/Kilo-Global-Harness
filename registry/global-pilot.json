@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.10",
+    "version": "0.1.11",
     "last_modified": "2026-12-07"
   },
   "targetVersion": "1.0.0-pilot.1",
-  "status": "AUTHORIZED_PILOT_NOT_INSTALLED",
+  "status": "CORE_INSTALLED_DESKTOP_DISCOVERY_PARTIAL",
   "authorization": {
     "scope": "Windows user global pilot",
     "operatorRequested": true,
@@ -14,7 +14,7 @@
   "source": {
     "baseRevision": "357125716328a2c9841eecf772e475f730c947c5",
     "localCandidate": "F09-Candidate",
-    "localDeltas": "TEAM_DELTAS_SUPERSEDED_BY_MAIN; MCP_RUNTIME_INPUTS_RECOVERED_NOT_YET_PORTABLE",
+    "localDeltas": "TEAM_DELTAS_SUPERSEDED_BY_MAIN; LOCKS_AND_LAUNCHERS_PORTABLE; OPTIONAL_MCP_DISABLED",
     "canonicalManifest": "registry/manifest.json",
     "preserveCanonicalManifest": true,
     "consolidationBase": "e13ce1466472c9a74ae3a8f1c8688d2c3bfd15c8",
@@ -126,15 +126,20 @@
     ]
   },
   "deployment": {
-    "installed": false,
-    "windowsRuntime": "NOT_RUN",
-    "installer": "REFERENCE_COMPLETION_PREPARED_WINDOWS_TEST_PENDING",
+    "installed": true,
+    "installedScope": "GLOBAL_USER_CORE_ONLY",
+    "windowsRuntime": "CORE_FILES_VERIFIED; DESKTOP_SKILL_POLICY_DISCOVERY_NOT_RUN",
+    "installer": "INSTALLED_USER_GLOBAL_CORE",
     "installerScript": "scripts/Administrar-KiloTeam-Piloto.ps1",
     "installerTestScript": "scripts/Test-Administrar-KiloTeam-Piloto.ps1",
     "installerScriptVersion": "0.1.1",
     "installerTestVersion": "0.2.1",
     "projectContextResolverVersion": "0.1.2",
-    "syntheticInstallerTests": "PASS_REPORTED_PREVIOUS_55_SOURCES; CURRENT_79_SOURCE_REGRESSION_NOT_RUN",
+    "syntheticInstallerTests": "PASS_TEST_0.2.1_79_SOURCES_UPDATE_RESTORE_INTERRUPTION_CONFLICT_DRIFT",
+    "installedSourceCounts": { "agents": 9, "skills": 45, "references": 24, "policy": 1, "totalFiles": 79 },
+    "installedVerification": "PASS_MANIFEST_HASHES_79_OF_79",
+    "agentDiscovery": "PASS_9_OF_9_KILO_CLI_AGENT_LIST_IN_TWO_PROJECT_CWDS",
+    "desktopDiscovery": "PARTIAL; SKILLS_REFERENCES_POLICY_UI_NOT_RUN",
     "globalRoot": "resolve-native-user-config",
     "preserveManagedDesktop": true,
     "preserveModelsAndCredentials": true,
@@ -212,7 +217,7 @@
   "limitations": [
     "delegated B01-B05 blocked by model credits",
     "supply chain and egress pending",
-    "global installation not executed",
+    "Core files installed globally for this user; no profile-specific absolute path recorded",
     "full runtime certification not achieved",
     "candidate configuration parsed without printing values; dynamic launchers are prepared but not installed, host catalog remains NOT_RUN, and exact F09.4 mode delta is not present",
     "Context7/ast-grep npm locks are sanitized and checked in; Serena uv.lock/pyproject copied byte-for-byte and hash-verified; full transitive license/vulnerability review is NOT_RUN",
@@ -221,7 +226,8 @@
     "Codebase Memory read/catalog tools are not filtered by CBM_ALLOWED_ROOT; global launchers now derive separate cache/runtime paths per root, but host-level daemon and catalog isolation remain NOT_RUN",
     "Playwright configuration/lock/launcher not present in F09-Candidate; historical direct smoke evidence does not supply a portable global package",
     "candidate global tool IDs not verified in host",
-    "Manager 0.1.1 includes 24 explicit skill references; Windows regression and global discovery remain NOT_RUN; AGENTS.md XDG discovery must be verified with Desktop profile precedence."
+    "Desktop UI discovery of skills, references and AGENTS.md remains NOT_RUN; Kilo CLI agent listing returned 9/9 from two project CWDs, but Desktop managed-profile precedence was not observable.",
+    "No MCP was enabled or launched; optional MCP catalogs, credentials/egress and transitive dependency reviews remain pending."
   ],
   "acceptance": [
     "exact inventory and ownership",
