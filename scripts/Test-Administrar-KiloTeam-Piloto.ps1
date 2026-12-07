@@ -68,7 +68,7 @@ try {
     [IO.File]::AppendAllText($syntheticSource, "`n<!-- synthetic manager update -->`n")
     $updated = Invoke-PilotAction -Action 'Actualizar' -Global $globalRoot -State $stateRoot -Source $sourceRoot -Confirm
     Assert-ExitCode $updated 0 'update and private backup'
-    $updatedVerify = Invoke-PilotAction -Action 'Verificar' -Global $globalRoot -State $stateRoot
+    $updatedVerify = Invoke-PilotAction -Action 'Verificar' -Global $globalRoot -State $stateRoot -Source $sourceRoot
     Assert-ExitCode $updatedVerify 0 'verify updated source hash'
     $updateRollback = Invoke-PilotAction -Action 'Restaurar' -Global $globalRoot -State $stateRoot -Confirm
     Assert-ExitCode $updateRollback 0 'restore previous managed version'
@@ -77,6 +77,8 @@ try {
     if ($restoredHash -ne $baselineHash) {
         throw 'FAIL: restore did not recover the prior managed version'
     }
+    $restoredVerify = Invoke-PilotAction -Action 'Verificar' -Global $globalRoot -State $stateRoot -Source $sourceRoot
+    Assert-ExitCode $restoredVerify 4 'report source version pending after rollback'
     $interruptedUpdate = Invoke-PilotAction -Action 'Actualizar' -Global $globalRoot -State $stateRoot -Source $sourceRoot -FailAfter 1 -Confirm
     Assert-ExitCode $interruptedUpdate 5 'injected partial update'
     $recoverUpdate = Invoke-PilotAction -Action 'Restaurar' -Global $globalRoot -State $stateRoot -Confirm

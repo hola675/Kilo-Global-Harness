@@ -349,6 +349,15 @@ function Ensure-TargetDirectory {
     if ($fullPath -ine $root -and -not $fullPath.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
         throw 'KGH_DIRECTORY_OUTSIDE_ALLOWED_ROOT'
     }
+    if (-not (Test-Path -LiteralPath $root -PathType Container -ErrorAction Stop)) {
+        if ($Track -and $Manifest.createdDirectories -notcontains $root) {
+            $Manifest.createdDirectories += $root
+            $Manifest.transactionDirectories = @($Manifest.transactionDirectories) + @($root)
+            Save-Manifest -Path $ManifestPath -Manifest $Manifest
+        }
+        [IO.Directory]::CreateDirectory($root) | Out-Null
+        Assert-NoReparsePath $root
+    }
     $missing = [Collections.Generic.List[string]]::new()
     $current = $fullPath
     while ($current -and -not (Test-Path -LiteralPath $current -PathType Container)) {
@@ -445,11 +454,14 @@ function Invoke-InstallOrUpdate {
             $record = Get-EntryRecord -Manifest $Manifest -RelativePath $item.relativePath
             $replace = $false
             if ($item.status -eq 'update') {
+                Assert-NoReparsePath $item.target
                 if (-not $record -or (Get-FileDigest $item.target) -ne $record.installedHash) { throw 'KGH_UPDATE_DRIFT' }
                 $backupRelative = "backups/$($Manifest.transaction)/$($item.relativePath)"
                 $backupPath = Get-TargetPath -Root $StateRoot -RelativePath $backupRelative
+                Assert-NoReparsePath $backupPath
                 Ensure-TargetDirectory -Path (Split-Path -Path $backupPath -Parent) -Root $StateRoot -Manifest $Manifest -Track:$false
                 [IO.File]::Copy($item.target, $backupPath, $false)
+                Assert-PrivateStateFile -Path $backupPath
                 $backupHash = Get-FileDigest $backupPath
                 if ($backupHash -ne $record.installedHash) { throw 'KGH_BACKUP_HASH_MISMATCH' }
                 $backup = [pscustomobject]@{ path = $backupRelative; hash = $backupHash; previousHash = $record.installedHash; previousSourceHash = $record.sourceHash }
@@ -503,7 +515,7 @@ function Invoke-InstallOrUpdate {
 }
 
 function Invoke-Verify {
-    param([string]$GlobalRoot, [string]$StateRoot)
+    param([string]$GlobalRoot, [string]$StateRoot, [object[]]$Sources)
     $manifestPath = Join-Path $StateRoot 'manifest.json'
     $manifest = Get-Manifest -ManifestPath $manifestPath -GlobalRoot $GlobalRoot -StateRoot $StateRoot
     if (-not $manifest) { Write-Output 'NOT_INSTALLED'; return 1 }
@@ -512,11 +524,24 @@ function Invoke-Verify {
         return 1
     }
     $issues = [Collections.Generic.List[string]]::new()
-    foreach ($record in $manifest.files) {
-        if ($record.state -ne 'installed') { continue }
-        $target = Get-TargetPath -Root $GlobalRoot -RelativePath $record.relativePath
-        if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { $issues.Add("missing:$($record.relativePath)"); continue }
-        if ((Get-FileDigest $target) -ne $record.installedHash) { $issues.Add("drift:$($record.relativePath)") }
+    $sourceMap = @{}
+    foreach ($source in $Sources) { $sourceMap[$source.relativeTarget] = $source }
+    foreach ($source in $Sources) {
+        $relativePath = $source.relativeTarget
+        $target = Get-TargetPath -Root $GlobalRoot -RelativePath $relativePath
+        Assert-NoReparsePath $target
+        $record = Get-EntryRecord -Manifest $manifest -RelativePath $relativePath
+        if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { $issues.Add("missing:$relativePath"); continue }
+        $currentHash = Get-FileDigest $target
+        if ($record -and $record.state -eq 'installed') {
+            if ($currentHash -ne $record.installedHash) { $issues.Add("drift:$relativePath") }
+            elseif ($source.sourceHash -ne $record.sourceHash) { $issues.Add("outdated:$relativePath") }
+        } elseif ($currentHash -ne $source.sourceHash) {
+            $issues.Add("unowned-conflict:$relativePath")
+        }
+    }
+    foreach ($record in $manifest.files | Where-Object state -eq 'installed') {
+        if (-not $sourceMap.ContainsKey($record.relativePath)) { $issues.Add("orphaned:$($record.relativePath)") }
     }
     if ($issues.Count) { $issues; return 4 }
     Write-Output ('PASS: {0} owned global files match their manifest.' -f @($manifest.files | Where-Object state -eq 'installed').Count)
@@ -624,8 +649,8 @@ function Invoke-RecoverPendingTransaction {
             if ((Test-Path -LiteralPath $directory -PathType Container) -and
                 -not (Get-ChildItem -LiteralPath $directory -Force | Select-Object -First 1)) {
                 Remove-Item -LiteralPath $directory -Force
-                $manifest.createdDirectories = @($manifest.createdDirectories | Where-Object { $_ -ine $directory })
             }
+            $manifest.createdDirectories = @($manifest.createdDirectories | Where-Object { $_ -ine $directory })
         }
         $manifest.state = if (@($manifest.files | Where-Object state -eq 'installed').Count) { 'installed' } else { 'restored' }
         $manifest.transaction = $null
@@ -650,14 +675,17 @@ function Invoke-RestoreOrUninstall {
     }
     foreach ($record in $manifest.files | Where-Object state -eq 'installed') {
         $target = Get-TargetPath -Root $GlobalRoot -RelativePath $record.relativePath
+        Assert-NoReparsePath $target
         if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { continue }
         if ((Get-FileDigest $target) -ne $record.installedHash) { throw 'KGH_OWNED_FILE_DRIFT_PRESERVED' }
         if ($Action -eq 'Restaurar' -and @($record.backups).Count) {
             $backup = @($record.backups)[-1]
             $backupPath = Get-TargetPath -Root $StateRoot -RelativePath $backup.path
+            Assert-NoReparsePath $backupPath
             if (-not (Test-Path -LiteralPath $backupPath -PathType Leaf) -or (Get-FileDigest $backupPath) -ne $backup.hash -or $backup.hash -ne $backup.previousHash) {
                 throw 'KGH_BACKUP_HASH_MISMATCH'
             }
+            Assert-PrivateStateFile -Path $backupPath
         }
     }
     Initialize-PrivateState -Path $StateRoot
@@ -666,12 +694,15 @@ function Invoke-RestoreOrUninstall {
         foreach ($record in $manifest.files) {
             if ($record.state -ne 'installed') { continue }
             $target = Get-TargetPath -Root $GlobalRoot -RelativePath $record.relativePath
+            Assert-NoReparsePath $target
             if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { $record.state = 'missing'; continue }
             if ((Get-FileDigest $target) -ne $record.installedHash) { throw 'KGH_OWNED_FILE_DRIFT_PRESERVED' }
 
             if ($Action -eq 'Restaurar' -and @($record.backups).Count) {
                 $backup = @($record.backups)[-1]
                 $backupPath = Get-TargetPath -Root $StateRoot -RelativePath $backup.path
+                Assert-NoReparsePath $backupPath
+                Assert-PrivateStateFile -Path $backupPath
                 if ((Get-FileDigest $backupPath) -ne $backup.hash) { throw 'KGH_BACKUP_HASH_MISMATCH' }
                 Write-BytesAtomically -Target $target -Bytes ([IO.File]::ReadAllBytes($backupPath)) -Replace $true
                 $record.installedHash = $backup.previousHash
@@ -709,9 +740,6 @@ try {
     if ($TestOnly -and $Accion -in @('Instalar', 'Actualizar', 'Restaurar', 'Desinstalar') -and (-not $GlobalRoot -or -not $StateRoot)) {
         throw 'KGH_TEST_MUTATION_REQUIRES_EXPLICIT_ROOTS'
     }
-    if ($TestOnly -and $Accion -in @('Instalar', 'Actualizar', 'Restaurar', 'Desinstalar') -and (-not $GlobalRoot -or -not $StateRoot)) {
-        throw 'KGH_TEST_MUTATION_REQUIRES_EXPLICIT_ROOTS'
-    }
     if ($Accion -in @('Instalar', 'Actualizar', 'Restaurar', 'Desinstalar') -and -not $Confirmar) {
         throw 'Use -Confirmar para cualquier acción que modifique la instalación global.'
     }
@@ -738,7 +766,7 @@ try {
     }
 
     if ($Accion -eq 'Verificar') {
-        $verifyResult = @(Invoke-Verify -GlobalRoot $globalRootResolved -StateRoot $stateRootResolved)
+        $verifyResult = @(Invoke-Verify -GlobalRoot $globalRootResolved -StateRoot $stateRootResolved -Sources $sources)
         foreach ($item in $verifyResult | Where-Object { $_ -isnot [int] }) { Write-Output $item }
         exit [int]$verifyResult[-1]
     }
