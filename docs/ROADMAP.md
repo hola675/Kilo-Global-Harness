@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.235.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.236.0 | Última modificación: 2026-12-07
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -925,3 +925,7 @@ Cinco skills y siete referencias leídas documentalmente. frontend-engineering 0
 
 ## F08 — Evolución Mundo de Cristal
 Dirección artística derivada de imágenes del operador y exportación Vecidya dist.zip: World/Depth, capas de producción, Focal/Quiet/Solid Readable, narrativa, luz, alfa, motion y marca independiente. Referencia crystal-world 0.2.0; Lumen 0.3.0; UX 0.3.0, diseño/ingeniería/revisión visual 0.4.0. Manifiesto 0.142.0, F08 0.45.0, frontend 0.14.0. Sin copia de assets/CSS, sitio vivo NOT_VERIFIED, runtime NOT_RUN, independiente pendiente.
+
+## Consolidación de fuentes globales (2026-12-07)
+
+[Consolidación](CONSOLIDACION-GLOBAL-PILOTO.md): ocho perfiles y cinco skills locales incorporados con identificadores globales candidatos, política y catálogos adaptados. Plantilla MCP global inerte, materialización de launchers/locks y configuración local pendientes. F08 histórico preservado; instalación global piloto todavía NOT_RUN.

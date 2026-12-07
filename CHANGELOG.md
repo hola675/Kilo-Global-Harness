@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.357.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.358.0 | Última modificación: 2026-12-07
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1296,3 +1296,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-07 — Prioridad de instalación global piloto
 - Decisión del operador: adelantar instalación global de usuario, consolidar fuentes locales y MCP existentes, acceso desde todos los proyectos sin copias, actualización incremental. Registro piloto separado, contrato de ejecución/rollback y roadmap actualizados. Instalador, deltas locales y ejecución Windows pendientes; manifiesto fijo y release final no modificados.
+
+
+## 2026-12-07 — Consolidación de fuentes del piloto global
+- Integrar deltas aportados de ocho agentes y cinco skills, normalizar nombres MCP, raíz por proyecto, política y catálogos. Plantilla de configuración inerte, preservación de evidencia parcial y manifiesto fijo; no instalación ni certificación global.

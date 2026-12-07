@@ -2,8 +2,8 @@
 name: codebase-navigation
 description: "Localiza código y relaciones técnicas relevantes mediante búsqueda progresiva, símbolos, contratos y referencias verificadas. Usar cuando el punto de intervención o consumidores sean materialmente desconocidos. No cargar si ubicación y relaciones necesarias ya se conocen, para reconocimiento general ni para diagnosticar causas."
 metadata:
-  version: "0.2.1"
-  last_modified: "2026-12-01"
+  version: "0.2.5"
+  last_modified: "2026-12-07"
 ---
 
 # Navegación focalizada por código
@@ -15,7 +15,11 @@ Code conserva alcance y propiedad de recursos. Project-intelligence identifica e
 Confirmar raíz, revisión o estado local relevante, módulo, pregunta y restricciones. Partir de identificadores, rutas, errores sanitizados, endpoints, eventos, tablas o contratos conocidos. Si ubicación y relaciones necesarias son suficientes, leer directamente. Reutilizar identidad y mapa pertinentes ya confirmados por project-intelligence o por el contrato, sin exigir su carga. Precisar si se busca definición, uso, implementación efectiva, dependencia o impacto de un cambio; elegir dirección de seguimiento según esa pregunta. No explorar otros repositorios, secretos, dependencias privadas ni archivos excluidos sin autorización.
 
 ## 2. Localizar progresivamente
-Reducir de módulo a archivo, símbolo y cuerpo pertinente. Elegir lectura exacta, búsqueda textual (estructura, imports, exports, configuración) o navegación semántica autorizada (definiciones, referencias, implementaciones), combinando solo garantías distintas. No asumir LSP, AST, embeddings o MCP instalados. Verificar alcance, revisión y cobertura del índice, incluidos cambios locales, archivos nuevos, excluidos o generados pertinentes; un índice remoto no representa necesariamente el workspace. Si falta cobertura o está obsoleto, usar texto y relaciones explícitas sin instalar ni reconstruir índices. Respetar exclusiones y permisos. Refinar resultados excesivos por ruta/tipo/identificador; ante ausencia comprobar filtros, alias y nombres alternativos, sin inferir inexistencia.
+Reducir de módulo a archivo, símbolo y cuerpo pertinente. Empezar con Read/Grep para lectura exacta y búsqueda textual (estructura, imports, exports, configuración). Usar ast-grep solo para patrones AST que el texto no distingue y, si está autorizado, reutilizar la instalación local existente sin reinstalar. No asumir disponibilidad ni repetir una búsqueda ya suficiente.
+
+Complementar, no sustituir, la navegación nativa: los identificadores candidatos del perfil global son `kgh-serena_find_declaration`, `kgh-serena_find_referencing_symbols`, `kgh-codebase-memory_search_graph` y `kgh-codebase-memory_trace_path`. Los identificadores globales requieren materialización y confirmación del catálogo nativo; la instalación compartida no permite cruzar raíces. Invocarlos solo si están disponibles y autorizados, se confirma la raíz e índice exactos del proyecto y el lenguaje está soportado; usarlos únicamente en lectura. Sus resultados orientan dónde seguir: contrastar cada hallazgo con la fuente y contratos vigentes, sin tratarlos como verdad ni asumir cobertura de cambios locales, archivos nuevos, excluidos o generados. Si no se puede confirmar raíz/índice o la capacidad no aplica, continuar con Read/Grep y capacidades nativas disponibles, sin instalar ni reconstruir índices. Combinar resultados solo cuando aporten cobertura distinta y respetar exclusiones y permisos.
+
+Refinar resultados excesivos por ruta/tipo/identificador; ante ausencia comprobar filtros, alias y nombres alternativos, sin inferir inexistencia. La navegación no autoriza edición semántica: cualquier escritura debe limitarse al objeto exacto expresamente autorizado y seguir la disciplina de implementación vigente.
 
 ## 3. Confirmar relaciones
 Leer definición y contexto suficiente antes de concluir. Distinguir coincidencia textual, referencia resuelta, contrato declarado y flujo observado. Seguir consumidores, productores, registros de rutas, inyección, eventos, configuración, pruebas y generadores cuando afecten la pregunta. Considerar reflexión, carga dinámica, macros, código generado, variantes de build y consumidores externos; marcar relaciones no resolubles estáticamente. No inferir ejecución por import ni cobertura completa por índice. Para cambios de interfaz, localizar consumidores materiales y elevar límites de cobertura a Code.

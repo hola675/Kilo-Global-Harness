@@ -2,8 +2,8 @@
 name: database-modeling
 description: "Diseña modelos, restricciones, consultas, índices y transacciones; protege integridad, seguridad y gobierno de persistencia. Usar ante cambios materiales de esquema, acceso, garantías, catálogo, linaje, calidad o retención. No cargar para reglas de negocio sin persistencia, arquitectura transversal aislada, ejecución de migraciones, sincronización entre réplicas o infraestructura aislada."
 metadata:
-  version: "0.8.1"
-  last_modified: "2026-11-30"
+  version: "0.8.4"
+  last_modified: "2026-12-07"
 ---
 
 # Modelado y persistencia con integridad
@@ -13,6 +13,9 @@ Prisma posee modelo, esquema, consultas y garantías de almacenamiento asignados
 
 ## 1. Identificar invariantes y carga real
 Recuperar entidades y hechos, quién los crea y cambia, fuente de verdad, identidad estable, ciclo de vida, cardinalidad, obligatoriedad, ámbito/tenant, unidades y precisión, tiempo y retención aprobada. Distinguir datos de dominio, proyecciones y auditoría; no confundir un identificador externo con identidad interna ni inventar reglas de negocio. Inspeccionar esquema, migraciones, consultas, consumidores, motor, versión, driver y configuración efectiva solo en alcance autorizado. Distinguir volumen observado y estimado, frecuencia de lectura/escritura, concurrencia, hardware y modo offline. Si falta un invariante material o una autoridad, elevarlo a Code antes de fijarlo; continuar lo independiente.
+
+### Localización asistida del código
+Usa `kgh-serena_find_declaration` y `kgh-serena_find_referencing_symbols` para localizar símbolos, o `kgh-codebase-memory_search_graph` y `kgh-codebase-memory_trace_path` para relaciones, solo si están expuestas y autorizadas para la raíz exacta asignada. El servicio global debe estar vinculado a la raíz autorizada y a un índice vigente; si no está verificado, restringirlo a TEST. Trata sus índices y mapas como orientativos: confirma restricciones, SQL y transacciones en el código fuente, esquema o migración pertinente. Nunca mezcles raíces ni contextos indexados; no uses edición semántica para mutar datos o esquema sin autorización específica. Si esas capacidades no están disponibles, no son fiables o no cubren la inspección necesaria, usa el driver/adaptador nativo del proyecto y Read/Grep como fallback.
 
 ## 2. Seleccionar modelo suficiente
 Para una decisión material consultar [Prisma Data Intelligence](references/modeling-intelligence.md) según alcance de lectura. Comparar conservar modelo y alternativa viable, aplicar restricciones antes que preferencias; explicar coste de consistencia, compatibilidad y operación. Si falta acceso, declarar límite sin atribuir consulta. Para cambios pequeños conservar convenciones. Modelar claves, relaciones y significado de nulo/ausencia, precisión decimal o unidades enteras apropiadas y fechas con zona/contexto cuando corresponda. Conservar exactitud de dinero y mediciones según contrato; no usar coma flotante binaria para valores monetarios exactos. Normalizar para evitar hechos duplicados; desnormalizar solo con fuente, actualización y reconstrucción definidas. No reemplazar relaciones e invariantes con JSON opaco ni prohibir JSON cuando el dato realmente lo requiere.

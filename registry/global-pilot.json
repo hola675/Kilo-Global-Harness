@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "last_modified": "2026-12-07"
   },
   "targetVersion": "1.0.0-pilot.1",
@@ -14,9 +14,13 @@
   "source": {
     "baseRevision": "357125716328a2c9841eecf772e475f730c947c5",
     "localCandidate": "F09-Candidate",
-    "localDeltas": "REPORTED_NOT_RECEIVED",
+    "localDeltas": "TEAM_DELTA_CONSOLIDATED_RUNTIME_INPUTS_MISSING",
     "canonicalManifest": "registry/manifest.json",
-    "preserveCanonicalManifest": true
+    "preserveCanonicalManifest": true,
+    "consolidationBase": "e13ce1466472c9a74ae3a8f1c8688d2c3bfd15c8",
+    "uploadedTeamSha256": "51a11682b183a2097a4edb7f05c9201463f40dd240879cb5d1c3c4466218fdf1",
+    "qualityBaselineSha256": "aa4ad7d83f402150af90d06eb3f2c8f2d9858bb8fcb5ca8de9c7b3fd5a10355b",
+    "consolidation": "docs/CONSOLIDACION-GLOBAL-PILOTO.md"
   },
   "scope": {
     "installation": "user-global",
@@ -103,7 +107,9 @@
     "preserveManagedDesktop": true,
     "preserveModelsAndCredentials": true,
     "ownedFilesOnly": true,
-    "rollbackRequired": true
+    "rollbackRequired": true,
+    "mcpTemplate": "integration/mcp/global-mcp.template.json",
+    "mcpMaterialization": "PENDING_LOCAL_CONFIG_AND_LOCKS"
   },
   "capabilities": [
     {
@@ -111,35 +117,40 @@
       "mode": "global-registration-project-bound",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "verified dynamic root, exact ACL, safe initialization, no foreign index"
+      "condition": "verified dynamic root, exact ACL, safe initialization, no foreign index",
+      "candidateServerId": "kgh-serena"
     },
     {
       "id": "codebase-memory",
       "mode": "global-registration-project-bound",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "verified project-bound cache/daemon and explicit indexing scope"
+      "condition": "verified project-bound cache/daemon and explicit indexing scope",
+      "candidateServerId": "kgh-codebase-memory"
     },
     {
       "id": "context7",
       "mode": "global-registration",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "public documentation only, verified native role use"
+      "condition": "public documentation only, verified native role use",
+      "candidateServerId": "kgh-context7"
     },
     {
       "id": "microsoft-learn",
       "mode": "global-registration",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "public documentation only, verified exact tools and role"
+      "condition": "public documentation only, verified exact tools and role",
+      "candidateServerId": "kgh-microsoft-learn"
     },
     {
       "id": "playwright",
       "mode": "global-registration-session-bound",
       "defaultEnabled": false,
       "evidence": "NATIVE_TEST_PASS_REPORTED_LIMITED",
-      "condition": "portable authorized target and isolated profile, no fixture ports or personal profile"
+      "condition": "portable authorized target and isolated profile, no fixture ports or personal profile",
+      "candidateServerId": "kgh-playwright"
     },
     {
       "id": "ast-grep",
@@ -164,11 +175,12 @@
     }
   ],
   "limitations": [
-    "local delta contents unavailable in remote",
     "delegated B01-B05 blocked by model credits",
     "supply chain and egress pending",
     "global installation not executed",
-    "full runtime certification not achieved"
+    "full runtime certification not achieved",
+    "uploaded team source normalized; actual local kilo.jsonc, runtime locks/launchers and exact F09.4 mode delta not received",
+    "candidate global tool IDs not verified in host"
   ],
   "acceptance": [
     "exact inventory and ownership",

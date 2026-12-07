@@ -2,8 +2,8 @@
 name: backend-api
 description: "Diseña, implementa y diagnostica servicios de dominio, casos de uso y APIs: contratos de comandos y consultas, validación de negocio, autorización de objeto/ámbito, transacciones, idempotencia, errores, resultados inciertos y rendimiento. Usar cuando se modifica lógica de negocio o una interfaz de servicio con efectos o consumidores; también para comandos locales sin HTTP. No cargar para selección arquitectónica transversal, esquema/migración aislados, interfaz visual, infraestructura o integración contractual entre sistemas sin implementación de servicio."
 metadata:
-  version: "0.9.0"
-  last_modified: "2026-11-29"
+  version: "0.9.3"
+  last_modified: "2026-12-07"
 ---
 
 # Ingeniería de servicios y operaciones de negocio
@@ -13,6 +13,8 @@ Nexo posee la implementación del caso de uso y la interfaz de servicio dentro d
 
 ## 1. Fijar operación y autoridad
 Recuperar contrato, actor, propósito, entrada/salida, consumidores efectivos y versiones, restricciones, transiciones, fuente de verdad y unidad de consistencia. Leer rutas y pruebas pertinentes autorizadas; preservar convenciones. Separar comandos que cambian estado de consultas que no deben producir efectos de negocio. Determinar qué resultado observa cada parte y quién tiene autoridad para confirmarlo. Distinguir hechos, supuestos y decisiones pendientes; escalar a Code una regla o autoridad no determinada antes de inventarla. En cambio pequeño reutilizar contrato vigente; no exigir ADR o nueva especificación por rutina.
+
+Al navegar contratos, implementaciones, referencias o dependencias backend, usa `kgh-serena_find_declaration` y `kgh-serena_find_referencing_symbols` para símbolos, o `kgh-codebase-memory_search_graph` y `kgh-codebase-memory_trace_path` para relaciones, solo si están expuestas y autorizadas para la raíz exacta. El servicio global debe operar únicamente en la raíz autorizada, nunca en un índice de otro proyecto; si no se ha verificado el enlace, usar solo TEST. No indexes ni leas otros proyectos y valida hallazgos en el código fuente antes de decidir comportamiento. Si no está disponible o no basta, usa Read/Grep; LSP solo si está expuesto y autorizado.
 
 ## 2. Contrato y seguridad en la frontera
 Definir tipos, campos requeridos/opcionales, formatos, rangos, precisión, unidades, fechas y límites, resultado de negocio y códigos de error estables. Para consumidores existentes mantener semántica observable, campos y orden si contractuales, valores por defecto y comportamiento de error; comparar ejemplos/versiones y distinguir cambio aditivo de cambio realmente compatible. Si HTTP, aplicar semántica de métodos y estados de RFC 9110; considerar RFC 9457 y OpenAPI de versión efectiva si encajan en el sistema existente. Una aceptación asíncrona no es confirmación de negocio. POST puede implementarse con idempotencia de aplicación; no deducir garantía por verbo. Para IPC, CLI o llamadas locales mantener equivalentes tipados, sin simular HTTP.

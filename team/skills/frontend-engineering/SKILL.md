@@ -2,8 +2,8 @@
 name: frontend-engineering
 description: "Construye, refactoriza y optimiza interfaces web o WebView en su stack real: HTML semántico, CSS moderno compatible, componentes, estado, contratos de datos, TypeScript cuando aplique, assets y rendimiento. Usar al implementar cambios materiales de frontend o corregir compatibilidad. No cargar para diseño conceptual sin código, edición textual, backend aislado o migraciones de stack no autorizadas."
 metadata:
-  version: "0.6.1"
-  last_modified: "2026-12-02"
+  version: "0.6.4"
+  last_modified: "2026-12-07"
 ---
 
 # Ingeniería frontend moderna, compatible y expresiva
@@ -15,6 +15,7 @@ Lumen implementa interfaz funcional dentro del alcance; no sustituye requisitos,
 - Reutilizar evidencia vigente de project-intelligence o technology-adaptation si existe; leer solo manifiestos, lockfiles y configuración necesarios para resolver incertidumbre material sobre soporte objetivo de navegador/WebView, SSR/SPA/estático, contratos de UI y datos. Distinguir declaración de versión instalada y capacidad observada. Si el soporte de una API importa y no está probado, consultar fuentes autorizadas o elegir alternativa conservadora; no inferir por nombre del framework.
 - Para API, estado y componente consultar [plataforma y componentes](references/platform-and-components.md) cuando la decisión lo requiera. Priorizar semántica y capacidades nativas compatibles; usar primitives/librerías existentes cuando cubran comportamiento, accesibilidad o compatibilidad que no conviene reconstruir. No introducir paquetes, migrar dependencias o cambiar herramienta de build sin brecha, comparación y autorización.
 - Localizar componentes, tokens, estilos y assets canónicos antes de crear otros. Para cambio de sistema visual, design-system aporta procedimiento propio si disponible; no encadenar cargas por rutina. No inventar ruta, asset, fuente, endpoint ni resultado.
+- Al navegar UI/WebView, usa `kgh-serena_find_declaration` y `kgh-serena_find_referencing_symbols` condicionalmente para símbolos/referencias, o `kgh-codebase-memory_search_graph` y `kgh-codebase-memory_trace_path` para relaciones/impacto, solo si están expuestas y autorizadas para la raíz correcta. La instalación global no equivale a contexto global: seleccionar y comprobar la raíz e índice autorizados. Confirma hallazgos en las fuentes. Prefiere Read/Grep, el ast-grep compartido aprobado para estructura que texto no distingue o el runner nativo cuando sean más directos y estén disponibles. No uses edición semántica para cambiar archivos fuera del objeto expresamente autorizado.
 
 ## 2. Construir comportamiento y componentes
 - Componer por responsabilidad y contrato; mantener API pública pequeña y separar estado de interacción, datos remotos y estado derivado cuando tengan ciclos distintos. No copiar estado derivable ni introducir stores, effects, memoización o componentes genéricos sin necesidad. Validar entradas externas en frontera; tipado estático no acredita validación runtime.
