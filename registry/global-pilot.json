@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.1",
+    "version": "0.1.5",
     "last_modified": "2026-12-07"
   },
   "targetVersion": "1.0.0-pilot.1",
@@ -14,7 +14,7 @@
   "source": {
     "baseRevision": "357125716328a2c9841eecf772e475f730c947c5",
     "localCandidate": "F09-Candidate",
-    "localDeltas": "TEAM_DELTA_CONSOLIDATED_RUNTIME_INPUTS_MISSING",
+    "localDeltas": "TEAM_DELTAS_SUPERSEDED_BY_MAIN; MCP_RUNTIME_INPUTS_RECOVERED_NOT_YET_PORTABLE",
     "canonicalManifest": "registry/manifest.json",
     "preserveCanonicalManifest": true,
     "consolidationBase": "e13ce1466472c9a74ae3a8f1c8688d2c3bfd15c8",
@@ -109,7 +109,7 @@
     "ownedFilesOnly": true,
     "rollbackRequired": true,
     "mcpTemplate": "integration/mcp/global-mcp.template.json",
-    "mcpMaterialization": "PENDING_LOCAL_CONFIG_AND_LOCKS"
+    "mcpMaterialization": "DYNAMIC_LAUNCHER_SOURCE_PREPARED; LOCKS_PORTABLE; HOST_CATALOG_NOT_RUN"
   },
   "capabilities": [
     {
@@ -117,7 +117,7 @@
       "mode": "global-registration-project-bound",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "verified dynamic root, exact ACL, safe initialization, no foreign index",
+      "condition": "explicit canonical active root; hash-keyed private SERENA_HOME/config/project-data with planning + read_only=true; usage reporting disabled; no LSP auto-downloads; fixed lock/pins; exact catalog and host load remain NOT_RUN",
       "candidateServerId": "kgh-serena"
     },
     {
@@ -125,7 +125,7 @@
       "mode": "global-registration-project-bound",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "verified project-bound cache/daemon and explicit indexing scope",
+      "condition": "derive CBM_CACHE_DIR and CBM_RUNTIME_DIR from the canonical root key because read/catalog tools are not filtered by CBM_ALLOWED_ROOT; verify one-root catalogs and per-project daemon lifecycle",
       "candidateServerId": "kgh-codebase-memory"
     },
     {
@@ -133,7 +133,7 @@
       "mode": "global-registration",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "public documentation only, verified native role use",
+      "condition": "public documentation only; sanitized package manifest/lock checked in, transitive license/vulnerability review remains NOT_RUN",
       "candidateServerId": "kgh-context7"
     },
     {
@@ -148,13 +148,15 @@
       "id": "playwright",
       "mode": "global-registration-session-bound",
       "defaultEnabled": false,
-      "evidence": "NATIVE_TEST_PASS_REPORTED_LIMITED",
-      "condition": "portable authorized target and isolated profile, no fixture ports or personal profile",
+      "evidence": "NATIVE_TEST_PASS_REPORTED_LIMITED_HISTORICAL",
+      "condition": "candidate config/lock/launcher absent; keep disabled until portable pinned inputs and isolated authorized target are verified",
       "candidateServerId": "kgh-playwright"
     },
     {
       "id": "ast-grep",
       "mode": "global-local-cli",
+      "defaultEnabled": false,
+      "condition": "0.51.3 portable package lock imported; inspect install script and complete license/vulnerability review before enabling",
       "evidence": "DIRECT_PASS_REPORTED_LIMITED"
     },
     {
@@ -179,7 +181,12 @@
     "supply chain and egress pending",
     "global installation not executed",
     "full runtime certification not achieved",
-    "uploaded team source normalized; actual local kilo.jsonc, runtime locks/launchers and exact F09.4 mode delta not received",
+    "candidate configuration parsed without printing values; dynamic launchers are prepared but not installed, host catalog remains NOT_RUN, and exact F09.4 mode delta is not present",
+    "Context7/ast-grep npm locks are sanitized and checked in; Serena uv.lock/pyproject copied byte-for-byte and hash-verified; full transitive license/vulnerability review is NOT_RUN",
+    "Serena pyproject retains its candidate project name as non-package metadata (package=false); it has no absolute/local paths or credentials and pins Serena to the public Git commit",
+    "private state/install DACLs, absolute tool paths and expected executable hashes are requirements for future materialization, not verified runtime facts; path validation retains a same-user TOCTOU limit",
+    "Codebase Memory read/catalog tools are not filtered by CBM_ALLOWED_ROOT; global launchers now derive separate cache/runtime paths per root, but host-level daemon and catalog isolation remain NOT_RUN",
+    "Playwright configuration/lock/launcher not present in F09-Candidate; historical direct smoke evidence does not supply a portable global package",
     "candidate global tool IDs not verified in host"
   ],
   "acceptance": [

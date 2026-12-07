@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.358.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.362.0 | Última modificación: 2026-12-07
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1300,3 +1300,13 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-07 — Consolidación de fuentes del piloto global
 - Integrar deltas aportados de ocho agentes y cinco skills, normalizar nombres MCP, raíz por proyecto, política y catálogos. Plantilla de configuración inerte, preservación de evidencia parcial y manifiesto fijo; no instalación ni certificación global.
+
+
+## 2026-12-07 — Resolución dinámica MCP y locks portables
+- Añadir launcher de Serena/Codebase Memory con CWD nativo, hash por proyecto, DACL/ACL ancestry y hash de ejecutable; separar CBM cache/rendezvous porque el root de sesión no restringe consultas. Candidato JSON parseado; corregir clasificación Serena como válida bajo mcp. Portar los locks npm sanitizados Context7/ast-grep; uv.lock Serena permanece local y licencias/vulnerabilidades pendientes. Playwright ausente en candidato. Pruebas unitarias/parser/JSON y rechazo cerrado PASS, servicios deshabilitados, host NOT_RUN.
+
+## 2026-12-07 — Corrección focal de máscaras ACL de MCP globales
+- GlobalMcpContext/Test 0.1.1: FullControl completo, máscara de mutación sin bits de lectura/sincronización y ACE inherit-only; regresiones propuestas, pruebas nuevas NOT_RUN. Mantener draft, servidores inertes y garantías de host pendientes.
+
+## 2026-12-07 — Continuación PR #180
+- Fast-forward protegido; uv.lock/pyproject Serena copiados desde candidato y SHA256 exacto confirmado. Pruebas 0.1.1 y parser PASS. Serena launcher añade `planning`, configuración `read_only:true`, telemetría desactivada y estado central hash-keyed sin LSP ni ficheros en proyectos; memoria/logs solo escriben en estado privado global. MCP siguen inertes; revisar y actualizar PR antes de integrar, luego construir Administrar-KiloTeam-Piloto.
