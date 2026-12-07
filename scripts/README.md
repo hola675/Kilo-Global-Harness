@@ -1,5 +1,5 @@
 # Plan de scripts Windows
-Versión del archivo: 0.27.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.28.0 | Última modificación: 2026-12-07
 
 F02: Diagnosticar-KiloTeam.ps1 (solo lectura, versiones, paths, presencia de configuraciones sin secretos, procesos, herramientas y salida JSON sanitizada). F03: fixture de PoC aislado y verificación manual de sesión. F13: Administrar-KiloTeam-Piloto.ps1 con modos Diagnostico, Simular, Instalar, Verificar, Actualizar, Desinstalar y Restaurar. F04: Probar-Nucleo-KiloTeam.ps1 es un procedimiento temporal de laboratorio, no el instalador F13. PowerShell 7, rutas con espacios y Unicode, códigos de salida documentados, sin admin por defecto, sin sobrescribir archivos no administrados, pruebas idempotentes y protección de junctions. No utilizar legacy como instalador.
 
@@ -67,3 +67,5 @@ Mismos pins R1; propiedad separada r2-ownership.json, dos fuentes editables, cua
 
 ## Administrador global piloto F13
 `Administrar-KiloTeam-Piloto.ps1` 0.1.0 está implementado. Solo publica agentes/skills y `AGENTS.md` en la raíz global XDG; no modifica JSONC, perfil Desktop administrado, MCP o archivos de proyectos. Diagnostico es default; instalar/actualizar/restaurar/desinstalar requieren `-Confirmar`, estado privado/manifest y hashes de propiedad. `Test-Administrar-KiloTeam-Piloto.ps1` 0.2.0 PASS en árboles sintéticos, incluyendo recuperación de transacciones interrumpidas. Diagnóstico del perfil real `SAFE_TO_SIMULATE`; instalación global real NOT_RUN. Los MCP opcionales siguen disabled y no bloquean el núcleo.
+
+Manager 0.1.1 completa inventario explícito: nueve agentes, 45 SKILL.md, 24 referencias internas y AGENTS.md (79 archivos). Test 0.2.1 comprueba existencia/hash y rechazo de referencia ausente, conserva regresiones anteriores; NOT_RUN para esta versión. PASS histórico 55 archivos no acredita 79. Verificar descubrimiento efectivo de política global en Desktop, no confundir copia con carga; no modificar configuración ajena ni perfiles administrados.

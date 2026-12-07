@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.242.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.243.0 | Última modificación: 2026-12-07
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -22,6 +22,8 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
 
 ## Prioridad actual — instalación global piloto (2026-12-07)
+
+PR #180/#182 integrados (5463d004, 4bfc1d3d), uv.lock recuperado, manager 0.1.0/Test 0.2.0 PASS reportado 55 fuentes y diagnóstico SAFE_TO_SIMULATE. Corrección focal 0.1.1/Test 0.2.1 para 24 referencias omitidas, 79 fuentes totales, nueva prueba Windows NOT_RUN; después instalar núcleo y comprobar descubrimiento real. MCP siguen inertes y manager no los materializa. PR #181 excluido; posible exposición de configuración requiere atención separada. Estado de instalación real NOT_RUN; no liberar 1.0.0.
 
 El operador autoriza adelantar una distribución global de usuario para todos los proyectos, usando el candidato F09 existente, pero ordena completar y aceptar primero la consolidación de MAIN; la instalación global se hará después. [Contrato ejecutable](INSTALACION-GLOBAL-PILOTO.md) 0.1.0 y [registro piloto](../registry/global-pilot.json): fuentes portables, resolución por workspace, dependencias fijas y permisos específicos; preservar F08 histórico, configuración ajena y modelos. No duplicar Harness por proyecto. Estado AUTHORIZED_PILOT_NOT_INSTALLED. Los MCP siguen deshabilitados; aceptación del PR, catálogo nativo, permisos efectivos, procedencia/licencias completas y runtime Windows aún pendientes. No declarar release 1.0.0 ni certificar MCP sin uso nativo.
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "last_modified": "2026-12-07"
   },
   "targetVersion": "1.0.0-pilot.1",
@@ -97,25 +97,52 @@
       "personal-config",
       "git-metadata",
       "node_modules-unreviewed"
+    ],
+    "skillReferencePaths": [
+      "skills/accessibility/references/accessible-interaction.md",
+      "skills/backend-api/references/operation-guarantees.md",
+      "skills/code-review/references/review-intelligence.md",
+      "skills/data-migrations/references/migration-recovery.md",
+      "skills/database-modeling/references/modeling-intelligence.md",
+      "skills/dependency-audit/references/supply-chain-intelligence.md",
+      "skills/design-system/references/color-type-assets.md",
+      "skills/design-system/references/crystal-world.md",
+      "skills/design-system/references/design-intelligence.md",
+      "skills/desktop-tauri/references/native-platforms.md",
+      "skills/devops-ci/references/delivery-intelligence.md",
+      "skills/editorial-writing/references/editorial-intelligence.md",
+      "skills/focused-testing/references/quality-baseline.md",
+      "skills/frontend-engineering/references/platform-and-components.md",
+      "skills/integration-contracts/references/architecture-integration-intelligence.md",
+      "skills/linux-infrastructure/references/linux-operations.md",
+      "skills/local-first-sync/references/sync-intelligence.md",
+      "skills/performance-profiling/references/performance-intelligence.md",
+      "skills/technical-documentation/references/research-documentation-intelligence.md",
+      "skills/test-automation/references/test-intelligence.md",
+      "skills/threat-modeling/references/threat-intelligence.md",
+      "skills/ux-product-design/references/interaction-contract.md",
+      "skills/visual-ui-review/references/visual-evidence.md",
+      "skills/windows-powershell/references/windows-automation.md"
     ]
   },
   "deployment": {
     "installed": false,
     "windowsRuntime": "NOT_RUN",
-    "installer": "SOURCE_AND_SYNTHETIC_TESTS_READY_NOT_INSTALLED",
+    "installer": "REFERENCE_COMPLETION_PREPARED_WINDOWS_TEST_PENDING",
     "installerScript": "scripts/Administrar-KiloTeam-Piloto.ps1",
     "installerTestScript": "scripts/Test-Administrar-KiloTeam-Piloto.ps1",
-    "installerScriptVersion": "0.1.0",
-    "installerTestVersion": "0.2.0",
+    "installerScriptVersion": "0.1.1",
+    "installerTestVersion": "0.2.1",
     "projectContextResolverVersion": "0.1.2",
-    "syntheticInstallerTests": "PASS_55_GLOBAL_SOURCES_BACKUP_RESTORE_DRIFT_CONFLICT_INTERRUPTED_TRANSACTION_RECOVERY",
+    "syntheticInstallerTests": "PASS_REPORTED_PREVIOUS_55_SOURCES; CURRENT_79_SOURCE_REGRESSION_NOT_RUN",
     "globalRoot": "resolve-native-user-config",
     "preserveManagedDesktop": true,
     "preserveModelsAndCredentials": true,
     "ownedFilesOnly": true,
     "rollbackRequired": true,
     "mcpTemplate": "integration/mcp/global-mcp.template.json",
-    "mcpMaterialization": "DYNAMIC_LAUNCHER_SOURCE_PREPARED; LOCKS_PORTABLE; HOST_CATALOG_NOT_RUN"
+    "mcpMaterialization": "DYNAMIC_LAUNCHER_SOURCE_PREPARED; LOCKS_PORTABLE; HOST_CATALOG_NOT_RUN",
+    "managedSourceCount": 79
   },
   "capabilities": [
     {
@@ -193,7 +220,8 @@
     "private state/install DACLs, absolute tool paths and expected executable hashes are requirements for future materialization, not verified runtime facts; path validation retains a same-user TOCTOU limit",
     "Codebase Memory read/catalog tools are not filtered by CBM_ALLOWED_ROOT; global launchers now derive separate cache/runtime paths per root, but host-level daemon and catalog isolation remain NOT_RUN",
     "Playwright configuration/lock/launcher not present in F09-Candidate; historical direct smoke evidence does not supply a portable global package",
-    "candidate global tool IDs not verified in host"
+    "candidate global tool IDs not verified in host",
+    "Manager 0.1.1 includes 24 explicit skill references; Windows regression and global discovery remain NOT_RUN; AGENTS.md XDG discovery must be verified with Desktop profile precedence."
   ],
   "acceptance": [
     "exact inventory and ownership",

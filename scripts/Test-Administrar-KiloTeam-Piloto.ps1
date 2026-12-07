@@ -1,4 +1,4 @@
-# Version: 0.2.0 | Fecha: 2026-12-07
+# Version: 0.2.1 | Fecha: 2026-12-07
 # Prueba el administrador solo en arboles temporales y aislados.
 [CmdletBinding()]
 param()
@@ -43,7 +43,18 @@ try {
     $installed = Invoke-PilotAction -Action 'Instalar' -Global $globalRoot -State $stateRoot -Confirm
     Assert-ExitCode $installed 0 'install into synthetic global root'
     $managedFiles = @(Get-ChildItem -LiteralPath $globalRoot -File -Recurse)
-    if ($managedFiles.Count -ne 55) { throw "FAIL: expected 55 managed sources, got $($managedFiles.Count)" }
+    if ($managedFiles.Count -ne 79) { throw "FAIL: expected 79 managed sources, got $($managedFiles.Count)" }
+    $repo = Split-Path -Path $PSScriptRoot -Parent
+    $registry = Get-Content -LiteralPath (Join-Path $repo 'registry/global-pilot.json') -Raw | ConvertFrom-Json
+    if (@($registry.scope.skillReferencePaths).Count -ne 24) { throw 'FAIL: expected 24 reference paths' }
+    foreach ($relative in $registry.scope.skillReferencePaths) {
+        $src = Join-Path (Join-Path $repo 'team') $relative
+        $dst = Join-Path $globalRoot $relative
+        if (-not (Test-Path -LiteralPath $dst -PathType Leaf)) { throw 'FAIL: missing installed reference' }
+        if ((Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dst).Hash) {
+            throw 'FAIL: reference hash mismatch'
+        }
+    }
 
     $verified = Invoke-PilotAction -Action 'Verificar' -Global $globalRoot -State $stateRoot
     Assert-ExitCode $verified 0 'verify installed manifest'
@@ -64,6 +75,13 @@ try {
     $repoRoot = Split-Path -Path $PSScriptRoot -Parent
     New-Item -ItemType Directory -Path $sourceRoot -ErrorAction Stop | Out-Null
     Copy-Item -LiteralPath (Join-Path $repoRoot 'team') -Destination $sourceRoot -Recurse -ErrorAction Stop
+    $reference = Join-Path (Join-Path $sourceRoot 'team') $registry.scope.skillReferencePaths[0]
+    $referenceBytes = [IO.File]::ReadAllBytes($reference)
+    Remove-Item -LiteralPath $reference -Force
+    try {
+        $missingReference = Invoke-PilotAction -Action 'Simular' -Global $globalRoot -State $stateRoot -Source $sourceRoot
+        Assert-ExitCode $missingReference 5 'reject missing canonical reference'
+    } finally { [IO.File]::WriteAllBytes($reference, $referenceBytes) }
     $syntheticSource = Join-Path $sourceRoot 'team\agents\team-architect.md'
     [IO.File]::AppendAllText($syntheticSource, "`n<!-- synthetic manager update -->`n")
     $updated = Invoke-PilotAction -Action 'Actualizar' -Global $globalRoot -State $stateRoot -Source $sourceRoot -Confirm
@@ -123,7 +141,7 @@ try {
     Assert-ExitCode $recovered 0 'recover interrupted install'
     if (Test-Path -LiteralPath $crashRoot) { throw 'FAIL: pending install left owned global folders after restore' }
 
-    Write-Output 'PASS: dry-run, 55-file install, verify, idempotency, drift refusal, update backup/restore, selective uninstall, conflict, interrupted transaction recovery'
+    Write-Output 'PASS: dry-run, 79-file install including 24 references, verify, idempotency, drift refusal, update backup/restore, selective uninstall, conflict, interrupted transaction recovery'
 } finally {
     if (Test-Path -LiteralPath $testRoot) { Remove-Item -LiteralPath $testRoot -Recurse -Force }
 }
