@@ -1,4 +1,4 @@
-# Version: 0.1.1 | Fecha: 2026-12-07
+# Version: 0.1.2 | Fecha: 2026-12-07
 # Pruebas unitarias de resolucion de raiz sin iniciar MCP ni instalar paquetes.
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'GlobalMcpContext.psm1') -Force
@@ -16,11 +16,16 @@ Import-Module (Join-Path $PSScriptRoot 'GlobalMcpContext.psm1') -Force
     if (-not (Test-KghFullControlRights -Rights ([System.Security.AccessControl.FileSystemRights]::FullControl))) {
         throw 'FAIL: FullControl not recognized'
     }
-    foreach ($right in @('WriteData', 'AppendData', 'WriteExtendedAttributes', 'WriteAttributes',
-        'DeleteSubdirectoriesAndFiles', 'Delete', 'ChangePermissions', 'TakeOwnership')) {
+    foreach ($right in @('DeleteSubdirectoriesAndFiles', 'Delete', 'ChangePermissions', 'TakeOwnership')) {
         $rights = [Enum]::Parse([System.Security.AccessControl.FileSystemRights], $right)
         if (-not (Test-KghMutationRights -Rights $rights)) {
             throw ('FAIL: mutation right not recognized: ' + $right)
+        }
+    }
+    foreach ($right in @('WriteData', 'AppendData', 'WriteExtendedAttributes', 'WriteAttributes')) {
+        $rights = [Enum]::Parse([System.Security.AccessControl.FileSystemRights], $right)
+        if (Test-KghMutationRights -Rights $rights) {
+            throw ('FAIL: non-replacement ancestor right incorrectly blocks child: ' + $right)
         }
     }
     if (Test-KghRuleAppliesHere -PropagationFlags ([System.Security.AccessControl.PropagationFlags]::InheritOnly)) {
