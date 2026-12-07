@@ -1,5 +1,5 @@
 # Instalación global anticipada — piloto operativo
-Versión del archivo: 0.1.4 | Última modificación: 2026-12-07
+Versión del archivo: 0.1.5 | Última modificación: 2026-12-07
 
 **Decisión del operador:** distribución global de usuario Windows para todos los proyectos, actualizable incrementalmente y sin esperar a todos los MCP/plugins/addons. La consolidación portable ya se integró en MAIN mediante PR #180. El instalador está disponible como fuente y puede diagnosticarse/simularse, pero no se ejecutó contra el perfil global real. Se autoriza el piloto, no se declara release 1.0.0 ni certificación integral. Identificador propuesto 1.0.0-pilot.1; [registro piloto](../registry/global-pilot.json), separado del manifiesto fijo. Estado AUTHORIZED_PILOT_NOT_INSTALLED. F12–F14 finales conservan sus puertas.
 
@@ -29,3 +29,6 @@ En la misma misión, después de instalar, abrir dos proyectos/raíces sintétic
 
 ## Estado actual (continuidad PR #180)
 MAIN está en el merge `5463d0040d1cd80115d2217436689e5f2e47aeac`. El diagnóstico del usuario real informó `SAFE_TO_SIMULATE`; el manager no escribió en la raíz global real. Instalación, verificación efectiva de descubrimiento Kilo y rollback real siguen NOT_RUN. Serena/CBM/Context7/Microsoft Learn/Playwright siguen disabled mientras no se acepte su perfil/catálogo; el núcleo agents/skills puede administrarse independientemente.
+
+## Continuidad PR #182 y cobertura de referencias
+PR #180 y #182 integrados en MAIN (5463d004 y 4bfc1d3d). Manager original 0.1.0 y Test 0.2.0 PASS reportado en 55 archivos; revisión de fuente detectó ausencia de las 24 referencias. Manager 0.1.1 incorpora inventario explícito de 79 fuentes, pruebas 0.2.1 pendientes de host. Ejecutar regresión focal, Diagnostico y Simular; si pasa, cerrar trabajos Desktop y ejecutar Instalar -Confirmar seguido de Verificar. Validar carga nativa desde dos proyectos, incluidas referencias y AGENTS.md (la precedencia administrada puede requerir instructions explícita, no se modifica JSONC en esta versión). MCP todavía no materializados por manager. PR #181 cerrado no integrado; no reutilizar rama ni divulgar configuración. Tratar posible exposición por separado, sin atribuir contenido no inspeccionado ni alterar historia unilateralmente.

@@ -1,4 +1,4 @@
-# Version: 0.1.0 | Fecha: 2026-12-07
+# Version: 0.1.1 | Fecha: 2026-12-07
 # Administra fuentes Kilo en la raiz global XDG, nunca en workspaces.
 [CmdletBinding()]
 param(
@@ -7,7 +7,7 @@ param(
     [string]$GlobalRoot,
     [string]$StateRoot,
     [string]$SourceRoot,
-    [ValidateRange(0, 55)][int]$TestFailAfter = 0,
+    [ValidateRange(0, 79)][int]$TestFailAfter = 0,
     [switch]$Confirmar,
     [switch]$TestOnly
 )
@@ -98,8 +98,12 @@ function Get-SourceFiles {
         throw 'KGH_SOURCE_TREE_INCOMPLETE'
     }
 
+    Assert-NoReparsePath $agentsRoot
+    Assert-NoReparsePath $skillsRoot
+    Assert-NoReparsePath $policy
     $files = [Collections.Generic.List[object]]::new()
     foreach ($agent in Get-ChildItem -LiteralPath $agentsRoot -File -Filter 'team-*.md' | Sort-Object Name) {
+        Assert-NoReparsePath $agent.FullName
         $files.Add([pscustomobject]@{
             source = $agent.FullName
             relativeTarget = "agents/$($agent.Name)"
@@ -107,8 +111,10 @@ function Get-SourceFiles {
         })
     }
     foreach ($skillDirectory in Get-ChildItem -LiteralPath $skillsRoot -Directory | Sort-Object Name) {
+        Assert-NoReparsePath $skillDirectory.FullName
         $skillFile = Join-Path $skillDirectory.FullName 'SKILL.md'
         if (-not (Test-Path -LiteralPath $skillFile -PathType Leaf)) { continue }
+        Assert-NoReparsePath $skillFile
         $files.Add([pscustomobject]@{
             source = $skillFile
             relativeTarget = "skills/$($skillDirectory.Name)/SKILL.md"
@@ -122,14 +128,32 @@ function Get-SourceFiles {
     })
 
     $registryPath = Join-Path $harnessRoot 'registry\global-pilot.json'
+    Assert-NoReparsePath $registryPath
     $inventory = Get-Content -LiteralPath $registryPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $expectedAgents = @($inventory.scope.agentIds | Sort-Object -CaseSensitive)
     $expectedSkills = @($inventory.scope.skillIds | Sort-Object -CaseSensitive)
+    $referencePaths = @($inventory.scope.skillReferencePaths)
+    if (-not $inventory.scope.includeSkillReferences -or $referencePaths.Count -ne 24 -or
+        @($referencePaths | Sort-Object -Unique).Count -ne 24) { throw 'KGH_REFERENCE_INVENTORY_MISMATCH' }
+    foreach ($relative in $referencePaths) {
+        if ($relative -cnotmatch '^skills/[a-z0-9-]+/references/[a-z0-9-]+[.]md$') {
+            throw 'KGH_REFERENCE_PATH_INVALID'
+        }
+        if (($relative -split '/')[1] -cnotin $expectedSkills) { throw 'KGH_REFERENCE_SKILL_UNKNOWN' }
+        $reference = Get-TargetPath -Root (Join-Path $repoRoot 'team') -RelativePath $relative
+        Assert-NoReparsePath $reference
+        if (-not (Test-Path -LiteralPath $reference -PathType Leaf)) { throw 'KGH_REFERENCE_MISSING' }
+        $files.Add([pscustomobject]@{
+            source = $reference
+            relativeTarget = $relative
+            sourceHash = (Get-FileHash -LiteralPath $reference -Algorithm SHA256).Hash.ToLowerInvariant()
+        })
+    }
     $actualAgents = @($files | Where-Object { $_.relativeTarget -like 'agents/*' } | ForEach-Object { $_.relativeTarget.Substring(7).Replace('.md', '') } | Sort-Object -CaseSensitive)
-    $actualSkills = @($files | Where-Object { $_.relativeTarget -like 'skills/*' } | ForEach-Object { ($_.relativeTarget -split '/')[1] } | Sort-Object -CaseSensitive)
+    $actualSkills = @($files | Where-Object { $_.relativeTarget -cmatch '^skills/[^/]+/SKILL[.]md$' } | ForEach-Object { ($_.relativeTarget -split '/')[1] } | Sort-Object -CaseSensitive)
     if ($expectedAgents.Count -ne 9 -or $expectedSkills.Count -ne 45 -or
         ($expectedAgents -join "`n") -cne ($actualAgents -join "`n") -or
-        ($expectedSkills -join "`n") -cne ($actualSkills -join "`n") -or $files.Count -ne 55) {
+        ($expectedSkills -join "`n") -cne ($actualSkills -join "`n") -or $files.Count -ne 79) {
         throw 'KGH_SOURCE_INVENTORY_MISMATCH'
     }
     return ,$files.ToArray()
