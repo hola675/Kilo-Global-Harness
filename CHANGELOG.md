@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.355.0 | Última modificación: 2026-12-05
+Versión del archivo: 0.356.0 | Última modificación: 2026-12-07
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1288,3 +1288,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-05 — F09.6-A pruebas directas y desbloqueo del host
 - Registrar B01–B05 directos y toggles reportados, Kilo pendiente; aclarar alcance de modos F09 y permiso local por agente, abrir raíz efectiva del candidato, sin modificar fuentes fijas o configuración global. Tratar exposición incidental sin divulgar datos privados; mantener límites de seguridad y pruebas nativas pendientes.
+
+
+## 2026-12-07 — F09.6-A distribución y bloqueo de modelo
+- Registrar ACL y skill locales reportadas, distinguir catálogo de sesión y exposición por rol, bloqueo de créditos previo a delegación y continuidad focal con modelo autorizado. Mantener pruebas directas, permitir avance independiente, no promover candidato ni cambiar configuración global o presupuesto.

@@ -1,5 +1,5 @@
 # F09 — Aprovechamiento de capacidades por rol
-Versión del archivo: 0.2.5 | Última modificación: 2026-12-05
+Versión del archivo: 0.2.6 | Última modificación: 2026-12-07
 
 Estado: LOCAL_PLAYWRIGHT_LUMEN_VERITAS_PASS_REPORTED_LIMITED / C07_GH_READ_PASS_REPORTED_LIMITED / C07_FORJA_RUNTIME_PASS_REPORTED_LIMITED / C06_CONTEXT_PASS_REPORTED_LIMITED. Entrada 80df697d6ca0580255d549fdfbae5c8c14fb2af5. Decisión del operador: mantener un solo laboratorio existente y aprovechar herramientas por especialidad, no duplicar instalaciones. No equivale a autorización de herramientas, cambio de perfiles, instalación global ni certificación. Fuentes: nueve definiciones team/agents/team-*.md y team/policies/AGENTS.md en la revisión de entrada, [inventario F09](F09-CAPABILITIES.md) y [observación](F09-HOST-OBSERVATION.md). Los nueve perfiles tienen permiso general deny y excepciones explícitas; conservarlas hasta evaluación de un delta autorizado. Code único líder nativo. Los nombres de tools MCP efectivos se observarán tras conexión autorizada; no inventar reglas glob ni conceder mcp:*.
 
@@ -54,3 +54,6 @@ Paquete local docs/F09.4-MODE-DELTAS-v0.1.3.md PREPARED_NOT_APPLIED reportado, s
 
 ## F09.6-A — Desbloqueo de modos locales
 Los perfiles fuente de MAIN/F08 siguen protegidos; se admiten deltas mínimos de modos existentes exclusivamente en F09-Candidate y su configuración local descubierta. Mantener deny/ask, permitir nombres exactos observados por rol y comprobar precedencia y uso real. No ACL global, no duplicar modos ni confundir instrucciones con permisos. Atlas bloqueado en sesión raíz C:\ según retorno, Kilo NOT_RUN. Alternativa nativa agent.<id>.permission a contrastar con perfiles locales; fuente fijada [agent.ts](https://github.com/Kilo-Org/kilocode/blob/03a6f07d053cd7e6aa88fa1e258e93510335259f/packages/opencode/src/agent/agent.ts#L330-L367) demuestra merge estático por agente, no soporte runtime. Ver [contrato B](F09-B-CODE-INTELLIGENCE.md) 0.1.2.
+
+## F09.6-A — Distribución local reportada (2026-12-07)
+Veritas: dos consultas exactas CBM añadidas según informe; nombres concretos no aportados, no inventarlos. Faro: microsoft-learn_microsoft_docs_fetch observado en sesión, no confirmado en catálogo efectivo del rol ni en inventario histórico. codebase-navigation aclara selección/fallback. Denies, configuración Forja y límites TEST preservados según operador; revisión estática separada no formal, invocación por roles pendiente por BLOCKED_MODEL. Consultar [contrato B](F09-B-CODE-INTELLIGENCE.md) 0.1.3, sección 7. No convertir permiso escrito en evidencia de uso ni ampliar acceso por indisponibilidad de modelo o inicialización de Serena.

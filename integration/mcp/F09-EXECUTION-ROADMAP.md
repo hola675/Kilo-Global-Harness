@@ -1,5 +1,5 @@
 # F09.5–F14 — Roadmap ejecutable de investigación, instalación y utilización
-Versión del archivo: 0.1.5 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.6 | Última modificación: 2026-12-07
 
 Estado: EXECUTION_PLAN_PREPARED; F09.4 retorno pendiente. No ejecución, adquisición ni promoción en esta revisión. Referencias: [catálogo de ecosistema](F09-RESEARCH-ECOSYSTEM.md), [plan global](F09-GLOBAL-INTEGRATION.md), [roles](F09-ROLE-CAPABILITIES.md). Un laboratorio F08/F09 existente; dependencias locales compartidas dentro de él, fixtures sintéticos por necesidad, no nuevos laboratorios ni instalación global experimental. El retorno de F09.4 sobre 91e16f9ad1e811022e5983fd692bd62c42d76b7d sigue siendo el checkpoint. Revisiones posteriores de MAIN son insumos, no nuevas misiones locales simultáneas.
 
@@ -104,3 +104,6 @@ Serena MCP directo dos raíces PASS_REPORTED_LIMITED, revisión seguridad PARTIA
 
 ## 10. Cierre directo B, host pendiente
 B01–B05 directos PASS_REPORTED_LIMITED, B06 DEFERRED; Serena A única entrada enabled reportada, Kilo NOT_RUN, Atlas BLOCKED por alcance/raíz. [Contrato B](F09-B-CODE-INTELLIGENCE.md) 0.1.2 corrige alcance de modos locales y ordena abrir F09-Candidate como workspace efectivo, permisos por rol mínimos y prueba nativa sin repetir smokes. F09 IN_PROGRESS, no promover manifiesto.
+
+## 11. Distribución estática y bloqueo de modelo (2026-12-07)
+Raíz F09 correcta reportada; ACL locales Veritas/Faro y navegación actualizadas, sin modificar configuración Forja. B01–B05 directos conservados, uso delegado BLOCKED_MODEL/NOT_RUN por créditos, inicialización Serena pendiente de contraste. [Contrato B](F09-B-CODE-INTELLIGENCE.md) 0.1.3: modelo disponible autorizado por operador, una comprobación de arranque y pruebas nativas focales; continuar trabajos independientes autorizados C/D/E sin esperar una aceptación ficticia de B. No cambiar proveedor/presupuesto, no repetir smokes, F09 IN_PROGRESS y promoción pendiente.
