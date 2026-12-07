@@ -1,4 +1,4 @@
-# Version: 0.1.1 | Fecha: 2026-12-07
+# Version: 0.1.2 | Fecha: 2026-12-07
 # Resolucion segura del workspace y estado privado para MCP globales.
 Set-StrictMode -Version Latest
 
@@ -136,14 +136,10 @@ function Test-KghFullControlRights {
     return (($Rights -band $full) -eq $full)
 }
 
-# Composite Write/Modify/FullControl can overlap read/synchronize.
+# Ancestor write/create rights cannot replace an existing protected child.
 function Test-KghMutationRights {
     param([Parameter(Mandatory)][System.Security.AccessControl.FileSystemRights]$Rights)
-    $mask = [System.Security.AccessControl.FileSystemRights]::WriteData -bor
-        [System.Security.AccessControl.FileSystemRights]::AppendData -bor
-        [System.Security.AccessControl.FileSystemRights]::WriteExtendedAttributes -bor
-        [System.Security.AccessControl.FileSystemRights]::WriteAttributes -bor
-        [System.Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles -bor
+    $mask = [System.Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles -bor
         [System.Security.AccessControl.FileSystemRights]::Delete -bor
         [System.Security.AccessControl.FileSystemRights]::ChangePermissions -bor
         [System.Security.AccessControl.FileSystemRights]::TakeOwnership
@@ -191,14 +187,15 @@ function Assert-KghPrivateStateRoot {
             throw 'KGH_STATE_ACL_UNSAFE'
         }
 
+        $trustedAncestorSids = $trustedSids + 'S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464'
         $parent = Split-Path -Path $canonicalRoot -Parent
         while ($parent) {
             $parentItem = Get-Item -LiteralPath $parent -Force -ErrorAction Stop
             if ($parentItem.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'KGH_STATE_PARENT_REPARSE' }
             $parentAcl = Get-Acl -LiteralPath $parent -ErrorAction Stop
             $parentOwner = ([System.Security.Principal.NTAccount]::new($parentAcl.Owner)).Translate([System.Security.Principal.SecurityIdentifier]).Value
-            if ($parentOwner -notin $trustedSids) { throw 'KGH_STATE_ANCESTRY_OWNER_UNTRUSTED' }
-            $parentTrustedSids = $trustedSids
+            if ($parentOwner -notin $trustedAncestorSids) { throw 'KGH_STATE_ANCESTRY_OWNER_UNTRUSTED' }
+            $parentTrustedSids = $trustedAncestorSids
             $parentRules = $parentAcl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier])
             foreach ($parentRule in $parentRules) {
                 if ($parentRule.AccessControlType -eq [System.Security.AccessControl.AccessControlType]::Allow -and
