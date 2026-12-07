@@ -1,0 +1,7 @@
+{
+  "name": "kgh-ast-grep-tools",
+  "version": "0.1.0",
+  "dependencies": {
+    "@ast-grep/cli": "0.51.3"
+  }
+}

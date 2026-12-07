@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.236.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.237.0 | Última modificación: 2026-12-07
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -23,7 +23,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 
 ## Prioridad actual — instalación global piloto (2026-12-07)
 
-El operador autoriza adelantar una distribución global de usuario para todos los proyectos, utilizando el candidato F09 existente y actualizaciones incrementales. [Contrato ejecutable](INSTALACION-GLOBAL-PILOTO.md) 0.1.0, [registro piloto](../registry/global-pilot.json) 0.1.0: consolidar fuentes locales reales de nueve agentes/45 skills/política, implementar y ejecutar administrador reversible en Windows, registrar MCP instalados globalmente con contexto por proyecto y activación mínima; preservar F08 histórico, configuración ajena y modelos. No duplicar Harness por proyecto. Estado AUTHORIZED_PILOT_NOT_INSTALLED; el remoto no dispone de deltas completos ni acceso al host. F09/F08/F11/F10/F12 y F13/F14 finales mantienen garantías y pendientes. Prioridad: instalar piloto global y verificar, después continuar lotes; no declarar release 1.0.0 ni certificar MCP sin uso nativo. Bloqueo de modelo no obliga a repetir instalación.
+El operador autoriza adelantar una distribución global de usuario para todos los proyectos, usando el candidato F09 existente, pero ordena completar y aceptar primero la consolidación de MAIN; la instalación global se hará después. [Contrato ejecutable](INSTALACION-GLOBAL-PILOTO.md) 0.1.0 y [registro piloto](../registry/global-pilot.json): fuentes portables, resolución por workspace, dependencias fijas y permisos específicos; preservar F08 histórico, configuración ajena y modelos. No duplicar Harness por proyecto. Estado AUTHORIZED_PILOT_NOT_INSTALLED. Los MCP siguen deshabilitados; aceptación del PR, catálogo nativo, permisos efectivos, procedencia/licencias completas y runtime Windows aún pendientes. No declarar release 1.0.0 ni certificar MCP sin uso nativo.
+
+## Consolidación global KGH (2026-12-07)
+MAIN ya conserva versiones más nuevas que el árbol visible de agentes/skills del candidato; no se reimportan versiones antiguas. Se añadieron launchers PowerShell que usan el CWD de `InstanceState.directory`, estado Serena por hash de raíz y pareja `CBM_CACHE_DIR`/`CBM_RUNTIME_DIR` por raíz para evitar que el catálogo de lectura compartido cruce proyectos. Prueba unitaria propia, parser PowerShell, plantilla JSON y rechazo cerrado PASS; cinco entradas disabled. Los locks npm de Context7 y ast-grep están portados con raíz kgh-*; el `uv.lock` de Serena permanece candidato-local. Revisión completa de licencias/vulnerabilidades pendiente. Playwright no tiene lock/config/launcher en ese candidato; conservar disabled. Ningún MCP fue iniciado y no hubo instalación. El siguiente paso es completar importación auditada del lock Serena, revisión estática, PR y aceptación antes de instalación global.
 
 ## F09.6-A — Distribución local y bloqueo de modelo (2026-12-07)
 
