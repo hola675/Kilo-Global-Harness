@@ -1,7 +1,35 @@
-# Version: 0.1.0 | Fecha: 2026-12-07
+# Version: 0.1.1 | Fecha: 2026-12-07
 # Pruebas unitarias de resolucion de raiz sin iniciar MCP ni instalar paquetes.
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'GlobalMcpContext.psm1') -Force
+
+# Exercise private helpers without changing host ACLs.
+& (Get-Module GlobalMcpContext) {
+    $read = [System.Security.AccessControl.FileSystemRights]::ReadAndExecute -bor
+        [System.Security.AccessControl.FileSystemRights]::Synchronize
+    if (Test-KghMutationRights -Rights $read) {
+        throw 'FAIL: read/synchronize incorrectly classified as mutation'
+    }
+    if (Test-KghFullControlRights -Rights $read) {
+        throw 'FAIL: partial permission incorrectly classified as FullControl'
+    }
+    if (-not (Test-KghFullControlRights -Rights ([System.Security.AccessControl.FileSystemRights]::FullControl))) {
+        throw 'FAIL: FullControl not recognized'
+    }
+    foreach ($right in @('WriteData', 'AppendData', 'WriteExtendedAttributes', 'WriteAttributes',
+        'DeleteSubdirectoriesAndFiles', 'Delete', 'ChangePermissions', 'TakeOwnership')) {
+        $rights = [Enum]::Parse([System.Security.AccessControl.FileSystemRights], $right)
+        if (-not (Test-KghMutationRights -Rights $rights)) {
+            throw ('FAIL: mutation right not recognized: ' + $right)
+        }
+    }
+    if (Test-KghRuleAppliesHere -PropagationFlags ([System.Security.AccessControl.PropagationFlags]::InheritOnly)) {
+        throw 'FAIL: inherit-only rule treated as applicable to ancestor'
+    }
+    if (-not (Test-KghRuleAppliesHere -PropagationFlags ([System.Security.AccessControl.PropagationFlags]::None))) {
+        throw 'FAIL: directly applicable rule not recognized'
+    }
+}
 
 $testRoot = Join-Path ([IO.Path]::GetTempPath()) ('kgh-root-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $testRoot -ErrorAction Stop | Out-Null

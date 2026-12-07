@@ -1,4 +1,4 @@
-# Version: 0.1.0 | Fecha: 2026-12-07
+# Version: 0.1.1 | Fecha: 2026-12-07
 # Resolucion segura del workspace y estado privado para MCP globales.
 Set-StrictMode -Version Latest
 
@@ -129,6 +129,32 @@ function Get-KghProjectStateLayout {
     }
 }
 
+# Require the complete mask, not any overlapping right.
+function Test-KghFullControlRights {
+    param([Parameter(Mandatory)][System.Security.AccessControl.FileSystemRights]$Rights)
+    $full = [System.Security.AccessControl.FileSystemRights]::FullControl
+    return (($Rights -band $full) -eq $full)
+}
+
+# Composite Write/Modify/FullControl can overlap read/synchronize.
+function Test-KghMutationRights {
+    param([Parameter(Mandatory)][System.Security.AccessControl.FileSystemRights]$Rights)
+    $mask = [System.Security.AccessControl.FileSystemRights]::WriteData -bor
+        [System.Security.AccessControl.FileSystemRights]::AppendData -bor
+        [System.Security.AccessControl.FileSystemRights]::WriteExtendedAttributes -bor
+        [System.Security.AccessControl.FileSystemRights]::WriteAttributes -bor
+        [System.Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles -bor
+        [System.Security.AccessControl.FileSystemRights]::Delete -bor
+        [System.Security.AccessControl.FileSystemRights]::ChangePermissions -bor
+        [System.Security.AccessControl.FileSystemRights]::TakeOwnership
+    return (($Rights -band $mask) -ne 0)
+}
+
+function Test-KghRuleAppliesHere {
+    param([Parameter(Mandatory)][System.Security.AccessControl.PropagationFlags]$PropagationFlags)
+    return (($PropagationFlags -band [System.Security.AccessControl.PropagationFlags]::InheritOnly) -eq 0)
+}
+
 function Assert-KghPrivateStateRoot {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string]$StateRoot)
@@ -156,7 +182,8 @@ function Assert-KghPrivateStateRoot {
             }
             if ($rule.AccessControlType -eq [System.Security.AccessControl.AccessControlType]::Allow -and
                 $rule.IdentityReference.Value -eq $currentSid -and
-                $rule.FileSystemRights -band [System.Security.AccessControl.FileSystemRights]::FullControl) {
+                (Test-KghRuleAppliesHere -PropagationFlags $rule.PropagationFlags) -and
+                (Test-KghFullControlRights -Rights $rule.FileSystemRights)) {
                 $hasUserFullControl = $true
             }
         }
@@ -164,13 +191,6 @@ function Assert-KghPrivateStateRoot {
             throw 'KGH_STATE_ACL_UNSAFE'
         }
 
-        $mutationRights = [System.Security.AccessControl.FileSystemRights]::Write -bor
-            [System.Security.AccessControl.FileSystemRights]::Modify -bor
-            [System.Security.AccessControl.FileSystemRights]::Delete -bor
-            [System.Security.AccessControl.FileSystemRights]::ChangePermissions -bor
-            [System.Security.AccessControl.FileSystemRights]::TakeOwnership -bor
-            [System.Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles -bor
-            [System.Security.AccessControl.FileSystemRights]::FullControl
         $parent = Split-Path -Path $canonicalRoot -Parent
         while ($parent) {
             $parentItem = Get-Item -LiteralPath $parent -Force -ErrorAction Stop
@@ -183,7 +203,8 @@ function Assert-KghPrivateStateRoot {
             foreach ($parentRule in $parentRules) {
                 if ($parentRule.AccessControlType -eq [System.Security.AccessControl.AccessControlType]::Allow -and
                     $parentRule.IdentityReference.Value -notin $parentTrustedSids -and
-                    ($parentRule.FileSystemRights -band $mutationRights)) {
+                    (Test-KghRuleAppliesHere -PropagationFlags $parentRule.PropagationFlags) -and
+                    (Test-KghMutationRights -Rights $parentRule.FileSystemRights)) {
                     throw 'KGH_STATE_ANCESTRY_ACL_UNSAFE'
                 }
             }

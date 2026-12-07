@@ -1,5 +1,5 @@
 # Consolidación global del candidato — fuentes y configuración
-Versión del archivo: 0.1.1 | Última modificación: 2026-12-07
+Versión del archivo: 0.1.2 | Última modificación: 2026-12-07
 
 Estado: SOURCE_DELTA_PREPARED / GLOBAL_RUNTIME_NOT_RUN. Base remota fijada: e13ce1466472c9a74ae3a8f1c8688d2c3bfd15c8.
 
@@ -18,3 +18,7 @@ Pins reportados en candidate: Python 3.14.9; Serena 2.1.0 Git `5e4f5cd173c7ff3ee
 
 ## Aplicación
 El código y documentación de esta actualización están en rama de implementación separada; el siguiente PR no autoriza instalación y deberá esperar aceptación. No modificar `registry/manifest.json`: el candidato fijo F08 se conserva por su revisión histórica; `registry/global-pilot.json` separa el piloto y conserva estado no instalado. No subir binarios, secretos, configuración local, locks sin sanitización/revisión o logs.
+
+## Corrección focal de ACL — revisión del PR #180
+Inspección estática de 44c9a3e: la comparación bitwise de FullControl aceptaba cualquier bit coincidente, y la máscara de mutación agregaba FullControl/Modify (incluyen lectura/sincronización), de modo que una ACE no mutante podía provocar falso bloqueo en ancestros. GlobalMcpContext 0.1.1 exige todos los bits de FullControl, usa derechos individuales de mutación y distingue ACE inherit-only de las aplicables al ancestro; se conserva el rechazo de permisos no confiables en raíz/hijos y la verificación de propiedad. Test-GlobalMcpContext 0.1.1 añade regresiones puras. Revisión de código realizada; parser y regresiones de esta revisión NOT_RUN (requieren PowerShell/Windows local); PASS previo corresponde a 0.1.0. No representa comprobación de permisos efectivos, aislamiento, ni autorización de activar MCP. Si una DACL legítima sigue bloqueando, registrar causa y diferir herramienta, no alterar ancestros para pasar.
+El uv.lock de 353000 bytes puede trasladarse con copia binaria local y Git normal junto al pyproject correspondiente; no truncarlo, no regenerar lock ni publicar configuración privada. Verificar SHA256 de origen, revisar fuentes locales/URLs/metadata y validar contrato de lock. Si no está listo, mantener Serena inerte; no convertir la transferencia en condición para instalar únicamente el núcleo global. La inicialización real de SERENA_HOME, fixed_tools/read_only, LSP fijado y entorno offline, la identidad y vida del daemon CBM y el catálogo nativo siguen pendientes; registrar herramientas inertes, no ejecutar launcher en proyectos reales hasta aceptación. Separar puerta de integración de fuente inerte, instalación física del núcleo y activación de cada herramienta.
