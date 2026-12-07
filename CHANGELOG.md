@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.362.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.366.0 | Última modificación: 2026-12-07
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1310,3 +1310,9 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-07 — Continuación PR #180
 - Fast-forward protegido; uv.lock/pyproject Serena copiados desde candidato y SHA256 exacto confirmado. Pruebas 0.1.1 y parser PASS. Serena launcher añade `planning`, configuración `read_only:true`, telemetría desactivada y estado central hash-keyed sin LSP ni ficheros en proyectos; memoria/logs solo escriben en estado privado global. MCP siguen inertes; revisar y actualizar PR antes de integrar, luego construir Administrar-KiloTeam-Piloto.
+
+## 2026-12-07 — Integración MAIN y administrador global piloto
+- PR #180 listo y mergeado en MAIN como `5463d004`; fast-forward local conservó `.kilo/`. Administrar-KiloTeam-Piloto 0.1.0 implementa acciones globales, manifiesto de propiedad, backup por update y recuperación de transacción pendiente. Test 0.2.0 PASS: 55 fuentes, idempotencia, backup/restore, fallo interrumpido, drift, colisión y uninstall selectivo. Diagnostico real `SAFE_TO_SIMULATE`; instalación global real NOT_RUN. MCP opcionales siguen disabled y no bloquean núcleo.
+
+## 2026-12-07 — Verificación sintética de F13
+- Corregir resolución XDG que colisionaba con `$HOME`; TestOnly requiere roots explícitas. Test sintético instala/restaura sin modificar perfil real. GlobalMcpContext/Test 0.1.2 excluyen ACE de creación de hermanos en ancestros pero bloquean DELETE/ACL/owner; DACL privada de estado validada bajo LOCALAPPDATA. Sin instalación real ni MCP.

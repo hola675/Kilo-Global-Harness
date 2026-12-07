@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.5",
+    "version": "0.1.9",
     "last_modified": "2026-12-07"
   },
   "targetVersion": "1.0.0-pilot.1",
@@ -102,7 +102,13 @@
   "deployment": {
     "installed": false,
     "windowsRuntime": "NOT_RUN",
-    "installer": "TO_IMPLEMENT_AND_RUN_ON_HOST",
+    "installer": "SOURCE_AND_SYNTHETIC_TESTS_READY_NOT_INSTALLED",
+    "installerScript": "scripts/Administrar-KiloTeam-Piloto.ps1",
+    "installerTestScript": "scripts/Test-Administrar-KiloTeam-Piloto.ps1",
+    "installerScriptVersion": "0.1.0",
+    "installerTestVersion": "0.2.0",
+    "projectContextResolverVersion": "0.1.2",
+    "syntheticInstallerTests": "PASS_55_GLOBAL_SOURCES_BACKUP_RESTORE_DRIFT_CONFLICT_INTERRUPTED_TRANSACTION_RECOVERY",
     "globalRoot": "resolve-native-user-config",
     "preserveManagedDesktop": true,
     "preserveModelsAndCredentials": true,

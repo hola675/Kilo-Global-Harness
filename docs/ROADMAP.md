@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.238.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.242.0 | Última modificación: 2026-12-07
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -934,4 +934,7 @@ Dirección artística derivada de imágenes del operador y exportación Vecidya 
 [Consolidación](CONSOLIDACION-GLOBAL-PILOTO.md): ocho perfiles y cinco skills locales incorporados con identificadores globales candidatos, política y catálogos adaptados. Plantilla MCP global inerte, materialización de launchers/locks y configuración local pendientes. F08 histórico preservado; instalación global piloto todavía NOT_RUN.
 
 ## Continuación de consolidación global (2026-12-07)
-Fast-forward de `work/global-mcp-resolution` a `6c307bbd6fc0f084197acb027af6bf2feb32283c` conservó `.kilo/`. `uv.lock`/`pyproject.toml` Serena se recuperaron por copia directa con SHA256 exacto; GlobalMcpContext 0.1.1 tests y parser PASS. Launcher Serena usa `planning` + proyecto central `read_only:true`, sin LSP ni escrituras en repositorios; MCP sigue disabled hasta catálogo/host. El administrador piloto aún no existe; es el siguiente paso tras cerrar PR #180.
+Fast-forward de `work/global-mcp-resolution` a `6c307bbd6fc0f084197acb027af6bf2feb32283c` conservó `.kilo/`; PR #180 se integró por merge `5463d0040d1cd80115d2217436689e5f2e47aeac`. `uv.lock`/`pyproject.toml` Serena se recuperaron por copia directa con SHA256 exacto; pruebas GlobalMcpContext 0.1.2 y parser PASS. Launcher Serena usa `planning` + proyecto central `read_only:true`, sin LSP ni escrituras de código en repositorios; reportes/memoria se limitan a estado global privado; MCP sigue disabled hasta catálogo/host. `Administrar-KiloTeam-Piloto.ps1` 0.1.0 y suite sintética 0.2.0 PASS; el diagnóstico del host devolvió SAFE_TO_SIMULATE. El siguiente paso operativo es instalar y verificar el núcleo global cuando se invoque esa acción; todavía no hay instalación real.
+
+## Administrador de distribución global (2026-12-07)
+`scripts/Administrar-KiloTeam-Piloto.ps1` 0.1.0 y `Test-Administrar-KiloTeam-Piloto.ps1` 0.2.0 implementados. PASS: parseo, dry-run sin escrituras, instalación sintética 55 fuentes, verificar, actualización idempotente, backup/restore de actualización, rollback de transacción interrumpida, detección/preservación de drift y colisiones, desinstalación selectiva. El destino default usa XDG global; perfiles administrados no se escriben. Diagnóstico del host `SAFE_TO_SIMULATE`. Instalación real NOT_RUN; MCP opcionales disabled.
