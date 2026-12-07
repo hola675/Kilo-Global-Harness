@@ -1,5 +1,5 @@
 # Historial resumido por sección
-Versión del archivo: 0.356.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.357.0 | Última modificación: 2026-12-07
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.
@@ -1292,3 +1292,7 @@ Verificar-F08-Preflight.mjs y pruebas 0.1.0, Node nativo; inventario anclado, co
 
 ## 2026-12-07 — F09.6-A distribución y bloqueo de modelo
 - Registrar ACL y skill locales reportadas, distinguir catálogo de sesión y exposición por rol, bloqueo de créditos previo a delegación y continuidad focal con modelo autorizado. Mantener pruebas directas, permitir avance independiente, no promover candidato ni cambiar configuración global o presupuesto.
+
+
+## 2026-12-07 — Prioridad de instalación global piloto
+- Decisión del operador: adelantar instalación global de usuario, consolidar fuentes locales y MCP existentes, acceso desde todos los proyectos sin copias, actualización incremental. Registro piloto separado, contrato de ejecución/rollback y roadmap actualizados. Instalador, deltas locales y ejecución Windows pendientes; manifiesto fijo y release final no modificados.

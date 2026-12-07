@@ -1,5 +1,5 @@
 # Plan maestro
-Versión del archivo: 0.6.1 | Última modificación: 2026-12-05
+Versión del archivo: 0.6.2 | Última modificación: 2026-12-07
 
 ## Misión
 Convertir Kilo Desktop en un equipo de ingeniería que interpreta objetivos, planifica, ejecuta, delega, integra, certifica y aprende, con intervención mínima del usuario dentro de la autorización. Diseñar desde cero, con experiencia y patrones de las investigaciones y la auditoría de código fuente; legacy es referencia histórica inmutable.
@@ -53,3 +53,6 @@ Para cada capacidad: investigación e idoneidad frente a alternativas, reutiliza
 
 ## Optimización operativa y medición diferencial (2026-12-05)
 [Plan de optimización](OPTIMIZACION-OPERATIVA-EQUIPO.md) 0.1.0: mejorar tiempo hasta aceptación y rendimiento sin degradar seguridad/calidad. Mantener N1–N4 y mecanismos nativos, despacho por dependencias aceptadas, concurrencia adaptativa, contexto focal, dueño único, revisión incremental y recuperación localizada. Medir baseline y variante en F12, preservar oráculos y presupuesto; no convertir cantidad de agentes o ahorro supuesto en objetivo. Aplicar reglas vigentes tras F09.4 y preparar solo deltas necesarios en conciliación F08/F11. No nuevo orquestador, skill redundante ni instalación global experimental.
+
+## Excepción de secuencia autorizada: piloto global (2026-12-07)
+El operador solicita instalación y utilización global ahora, desde todos sus proyectos. Se adelanta una distribución piloto de usuario y actualización incremental conforme a [contrato](INSTALACION-GLOBAL-PILOTO.md) y [registro separado](../registry/global-pilot.json). No se exige terminar candidatos opcionales para instalar el núcleo; se conservan garantías de propiedad, permisos, rollback, contexto por proyecto y activación condicionada. No equivale a F13/F14 finales ni promoción de manifiesto fijo. Las fuentes/deltas locales reales deben consolidarse, el host debe ejecutar y verificar; estado autorizado no instalado. Esta decisión posterior prevalece sobre la espera de toda F12 para el piloto, no sobre la aceptación final.

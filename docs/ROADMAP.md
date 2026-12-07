@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.234.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.235.0 | Última modificación: 2026-12-07
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -20,6 +20,10 @@ Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certific
 | F12 Integración y rendimiento | F08,F09,F10,F11 | PENDING | escenarios end-to-end, costes observables, latencia, conflictos, recuperación y comparación baseline; sin regresiones críticas; comparación controlada de modelos gratuitos/de pago autorizados |
 | F13 Distribución Windows | F12 | PENDING | manifiesto con par Desktop/CLI certificado, destinos y propiedad verificados, dependencias fijadas, paquete sin legacy, scripts Diagnostico/Simular/Instalar/Verificar/Actualizar/Desinstalar/Restaurar, CI y prueba limpia |
 | F14 Pilotos y release | F13 | PENDING | web, ERP/local-first y desktop cuando aplique; aceptación del usuario, matriz real, documentación, release y hash verificable |
+
+## Prioridad actual — instalación global piloto (2026-12-07)
+
+El operador autoriza adelantar una distribución global de usuario para todos los proyectos, utilizando el candidato F09 existente y actualizaciones incrementales. [Contrato ejecutable](INSTALACION-GLOBAL-PILOTO.md) 0.1.0, [registro piloto](../registry/global-pilot.json) 0.1.0: consolidar fuentes locales reales de nueve agentes/45 skills/política, implementar y ejecutar administrador reversible en Windows, registrar MCP instalados globalmente con contexto por proyecto y activación mínima; preservar F08 histórico, configuración ajena y modelos. No duplicar Harness por proyecto. Estado AUTHORIZED_PILOT_NOT_INSTALLED; el remoto no dispone de deltas completos ni acceso al host. F09/F08/F11/F10/F12 y F13/F14 finales mantienen garantías y pendientes. Prioridad: instalar piloto global y verificar, después continuar lotes; no declarar release 1.0.0 ni certificar MCP sin uso nativo. Bloqueo de modelo no obliga a repetir instalación.
 
 ## F09.6-A — Distribución local y bloqueo de modelo (2026-12-07)
 

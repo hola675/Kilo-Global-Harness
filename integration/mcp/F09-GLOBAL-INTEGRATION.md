@@ -1,5 +1,5 @@
 # F09/F12/F13 — Integración y distribución global del Harness
-Versión del archivo: 0.1.5 | Última modificación: 2026-12-05
+Versión del archivo: 0.1.6 | Última modificación: 2026-12-07
 
 Estado: GLOBAL_DESIGN_PREPARED / LOCAL_F09_4_IN_PROGRESS / GLOBAL_INSTALL_NOT_AUTHORIZED. Decisión del operador: una instalación global reutilizable en Windows, no una copia del Harness ni de sus dependencias en cada proyecto. Completar misión F09.4 en curso antes de iniciar las siguientes. Este contrato complementa el [plan maestro](../../docs/PLAN-MAESTRO.md), [integración Kilo](../kilo/README.md), [capacidades F09](F09-CAPABILITIES.md) y [roles](F09-ROLE-CAPABILITIES.md). No modifica fuentes fijas F08, manifiesto, permisos ni entorno local.
 
@@ -58,3 +58,6 @@ Checkpoint histórico F09.4: retorno recibido y reconciliado el 2026-12-05. Misi
 
 ## 9. Continuidad activa
 Retorno F09.4 recibido, [misión B](F09-B-CODE-INTELLIGENCE.md) 0.1.0 lista para ejecución directa local F09.5/F09.6-A. No repetir consultas ni pruebas válidas, resolver decisiones reversibles dentro de autorización, detener solo capacidad afectada por bloqueo real. No activar globalmente ni cambiar manifiesto fijo. Este checkpoint sustituye la espera anterior; la misión no acredita instalación ni ejecución.
+
+## 10. Cambio de prioridad del operador — piloto global anticipado
+[Contrato de instalación piloto](../../docs/INSTALACION-GLOBAL-PILOTO.md) 0.1.0 y [registro](../../registry/global-pilot.json): instalar una vez globalmente para todos los proyectos ahora, con núcleo y capacidades existentes, actualizar incrementalmente. MCP globales con contexto dinámico y activación condicionada, no copiar configuración de fixture ni exigir archivos por proyecto. Deltas locales reales pendientes de exportación, instalación Windows NOT_RUN; no liberar 1.0.0, modificar manifiesto fijo o afirmar certificación. F12/F13/F14 definitivas conservan puertas. Esta decisión sustituye la espera anterior para piloto exclusivamente.
