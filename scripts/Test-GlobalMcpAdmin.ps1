@@ -1,4 +1,4 @@
-# Version: 0.6.2 | Fecha: 2026-12-08
+# Version: 0.6.3 | Fecha: 2026-12-08
 # Pruebas sintéticas del ciclo de vida MCP, sin tocar configuración global.
 [CmdletBinding()]
 param()
@@ -132,6 +132,53 @@ try {
     $observed = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
     Assert-Result $observed 0 'catalog evidence parsing'
     if (($observed.Output -join '') -notmatch 'CATALOG_OBSERVED') { throw 'FAIL: catalog evidence was not recorded' }
+    $statePath = Join-Path $stateRoot 'mcp-tools.json'
+    $currentState = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if ($currentState.schemaVersion -ne 2) { throw 'FAIL: new state did not use schema version 2' }
+    $currentState.schemaVersion = 1
+    [IO.File]::WriteAllText($statePath, (ConvertTo-Json -InputObject $currentState -Depth 30), [Text.UTF8Encoding]::new($false))
+    $legacyRemoteDiagnostic = Invoke-McpAction -Action 'Diagnostico' -Server 'kgh-microsoft-learn' -Template $templateCopy
+    Assert-Result $legacyRemoteDiagnostic 0 'read legacy schema version 1 state'
+    if (($legacyRemoteDiagnostic.Output -join '') -notmatch 'kgh-microsoft-learn' -or
+        (Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable).schemaVersion -ne 1) {
+        throw 'FAIL: read-only legacy state migration changed persisted state or hid the server'
+    }
+    $legacyRoot = Join-Path $testRoot 'legacy-state'
+    $legacyInstallRoot = Join-Path $legacyRoot 'install'
+    $legacyConfigRoot = Join-Path $legacyRoot 'config'
+    $legacyInstalledPath = Join-Path $legacyInstallRoot 'packages\kgh-context7\legacy'
+    [IO.Directory]::CreateDirectory($legacyInstalledPath) | Out-Null
+    [IO.Directory]::CreateDirectory($legacyConfigRoot) | Out-Null
+    Set-PrivateTestAcl -Path $legacyInstallRoot
+    $legacyRecord = @{
+        version = '1.0.0'; lockHash = 'legacy-lock-hash'; installedPath = $legacyInstalledPath
+        active = $false; activeVersion = $null; previous = $null; softwareStatus = 'PASS'
+        catalogStatus = 'NOT_VERIFIED'; permissionStatus = 'NOT_VERIFIED'; toolNames = @(); rolePermissions = @{}
+    }
+    $legacyState = @{
+        schemaVersion = 1; installRoot = [IO.Path]::GetFullPath($legacyInstallRoot)
+        overlayPath = $null; overlayHash = $null; pendingOverlay = $null; runtimeFiles = @{}
+        servers = @{ 'kgh-context7' = $legacyRecord }
+    }
+    $stateBeforeLegacyFixture = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8
+    try {
+        [IO.File]::WriteAllText($statePath, (ConvertTo-Json -InputObject $legacyState -Depth 30), [Text.UTF8Encoding]::new($false))
+        $legacyVerify = Invoke-McpAction -Action 'Verificar' -Server 'kgh-context7' -Template $templateCopy -Install $legacyInstallRoot -State $stateRoot -Config $legacyConfigRoot
+        Assert-Result $legacyVerify 5 'fail closed on legacy npm state without tree integrity metadata'
+        $legacyStatus = Invoke-McpAction -Action 'Diagnostico' -Server 'kgh-context7' -Template $templateCopy -Install $legacyInstallRoot -State $stateRoot -Config $legacyConfigRoot
+        Assert-Result $legacyStatus 0 'diagnose legacy npm state requiring reinstall'
+        $legacyStatusEntry = @($legacyStatus.Output -join '' | ConvertFrom-Json | Where-Object id -eq 'kgh-context7')[0]
+        $legacyStateAfterVerify = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+        if (($legacyVerify.Output -join ' ') -notmatch 'KGH_MCP_REINSTALL_REQUIRED' -or
+            $legacyStatusEntry.softwareStatus -ne 'REINSTALL_REQUIRED' -or
+            $legacyStateAfterVerify.schemaVersion -ne 1 -or
+            -not $legacyStateAfterVerify.servers.ContainsKey('kgh-context7')) {
+            throw 'FAIL: legacy npm state was not preserved and reported for safe reinstallation'
+        }
+    } finally {
+        [IO.File]::WriteAllText($statePath, $stateBeforeLegacyFixture, [Text.UTF8Encoding]::new($false))
+    }
+    Write-Output 'PASS: schema v1 state reads safely; legacy package without tree hash requires reinstall'
     Write-Output 'PASS: synthetic native-catalog and role-permission evidence parsed'
 
     $interruptedActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -FailurePoint 'AfterOverlayWrite' -Confirm
@@ -156,13 +203,31 @@ try {
         $backendPermissions['kgh-microsoft-learn_microsoft_docs_search'] -ne 'deny') { throw 'FAIL: per-specialist MCP permissions were not minimized' }
     Write-Output 'PASS: owned overlay applied only exact team permissions'
 
+    $reducedEvidence = $evidence.Clone()
+    $reducedEvidence.rolePermissions = @{ 'team-research' = @('kgh-microsoft-learn_microsoft_docs_search') }
+    $reducedEvidencePath = Join-Path $stateRoot 'reduced-learn-tools.json'
+    [IO.File]::WriteAllText($reducedEvidencePath, (ConvertTo-Json -InputObject $reducedEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $activePermissionRefresh = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $reducedEvidencePath
+    Assert-Result $activePermissionRefresh 0 'deactivate active server before applying changed permission evidence'
+    if (($activePermissionRefresh.Output -join '') -notmatch 'VERIFIED_DEACTIVATED' -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: verification retained an active overlay after catalog permissions changed'
+    }
+    $reactivatedWithReducedPermissions = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $reactivatedWithReducedPermissions 0 'explicit reactivation after permission refresh'
+    $reducedOverlay = Get-Content -LiteralPath (Join-Path $configRoot 'kilo.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if ($reducedOverlay.agent.'team-research'.permission['kgh-microsoft-learn_microsoft_docs_search'] -ne 'allow' -or
+        $reducedOverlay.agent.'team-research'.permission['kgh-microsoft-learn_microsoft_docs_fetch'] -ne 'deny') {
+        throw 'FAIL: reactivation did not apply the reduced effective tool permissions'
+    }
+    Write-Output 'PASS: changed permission evidence deactivates first and requires explicit reactivation'
+
     $overlayDiagnostic = Invoke-McpAction -Action 'Diagnostico' -Server 'kgh-microsoft-learn' -Template $templateCopy
     Assert-Result $overlayDiagnostic 0 'owned overlay integrity diagnosis'
     if (($overlayDiagnostic.Output -join '' | ConvertFrom-Json).overlay -ne 'CONSISTENT') {
         throw 'FAIL: manager did not report the hash-owned overlay as consistent'
     }
 
-    $statePath = Join-Path $stateRoot 'mcp-tools.json'
     $restoreWithoutTarget = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
     Assert-Result $restoreWithoutTarget 5 'remote service without a versioned restore target'
     if (($restoreWithoutTarget.Output -join ' ') -notmatch 'KGH_MCP_NO_RESTORE_TARGET' -or
@@ -170,6 +235,21 @@ try {
         throw 'FAIL: missing restore target was not rejected without changing the active overlay'
     }
     Write-Output 'PASS: missing remote restore target failed without altering active configuration'
+
+    $remoteUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $remoteUninstall 0 'uninstall active remote MCP'
+    $remoteStateAfterUninstall = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($remoteUninstall.Output -join '') -notmatch 'UNINSTALLED' -or
+        $remoteStateAfterUninstall.servers.ContainsKey('kgh-microsoft-learn') -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: active remote service uninstall left state or overlay behind'
+    }
+    Write-Output 'PASS: active remote service uninstalled without local package path'
+
+    $reverifiedLearn = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
+    Assert-Result $reverifiedLearn 0 'reinstall remote state for deactivation check'
+    $reenabledLearn = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $reenabledLearn 0 'reactivate remote service for deactivation check'
 
     $disabled = Invoke-McpAction -Action 'Desactivar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
     Assert-Result $disabled 0 'selective MCP deactivation'
@@ -182,6 +262,14 @@ try {
     Assert-Result $collision 5 'preserve pre-existing user configuration'
     if ((Get-Content -LiteralPath $userConfig -Raw -Encoding UTF8) -notmatch 'operator-owned') {
         throw 'FAIL: existing user configuration was changed'
+    }
+    $inactiveRemoteUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $inactiveRemoteUninstall 0 'uninstall inactive remote service while preserving foreign config'
+    $stateAfterInactiveRemoteUninstall = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($inactiveRemoteUninstall.Output -join '') -notmatch 'UNINSTALLED' -or
+        $stateAfterInactiveRemoteUninstall.servers.ContainsKey('kgh-microsoft-learn') -or
+        (Get-Content -LiteralPath $userConfig -Raw -Encoding UTF8) -notmatch 'operator-owned') {
+        throw 'FAIL: inactive remote uninstall did not preserve foreign config and clear only its state'
     }
     Write-Output 'PASS: pre-existing user config collision preserved'
 
@@ -214,6 +302,18 @@ try {
         -not $driftStateAfterUninstall.servers.ContainsKey('kgh-microsoft-learn') -or
         -not $driftStateAfterUninstall.servers['kgh-microsoft-learn'].active) {
         throw 'FAIL: uninstall after external configuration drift did not preserve user configuration and state'
+    }
+    $driftStateAfterUninstall.servers['kgh-microsoft-learn'].active = $false
+    $driftStateAfterUninstall.servers['kgh-microsoft-learn'].activeVersion = $null
+    [IO.File]::WriteAllText((Join-Path $driftState 'mcp-tools.json'), (ConvertTo-Json -InputObject $driftStateAfterUninstall -Depth 30), [Text.UTF8Encoding]::new($false))
+    $inactiveDriftUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Install $driftInstall -State $driftState -Config $driftConfig -Confirm
+    Assert-Result $inactiveDriftUninstall 5 'reject inactive uninstall after external overlay drift'
+    $driftStateAfterInactiveUninstall = Get-Content -LiteralPath (Join-Path $driftState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($inactiveDriftUninstall.Output -join ' ') -notmatch 'KGH_MCP_NATIVE_CONFIG_DRIFT' -or
+        (Get-Content -LiteralPath $driftOverlayPath -Raw -Encoding UTF8) -notmatch 'operatorEdit' -or
+        -not $driftStateAfterInactiveUninstall.servers.ContainsKey('kgh-microsoft-learn') -or
+        $driftStateAfterInactiveUninstall.servers['kgh-microsoft-learn'].active) {
+        throw 'FAIL: inactive uninstall after overlay drift removed or overwrote externally managed state'
     }
     Write-Output 'PASS: drifted owned overlay rejected without overwriting the external edit'
 

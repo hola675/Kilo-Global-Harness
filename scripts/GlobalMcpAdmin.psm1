@@ -1,4 +1,4 @@
-# Version: 0.8.2 | Fecha: 2026-12-08
+# Version: 0.8.3 | Fecha: 2026-12-08
 # Administra MCP opcionales sin acoplarlos a la instalación del núcleo.
 Set-StrictMode -Version Latest
 
@@ -45,6 +45,19 @@ function Get-KghMcpAdminCatalog {
 function Get-KghMcpDigest {
     param([Parameter(Mandatory)][string]$Path)
     (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+
+function Assert-KghMcpOverlayOwnership {
+    param($State, [string]$GlobalConfigRoot)
+    if (-not $State.overlayHash) {
+        if ($State.overlayPath) { throw 'KGH_MCP_NATIVE_CONFIG_STATE_INVALID' }
+        return
+    }
+    $path = Join-Path $GlobalConfigRoot 'kilo.json'
+    if ($State.overlayPath -ine $path) { throw 'KGH_MCP_NATIVE_CONFIG_PATH_DRIFT' }
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
+    Assert-KghMcpPath $path | Out-Null
+    if ((Get-KghMcpDigest -Path $path) -ne $State.overlayHash) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
 }
 
 function Get-KghMcpTreeHash {
@@ -152,12 +165,13 @@ function Initialize-KghMcpState {
 function Get-KghMcpState {
     param([Parameter(Mandatory)][string]$Path, [Parameter(Mandatory)][string]$InstallRoot, [switch]$TestOnly)
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
-        return @{ schemaVersion = 1; installRoot = $InstallRoot; overlayPath = $null; overlayHash = $null; pendingOverlay = $null; runtimeFiles = @{}; servers = @{} }
+        return @{ schemaVersion = 2; installRoot = $InstallRoot; overlayPath = $null; overlayHash = $null; pendingOverlay = $null; runtimeFiles = @{}; servers = @{} }
     }
     Assert-KghMcpPrivateRoot -Path (Split-Path -Path $Path -Parent) -TestOnly:$TestOnly
     Assert-KghMcpPath $Path | Out-Null
     $state = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-    if ($state.schemaVersion -ne 1 -or $state.installRoot -ine $InstallRoot) { throw 'KGH_MCP_STATE_IDENTITY_MISMATCH' }
+    if ($state.schemaVersion -notin @(1, 2) -or $state.installRoot -ine $InstallRoot) { throw 'KGH_MCP_STATE_IDENTITY_MISMATCH' }
+    if ($state.schemaVersion -eq 1) { $state.schemaVersion = 2 }
     if (-not $state.ContainsKey('runtimeFiles')) { $state.runtimeFiles = @{} }
     if (-not $state.ContainsKey('pendingOverlay')) { $state.pendingOverlay = $null }
     $state
@@ -260,7 +274,7 @@ function Get-KghMcpToolStatus {
             installed = $installed
             active = [bool]($record -and $record.active -eq $true)
             activeVersion = if ($record -and ($record.Keys -contains 'activeVersion')) { $record.activeVersion } else { $null }
-            softwareStatus = if ($record -and ($record.Keys -contains 'softwareStatus')) { $record.softwareStatus } else { 'NOT_VERIFIED' }
+            softwareStatus = if ($record -and ($management.kind -in @('npm', 'npm-cli', 'npm-mcp', 'uv')) -and (-not $record.ContainsKey('treeHash') -or -not $record['treeHash'])) { 'REINSTALL_REQUIRED' } elseif ($record -and ($record.Keys -contains 'softwareStatus')) { $record.softwareStatus } else { 'NOT_VERIFIED' }
             catalog = if ($record -and $record.catalogStatus) { $record.catalogStatus } else { 'NOT_VERIFIED' }
             overlay = $overlayStatus
         }
@@ -551,6 +565,7 @@ function Get-KghMcpCatalogLockHash {
 
 function Test-KghMcpInstalledRecord {
     param($Management, $Record, [string]$ServerId, [string]$InstallRoot)
+    if ($Management.kind -in @('npm', 'npm-cli', 'npm-mcp', 'uv') -and (-not $Record.ContainsKey('treeHash') -or -not $Record['treeHash'])) { throw 'KGH_MCP_REINSTALL_REQUIRED' }
     $installedPath = [IO.Path]::GetFullPath($Record.installedPath)
     $expectedRoot = [IO.Path]::GetFullPath((Join-Path (Join-Path $InstallRoot 'packages') $ServerId)).TrimEnd([char[]]@('\', '/')) + '\'
     if (-not $installedPath.StartsWith($expectedRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'KGH_MCP_INSTALLED_PATH_INVALID' }
@@ -1026,10 +1041,15 @@ function Invoke-KghMcpAdmin {
                 return Invoke-KghMcpInstall -Management $management -LockRoot $LockRoot -InstallRoot $InstallRoot -ServerId $ServerId -State $state -StatePath $statePath -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
             }
             if ($Accion -eq 'Verificar') {
-                $record = if ($state.servers.ContainsKey($ServerId)) { $state.servers[$ServerId] } else {
-                    @{ version = $management.version; active = $false; activeVersion = $null; restoredFromVersion = $null; previous = $null;
+                $previousRecord = $null
+                if ($state.servers.ContainsKey($ServerId)) {
+                    $previousRecord = ConvertTo-Json -InputObject $state.servers[$ServerId] -Depth 30 | ConvertFrom-Json -AsHashtable
+                    $record = $state.servers[$ServerId]
+                } else {
+                    $record = @{ version = $management.version; active = $false; activeVersion = $null; restoredFromVersion = $null; previous = $null;
                         nativeConfig = $null; toolNames = @(); rolePermissions = @{}; catalogCapturedAt = $null }
                 }
+                $wasActive = [bool]$record.active
                 if ($management.kind -eq 'remote') {
                     $record.softwareStatus = 'NOT_APPLICABLE'
                 } else {
@@ -1097,7 +1117,7 @@ function Invoke-KghMcpAdmin {
                     $record.catalogEvidenceHash = Get-KghMcpDigest -Path $evidencePath
                     $record.catalogLinkedVersion = $record.version
                     if ($record.ContainsKey('lockHash')) { $record.catalogLinkedLockHash = $record.lockHash }
-                    if ($record.nativeConfig) { $record.catalogLinkedConfigHash = Get-KghMcpDigest -Path (Join-Path $GlobalConfigRoot 'kilo.json') }
+                    if ($record.active -and $record.nativeConfig) { $record.catalogLinkedConfigHash = Get-KghMcpDigest -Path (Join-Path $GlobalConfigRoot 'kilo.json') }
                     if ($management.kind -in @('npm', 'npm-cli', 'npm-mcp') -and $record.ContainsKey('nodeSha256')) {
                         $record.catalogLinkedRuntimeHashes.node = $record.nodeSha256
                         $record.catalogLinkedRuntimeHashes.executable = $record.executableSha256
@@ -1110,10 +1130,18 @@ function Invoke-KghMcpAdmin {
                         $record.catalogLinkedRuntimeHashes.executable = $record.executableSha256
                     }
                 }
+                if ($wasActive) {
+                    $record.active = $false
+                    $record.activeVersion = $null
+                    if ($record.nativeConfig) { $record.nativeConfig.enabled = $false }
+                }
                 $state.servers[$ServerId] = $record
-                Save-KghMcpState -Path $statePath -State $state
-                $verificationStatus = if ($record.catalogStatus -eq 'OBSERVED_FROM_EVIDENCE') { 'CATALOG_OBSERVED' } elseif ($record.softwareStatus -eq 'PASS') { 'SOFTWARE_VERIFIED' } else { 'NOT_VERIFIED' }
-                return [pscustomobject]@{ status = $verificationStatus; serverId = $ServerId; version = $record.version; runtimeCatalog = $record.catalogStatus; toolNames = @($record.toolNames); rolePermissions = $record.rolePermissions; catalogLinked = [bool]($record.catalogStatus -eq 'OBSERVED_FROM_EVIDENCE') }
+                if ($wasActive) {
+                    $null = Write-KghMcpOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
+                        -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
+                } else { Save-KghMcpState -Path $statePath -State $state }
+                $verificationStatus = if ($wasActive) { 'VERIFIED_DEACTIVATED' } elseif ($record.catalogStatus -eq 'OBSERVED_FROM_EVIDENCE') { 'CATALOG_OBSERVED' } elseif ($record.softwareStatus -eq 'PASS') { 'SOFTWARE_VERIFIED' } else { 'NOT_VERIFIED' }
+                return [pscustomobject]@{ status = $verificationStatus; serverId = $ServerId; version = $record.version; runtimeCatalog = $record.catalogStatus; toolNames = @($record.toolNames); rolePermissions = $record.rolePermissions; active = [bool]$record.active; catalogLinked = [bool]($record.catalogStatus -eq 'OBSERVED_FROM_EVIDENCE') }
             }
             if ($Accion -in @('Activar', 'Desactivar', 'Restaurar')) {
                 if (-not $state.servers.ContainsKey($ServerId)) { throw 'KGH_MCP_NOT_INSTALLED' }
@@ -1199,6 +1227,7 @@ function Invoke-KghMcpAdmin {
             $statePath = Join-Path $StateRoot 'mcp-tools.json'
             $state = Get-KghMcpState -Path $statePath -InstallRoot ([IO.Path]::GetFullPath($InstallRoot)) -TestOnly:$TestOnly
             $null = Resolve-KghMcpPendingOverlay -State $state -StatePath $statePath -GlobalConfigRoot $GlobalConfigRoot
+            Assert-KghMcpOverlayOwnership -State $state -GlobalConfigRoot $GlobalConfigRoot
             if (-not $state.servers.ContainsKey($ServerId)) { throw 'KGH_MCP_NOT_INSTALLED' }
             $record = $state.servers[$ServerId]
             $management = $template.toolManagement[$ServerId]
@@ -1210,6 +1239,12 @@ function Invoke-KghMcpAdmin {
                 if ($record.nativeConfig) { $record.nativeConfig.enabled = $false }
                 $null = Write-KghMcpOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
                     -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
+            }
+
+            if ($management.kind -eq 'remote') {
+                $state.servers.Remove($ServerId)
+                Save-KghMcpState -Path $statePath -State $state
+                return [pscustomobject]@{ status = 'UNINSTALLED'; serverId = $ServerId; removedPath = $null }
             }
 
             $installedPath = [IO.Path]::GetFullPath($record.installedPath)

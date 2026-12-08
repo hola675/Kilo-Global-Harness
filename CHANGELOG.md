@@ -1,12 +1,12 @@
 # Historial resumido por sección
-Versión del archivo: 0.372.0 | Última modificación: 2026-12-08
+Versión del archivo: 0.373.0 | Última modificación: 2026-12-08
 
 ## 2026-12-08 — administración MCP y descubrimiento operativo
-- Administración: dominio MCP modular y selectivo agregado al administrador existente (dispatcher 0.7.1, módulo 0.8.2); staging npm/uv/portable con supply gates, promoción y overlay recuperables, verificación de integridad, actualización/restauración/desinstalación y permisos namespaced limitados por allowlists de rol.
+- Administración: dominio MCP modular y selectivo agregado al administrador existente (dispatcher 0.7.2, módulo 0.8.3); staging npm/uv/portable con supply gates, promoción y overlay recuperables, estado schema v2 con lectura fail-closed de registros v1 sin hash, refresco de evidencia que desactiva antes de cambiar permisos, desinstalación local/remota y allowlists por rol.
 - Plataforma: Forja verificó Node 26.12.1, npm 12.2.2, uv 0.13.8 y PowerShell 7.6.8 sin instalar; se detectó npm.cmd duplicado en PATH y el módulo fija el shim junto al único Node con configuración npm aislada.
-- Calidad: suite sintética 0.6.2 PASS, incluidos rechazo por deriva, recuperación ante interrupción de desinstalación y dos verificaciones concurrentes serializadas por `manager.lock`; regresión del administrador core, parser PowerShell, JSON del registro/plantilla y `git diff --check` PASS. Se añadió workflow Windows de solo lectura/CI con checkout fijado por SHA completo; ejecución hospedada pendiente de publicar el delta. No se instalaron dependencias opcionales ni se activó servidor real.
+- Calidad: suite sintética 0.6.3 y regresión del administrador core PASS; cubren migración conservadora, permisos efectivos, desinstalación remota/local, drift activo/inactivo, interrupción/reintento y concurrencia. Parser PowerShell, JSON del registro/plantilla y `git diff --check` PASS. Workflow Windows con checkout de SHA completo ya publicado, pero checks hospedados del nuevo head pendientes. No se instalaron dependencias opcionales ni se activó servidor real.
 - Gobierno/registro: documentación y estado de candidatos reflejan gates pendientes. Sesión expone 45 skills y 24 referencias; AGENTS global, Crystal World renderizado, catálogo MCP efectivo/ACL por rol, Lumen visual, revisión independiente y Desktop E2E siguen sin certificación.
-- Revisión: Veritas/Nexo/Bastión/Prisma encontraron bloqueos en el head inicial PR #185; follow-up implementa allowlists por rol, integridad acotada del árbol, restore verificado/idempotente, journal de overlay/promoción, desinstalación recuperable y espera acotada del lock. La revisión independiente del follow-up aún está pendiente; queda residual TOCTOU concurrente entre el último hash-check y reemplazo del overlay.
+- Revisión: el head `d5c2205` recibió fallos focales de Prisma/Bastión por compatibilidad schema, permisos efectivos al verificar una instancia activa y desinstalación remota/inactiva; correcciones 0.8.3 están preparadas para follow-up. Veritas y la revisión del follow-up siguen pendientes; no retirar Draft ni integrar. Persiste el riesgo TOCTOU entre el último hash-check y reemplazo del overlay.
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.

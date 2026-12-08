@@ -1,4 +1,4 @@
-# Version: 0.7.1 | Fecha: 2026-12-08
+# Version: 0.7.2 | Fecha: 2026-12-08
 # Administra fuentes Kilo en la raiz global XDG, nunca en workspaces.
 [CmdletBinding()]
 param(
