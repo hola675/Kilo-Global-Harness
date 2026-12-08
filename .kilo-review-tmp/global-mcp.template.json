@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.6",
+  "last_modified": "2026-12-08",
+  "status": "TEMPLATE_NOT_LOADABLE",
+  "instructions": "Plantilla de consolidación; resolver ejecutables/launchers de propiedad del Harness en la instalación global. No copiar este objeto a kilo.jsonc ni activar entradas sin validación nativa. Los nombres kgh-* son candidatos y requieren verificación de catálogo/ACL.",
+  "scope": {
+    "installation": "user-global",
+    "projectSelection": "Kilo MCP InstanceState.directory is both the MCP process working directory and root URI unless a cwd override is set; do not set an override and resolve from that working directory",
+    "projectState": "Serena SERENA_HOME and Codebase Memory CBM_CACHE_DIR/CBM_RUNTIME_DIR are all derived from the canonical project-root key; each project uses an isolated daemon/cache and a session-specific allowed root",
+    "projectCopies": false,
+    "fixedFixturePaths": false,
+    "defaultEnabled": false,
+    "rootPolicy": "resolve the native active workspace, canonicalize it, reject drive/share/system/home roots and reparse ambiguity, and refuse unverified roots; never infer a project by selecting a fixed fixture or parent repository"
+  },
+  "nativeMcpEntries": {
+    "kgh-serena": {
+      "type": "local",
+      "command": [
+        "@KGH_PWSH@",
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "@KGH_INSTALL_ROOT@/runtime/scripts/Start-GlobalMcp.ps1",
+        "-Server",
+        "Serena"
+      ],
+      "environment": {
+        "KGH_MCP_INSTALL_ROOT": "@KGH_INSTALL_ROOT@",
+        "KGH_MCP_STATE_ROOT": "@KGH_MCP_STATE_ROOT@",
+        "KGH_SERENA_EXECUTABLE": "@KGH_SERENA_EXECUTABLE@",
+        "KGH_SERENA_EXECUTABLE_SHA256": "@KGH_SERENA_EXECUTABLE_SHA256@",
+        "PYRIGHT_PYTHON_FORCE_VERSION": "1.1.403",
+        "SERENA_USAGE_REPORTING": "false",
+        "UV_OFFLINE": "true",
+        "UV_PYTHON_DOWNLOADS": "never"
+      },
+      "enabled": false
+    },
+    "kgh-codebase-memory": {
+      "type": "local",
+      "command": [
+        "@KGH_PWSH@",
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "@KGH_INSTALL_ROOT@/runtime/scripts/Start-GlobalMcp.ps1",
+        "-Server",
+        "CodebaseMemory"
+      ],
+      "environment": {
+        "KGH_MCP_INSTALL_ROOT": "@KGH_INSTALL_ROOT@",
+        "KGH_MCP_STATE_ROOT": "@KGH_MCP_STATE_ROOT@",
+        "KGH_CODEBASE_MEMORY_EXECUTABLE": "@KGH_CODEBASE_MEMORY_EXECUTABLE@",
+        "KGH_CODEBASE_MEMORY_EXECUTABLE_SHA256": "@KGH_CODEBASE_MEMORY_EXECUTABLE_SHA256@"
+      },
+      "enabled": false
+    },
+    "kgh-context7": {
+      "type": "local",
+      "command": [
+        "@KGH_NODE@",
+        "@KGH_CONTEXT7_ENTRYPOINT@"
+      ],
+      "environment": {
+        "OTEL_SDK_DISABLED": "true"
+      },
+      "enabled": false
+    },
+    "kgh-microsoft-learn": {
+      "type": "remote",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "enabled": false
+    },
+    "kgh-playwright": {
+      "type": "local",
+      "command": [
+        "@KGH_PLAYWRIGHT_LAUNCHER@"
+      ],
+      "enabled": false
+    }
+  },
+  "roleToolCandidatesUnverifiedCatalog": {
+    "team-architect": [
+      "kgh-serena_find_declaration",
+      "kgh-serena_find_referencing_symbols",
+      "kgh-codebase-memory_search_graph",
+      "kgh-codebase-memory_trace_path"
+    ],
+    "team-backend": [
+      "kgh-serena_find_declaration",
+      "kgh-serena_find_referencing_symbols",
+      "kgh-codebase-memory_search_graph",
+      "kgh-codebase-memory_trace_path"
+    ],
+    "team-data": [
+      "kgh-serena_find_declaration",
+      "kgh-serena_find_referencing_symbols",
+      "kgh-codebase-memory_search_graph",
+      "kgh-codebase-memory_trace_path"
+    ],
+    "team-frontend": [
+      "kgh-playwright_browser_navigate",
+      "kgh-playwright_browser_snapshot",
+      "kgh-playwright_browser_fill_form",
+      "kgh-playwright_browser_click",
+      "kgh-playwright_browser_close",
+      "kgh-serena_find_declaration",
+      "kgh-serena_find_referencing_symbols",
+      "kgh-codebase-memory_search_graph",
+      "kgh-codebase-memory_trace_path"
+    ],
+    "team-platform": [],
+    "team-quality": [
+      "kgh-codebase-memory_search_graph",
+      "kgh-codebase-memory_trace_path",
+      "kgh-playwright_browser_navigate",
+      "kgh-playwright_browser_snapshot",
+      "kgh-playwright_browser_fill_form",
+      "kgh-playwright_browser_click",
+      "kgh-playwright_browser_close"
+    ],
+    "team-research": [
+      "kgh-context7_resolve-library-id",
+      "kgh-context7_query-docs",
+      "kgh-microsoft-learn_microsoft_docs_search",
+      "kgh-microsoft-learn_microsoft_docs_fetch"
+    ],
+    "team-security": [],
+    "team-editorial": []
+  },
+  "acquisition": {
+    "serena": {
+      "version": "2.1.0",
+      "python": "3.14.9",
+      "pythonRequires": ">=3.11,<3.15",
+      "context": "ide",
+      "pyright": "1.1.403",
+      "nodejsWheel": "24.19.0",
+      "uv": "0.13.8",
+      "serenaGitCommit": "5e4f5cd173c7ff3eed37ee3f1de6c266b937c5dc",
+      "uvLockStatus": "copied byte-for-byte with source SHA256 verified; project is package=false and uses a public pinned Git commit; full transitive license review remains pending",
+      "readOnly": "Serena base_modes=planning plus per-project read_only=true; source-edit tools are read-only; project data/config remains under private hash-keyed SERENA_HOME, never inside the project; empty language_servers prevents implicit LSP downloads",
+      "requirements": "use locked environment; derive private SERENA_HOME from active root; disable usage reporting; force pinned Pyright, offline/no Python downloads; select root explicitly; refuse modified/unsafe policy files and reparse links; host tool catalog remains unverified"
+    },
+    "codebase-memory": {
+      "version": "0.12.1",
+      "candidateRuntime": "Windows executable and LICENSE/THIRD_PARTY_NOTICES present in local candidate; binary digest was not independently compared",
+      "toolProfile": "analysis",
+      "ui": false,
+      "requirements": "verified native binary; set CBM_ALLOWED_ROOT per MCP session to the canonical active root; derive CBM_CACHE_DIR and CBM_RUNTIME_DIR from the same project-root key to create one isolated cache and daemon rendezvous per project; query tools are not root-filtered, so never share these paths across roots; verify unique project catalogs and bounded daemon lifecycle before enabling; no autoindexing other roots"
+    },
+    "context7": {
+      "version": "4.9.4",
+      "npmLockStatus": "portable root metadata and 105-package npm lock checked in; transitive license/vulnerability review not run",
+      "requirements": "reuse locked stdio installation, public docs only; standard tools do not require CONTEXT7_API_KEY; disable telemetry; no credentials in repository"
+    },
+    "microsoft-learn": {
+      "version": "remote-service",
+      "requirements": "verify remote service/catalog; public queries only"
+    },
+    "playwright": {
+      "version": "0.0.86",
+      "requirements": "candidate-only; local package lock/launcher absent from F09-Candidate and selected package depends on alpha Playwright components; keep command unresolved and disabled until the exact locked package, license review, global state/output paths, and egress controls are available"
+    },
+    "ast-grep": {
+      "version": "0.51.3",
+      "type": "CLI",
+      "defaultEnabled": false,
+      "npmLockStatus": "portable root metadata checked in; 12 package entries, full vulnerability review not run",
+      "requirements": "global CLI only; package lock contains one install script and incomplete license metadata, so review install behavior/licensing before use; scope flags and path; no MCP server"
+    },
+    "github-cli": {
+      "type": "CLI",
+      "requirements": "reuse existing authenticated gh, preserve scopes/config; authorized repo/ref only"
+    },
+    "sqlite-indexeddb-conda": {
+      "type": "native-or-existing",
+      "requirements": "use actual project adapter and authorized environment, no duplicate MCP"
+    }
+  },
+  "toolManagement": {
+    "kgh-microsoft-learn": {
+      "kind": "remote",
+      "version": "remote-service",
+      "supplyChainStatus": "NOT_APPLICABLE_REMOTE",
+      "documentedToolNames": ["microsoft_docs_search", "microsoft_docs_fetch", "microsoft_code_sample_search"],
+      "catalogSource": "https://learn.microsoft.com/en-us/training/support/mcp-developer-reference",
+      "catalogStatus": "PUBLIC_DOCUMENTATION_ONLY_DYNAMIC_RUNTIME_LIST_REQUIRED",
+      "lockDirectory": null,
+      "runtimeReady": false
+    },
+    "kgh-context7": {
+      "kind": "npm",
+      "package": "@upstash/context7-mcp",
+      "version": "4.9.4",
+      "lockDirectory": "context7",
+      "lockFiles": ["package.json", "package-lock.json"],
+      "supplyChainStatus": "PENDING_LICENSE_AND_VULNERABILITY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-serena": {
+      "kind": "uv",
+      "package": "serena-agent",
+      "version": "2.1.0",
+      "uvVersion": "0.13.8",
+      "pythonVersion": "3.14.9",
+      "lockDirectory": "serena",
+      "lockFiles": ["pyproject.toml", "uv.lock"],
+      "supplyChainStatus": "PENDING_LICENSE_AND_VULNERABILITY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-codebase-memory": {
+      "kind": "portable",
+      "package": "Codebase Memory",
+      "version": "0.12.1",
+      "lockDirectory": "codebase-memory",
+      "artifactManifest": "artifact.json",
+      "artifactFile": "CodebaseMemory.exe",
+      "artifactSha256": null,
+      "sourceHost": "github.com",
+      "lockFiles": [],
+      "supplyChainStatus": "PENDING_BINARY_IDENTITY_AND_LICENSE_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-ast-grep": {
+      "kind": "npm-cli",
+      "package": "@ast-grep/cli",
+      "version": "0.51.3",
+      "lockDirectory": "ast-grep",
+      "lockFiles": ["package.json", "package-lock.json"],
+      "supplyChainStatus": "PENDING_LICENSE_AND_VULNERABILITY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-playwright": {
+      "kind": "npm-mcp",
+      "package": "@playwright/mcp",
+      "version": "0.0.86",
+      "lockDirectory": "playwright",
+      "lockFiles": ["package.json", "package-lock.json"],
+      "supplyChainStatus": "PENDING_PORTABLE_LOCK_AND_DEPENDENCY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    }
+  },
+  "activationGates": [
+    "verified binaries and dependency locks/provenance",
+    "reviewed license/vulnerability data for the full locked dependency trees",
+    "exact catalog names and effective per-role ACL",
+    "root A/B selection; per-root Serena state; distinct CBM cache and rendezvous directories, with only the active root visible to query/catalog tools",
+    "owner-verified CBM state ancestry and bounded lifecycle for per-project daemons",
+    "approved data/network scope",
+    "no missing mandatory initialization",
+    "native use and rollback verified"
+  ],
+  "missingInputs": [
+    "full lock-tree license/vulnerability review before packaging any third-party dependencies",
+    "verify exact effective MCP catalog, per-role ACL, per-root CBM daemon/cache isolation, and native-root behavior on the host",
+    "F09.4 exact local delta package was not found; do not promote laboratory-only settings"
+  ]
+}
