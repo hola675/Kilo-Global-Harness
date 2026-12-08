@@ -1,11 +1,12 @@
 # Historial resumido por sección
-Versión del archivo: 0.369.0 | Última modificación: 2026-12-08
+Versión del archivo: 0.371.0 | Última modificación: 2026-12-08
 
 ## 2026-12-08 — administración MCP y descubrimiento operativo
-- Administración: dominio MCP modular y selectivo agregado al administrador existente (módulo 0.5.0); staging npm/uv/portable con supply gates, instalación versionada, verificación, actualización, restauración y overlay Kilo propio con detección de colisión/drift y permisos namespaced por agente.
+- Administración: dominio MCP modular y selectivo agregado al administrador existente (módulo 0.8.0); staging npm/uv/portable con supply gates, promoción y overlay recuperables, verificación de integridad, actualización/restauración idempotente y permisos namespaced limitados por allowlists de rol.
 - Plataforma: Forja verificó Node 26.12.1, npm 12.2.2, uv 0.13.8 y PowerShell 7.6.8 sin instalar; se detectó npm.cmd duplicado en PATH y el módulo fija el shim junto al único Node con configuración npm aislada.
 - Calidad: pruebas sintéticas temporales cubren el ciclo portable, permisos mínimos y ausencia de sobrescritura; parser y smoke core verificados. No se instalaron dependencias opcionales ni se activó servidor real.
 - Gobierno/registro: documentación y estado de candidatos reflejan gates pendientes. Sesión expone 45 skills y 24 referencias; AGENTS global, Crystal World renderizado, catálogo MCP efectivo/ACL por rol, Lumen visual, revisión independiente y Desktop E2E siguen sin certificación.
+- Revisión: Veritas/Nexo/Bastión/Prisma encontraron bloqueos en el head inicial PR #185; follow-up implementa allowlists por rol, integridad del árbol, restore verificado/idempotente, journal de overlay/promoción, ACL de activación y ruta global de launcher. La revisión de este nuevo head aún está pendiente; queda residual TOCTOU concurrente entre el último hash-check y reemplazo del overlay.
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.

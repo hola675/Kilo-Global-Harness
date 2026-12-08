@@ -1,4 +1,4 @@
-# Version: 0.3.0 | Fecha: 2026-12-08
+# Version: 0.6.0 | Fecha: 2026-12-08
 # Pruebas sintéticas del ciclo de vida MCP, sin tocar configuración global.
 [CmdletBinding()]
 param()
@@ -26,6 +26,7 @@ function Invoke-McpAction {
         [string]$State = $stateRoot,
         [string]$Config = $configRoot,
         [string]$Evidence = '',
+        [string]$FailurePoint = 'None',
         [switch]$Confirm
     )
     $arguments = @('-NoLogo', '-NoProfile', '-File', $manager, '-Dominio', 'Mcp', '-Accion', $Action,
@@ -34,6 +35,7 @@ function Invoke-McpAction {
     if ($Locks -ine (Join-Path $repoRoot 'integration\mcp\locks')) { $arguments += @('-McpLockRoot', $Locks) }
     if ($Server) { $arguments += @('-Servidor', $Server) }
     if ($Evidence) { $arguments += @('-CatalogEvidencePath', $Evidence) }
+    if ($FailurePoint -ne 'None') { $arguments += @('-McpTestFailurePoint', $FailurePoint) }
     if ($Confirm) { $arguments += '-Confirmar' }
     $output = @(& $pwsh @arguments 2>&1)
     [pscustomobject]@{ ExitCode = $LASTEXITCODE; Output = $output }
@@ -73,6 +75,13 @@ try {
     if (Test-Path -LiteralPath $testRoot) { throw 'FAIL: diagnosis created state or configuration' }
     Write-Output 'PASS: read-only diagnosis; six optional tools default disabled'
 
+    $wrongDomainArgs = @('-NoLogo', '-NoProfile', '-File', $manager, '-Dominio', 'Nucleo', '-Accion', 'Diagnostico', '-Servidor', 'kgh-context7')
+    $wrongDomainOutput = @(& $pwsh @wrongDomainArgs 2>&1)
+    if ($LASTEXITCODE -ne 5 -or ($wrongDomainOutput -join ' ') -notmatch 'KGH_MCP_OPTIONS_REQUIRE_DOMAIN') {
+        throw 'FAIL: MCP-specific parameters were accepted by the core domain'
+    }
+    Write-Output 'PASS: core domain rejects MCP-only parameters'
+
     $remoteAcquisition = Invoke-McpAction -Action 'Adquirir' -Server 'kgh-microsoft-learn' -Confirm
     Assert-Result $remoteAcquisition 0 'remote service does not require local acquisition'
     if (($remoteAcquisition.Output -join '') -notmatch 'REMOTE_PACKAGE_NOT_REQUIRED') {
@@ -106,15 +115,35 @@ try {
         toolNames = @('kgh-microsoft-learn_microsoft_docs_search', 'kgh-microsoft-learn_microsoft_docs_fetch')
         rolePermissions = @{
             'team-research' = @('kgh-microsoft-learn_microsoft_docs_search', 'kgh-microsoft-learn_microsoft_docs_fetch')
-            'team-architect' = @('kgh-microsoft-learn_microsoft_docs_search', 'kgh-microsoft-learn_microsoft_docs_fetch')
         }
     }
     [IO.File]::WriteAllText($evidencePath, (ConvertTo-Json -InputObject $evidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $invalidEvidence = $evidence.Clone()
+    $invalidEvidence.rolePermissions = @{ 'team-backend' = @('kgh-microsoft-learn_microsoft_docs_search') }
+    $invalidEvidencePath = Join-Path $stateRoot 'invalid-learn-tools.json'
+    [IO.File]::WriteAllText($invalidEvidencePath, (ConvertTo-Json -InputObject $invalidEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $invalidRole = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $invalidEvidencePath
+    Assert-Result $invalidRole 5 'reject role permissions outside the allowlist'
+    if (($invalidRole.Output -join ' ') -notmatch 'KGH_MCP_ROLE_PERMISSION_NOT_CANDIDATE' -or
+        (Test-Path -LiteralPath (Join-Path $stateRoot 'mcp-tools.json'))) {
+        throw 'FAIL: unlisted specialist permission was accepted or persisted'
+    }
 
     $observed = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
     Assert-Result $observed 0 'catalog evidence parsing'
     if (($observed.Output -join '') -notmatch 'CATALOG_OBSERVED') { throw 'FAIL: catalog evidence was not recorded' }
     Write-Output 'PASS: synthetic native-catalog and role-permission evidence parsed'
+
+    $interruptedActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -FailurePoint 'AfterOverlayWrite' -Confirm
+    Assert-Result $interruptedActivation 5 'recoverable overlay transaction interruption'
+    if (($interruptedActivation.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_WRITE') {
+        throw 'FAIL: failure injection did not stop after overlay write'
+    }
+    $pendingDiagnostic = Invoke-McpAction -Action 'Diagnostico' -Server 'kgh-microsoft-learn' -Template $templateCopy
+    Assert-Result $pendingDiagnostic 0 'pending overlay transaction diagnosis'
+    if (($pendingDiagnostic.Output -join '' | ConvertFrom-Json).overlay -ne 'PENDING_TRANSACTION') {
+        throw 'FAIL: interrupted overlay transaction was not reported as pending'
+    }
 
     $enabled = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
     Assert-Result $enabled 0 'owned global overlay activation'
@@ -133,32 +162,14 @@ try {
         throw 'FAIL: manager did not report the hash-owned overlay as consistent'
     }
 
-    $oldInstall = Join-Path $installRoot 'packages\kgh-microsoft-learn\remote-old'
-    [IO.Directory]::CreateDirectory($oldInstall) | Out-Null
     $statePath = Join-Path $stateRoot 'mcp-tools.json'
-    $state = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-    $current = $state.servers['kgh-microsoft-learn']
-    $oldConfig = $syntheticTemplate.nativeMcpEntries['kgh-microsoft-learn'].Clone()
-    $oldConfig.enabled = $true
-    $current.previous = @{
-        version = 'remote-service-previous'
-        installedPath = $oldInstall
-        active = $true
-        activeVersion = 'remote-service-previous'
-        nativeConfig = $oldConfig
-        softwareStatus = 'NOT_APPLICABLE'
-        catalogStatus = 'OBSERVED_FROM_EVIDENCE'
-        permissionStatus = 'OBSERVED_EFFECTIVE'
-        rolePermissions = $current.rolePermissions
-        toolNames = $current.toolNames
+    $restoreWithoutTarget = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $restoreWithoutTarget 5 'remote service without a versioned restore target'
+    if (($restoreWithoutTarget.Output -join ' ') -notmatch 'KGH_MCP_NO_RESTORE_TARGET' -or
+        -not (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: missing restore target was not rejected without changing the active overlay'
     }
-    [IO.File]::WriteAllText($statePath, (ConvertTo-Json -InputObject $state -Depth 30), [Text.UTF8Encoding]::new($false))
-    $restored = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
-    Assert-Result $restored 0 'selective previous-version restoration'
-    $restoredState = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-    if ($restoredState.servers['kgh-microsoft-learn'].version -ne 'remote-service-previous' -or
-        -not $restoredState.servers['kgh-microsoft-learn'].active) { throw 'FAIL: selective restore did not restore previous server state' }
-    Write-Output 'PASS: selective restoration reinstated the previous tool state'
+    Write-Output 'PASS: missing remote restore target failed without altering active configuration'
 
     $disabled = Invoke-McpAction -Action 'Desactivar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
     Assert-Result $disabled 0 'selective MCP deactivation'
@@ -225,21 +236,52 @@ try {
     $portableConfigData.toolManagement['kgh-codebase-memory'].artifactSha256 = $artifactHash
     $portableConfigData.toolManagement['kgh-codebase-memory'].supplyChainStatus = 'PASS'
     $portableConfigData.toolManagement['kgh-codebase-memory'].installScriptsReviewed = $true
+    $portableConfigData.toolManagement['kgh-codebase-memory'].runtimeReady = $true
     [IO.File]::WriteAllText($portableTemplate, (ConvertTo-Json -InputObject $portableConfigData -Depth 30), [Text.UTF8Encoding]::new($false))
     $portableAcquire = Invoke-McpAction -Action 'Adquirir' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
     Assert-Result $portableAcquire 0 'synthetic portable acquisition'
+    $installInterrupted = Invoke-McpAction -Action 'Instalar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -FailurePoint 'AfterInstallPromotion' -Confirm
+    Assert-Result $installInterrupted 5 'recoverable state-save interruption after package promotion'
+    if (($installInterrupted.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_INSTALL_PROMOTION' -or
+        (Test-Path -LiteralPath (Join-Path $portableState 'mcp-tools.json'))) {
+        throw 'FAIL: package promotion failure did not leave a recoverable unregistered artifact'
+    }
     $portableInstallResult = Invoke-McpAction -Action 'Instalar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
-    Assert-Result $portableInstallResult 0 'synthetic portable promotion'
-    $portableVerify = Invoke-McpAction -Action 'Verificar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks
+    Assert-Result $portableInstallResult 0 'synthetic portable promotion recovery'
+    if (($portableInstallResult.Output -join '') -notmatch 'INSTALL_RECOVERED') { throw 'FAIL: promoted artifact was not reconciled' }
+    $portableEvidencePath = Join-Path $portableState 'codebase-tools.json'
+    $portableEvidence = @{
+        schemaVersion = 1
+        source = 'kilo-native-tools-list'
+        permissionStatus = 'OBSERVED_EFFECTIVE'
+        serverId = 'kgh-codebase-memory'
+        capturedAt = [DateTimeOffset]::UtcNow.ToString('o')
+        toolNames = @('kgh-codebase-memory_search_graph', 'kgh-codebase-memory_trace_path')
+        rolePermissions = @{
+            'team-architect' = @('kgh-codebase-memory_search_graph', 'kgh-codebase-memory_trace_path')
+        }
+    }
+    [IO.File]::WriteAllText($portableEvidencePath, (ConvertTo-Json -InputObject $portableEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $portableVerify = Invoke-McpAction -Action 'Verificar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Evidence $portableEvidencePath
     Assert-Result $portableVerify 0 'synthetic portable integrity verification'
-    if (($portableVerify.Output -join '') -notmatch 'SOFTWARE_VERIFIED') { throw 'FAIL: portable package was not verified' }
+    if (($portableVerify.Output -join '') -notmatch 'CATALOG_OBSERVED') { throw 'FAIL: portable native catalog was not recorded' }
+    $portableActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
+    Assert-Result $portableActivation 0 'portable runtime activation'
+    $portableOverlay = Get-Content -LiteralPath (Join-Path $portableConfig 'kilo.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $portableCommand = @($portableOverlay.mcp.'kgh-codebase-memory'.command)
+    $expectedLauncher = Join-Path $portableInstall 'runtime\scripts\Start-GlobalMcp.ps1'
+    if ([IO.Path]::GetFullPath($portableCommand[5]) -ine [IO.Path]::GetFullPath($expectedLauncher) -or -not (Test-Path -LiteralPath $portableCommand[5] -PathType Leaf) -or
+        $portableOverlay.agent.'team-architect'.permission['kgh-codebase-memory_search_graph'] -ne 'allow' -or
+        $portableOverlay.agent.'team-research'.permission['kgh-codebase-memory_search_graph'] -ne 'deny') {
+        throw 'FAIL: local MCP activation path or per-role ACL was incorrect'
+    }
     $installedPortable = @(Get-ChildItem -LiteralPath (Join-Path $portableInstall 'packages\kgh-codebase-memory') -Filter 'CodebaseMemory.exe' -File -Recurse)
     if ($installedPortable.Count -ne 1 -or (Get-FileHash -LiteralPath $installedPortable[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant() -ne $artifactHash) {
         throw 'FAIL: portable artifact content changed during acquisition and promotion'
     }
     $upToDate = Invoke-McpAction -Action 'Actualizar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
     Assert-Result $upToDate 0 'idempotent update on unchanged lock'
-    if (($upToDate.Output -join '') -notmatch 'UP_TO_DATE') { throw 'FAIL: unchanged tool lock was reacquired' }
+    if (($upToDate.Output -join '') -notmatch 'UP_TO_DATE_VERIFIED') { throw 'FAIL: unchanged tool lock was reacquired or skipped verification' }
     $artifactDescriptor.version = '0.12.2'
     $artifactDescriptor.sourceUrl = 'https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.12.2/CodebaseMemory.exe'
     [IO.File]::WriteAllText((Join-Path $portableLock 'artifact.json'), (ConvertTo-Json -InputObject $artifactDescriptor -Depth 5), [Text.UTF8Encoding]::new($false))
@@ -247,13 +289,43 @@ try {
     [IO.File]::WriteAllText($portableTemplate, (ConvertTo-Json -InputObject $portableConfigData -Depth 30), [Text.UTF8Encoding]::new($false))
     $portableUpdate = Invoke-McpAction -Action 'Actualizar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
     Assert-Result $portableUpdate 0 'synthetic selective update'
-    $portableUpdatedVerify = Invoke-McpAction -Action 'Verificar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks
+    $portableEvidence.capturedAt = [DateTimeOffset]::UtcNow.ToString('o')
+    [IO.File]::WriteAllText($portableEvidencePath, (ConvertTo-Json -InputObject $portableEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $portableUpdatedVerify = Invoke-McpAction -Action 'Verificar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Evidence $portableEvidencePath
     Assert-Result $portableUpdatedVerify 0 'synthetic updated package verification'
+    $portableReactivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
+    Assert-Result $portableReactivation 0 'new package activation after verification'
+    $updatedOverlay = Get-Content -LiteralPath (Join-Path $portableConfig 'kilo.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $updatedExecutable = $updatedOverlay.mcp.'kgh-codebase-memory'.environment.KGH_CODEBASE_MEMORY_EXECUTABLE
+    if ($updatedExecutable -notmatch '0\.12\.2-' -or -not (Test-Path -LiteralPath $updatedExecutable -PathType Leaf)) {
+        throw 'FAIL: updated MCP command did not resolve to the promoted portable version'
+    }
+    [IO.File]::WriteAllText($installedPortable[0].FullName, 'tampered restore target', [Text.UTF8Encoding]::new($false))
+    $invalidRestore = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
+    Assert-Result $invalidRestore 5 'reject corrupted previous version'
+    if (($invalidRestore.Output -join ' ') -notmatch 'KGH_MCP_RESTORE_TARGET_INVALID') { throw 'FAIL: corrupted previous version was not rejected' }
+    $stateAfterRejectedRestore = Get-Content -LiteralPath (Join-Path $portableState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if ($stateAfterRejectedRestore.servers['kgh-codebase-memory'].version -ne '0.12.2' -or -not $stateAfterRejectedRestore.servers['kgh-codebase-memory'].active) {
+        throw 'FAIL: rejected restore mutated current version state'
+    }
+    [IO.File]::WriteAllText($installedPortable[0].FullName, 'synthetic, never executed', [Text.UTF8Encoding]::new($false))
     $portableRestore = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
     Assert-Result $portableRestore 0 'synthetic previous-version restore'
     $portableStateData = Get-Content -LiteralPath (Join-Path $portableState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-    if ($portableStateData.servers['kgh-codebase-memory'].version -ne '0.12.1') { throw 'FAIL: portable restore did not select the previous installed version' }
-    Write-Output 'PASS: portable acquisition, isolated install, exact hash, update and previous-version restore on synthetic artifact'
+    if ($portableStateData.servers['kgh-codebase-memory'].version -ne '0.12.1' -or
+        $portableStateData.servers['kgh-codebase-memory'].activeVersion -ne '0.12.1') { throw 'FAIL: portable restore did not select the previous installed version' }
+    $restoredOverlay = Get-Content -LiteralPath (Join-Path $portableConfig 'kilo.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $restoredExecutable = $restoredOverlay.mcp.'kgh-codebase-memory'.environment.KGH_CODEBASE_MEMORY_EXECUTABLE
+    if ($restoredExecutable -notmatch '0\.12\.1-' -or -not (Test-Path -LiteralPath $restoredExecutable -PathType Leaf)) {
+        throw 'FAIL: restore did not reinstate the previous MCP executable path'
+    }
+    $repeatRestore = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
+    Assert-Result $repeatRestore 0 'idempotent repeat restoration'
+    if (($repeatRestore.Output -join '') -notmatch 'ALREADY_RESTORED') { throw 'FAIL: repeat restore was not idempotent' }
+    $portableDisable = Invoke-McpAction -Action 'Desactivar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
+    Assert-Result $portableDisable 0 'disable after restoration'
+    if (Test-Path -LiteralPath (Join-Path $portableConfig 'kilo.json')) { throw 'FAIL: portable overlay remained after deactivation' }
+    Write-Output 'PASS: portable acquisition, runtime launcher, scoped permissions, update, integrity-checked restore and idempotence'
     Write-Output 'PASS: all GlobalMcpAdmin synthetic cases'
 
 } finally {

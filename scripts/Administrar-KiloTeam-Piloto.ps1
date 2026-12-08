@@ -1,4 +1,4 @@
-# Version: 0.4.0 | Fecha: 2026-12-08
+# Version: 0.7.0 | Fecha: 2026-12-08
 # Administra fuentes Kilo en la raiz global XDG, nunca en workspaces.
 [CmdletBinding()]
 param(
@@ -19,6 +19,7 @@ param(
     [string]$McpLockRoot,
     [string]$McpTemplatePath,
     [string]$CatalogEvidencePath,
+    [ValidateSet('None', 'AfterOverlayWrite', 'AfterInstallPromotion')][string]$McpTestFailurePoint = 'None',
     [switch]$Offline
 )
 
@@ -770,6 +771,7 @@ try {
     if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'KGH_WINDOWS_REQUIRED' }
     if ($Dominio -eq 'Mcp') {
         if (($McpInstallRoot -or $McpStateRoot -or $NativeConfigRoot -or $McpLockRoot -or $McpTemplatePath) -and -not $TestOnly) { throw 'KGH_MCP_CUSTOM_ROOT_TEST_ONLY' }
+        if ($McpTestFailurePoint -ne 'None' -and -not $TestOnly) { throw 'KGH_MCP_FAILURE_INJECTION_TEST_ONLY' }
         $repoRoot = Split-Path -Path $PSScriptRoot -Parent
         $templatePath = if ($McpTemplatePath) { [IO.Path]::GetFullPath($McpTemplatePath) } else { Join-Path $repoRoot 'integration\mcp\global-mcp.template.json' }
         $lockRoot = if ($McpLockRoot) { [IO.Path]::GetFullPath($McpLockRoot) } else { Join-Path $repoRoot 'integration\mcp\locks' }
@@ -789,9 +791,12 @@ try {
         Import-Module (Join-Path $PSScriptRoot 'GlobalMcpAdmin.psm1') -Force
         $result = Invoke-KghMcpAdmin -Accion $Accion -ServerId $Servidor -TemplatePath $templatePath `
             -LockRoot $lockRoot -InstallRoot $installRoot -StateRoot $mcpState -GlobalConfigRoot $nativeConfig `
-            -CatalogEvidencePath $CatalogEvidencePath -Offline:$Offline -Confirmar:$Confirmar -TestOnly:$TestOnly
+            -CatalogEvidencePath $CatalogEvidencePath -Offline:$Offline -Confirmar:$Confirmar -TestOnly:$TestOnly -TestFailurePoint $McpTestFailurePoint
         $result | ConvertTo-Json -Depth 20
         exit 0
+    }
+    if ($Servidor -or $McpInstallRoot -or $McpStateRoot -or $NativeConfigRoot -or $McpLockRoot -or $McpTemplatePath -or $CatalogEvidencePath -or $Offline) {
+        throw 'KGH_MCP_OPTIONS_REQUIRE_DOMAIN'
     }
     if ($Accion -in @('Adquirir', 'Activar', 'Desactivar')) { throw 'KGH_CORE_ACTION_UNSUPPORTED' }
     if (($GlobalRoot -or $StateRoot) -and -not $TestOnly) { throw 'KGH_CUSTOM_ROOT_TEST_ONLY' }

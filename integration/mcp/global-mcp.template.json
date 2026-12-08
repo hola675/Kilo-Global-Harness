@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.5",
+  "version": "0.1.6",
   "last_modified": "2026-12-08",
   "status": "TEMPLATE_NOT_LOADABLE",
   "instructions": "Plantilla de consolidación; resolver ejecutables/launchers de propiedad del Harness en la instalación global. No copiar este objeto a kilo.jsonc ni activar entradas sin validación nativa. Los nombres kgh-* son candidatos y requieren verificación de catálogo/ACL.",
@@ -22,7 +22,7 @@
         "-NoProfile",
         "-NonInteractive",
         "-File",
-        "@KGH_INSTALL_ROOT@/scripts/Start-GlobalMcp.ps1",
+        "@KGH_INSTALL_ROOT@/runtime/scripts/Start-GlobalMcp.ps1",
         "-Server",
         "Serena"
       ],
@@ -46,7 +46,7 @@
         "-NoProfile",
         "-NonInteractive",
         "-File",
-        "@KGH_INSTALL_ROOT@/scripts/Start-GlobalMcp.ps1",
+        "@KGH_INSTALL_ROOT@/runtime/scripts/Start-GlobalMcp.ps1",
         "-Server",
         "CodebaseMemory"
       ],
