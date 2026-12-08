@@ -1,4 +1,4 @@
-# Version: 0.6.4 | Fecha: 2026-12-08
+# Version: 0.6.5 | Fecha: 2026-12-08
 # Pruebas sintéticas del ciclo de vida MCP, sin tocar configuración global.
 [CmdletBinding()]
 param()
@@ -200,6 +200,19 @@ try {
     }
     Write-Output 'PASS: activation without confirmation is rejected without side effects'
 
+    $journaledInactiveActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -FailurePoint 'AfterOverlayJournal' -Confirm
+    Assert-Result $journaledInactiveActivation 5 'rollback activation interrupted before overlay write'
+    $rollbackInactiveAction = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath -FailurePoint 'AfterOverlayRollback'
+    Assert-Result $rollbackInactiveAction 5 'recover activation journal to previous inactive state'
+    $rollbackInactiveState = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($journaledInactiveActivation.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_JOURNAL' -or
+        ($rollbackInactiveAction.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_ROLLBACK' -or
+        $rollbackInactiveState.pendingOverlay -or
+        $rollbackInactiveState.servers['kgh-microsoft-learn'].active -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: interrupted activation did not roll back to its prior inactive state'
+    }
+
     $interruptedActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -FailurePoint 'AfterOverlayWrite' -Confirm
     Assert-Result $interruptedActivation 5 'recoverable overlay transaction interruption'
     if (($interruptedActivation.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_WRITE') {
@@ -257,6 +270,58 @@ try {
     $validReactivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
     Assert-Result $validReactivation 0 'reactivate after valid evidence refresh'
 
+    $overlayBeforeBlockedRevocation = Get-Content -LiteralPath (Join-Path $configRoot 'kilo.json') -Raw -Encoding UTF8
+    try {
+        $externallyEditedOverlay = $overlayBeforeBlockedRevocation | ConvertFrom-Json -AsHashtable
+        $externallyEditedOverlay.operatorEdit = 'preserve'
+        [IO.File]::WriteAllText((Join-Path $configRoot 'kilo.json'), (ConvertTo-Json -InputObject $externallyEditedOverlay -Depth 30), [Text.UTF8Encoding]::new($false))
+        $blockedRevocation = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $invalidEvidencePath
+        Assert-Result $blockedRevocation 5 'report blocked revocation without overwriting config drift'
+        $blockedActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+        Assert-Result $blockedActivation 5 'refuse reactivation while revocation remains blocked'
+        $blockedDiagnostic = Invoke-McpAction -Action 'Diagnostico' -Server 'kgh-microsoft-learn' -Template $templateCopy
+        Assert-Result $blockedDiagnostic 0 'diagnose revocation blocked by external configuration drift'
+        $blockedState = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+        $blockedEntry = @($blockedDiagnostic.Output -join '' | ConvertFrom-Json | Where-Object id -eq 'kgh-microsoft-learn')[0]
+        if (($blockedRevocation.Output -join ' ') -notmatch 'KGH_MCP_REVOCATION_BLOCKED_CONFIG_DRIFT' -or
+            ($blockedActivation.Output -join ' ') -notmatch 'KGH_MCP_REVOCATION_BLOCKED_CONFIG_DRIFT' -or
+            $blockedEntry.revocationStatus -ne 'BLOCKED_CONFIG_DRIFT' -or
+            -not $blockedState.servers['kgh-microsoft-learn'].active -or
+            (Get-Content -LiteralPath (Join-Path $configRoot 'kilo.json') -Raw -Encoding UTF8) -notmatch 'operatorEdit') {
+            throw 'FAIL: drifted-config revocation was not explicitly blocked while preserving external changes'
+        }
+    } finally {
+        [IO.File]::WriteAllText((Join-Path $configRoot 'kilo.json'), $overlayBeforeBlockedRevocation, [Text.UTF8Encoding]::new($false))
+    }
+    $recheckedAfterBlockedRevocation = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
+    Assert-Result $recheckedAfterBlockedRevocation 0 'clear blocked revocation after owner restores managed overlay'
+    $reactivatedAfterBlockedRevocation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $reactivatedAfterBlockedRevocation 0 'reactivate only after a fresh verification'
+    Write-Output 'PASS: external overlay drift blocks revocation visibly without overwriting the owner edit'
+
+    $interruptedRejectedEvidence = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $invalidEvidencePath -FailurePoint 'AfterOverlayJournal'
+    Assert-Result $interruptedRejectedEvidence 5 'persist revocation intent before interrupted rejected-evidence update'
+    $stateBeforeRevocationRecovery = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($interruptedRejectedEvidence.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_JOURNAL' -or
+        -not $stateBeforeRevocationRecovery.pendingOverlay.failClosed -or
+        -not (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: fail-closed revocation intent was not durable before the overlay update'
+    }
+    $revocationRecovery = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $invalidEvidencePath
+    Assert-Result $revocationRecovery 5 'recover interrupted fail-closed evidence revocation'
+    $stateAfterRevocationRecovery = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($revocationRecovery.Output -join ' ') -notmatch 'KGH_MCP_ROLE_PERMISSION_NOT_CANDIDATE' -or
+        $stateAfterRevocationRecovery.pendingOverlay -or
+        $stateAfterRevocationRecovery.servers['kgh-microsoft-learn'].active -or
+        $stateAfterRevocationRecovery.servers['kgh-microsoft-learn'].rolePermissions.Count -ne 0 -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: interrupted rejected-evidence verification restored the previous active permissions'
+    }
+    $reverifiedAfterRevocation = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
+    Assert-Result $reverifiedAfterRevocation 0 'refresh valid catalog after recovered revocation'
+    $validReactivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $validReactivation 0 'reactivate after recovered revocation using fresh evidence'
+
     $staleEvidence = $evidence.Clone()
     $staleEvidence.capturedAt = [DateTimeOffset]::UtcNow.AddHours(-25).ToString('o')
     $staleEvidencePath = Join-Path $stateRoot 'stale-learn-tools.json'
@@ -274,27 +339,69 @@ try {
     $validReactivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
     Assert-Result $validReactivation 0 'reactivate after fresh evidence'
 
+    $coOverlayRoot = Join-Path $testRoot 'fail-closed-co-overlay'
+    $coState = Join-Path $coOverlayRoot 'state'
+    $coInstall = Join-Path $coOverlayRoot 'install'
+    $coConfig = Join-Path $coOverlayRoot 'config'
+    $coLocks = Join-Path $repoRoot 'integration\mcp\locks'
+    [IO.Directory]::CreateDirectory($coConfig) | Out-Null
+    Set-PrivateTestAcl -Path $coState
+    $coTemplate = Get-Content -LiteralPath $templateCopy -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $sidecarId = 'kgh-learn-sidecar'
+    $coTemplate.nativeMcpEntries[$sidecarId] = ConvertTo-Json -InputObject $coTemplate.nativeMcpEntries['kgh-microsoft-learn'] -Depth 30 | ConvertFrom-Json -AsHashtable
+    $coTemplate.toolManagement[$sidecarId] = ConvertTo-Json -InputObject $coTemplate.toolManagement['kgh-microsoft-learn'] -Depth 30 | ConvertFrom-Json -AsHashtable
+    $sidecarTool = "${sidecarId}_microsoft_docs_search"
+    $coTemplate.roleToolCandidatesUnverifiedCatalog['team-research'] = @(
+        $coTemplate.roleToolCandidatesUnverifiedCatalog['team-research'] + $sidecarTool | Sort-Object -Unique
+    )
+    $coTemplatePath = Join-Path $coOverlayRoot 'global-mcp.template.json'
+    [IO.File]::WriteAllText($coTemplatePath, (ConvertTo-Json -InputObject $coTemplate -Depth 30), [Text.UTF8Encoding]::new($false))
+    $sidecarEvidencePath = Join-Path $coState 'sidecar-tools.json'
+    $sidecarEvidence = @{
+        schemaVersion = 1; serverId = $sidecarId; source = 'kilo-native-tools-list'
+        capturedAt = [DateTimeOffset]::UtcNow.ToString('o'); permissionStatus = 'OBSERVED_EFFECTIVE'
+        toolNames = @($sidecarTool); rolePermissions = @{ 'team-research' = @($sidecarTool) }
+    }
+    [IO.File]::WriteAllText($sidecarEvidencePath, (ConvertTo-Json -InputObject $sidecarEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $coLearnEvidencePath = Join-Path $coState 'learn-tools.json'
+    [IO.File]::WriteAllText($coLearnEvidencePath, (ConvertTo-Json -InputObject $evidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $sidecarVerify = Invoke-McpAction -Action 'Verificar' -Server $sidecarId -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Evidence $sidecarEvidencePath
+    Assert-Result $sidecarVerify 0 'verify synthetic secondary remote overlay'
+    $sidecarActivate = Invoke-McpAction -Action 'Activar' -Server $sidecarId -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Confirm
+    Assert-Result $sidecarActivate 0 'activate secondary remote overlay'
+    $coLearnVerify = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Evidence $coLearnEvidencePath
+    Assert-Result $coLearnVerify 0 'verify Learn alongside secondary active overlay'
+    $coLearnActivate = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Confirm
+    Assert-Result $coLearnActivate 0 'activate Learn alongside secondary overlay'
+    $coInvalidEvidence = $invalidEvidence.Clone()
+    $coInvalidEvidencePath = Join-Path $coState 'invalid-learn-tools.json'
+    [IO.File]::WriteAllText($coInvalidEvidencePath, (ConvertTo-Json -InputObject $coInvalidEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $coInterruptedRevocation = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Evidence $coInvalidEvidencePath -FailurePoint 'AfterOverlayJournal'
+    Assert-Result $coInterruptedRevocation 5 'journal fail-closed revocation while preserving another MCP overlay'
+    $coPending = Get-Content -LiteralPath (Join-Path $coState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (-not $coPending.pendingOverlay.failClosed -or -not $coPending.pendingOverlay.targetTempPath -or
+        -not (Test-Path -LiteralPath $coPending.pendingOverlay.targetTempPath -PathType Leaf)) {
+        throw 'FAIL: fail-closed journal did not retain its staged target overlay for recovery'
+    }
+    $coTargetTempPath = $coPending.pendingOverlay.targetTempPath
+    $coRecovery = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Evidence $coInvalidEvidencePath
+    Assert-Result $coRecovery 5 'recover fail-closed revocation with a coexisting overlay'
+    $coStateAfterRecovery = Get-Content -LiteralPath (Join-Path $coState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $coOverlayAfterRecovery = Get-Content -LiteralPath (Join-Path $coConfig 'kilo.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if ($coStateAfterRecovery.pendingOverlay -or $coStateAfterRecovery.servers['kgh-microsoft-learn'].active -or
+        -not $coStateAfterRecovery.servers[$sidecarId].active -or
+        $coOverlayAfterRecovery.mcp.ContainsKey('kgh-microsoft-learn') -or
+        -not $coOverlayAfterRecovery.mcp.ContainsKey($sidecarId) -or
+        $coOverlayAfterRecovery.agent.'team-research'.permission[$sidecarTool] -ne 'allow' -or
+        (Test-Path -LiteralPath $coTargetTempPath)) {
+        throw 'FAIL: interrupted revocation did not commit while preserving the other active MCP overlay'
+    }
+    Write-Output 'PASS: interrupted revocation committed forward and preserved the coexisting active overlay'
+
     $reducedEvidence = $evidence.Clone()
     $reducedEvidence.rolePermissions = @{ 'team-research' = @('kgh-microsoft-learn_microsoft_docs_search') }
     $reducedEvidencePath = Join-Path $stateRoot 'reduced-learn-tools.json'
     [IO.File]::WriteAllText($reducedEvidencePath, (ConvertTo-Json -InputObject $reducedEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
-    $interruptedRollback = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $reducedEvidencePath -FailurePoint 'AfterOverlayJournal'
-    Assert-Result $interruptedRollback 5 'rollback overlay journal before changing the native overlay'
-    if (($interruptedRollback.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_JOURNAL') {
-        throw 'FAIL: overlay journal rollback failure point was not reached'
-    }
-    $rollbackDiagnostic = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath -FailurePoint 'AfterOverlayRollback'
-    Assert-Result $rollbackDiagnostic 5 'recover pending overlay journal to previous configuration'
-    $rollbackState = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-    $rollbackOverlay = Get-Content -LiteralPath (Join-Path $configRoot 'kilo.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-    if (($rollbackDiagnostic.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_ROLLBACK' -or
-        $rollbackState.pendingOverlay -or
-        -not $rollbackState.servers['kgh-microsoft-learn'].active -or
-        -not $rollbackOverlay.mcp.'kgh-microsoft-learn'.enabled -or
-        $rollbackOverlay.agent.'team-research'.permission['kgh-microsoft-learn_microsoft_docs_fetch'] -ne 'allow') {
-        throw 'FAIL: interrupted overlay journal did not restore the previous active record and configuration'
-    }
-    Write-Output 'PASS: pending overlay journal rolled back to the previous active configuration'
     $activePermissionRefresh = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $reducedEvidencePath
     Assert-Result $activePermissionRefresh 0 'deactivate active server before applying changed permission evidence'
     if (($activePermissionRefresh.Output -join '') -notmatch 'VERIFIED_DEACTIVATED' -or
