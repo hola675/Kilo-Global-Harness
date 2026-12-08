@@ -1,4 +1,4 @@
-# Version: 0.6.3 | Fecha: 2026-12-08
+# Version: 0.6.4 | Fecha: 2026-12-08
 # Pruebas sintéticas del ciclo de vida MCP, sin tocar configuración global.
 [CmdletBinding()]
 param()
@@ -79,6 +79,11 @@ try {
     $wrongDomainOutput = @(& $pwsh @wrongDomainArgs 2>&1)
     if ($LASTEXITCODE -ne 5 -or ($wrongDomainOutput -join ' ') -notmatch 'KGH_MCP_OPTIONS_REQUIRE_DOMAIN') {
         throw 'FAIL: MCP-specific parameters were accepted by the core domain'
+    }
+    $wrongDomainFailureArgs = @('-NoLogo', '-NoProfile', '-File', $manager, '-Dominio', 'Nucleo', '-Accion', 'Diagnostico', '-McpTestFailurePoint', 'AfterOverlayWrite')
+    $wrongDomainFailureOutput = @(& $pwsh @wrongDomainFailureArgs 2>&1)
+    if ($LASTEXITCODE -ne 5 -or ($wrongDomainFailureOutput -join ' ') -notmatch 'KGH_MCP_OPTIONS_REQUIRE_DOMAIN') {
+        throw 'FAIL: MCP test-only failure injection was accepted by the core domain'
     }
     Write-Output 'PASS: core domain rejects MCP-only parameters'
 
@@ -181,6 +186,20 @@ try {
     Write-Output 'PASS: schema v1 state reads safely; legacy package without tree hash requires reinstall'
     Write-Output 'PASS: synthetic native-catalog and role-permission evidence parsed'
 
+    $unconfirmedActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy
+    Assert-Result $unconfirmedActivation 5 'require confirmation before MCP activation'
+    if (($unconfirmedActivation.Output -join ' ') -notmatch 'KGH_MCP_MUTATION_REQUIRES_CONFIRM' -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: activation without explicit confirmation mutated configuration'
+    }
+    $unconfirmedUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy
+    Assert-Result $unconfirmedUninstall 5 'require confirmation before MCP uninstall'
+    if (($unconfirmedUninstall.Output -join ' ') -notmatch 'KGH_MCP_MUTATION_REQUIRES_CONFIRM' -or
+        -not (Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable).servers.ContainsKey('kgh-microsoft-learn')) {
+        throw 'FAIL: uninstall without explicit confirmation mutated server state'
+    }
+    Write-Output 'PASS: activation without confirmation is rejected without side effects'
+
     $interruptedActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -FailurePoint 'AfterOverlayWrite' -Confirm
     Assert-Result $interruptedActivation 5 'recoverable overlay transaction interruption'
     if (($interruptedActivation.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_WRITE') {
@@ -188,7 +207,9 @@ try {
     }
     $pendingDiagnostic = Invoke-McpAction -Action 'Diagnostico' -Server 'kgh-microsoft-learn' -Template $templateCopy
     Assert-Result $pendingDiagnostic 0 'pending overlay transaction diagnosis'
-    if (($pendingDiagnostic.Output -join '' | ConvertFrom-Json).overlay -ne 'PENDING_TRANSACTION') {
+    $stateAfterSchemaUpgrade = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($pendingDiagnostic.Output -join '' | ConvertFrom-Json).overlay -ne 'PENDING_TRANSACTION' -or
+        $stateAfterSchemaUpgrade.schemaVersion -ne 2) {
         throw 'FAIL: interrupted overlay transaction was not reported as pending'
     }
 
@@ -203,10 +224,77 @@ try {
         $backendPermissions['kgh-microsoft-learn_microsoft_docs_search'] -ne 'deny') { throw 'FAIL: per-specialist MCP permissions were not minimized' }
     Write-Output 'PASS: owned overlay applied only exact team permissions'
 
+    $restrictedTemplateData = Get-Content -LiteralPath $templateCopy -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $restrictedTemplateData.roleToolCandidatesUnverifiedCatalog['team-research'] = @(
+        $restrictedTemplateData.roleToolCandidatesUnverifiedCatalog['team-research'] | Where-Object { $_ -ne 'kgh-microsoft-learn_microsoft_docs_fetch' }
+    )
+    $restrictedTemplatePath = Join-Path $testRoot 'restricted-candidates-template.json'
+    [IO.File]::WriteAllText($restrictedTemplatePath, (ConvertTo-Json -InputObject $restrictedTemplateData -Depth 30), [Text.UTF8Encoding]::new($false))
+    $candidateDriftActivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $restrictedTemplatePath -Confirm
+    Assert-Result $candidateDriftActivation 5 'revalidate stored permissions against current candidates'
+    $stateAfterCandidateDrift = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($candidateDriftActivation.Output -join ' ') -notmatch 'KGH_MCP_ROLE_PERMISSION_NOT_CANDIDATE' -or
+        $stateAfterCandidateDrift.servers['kgh-microsoft-learn'].active -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: current template candidate removal did not reject activation and revoke the old overlay'
+    }
+    $validRecheck = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
+    Assert-Result $validRecheck 0 're-verify after restoring current candidate list'
+    $validReactivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $validReactivation 0 'reactivate after candidate policy is valid'
+
+    $invalidActiveEvidence = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $invalidEvidencePath
+    Assert-Result $invalidActiveEvidence 5 'revoke active server when evidence permissions are rejected'
+    $stateAfterInvalidActiveEvidence = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($invalidActiveEvidence.Output -join ' ') -notmatch 'KGH_MCP_ROLE_PERMISSION_NOT_CANDIDATE' -or
+        $stateAfterInvalidActiveEvidence.servers['kgh-microsoft-learn'].active -or
+        $stateAfterInvalidActiveEvidence.servers['kgh-microsoft-learn'].permissionStatus -ne 'NOT_VERIFIED' -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: invalid evidence left stale active permissions in the native overlay'
+    }
+    $validRecheck = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
+    Assert-Result $validRecheck 0 're-verify after rejected active evidence'
+    $validReactivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $validReactivation 0 'reactivate after valid evidence refresh'
+
+    $staleEvidence = $evidence.Clone()
+    $staleEvidence.capturedAt = [DateTimeOffset]::UtcNow.AddHours(-25).ToString('o')
+    $staleEvidencePath = Join-Path $stateRoot 'stale-learn-tools.json'
+    [IO.File]::WriteAllText($staleEvidencePath, (ConvertTo-Json -InputObject $staleEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $staleActiveEvidence = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $staleEvidencePath
+    Assert-Result $staleActiveEvidence 5 'revoke active server when evidence expires'
+    $stateAfterStaleEvidence = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($staleActiveEvidence.Output -join ' ') -notmatch 'KGH_MCP_EVIDENCE_STALE' -or
+        $stateAfterStaleEvidence.servers['kgh-microsoft-learn'].active -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: stale evidence left the prior active overlay enabled'
+    }
+    $validRecheck = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
+    Assert-Result $validRecheck 0 're-verify after expired active evidence'
+    $validReactivation = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $validReactivation 0 'reactivate after fresh evidence'
+
     $reducedEvidence = $evidence.Clone()
     $reducedEvidence.rolePermissions = @{ 'team-research' = @('kgh-microsoft-learn_microsoft_docs_search') }
     $reducedEvidencePath = Join-Path $stateRoot 'reduced-learn-tools.json'
     [IO.File]::WriteAllText($reducedEvidencePath, (ConvertTo-Json -InputObject $reducedEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $interruptedRollback = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $reducedEvidencePath -FailurePoint 'AfterOverlayJournal'
+    Assert-Result $interruptedRollback 5 'rollback overlay journal before changing the native overlay'
+    if (($interruptedRollback.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_JOURNAL') {
+        throw 'FAIL: overlay journal rollback failure point was not reached'
+    }
+    $rollbackDiagnostic = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath -FailurePoint 'AfterOverlayRollback'
+    Assert-Result $rollbackDiagnostic 5 'recover pending overlay journal to previous configuration'
+    $rollbackState = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $rollbackOverlay = Get-Content -LiteralPath (Join-Path $configRoot 'kilo.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($rollbackDiagnostic.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_ROLLBACK' -or
+        $rollbackState.pendingOverlay -or
+        -not $rollbackState.servers['kgh-microsoft-learn'].active -or
+        -not $rollbackOverlay.mcp.'kgh-microsoft-learn'.enabled -or
+        $rollbackOverlay.agent.'team-research'.permission['kgh-microsoft-learn_microsoft_docs_fetch'] -ne 'allow') {
+        throw 'FAIL: interrupted overlay journal did not restore the previous active record and configuration'
+    }
+    Write-Output 'PASS: pending overlay journal rolled back to the previous active configuration'
     $activePermissionRefresh = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $reducedEvidencePath
     Assert-Result $activePermissionRefresh 0 'deactivate active server before applying changed permission evidence'
     if (($activePermissionRefresh.Output -join '') -notmatch 'VERIFIED_DEACTIVATED' -or
@@ -428,6 +516,36 @@ try {
     if ($restoredExecutable -notmatch '0\.12\.1-' -or -not (Test-Path -LiteralPath $restoredExecutable -PathType Leaf)) {
         throw 'FAIL: restore did not reinstate the previous MCP executable path'
     }
+    if (-not $restoredOverlay.mcp.'kgh-codebase-memory'.enabled -or
+        $restoredOverlay.agent.'team-architect'.permission['kgh-codebase-memory_search_graph'] -ne 'allow' -or
+        $restoredOverlay.agent.'team-architect'.permission['kgh-codebase-memory_trace_path'] -ne 'allow') {
+        throw 'FAIL: restore did not reinstate the previous effective overlay permissions'
+    }
+    $portableStatePath = Join-Path $portableState 'mcp-tools.json'
+    $portableOverlayPath = Join-Path $portableConfig 'kilo.json'
+    $portableStateBeforeDrift = Get-Content -LiteralPath $portableStatePath -Raw -Encoding UTF8
+    $portableOverlayBeforeDrift = Get-Content -LiteralPath $portableOverlayPath -Raw -Encoding UTF8
+    try {
+        $driftedPortableOverlay = $portableOverlayBeforeDrift | ConvertFrom-Json -AsHashtable
+        $driftedPortableOverlay.operatorEdit = 'preserve'
+        [IO.File]::WriteAllText($portableOverlayPath, (ConvertTo-Json -InputObject $driftedPortableOverlay -Depth 30), [Text.UTF8Encoding]::new($false))
+        $inactivePortableState = $portableStateBeforeDrift | ConvertFrom-Json -AsHashtable
+        $inactivePortableState.servers['kgh-codebase-memory'].active = $false
+        $inactivePortableState.servers['kgh-codebase-memory'].activeVersion = $null
+        [IO.File]::WriteAllText($portableStatePath, (ConvertTo-Json -InputObject $inactivePortableState -Depth 30), [Text.UTF8Encoding]::new($false))
+        $inactivePortableDriftUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
+        Assert-Result $inactivePortableDriftUninstall 5 'preserve local package on inactive overlay drift'
+        $stateAfterPortableDrift = Get-Content -LiteralPath $portableStatePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+        if (($inactivePortableDriftUninstall.Output -join ' ') -notmatch 'KGH_MCP_NATIVE_CONFIG_DRIFT' -or
+            -not (Test-Path -LiteralPath (Join-Path $portableInstall 'packages\kgh-codebase-memory') -PathType Container) -or
+            -not $stateAfterPortableDrift.servers.ContainsKey('kgh-codebase-memory') -or
+            (Get-Content -LiteralPath $portableOverlayPath -Raw -Encoding UTF8) -notmatch 'operatorEdit') {
+            throw 'FAIL: inactive drifted uninstall removed the local package/state or overwrote configuration'
+        }
+    } finally {
+        [IO.File]::WriteAllText($portableStatePath, $portableStateBeforeDrift, [Text.UTF8Encoding]::new($false))
+        [IO.File]::WriteAllText($portableOverlayPath, $portableOverlayBeforeDrift, [Text.UTF8Encoding]::new($false))
+    }
     $repeatRestore = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
     Assert-Result $repeatRestore 0 'idempotent repeat restoration'
     if (($repeatRestore.Output -join '') -notmatch 'ALREADY_RESTORED') { throw 'FAIL: repeat restore was not idempotent' }
@@ -508,40 +626,67 @@ try {
     $activate1 = Invoke-McpAction -Action 'Activar' -Server 'kgh-codebase-memory' -Template $concurrentTemplate -Install $concurrentInstall -State $concurrentState -Config $concurrentConfig -Locks $concurrentLocks -Confirm
     Assert-Result $activate1 0 'concurrent setup activate'
 
-    # Now run two concurrent Verificar operations
-    $job1 = Start-Job -ScriptBlock {
-        param($mgr, $template, $locks, $install, $state, $config, $server, $evidence)
-        $pwsh = (Get-Command pwsh -ErrorAction Stop).Source
-        $args = @('-NoLogo', '-NoProfile', '-File', $mgr, '-Dominio', 'Mcp', '-Accion', 'Verificar',
-            '-TestOnly', '-McpInstallRoot', $install, '-McpStateRoot', $state, '-NativeConfigRoot', $config,
-            '-McpTemplatePath', $template, '-McpLockRoot', $locks, '-Servidor', $server, '-CatalogEvidencePath', $evidence)
-        & $pwsh @args
-        if ($LASTEXITCODE -ne 0) { throw "Concurrent verification process failed with exit code $LASTEXITCODE" }
-    } -ArgumentList $manager, $concurrentTemplate, $concurrentLocks, $concurrentInstall, $concurrentState, $concurrentConfig, 'kgh-codebase-memory', $evidencePath
+    # Hold the manager lock while both child processes start; they must remain blocked until release.
+    $externalLock = [IO.File]::Open((Join-Path $concurrentState 'manager.lock'), [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+    $ready1 = Join-Path $concurrentRoot 'job1.ready'
+    $ready2 = Join-Path $concurrentRoot 'job2.ready'
+    $job1 = $null
+    $job2 = $null
+    try {
+        $job1 = Start-Job -ScriptBlock {
+            param($mgr, $template, $locks, $install, $state, $config, $server, $evidence, $ready)
+            [IO.File]::WriteAllText($ready, 'ready')
+            $pwsh = (Get-Command pwsh -ErrorAction Stop).Source
+            $args = @('-NoLogo', '-NoProfile', '-File', $mgr, '-Dominio', 'Mcp', '-Accion', 'Verificar',
+                '-TestOnly', '-McpInstallRoot', $install, '-McpStateRoot', $state, '-NativeConfigRoot', $config,
+                '-McpTemplatePath', $template, '-McpLockRoot', $locks, '-Servidor', $server, '-CatalogEvidencePath', $evidence)
+            & $pwsh @args
+            if ($LASTEXITCODE -ne 0) { throw "Concurrent verification process failed with exit code $LASTEXITCODE" }
+        } -ArgumentList $manager, $concurrentTemplate, $concurrentLocks, $concurrentInstall, $concurrentState, $concurrentConfig, 'kgh-codebase-memory', $evidencePath, $ready1
 
-    $job2 = Start-Job -ScriptBlock {
-        param($mgr, $template, $locks, $install, $state, $config, $server, $evidence)
-        $pwsh = (Get-Command pwsh -ErrorAction Stop).Source
-        $args = @('-NoLogo', '-NoProfile', '-File', $mgr, '-Dominio', 'Mcp', '-Accion', 'Verificar',
-            '-TestOnly', '-McpInstallRoot', $install, '-McpStateRoot', $state, '-NativeConfigRoot', $config,
-            '-McpTemplatePath', $template, '-McpLockRoot', $locks, '-Servidor', $server, '-CatalogEvidencePath', $evidence)
-        & $pwsh @args
-        if ($LASTEXITCODE -ne 0) { throw "Concurrent verification process failed with exit code $LASTEXITCODE" }
-    } -ArgumentList $manager, $concurrentTemplate, $concurrentLocks, $concurrentInstall, $concurrentState, $concurrentConfig, 'kgh-codebase-memory', $evidencePath
+        $job2 = Start-Job -ScriptBlock {
+            param($mgr, $template, $locks, $install, $state, $config, $server, $evidence, $ready)
+            [IO.File]::WriteAllText($ready, 'ready')
+            $pwsh = (Get-Command pwsh -ErrorAction Stop).Source
+            $args = @('-NoLogo', '-NoProfile', '-File', $mgr, '-Dominio', 'Mcp', '-Accion', 'Verificar',
+                '-TestOnly', '-McpInstallRoot', $install, '-McpStateRoot', $state, '-NativeConfigRoot', $config,
+                '-McpTemplatePath', $template, '-McpLockRoot', $locks, '-Servidor', $server, '-CatalogEvidencePath', $evidence)
+            & $pwsh @args
+            if ($LASTEXITCODE -ne 0) { throw "Concurrent verification process failed with exit code $LASTEXITCODE" }
+        } -ArgumentList $manager, $concurrentTemplate, $concurrentLocks, $concurrentInstall, $concurrentState, $concurrentConfig, 'kgh-codebase-memory', $evidencePath, $ready2
 
-    $job1 | Wait-Job -Timeout 60
-    $job2 | Wait-Job -Timeout 60
-    $exit1 = if ($job1.State -eq 'Completed') { 0 } else { 1 }
-    $exit2 = if ($job2.State -eq 'Completed') { 0 } else { 1 }
-    $result1 = $job1 | Receive-Job
-    $result2 = $job2 | Receive-Job
-    $job1 | Remove-Job
-    $job2 | Remove-Job
+        $readyDeadline = [DateTimeOffset]::UtcNow.AddSeconds(10)
+        while (-not ((Test-Path -LiteralPath $ready1) -and (Test-Path -LiteralPath $ready2))) {
+            if ([DateTimeOffset]::UtcNow -ge $readyDeadline) { throw 'FAIL: concurrent verification workers did not reach the start barrier' }
+            Start-Sleep -Milliseconds 50
+        }
+        $null = Wait-Job -Job @($job1, $job2) -Timeout 2
+        if ($job1.State -ne 'Running' -or $job2.State -ne 'Running') {
+            throw "FAIL: verification completed or failed while manager.lock was exclusively held: job1=$($job1.State) job2=$($job2.State)"
+        }
 
-    if ($exit1 -ne 0 -or $exit2 -ne 0) {
-        throw "FAIL: concurrent verification failed: job1=$exit1 job2=$exit2 out1=$($result1 -join ' ') out2=$($result2 -join ' ')"
+        $externalLock.Dispose()
+        $externalLock = $null
+        $null = Wait-Job -Job @($job1, $job2) -Timeout 60
+        $result1 = $job1 | Receive-Job
+        $result2 = $job2 | Receive-Job
+        if ($job1.State -ne 'Completed' -or $job2.State -ne 'Completed') {
+            throw "FAIL: concurrent verification failed after lock release: job1=$($job1.State) job2=$($job2.State) out1=$($result1 -join ' ') out2=$($result2 -join ' ')"
+        }
+        $concurrentStateAfter = Get-Content -LiteralPath (Join-Path $concurrentState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+        if (-not $concurrentStateAfter.servers['kgh-codebase-memory'] -or
+            $concurrentStateAfter.servers['kgh-codebase-memory'].active -or
+            (Test-Path -LiteralPath (Join-Path $concurrentConfig 'kilo.json'))) {
+            throw 'FAIL: concurrent verification left inconsistent server state or active overlay'
+        }
+        Write-Output 'PASS: both concurrent verifications waited for manager.lock and committed consistent state'
+    } finally {
+        if ($externalLock) { $externalLock.Dispose() }
+        foreach ($job in @($job1, $job2)) {
+            if ($job -and $job.State -in @('Running', 'NotStarted')) { Stop-Job -Job $job }
+            if ($job) { Remove-Job -Job $job -Force -ErrorAction SilentlyContinue }
+        }
     }
-    Write-Output 'PASS: concurrent verification operations serialized by manager.lock'
 
     Write-Output 'PASS: all GlobalMcpAdmin synthetic cases'
 

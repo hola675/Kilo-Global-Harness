@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.14",
+    "version": "0.1.15",
     "last_modified": "2026-12-08"
   },
   "targetVersion": "1.0.0-pilot.1",
@@ -132,12 +132,12 @@
     "installer": "INSTALLED_USER_GLOBAL_CORE",
     "installerScript": "scripts/Administrar-KiloTeam-Piloto.ps1",
     "installerTestScript": "scripts/Test-Administrar-KiloTeam-Piloto.ps1",
-    "installerScriptVersion": "0.7.2",
+    "installerScriptVersion": "0.7.3",
     "installerTestVersion": "0.2.1",
     "mcpAdminModule": "scripts/GlobalMcpAdmin.psm1",
-    "mcpAdminModuleVersion": "0.8.3",
+    "mcpAdminModuleVersion": "0.8.4",
     "mcpAdminTest": "scripts/Test-GlobalMcpAdmin.ps1",
-    "mcpAdminTestVersion": "0.6.3",
+    "mcpAdminTestVersion": "0.6.4",
     "projectContextResolverVersion": "0.1.2",
     "syntheticInstallerTests": "PASS_TEST_0.2.1_79_SOURCES_UPDATE_RESTORE_INTERRUPTION_CONFLICT_DRIFT",
     "installedSourceCounts": { "agents": 9, "skills": 45, "references": 24, "policy": 1, "totalFiles": 79 },
@@ -152,9 +152,9 @@
     "ownedFilesOnly": true,
     "rollbackRequired": true,
     "mcpTemplate": "integration/mcp/global-mcp.template.json",
-    "mcpMaterialization": "ADMIN_MODULE_0.8.3_SYNTHETIC_TEST_PASS; CORE_79_OF_79_PRESERVED; OPTIONAL_SUPPLY_REVIEW_PENDING; ALL_SERVERS_DISABLED; NATIVE_CATALOG_NOT_RUN",
-    "mcpAdminSyntheticTests": "PASS_TEST_0.6.3_SCHEMA_MIGRATION_EFFECTIVE_PERMISSION_REFRESH_REMOTE_UNINSTALL_OVERLAY_JOURNAL_INSTALL_RECOVERY_TREE_INTEGRITY_RESTORE_UNINSTALL_RECOVERY_CONCURRENCY",
-    "mcpIndependentReview": "PR185_HEAD_d5c2205_FAILS_SCHEMA_PERMISSION_REFRESH_AND_REMOTE_UNINSTALL; TARGETED_IN_FOLLOWUP; REVIEW_NEW_HEAD_PENDING",
+    "mcpMaterialization": "ADMIN_MODULE_0.8.4_SYNTHETIC_TEST_PASS; CORE_79_OF_79_PRESERVED; OPTIONAL_SUPPLY_REVIEW_PENDING; ALL_SERVERS_DISABLED; NATIVE_CATALOG_NOT_RUN",
+    "mcpAdminSyntheticTests": "PASS_TEST_0.6.4_SCHEMA_MIGRATION_TEMPLATE_CANDIDATE_REVOKE_ACTIVE_EVIDENCE_REJECTION_CONFIRMATION_NEGATIVES_OVERLAY_ROLLBACK_REMOTE_UNINSTALL_TREE_INTEGRITY_RESTORE_UNINSTALL_RECOVERY_LOCK_CONTENTION",
+    "mcpIndependentReview": "PR185_HEAD_7fa3c9b_CI_PASS_PRISMA_PASS_VERITAS_PASS_BASTION_FOUND_ACTIVATION_CANDIDATE_RECHECK; TARGETED_IN_FOLLOWUP; REVIEW_NEW_HEAD_PENDING",
     "mcpEffectiveActivation": "NOT_RUN; no real server was installed or enabled",
     "hostToolchains": "Forja read-only evidence: Node 26.12.1, adjacent npm 12.2.2, uv 0.13.8, PowerShell 7.6.8; two npm.cmd candidates in PATH, manager now binds sibling of the unique Node; kilo.exe not found",
     "managedSourceCount": 79

@@ -1,4 +1,4 @@
-# Version: 0.7.2 | Fecha: 2026-12-08
+# Version: 0.7.3 | Fecha: 2026-12-08
 # Administra fuentes Kilo en la raiz global XDG, nunca en workspaces.
 [CmdletBinding()]
 param(
@@ -19,7 +19,7 @@ param(
     [string]$McpLockRoot,
     [string]$McpTemplatePath,
     [string]$CatalogEvidencePath,
-    [ValidateSet('None', 'AfterOverlayWrite', 'AfterInstallPromotion', 'AfterUninstallRemoval')][string]$McpTestFailurePoint = 'None',
+    [ValidateSet('None', 'AfterOverlayJournal', 'AfterOverlayRollback', 'AfterOverlayWrite', 'AfterInstallPromotion', 'AfterUninstallRemoval')][string]$McpTestFailurePoint = 'None',
     [switch]$Offline
 )
 
@@ -795,7 +795,7 @@ try {
         $result | ConvertTo-Json -Depth 20
         exit 0
     }
-    if ($Servidor -or $McpInstallRoot -or $McpStateRoot -or $NativeConfigRoot -or $McpLockRoot -or $McpTemplatePath -or $CatalogEvidencePath -or $Offline) {
+    if ($Servidor -or $McpInstallRoot -or $McpStateRoot -or $NativeConfigRoot -or $McpLockRoot -or $McpTemplatePath -or $CatalogEvidencePath -or $Offline -or $McpTestFailurePoint -ne 'None') {
         throw 'KGH_MCP_OPTIONS_REQUIRE_DOMAIN'
     }
     if ($Accion -in @('Adquirir', 'Activar', 'Desactivar')) { throw 'KGH_CORE_ACTION_UNSUPPORTED' }
