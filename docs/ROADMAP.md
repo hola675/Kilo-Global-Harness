@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.244.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.245.0 | Última modificación: 2026-12-08
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -29,6 +29,16 @@ La autorización del operador para el piloto global se ejerció sobre el núcleo
 
 ## Consolidación global KGH (2026-12-07)
 MAIN ya conserva versiones más nuevas que el árbol visible de agentes/skills del candidato; no se reimportan versiones antiguas. Se añadieron launchers PowerShell que usan el CWD de `InstanceState.directory`, estado Serena por hash de raíz y pareja `CBM_CACHE_DIR`/`CBM_RUNTIME_DIR` por raíz para evitar que el catálogo de lectura compartido cruce proyectos. Prueba unitaria propia, parser PowerShell, plantilla JSON y rechazo cerrado PASS; cinco entradas disabled. Los locks npm de Context7 y ast-grep están portados con raíz kgh-*; el `uv.lock` de Serena permanece candidato-local. Revisión completa de licencias/vulnerabilidades pendiente. Playwright no tiene lock/config/launcher en ese candidato; conservar disabled. Ningún MCP fue iniciado y no hubo instalación. El siguiente paso es completar importación auditada del lock Serena, revisión estática, PR y aceptación antes de instalación global.
+
+## Continuación KILO-GLOBAL-HARNESS-TEAM (2026-12-08)
+
+En rama temporal `work/global-tools-mcp-admin`, sin tocar PR #181 ni reinstalar el núcleo, se amplió `Administrar-KiloTeam-Piloto.ps1` con dominio MCP 0.4.0 y módulo `GlobalMcpAdmin.psm1` 0.5.0. El módulo implementa diagnóstico, adquisición en staging, promoción versionada, verificación, activación/desactivación selectiva, actualización y restauración; adaptadores cubren npm, uv y artefactos portables declarados con hash/licencias. El remoto Learn no se instala como paquete. Todas las entradas siguen disabled y sus estados `supplyChainStatus` pendientes bloquean paquetes reales.
+
+`Test-GlobalMcpAdmin.ps1` 0.3.0 PASS sobre fixtures temporales sintéticas: seis capacidades deshabilitadas por defecto, bloqueos sin escritura, permisos exactos por agente, overlay propio, colisión/drift, ciclo portable adquirir-instalar-verificar-actualizar-restaurar. No acredita instalación de terceros, protocolo ni carga Desktop. Diagnóstico core no mutante y parser PowerShell pasan; manifest/plantilla JSON parsean. La instalación 79/79 anterior se conserva sin repetirla.
+
+Fuentes oficiales consultadas: Kilo admite permisos MCP namespaced y reglas en `agent.<id>.permission`; Microsoft Learn documenta servicio Streamable HTTP y los nombres `microsoft_docs_search`, `microsoft_docs_fetch`, `microsoft_code_sample_search`, pero exige descubrir el catálogo dinámico mediante cliente MCP, no invocar el endpoint como API directa. La sesión actual expone 45 skills y se observaron 24 referencias globales; aplicación automática del AGENTS global y consulta/uso de la referencia Crystal World en una UI renderizada siguen sin evidencia. Lumen cargó las skills de diseño/accesibilidad, pero su inspección visual del workspace fue NOT_RUN por falta de acceso a esa raíz en su subcontexto.
+
+Los contextos de dos raíces sintéticas y aislamiento sin copias del Harness conservan el PASS reportado previamente; no se repitieron. No se observó un MCP en la sesión Kilo actual ni está disponible `kilo` en PATH; la lista efectiva desde Kilo, permisos reales por rol, operación online/offline, adquisición autorizada y utilización delegada siguen NOT_RUN/BLOCKED. Primeros intentos de revisión especialista desde subcontextos fueron bloqueados por su frontera `external_directory`; revisión independiente de Veritas/Bastión del código candidato queda pendiente antes de PR o integración.
 
 ## F09.6-A — Distribución local y bloqueo de modelo (2026-12-07)
 

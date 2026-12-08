@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "version": "0.1.11",
-    "last_modified": "2026-12-07"
+    "version": "0.1.12",
+    "last_modified": "2026-12-08"
   },
   "targetVersion": "1.0.0-pilot.1",
   "status": "CORE_INSTALLED_DESKTOP_DISCOVERY_PARTIAL",
@@ -132,21 +132,31 @@
     "installer": "INSTALLED_USER_GLOBAL_CORE",
     "installerScript": "scripts/Administrar-KiloTeam-Piloto.ps1",
     "installerTestScript": "scripts/Test-Administrar-KiloTeam-Piloto.ps1",
-    "installerScriptVersion": "0.1.1",
+    "installerScriptVersion": "0.4.0",
     "installerTestVersion": "0.2.1",
+    "mcpAdminModule": "scripts/GlobalMcpAdmin.psm1",
+    "mcpAdminModuleVersion": "0.5.0",
+    "mcpAdminTest": "scripts/Test-GlobalMcpAdmin.ps1",
+    "mcpAdminTestVersion": "0.3.0",
     "projectContextResolverVersion": "0.1.2",
     "syntheticInstallerTests": "PASS_TEST_0.2.1_79_SOURCES_UPDATE_RESTORE_INTERRUPTION_CONFLICT_DRIFT",
     "installedSourceCounts": { "agents": 9, "skills": 45, "references": 24, "policy": 1, "totalFiles": 79 },
     "installedVerification": "PASS_MANIFEST_HASHES_79_OF_79",
     "agentDiscovery": "PASS_9_OF_9_KILO_CLI_AGENT_LIST_IN_TWO_PROJECT_CWDS",
-    "desktopDiscovery": "PARTIAL; SKILLS_REFERENCES_POLICY_UI_NOT_RUN",
+    "desktopDiscovery": "PARTIAL; current Kilo session lists 45 global skills and 24 references are present; workspace AGENTS read/applied; global AGENTS auto-application, rendered Crystal World use, MCP catalog and role permissions NOT_VERIFIED",
+    "globalPolicyApplication": "PRESENT_AND_READ; automatic application in independent workspaces NOT_VERIFIED",
+    "lumenCrystalWorld": "DESIGN_SYSTEM_LOADED_IN_LUMEN_TASK; CRYSTAL_WORLD_REFERENCE_READ_BY_CODE; no visual UI file or renderer available; Lumen usage/rendered review NOT_RUN",
     "globalRoot": "resolve-native-user-config",
     "preserveManagedDesktop": true,
     "preserveModelsAndCredentials": true,
     "ownedFilesOnly": true,
     "rollbackRequired": true,
     "mcpTemplate": "integration/mcp/global-mcp.template.json",
-    "mcpMaterialization": "DYNAMIC_LAUNCHER_SOURCE_PREPARED; LOCKS_PORTABLE; HOST_CATALOG_NOT_RUN",
+    "mcpMaterialization": "ADMIN_MODULE_0.5.0_SYNTHETIC_TEST_PASS; CORE_79_OF_79_PRESERVED; OPTIONAL_SUPPLY_REVIEW_PENDING; ALL_SERVERS_DISABLED; NATIVE_CATALOG_NOT_RUN",
+    "mcpAdminSyntheticTests": "PASS_TEST_0.3.0_DIAGNOSTIC_GATES_REMOTE_PERMISSIONS_OVERLAY_DRIFT_PORTABLE_UPDATE_RESTORE",
+    "mcpIndependentReview": "PENDING_VERITAS_AND_BASTION",
+    "mcpEffectiveActivation": "NOT_RUN; no real server was installed or enabled",
+    "hostToolchains": "Forja read-only evidence: Node 26.12.1, adjacent npm 12.2.2, uv 0.13.8, PowerShell 7.6.8; two npm.cmd candidates in PATH, manager now binds sibling of the unique Node; kilo.exe not found",
     "managedSourceCount": 79
   },
   "capabilities": [
@@ -155,7 +165,7 @@
       "mode": "global-registration-project-bound",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "explicit canonical active root; hash-keyed private SERENA_HOME/config/project-data with planning + read_only=true; usage reporting disabled; no LSP auto-downloads; fixed lock/pins; exact catalog and host load remain NOT_RUN",
+      "condition": "explicit canonical active root; hash-keyed private SERENA_HOME/config/project-data with planning + read_only=true; usage reporting disabled; no LSP auto-downloads; fixed lock/pins; new uv adapter is implemented but supply-chain and host catalog remain NOT_RUN",
       "candidateServerId": "kgh-serena"
     },
     {
@@ -163,7 +173,7 @@
       "mode": "global-registration-project-bound",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "derive CBM_CACHE_DIR and CBM_RUNTIME_DIR from the canonical root key because read/catalog tools are not filtered by CBM_ALLOWED_ROOT; verify one-root catalogs and per-project daemon lifecycle",
+      "condition": "portable adapter exists but no binary manifest/hash was available in searched roots; derive CBM_CACHE_DIR and CBM_RUNTIME_DIR from canonical root because read/catalog tools are not filtered by CBM_ALLOWED_ROOT; verify per-project daemon lifecycle",
       "candidateServerId": "kgh-codebase-memory"
     },
     {
@@ -171,7 +181,7 @@
       "mode": "global-registration",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "public documentation only; sanitized package manifest/lock checked in, transitive license/vulnerability review remains NOT_RUN",
+      "condition": "public documentation only; npm adapter is implemented but acquisition/install remain blocked until transitive license/vulnerability review; no package installed",
       "candidateServerId": "kgh-context7"
     },
     {
@@ -179,7 +189,7 @@
       "mode": "global-registration",
       "defaultEnabled": false,
       "evidence": "DIRECT_PASS_REPORTED_LIMITED",
-      "condition": "public documentation only, verified exact tools and role",
+      "condition": "remote package not required; official developer reference documents three dynamic tools; effective Kilo catalog and per-role permissions remain NOT_RUN",
       "candidateServerId": "kgh-microsoft-learn"
     },
     {
@@ -187,14 +197,14 @@
       "mode": "global-registration-session-bound",
       "defaultEnabled": false,
       "evidence": "NATIVE_TEST_PASS_REPORTED_LIMITED_HISTORICAL",
-      "condition": "candidate config/lock/launcher absent; keep disabled until portable pinned inputs and isolated authorized target are verified",
+      "condition": "npm-mcp adapter exists; lock/portable dependencies absent and supply-chain review pending; keep disabled",
       "candidateServerId": "kgh-playwright"
     },
     {
       "id": "ast-grep",
       "mode": "global-local-cli",
       "defaultEnabled": false,
-      "condition": "0.51.3 portable package lock imported; inspect install script and complete license/vulnerability review before enabling",
+      "condition": "npm-cli adapter exists; package lock includes an install script, no script is executed, and licensing/vulnerability review is pending; no PATH or agent command permission changed",
       "evidence": "DIRECT_PASS_REPORTED_LIMITED"
     },
     {

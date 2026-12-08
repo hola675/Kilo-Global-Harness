@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.1.3",
-  "last_modified": "2026-12-07",
+  "version": "0.1.5",
+  "last_modified": "2026-12-08",
   "status": "TEMPLATE_NOT_LOADABLE",
   "instructions": "Plantilla de consolidación; resolver ejecutables/launchers de propiedad del Harness en la instalación global. No copiar este objeto a kilo.jsonc ni activar entradas sin validación nativa. Los nombres kgh-* son candidatos y requieren verificación de catálogo/ACL.",
   "scope": {
@@ -179,6 +179,74 @@
     "sqlite-indexeddb-conda": {
       "type": "native-or-existing",
       "requirements": "use actual project adapter and authorized environment, no duplicate MCP"
+    }
+  },
+  "toolManagement": {
+    "kgh-microsoft-learn": {
+      "kind": "remote",
+      "version": "remote-service",
+      "supplyChainStatus": "NOT_APPLICABLE_REMOTE",
+      "documentedToolNames": ["microsoft_docs_search", "microsoft_docs_fetch", "microsoft_code_sample_search"],
+      "catalogSource": "https://learn.microsoft.com/en-us/training/support/mcp-developer-reference",
+      "catalogStatus": "PUBLIC_DOCUMENTATION_ONLY_DYNAMIC_RUNTIME_LIST_REQUIRED",
+      "lockDirectory": null,
+      "runtimeReady": false
+    },
+    "kgh-context7": {
+      "kind": "npm",
+      "package": "@upstash/context7-mcp",
+      "version": "4.9.4",
+      "lockDirectory": "context7",
+      "lockFiles": ["package.json", "package-lock.json"],
+      "supplyChainStatus": "PENDING_LICENSE_AND_VULNERABILITY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-serena": {
+      "kind": "uv",
+      "package": "serena-agent",
+      "version": "2.1.0",
+      "uvVersion": "0.13.8",
+      "pythonVersion": "3.14.9",
+      "lockDirectory": "serena",
+      "lockFiles": ["pyproject.toml", "uv.lock"],
+      "supplyChainStatus": "PENDING_LICENSE_AND_VULNERABILITY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-codebase-memory": {
+      "kind": "portable",
+      "package": "Codebase Memory",
+      "version": "0.12.1",
+      "lockDirectory": "codebase-memory",
+      "artifactManifest": "artifact.json",
+      "artifactFile": "CodebaseMemory.exe",
+      "artifactSha256": null,
+      "sourceHost": "github.com",
+      "lockFiles": [],
+      "supplyChainStatus": "PENDING_BINARY_IDENTITY_AND_LICENSE_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-ast-grep": {
+      "kind": "npm-cli",
+      "package": "@ast-grep/cli",
+      "version": "0.51.3",
+      "lockDirectory": "ast-grep",
+      "lockFiles": ["package.json", "package-lock.json"],
+      "supplyChainStatus": "PENDING_LICENSE_AND_VULNERABILITY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
+    },
+    "kgh-playwright": {
+      "kind": "npm-mcp",
+      "package": "@playwright/mcp",
+      "version": "0.0.86",
+      "lockDirectory": "playwright",
+      "lockFiles": ["package.json", "package-lock.json"],
+      "supplyChainStatus": "PENDING_PORTABLE_LOCK_AND_DEPENDENCY_REVIEW",
+      "installScriptsReviewed": false,
+      "runtimeReady": false
     }
   },
   "activationGates": [

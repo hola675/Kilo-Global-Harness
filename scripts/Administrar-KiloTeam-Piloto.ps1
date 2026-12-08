@@ -1,15 +1,25 @@
-# Version: 0.1.1 | Fecha: 2026-12-07
+# Version: 0.4.0 | Fecha: 2026-12-08
 # Administra fuentes Kilo en la raiz global XDG, nunca en workspaces.
 [CmdletBinding()]
 param(
-    [ValidateSet('Diagnostico', 'Simular', 'Instalar', 'Verificar', 'Actualizar', 'Restaurar', 'Desinstalar')]
+    [ValidateSet('Diagnostico', 'Simular', 'Adquirir', 'Instalar', 'Verificar', 'Activar', 'Desactivar', 'Actualizar', 'Restaurar', 'Desinstalar')]
     [string]$Accion = 'Diagnostico',
     [string]$GlobalRoot,
     [string]$StateRoot,
     [string]$SourceRoot,
     [ValidateRange(0, 79)][int]$TestFailAfter = 0,
     [switch]$Confirmar,
-    [switch]$TestOnly
+    [switch]$TestOnly,
+    [ValidateSet('Nucleo', 'Mcp')]
+    [string]$Dominio = 'Nucleo',
+    [string]$Servidor,
+    [string]$McpInstallRoot,
+    [string]$McpStateRoot,
+    [string]$NativeConfigRoot,
+    [string]$McpLockRoot,
+    [string]$McpTemplatePath,
+    [string]$CatalogEvidencePath,
+    [switch]$Offline
 )
 
 Set-StrictMode -Version Latest
@@ -758,6 +768,32 @@ function Invoke-RestoreOrUninstall {
 
 try {
     if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'KGH_WINDOWS_REQUIRED' }
+    if ($Dominio -eq 'Mcp') {
+        if (($McpInstallRoot -or $McpStateRoot -or $NativeConfigRoot -or $McpLockRoot -or $McpTemplatePath) -and -not $TestOnly) { throw 'KGH_MCP_CUSTOM_ROOT_TEST_ONLY' }
+        $repoRoot = Split-Path -Path $PSScriptRoot -Parent
+        $templatePath = if ($McpTemplatePath) { [IO.Path]::GetFullPath($McpTemplatePath) } else { Join-Path $repoRoot 'integration\mcp\global-mcp.template.json' }
+        $lockRoot = if ($McpLockRoot) { [IO.Path]::GetFullPath($McpLockRoot) } else { Join-Path $repoRoot 'integration\mcp\locks' }
+        $localData = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $HOME 'AppData\Local' }
+        $installRoot = if ($McpInstallRoot) { [IO.Path]::GetFullPath($McpInstallRoot) } else { Join-Path $localData 'KiloGlobalHarness\Mcp\tools' }
+        $mcpState = if ($McpStateRoot) { [IO.Path]::GetFullPath($McpStateRoot) } else { Join-Path $localData 'KiloGlobalHarness\Mcp\state' }
+        $configBase = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
+        $nativeConfig = if ($NativeConfigRoot) { [IO.Path]::GetFullPath($NativeConfigRoot) } else { Join-Path $configBase 'kilo' }
+        if ($TestOnly) {
+            $tempPrefix = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([char[]]@('\', '/')) + '\'
+            foreach ($path in @($installRoot, $mcpState, $nativeConfig)) {
+                if (-not [IO.Path]::GetFullPath($path).StartsWith($tempPrefix, [StringComparison]::OrdinalIgnoreCase)) { throw 'KGH_MCP_TEST_ROOT_OUTSIDE_TEMP' }
+            }
+            if ($McpLockRoot -and -not $lockRoot.StartsWith($tempPrefix, [StringComparison]::OrdinalIgnoreCase)) { throw 'KGH_MCP_TEST_LOCK_ROOT_OUTSIDE_TEMP' }
+            if ($McpTemplatePath -and -not $templatePath.StartsWith($tempPrefix, [StringComparison]::OrdinalIgnoreCase)) { throw 'KGH_MCP_TEST_TEMPLATE_OUTSIDE_TEMP' }
+        }
+        Import-Module (Join-Path $PSScriptRoot 'GlobalMcpAdmin.psm1') -Force
+        $result = Invoke-KghMcpAdmin -Accion $Accion -ServerId $Servidor -TemplatePath $templatePath `
+            -LockRoot $lockRoot -InstallRoot $installRoot -StateRoot $mcpState -GlobalConfigRoot $nativeConfig `
+            -CatalogEvidencePath $CatalogEvidencePath -Offline:$Offline -Confirmar:$Confirmar -TestOnly:$TestOnly
+        $result | ConvertTo-Json -Depth 20
+        exit 0
+    }
+    if ($Accion -in @('Adquirir', 'Activar', 'Desactivar')) { throw 'KGH_CORE_ACTION_UNSUPPORTED' }
     if (($GlobalRoot -or $StateRoot) -and -not $TestOnly) { throw 'KGH_CUSTOM_ROOT_TEST_ONLY' }
     if ($SourceRoot -and -not $TestOnly) { throw 'KGH_CUSTOM_SOURCE_TEST_ONLY' }
     if ($TestFailAfter -gt 0 -and -not $TestOnly) { throw 'KGH_FAILURE_INJECTION_TEST_ONLY' }
