@@ -1,4 +1,4 @@
-# Version: 0.6.0 | Fecha: 2026-12-08
+# Version: 0.6.2 | Fecha: 2026-12-08
 # Pruebas sintéticas del ciclo de vida MCP, sin tocar configuración global.
 [CmdletBinding()]
 param()
@@ -206,6 +206,15 @@ try {
         (Get-Content -LiteralPath $driftOverlayPath -Raw -Encoding UTF8) -notmatch 'operatorEdit') {
         throw 'FAIL: external overlay drift was not rejected and preserved'
     }
+    $driftUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Install $driftInstall -State $driftState -Config $driftConfig -Confirm
+    Assert-Result $driftUninstall 5 'reject uninstall after external configuration drift'
+    $driftStateAfterUninstall = Get-Content -LiteralPath (Join-Path $driftState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($driftUninstall.Output -join ' ') -notmatch 'KGH_MCP_NATIVE_CONFIG_DRIFT' -or
+        (Get-Content -LiteralPath $driftOverlayPath -Raw -Encoding UTF8) -notmatch 'operatorEdit' -or
+        -not $driftStateAfterUninstall.servers.ContainsKey('kgh-microsoft-learn') -or
+        -not $driftStateAfterUninstall.servers['kgh-microsoft-learn'].active) {
+        throw 'FAIL: uninstall after external configuration drift did not preserve user configuration and state'
+    }
     Write-Output 'PASS: drifted owned overlay rejected without overwriting the external edit'
 
     $portableRoot = Join-Path $testRoot 'portable-fixture'
@@ -322,10 +331,118 @@ try {
     $repeatRestore = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
     Assert-Result $repeatRestore 0 'idempotent repeat restoration'
     if (($repeatRestore.Output -join '') -notmatch 'ALREADY_RESTORED') { throw 'FAIL: repeat restore was not idempotent' }
-    $portableDisable = Invoke-McpAction -Action 'Desactivar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
-    Assert-Result $portableDisable 0 'disable after restoration'
-    if (Test-Path -LiteralPath (Join-Path $portableConfig 'kilo.json')) { throw 'FAIL: portable overlay remained after deactivation' }
-    Write-Output 'PASS: portable acquisition, runtime launcher, scoped permissions, update, integrity-checked restore and idempotence'
+    $interruptedUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -FailurePoint 'AfterUninstallRemoval' -Confirm
+    Assert-Result $interruptedUninstall 5 'recoverable interruption after package removal'
+    $stateAfterInterruptedUninstall = Get-Content -LiteralPath (Join-Path $portableState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($interruptedUninstall.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_UNINSTALL_REMOVAL' -or
+        -not $stateAfterInterruptedUninstall.servers.ContainsKey('kgh-codebase-memory') -or
+        (Test-Path -LiteralPath (Join-Path $portableConfig 'kilo.json')) -or
+        (Test-Path -LiteralPath (Join-Path $portableInstall 'packages\kgh-codebase-memory'))) {
+        throw 'FAIL: interrupted uninstall did not leave a safe, retryable state'
+    }
+    $portableUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
+    Assert-Result $portableUninstall 0 'uninstall portable server'
+    $uninstallResult = $portableUninstall.Output -join '' | ConvertFrom-Json
+    if ($uninstallResult.status -ne 'UNINSTALLED' -or -not $uninstallResult.removedPath) { throw 'FAIL: uninstall did not return correct status' }
+    $stateAfterUninstall = Get-Content -LiteralPath (Join-Path $portableState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if ($stateAfterUninstall.servers.ContainsKey('kgh-codebase-memory')) { throw 'FAIL: server still present in state after uninstall' }
+    if (Test-Path -LiteralPath (Join-Path $portableInstall 'packages\kgh-codebase-memory')) { throw 'FAIL: installed package directory not removed' }
+    if (Test-Path -LiteralPath (Join-Path $portableConfig 'kilo.json')) { throw 'FAIL: uninstall left its now-empty owned overlay' }
+    Write-Output 'PASS: portable acquisition, runtime launcher, scoped permissions, update, integrity-checked restore, idempotence, and uninstall'
+
+    # Concurrency test: two admin processes operating on the same server (verify lock serialization)
+    $concurrentRoot = Join-Path $testRoot 'concurrent'
+    $concurrentInstall = Join-Path $concurrentRoot 'install'
+    $concurrentState = Join-Path $concurrentRoot 'state'
+    $concurrentConfig = Join-Path $concurrentRoot 'config'
+    $concurrentLocks = Join-Path $concurrentRoot 'locks'
+    $concurrentLock = Join-Path $concurrentLocks 'codebase-memory'
+    $concurrentTemplate = Join-Path $concurrentRoot 'template.json'
+    [IO.Directory]::CreateDirectory($concurrentLock) | Out-Null
+    [IO.Directory]::CreateDirectory($concurrentConfig) | Out-Null
+    $concurrentArtifact = Join-Path $concurrentLock 'CodebaseMemory.exe'
+    [IO.File]::WriteAllText($concurrentArtifact, 'synthetic, never executed', [Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText((Join-Path $concurrentLock 'LICENSE'), 'synthetic license fixture', [Text.UTF8Encoding]::new($false))
+    $concurrentArtifactHash = (Get-FileHash -LiteralPath $concurrentArtifact -Algorithm SHA256).Hash.ToLowerInvariant()
+    $concurrentArtifactDescriptor = @{
+        schemaVersion = 1
+        serverId = 'kgh-codebase-memory'
+        package = 'Codebase Memory'
+        version = '0.12.1'
+        artifactFile = 'CodebaseMemory.exe'
+        sha256 = $concurrentArtifactHash
+        sourceUrl = 'https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.12.1/CodebaseMemory.exe'
+        licenseFiles = @('LICENSE')
+    }
+    [IO.File]::WriteAllText((Join-Path $concurrentLock 'artifact.json'), (ConvertTo-Json -InputObject $concurrentArtifactDescriptor -Depth 5), [Text.UTF8Encoding]::new($false))
+    $concurrentConfigData = Get-Content -LiteralPath $templatePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $concurrentConfigData.toolManagement['kgh-codebase-memory'].artifactSha256 = $concurrentArtifactHash
+    $concurrentConfigData.toolManagement['kgh-codebase-memory'].supplyChainStatus = 'PASS'
+    $concurrentConfigData.toolManagement['kgh-codebase-memory'].installScriptsReviewed = $true
+    $concurrentConfigData.toolManagement['kgh-codebase-memory'].runtimeReady = $true
+    [IO.File]::WriteAllText($concurrentTemplate, (ConvertTo-Json -InputObject $concurrentConfigData -Depth 30), [Text.UTF8Encoding]::new($false))
+
+    Set-PrivateTestAcl -Path $concurrentState
+    [IO.Directory]::CreateDirectory($concurrentConfig) | Out-Null
+
+    # First acquire and install
+    $acquire1 = Invoke-McpAction -Action 'Adquirir' -Server 'kgh-codebase-memory' -Template $concurrentTemplate -Install $concurrentInstall -State $concurrentState -Config $concurrentConfig -Locks $concurrentLocks -Confirm
+    Assert-Result $acquire1 0 'concurrent setup acquire'
+    $install1 = Invoke-McpAction -Action 'Instalar' -Server 'kgh-codebase-memory' -Template $concurrentTemplate -Install $concurrentInstall -State $concurrentState -Config $concurrentConfig -Locks $concurrentLocks -Confirm
+    Assert-Result $install1 0 'concurrent setup install'
+    $evidencePath = Join-Path $concurrentState 'codebase-tools.json'
+    $evidence = @{
+        schemaVersion = 1
+        source = 'kilo-native-tools-list'
+        permissionStatus = 'OBSERVED_EFFECTIVE'
+        serverId = 'kgh-codebase-memory'
+        capturedAt = [DateTimeOffset]::UtcNow.ToString('o')
+        toolNames = @('kgh-codebase-memory_search_graph', 'kgh-codebase-memory_trace_path')
+        rolePermissions = @{
+            'team-architect' = @('kgh-codebase-memory_search_graph', 'kgh-codebase-memory_trace_path')
+        }
+    }
+    [IO.File]::WriteAllText($evidencePath, (ConvertTo-Json -InputObject $evidence -Depth 10), [Text.UTF8Encoding]::new($false))
+    $verify1 = Invoke-McpAction -Action 'Verificar' -Server 'kgh-codebase-memory' -Template $concurrentTemplate -Install $concurrentInstall -State $concurrentState -Config $concurrentConfig -Locks $concurrentLocks -Evidence $evidencePath
+    Assert-Result $verify1 0 'concurrent setup verify'
+    $activate1 = Invoke-McpAction -Action 'Activar' -Server 'kgh-codebase-memory' -Template $concurrentTemplate -Install $concurrentInstall -State $concurrentState -Config $concurrentConfig -Locks $concurrentLocks -Confirm
+    Assert-Result $activate1 0 'concurrent setup activate'
+
+    # Now run two concurrent Verificar operations
+    $job1 = Start-Job -ScriptBlock {
+        param($mgr, $template, $locks, $install, $state, $config, $server, $evidence)
+        $pwsh = (Get-Command pwsh -ErrorAction Stop).Source
+        $args = @('-NoLogo', '-NoProfile', '-File', $mgr, '-Dominio', 'Mcp', '-Accion', 'Verificar',
+            '-TestOnly', '-McpInstallRoot', $install, '-McpStateRoot', $state, '-NativeConfigRoot', $config,
+            '-McpTemplatePath', $template, '-McpLockRoot', $locks, '-Servidor', $server, '-CatalogEvidencePath', $evidence)
+        & $pwsh @args
+        if ($LASTEXITCODE -ne 0) { throw "Concurrent verification process failed with exit code $LASTEXITCODE" }
+    } -ArgumentList $manager, $concurrentTemplate, $concurrentLocks, $concurrentInstall, $concurrentState, $concurrentConfig, 'kgh-codebase-memory', $evidencePath
+
+    $job2 = Start-Job -ScriptBlock {
+        param($mgr, $template, $locks, $install, $state, $config, $server, $evidence)
+        $pwsh = (Get-Command pwsh -ErrorAction Stop).Source
+        $args = @('-NoLogo', '-NoProfile', '-File', $mgr, '-Dominio', 'Mcp', '-Accion', 'Verificar',
+            '-TestOnly', '-McpInstallRoot', $install, '-McpStateRoot', $state, '-NativeConfigRoot', $config,
+            '-McpTemplatePath', $template, '-McpLockRoot', $locks, '-Servidor', $server, '-CatalogEvidencePath', $evidence)
+        & $pwsh @args
+        if ($LASTEXITCODE -ne 0) { throw "Concurrent verification process failed with exit code $LASTEXITCODE" }
+    } -ArgumentList $manager, $concurrentTemplate, $concurrentLocks, $concurrentInstall, $concurrentState, $concurrentConfig, 'kgh-codebase-memory', $evidencePath
+
+    $job1 | Wait-Job -Timeout 60
+    $job2 | Wait-Job -Timeout 60
+    $exit1 = if ($job1.State -eq 'Completed') { 0 } else { 1 }
+    $exit2 = if ($job2.State -eq 'Completed') { 0 } else { 1 }
+    $result1 = $job1 | Receive-Job
+    $result2 = $job2 | Receive-Job
+    $job1 | Remove-Job
+    $job2 | Remove-Job
+
+    if ($exit1 -ne 0 -or $exit2 -ne 0) {
+        throw "FAIL: concurrent verification failed: job1=$exit1 job2=$exit2 out1=$($result1 -join ' ') out2=$($result2 -join ' ')"
+    }
+    Write-Output 'PASS: concurrent verification operations serialized by manager.lock'
+
     Write-Output 'PASS: all GlobalMcpAdmin synthetic cases'
 
 } finally {

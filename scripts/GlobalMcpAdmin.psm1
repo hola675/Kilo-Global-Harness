@@ -1,4 +1,4 @@
-# Version: 0.8.0 | Fecha: 2026-12-08
+# Version: 0.8.2 | Fecha: 2026-12-08
 # Administra MCP opcionales sin acoplarlos a la instalación del núcleo.
 Set-StrictMode -Version Latest
 
@@ -48,37 +48,49 @@ function Get-KghMcpDigest {
 }
 
 function Get-KghMcpTreeHash {
-    param([Parameter(Mandatory)][string]$Path)
+    param(
+        [Parameter(Mandatory)][string]$Path,
+        [int]$MaxFiles = 20000,
+        [long]$MaxBytes = 1073741824,
+        [int]$MaxDirectories = 5000
+    )
     Assert-KghMcpPath $Path | Out-Null
     $root = [IO.Path]::GetFullPath($Path)
     $pending = [Collections.Generic.Stack[string]]::new()
-    $files = [Collections.Generic.List[object]]::new()
+    $totalFiles = 0
     $totalBytes = [long]0
+    $totalDirs = 0
     $pending.Push($root)
+    $entries = [Collections.Generic.List[pscustomobject]]::new()
     while ($pending.Count) {
         $directory = $pending.Pop()
+        $totalDirs++
+        if ($totalDirs -gt $MaxDirectories) { throw 'KGH_MCP_INSTALL_TREE_DIR_LIMIT' }
         foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($directory)) {
             $item = Get-Item -LiteralPath $entry -Force -ErrorAction Stop
             if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'KGH_MCP_INSTALL_REPARSE_PATH' }
             if ($item.PSIsContainer) { $pending.Push($item.FullName); continue }
+            $totalFiles++
+            if ($totalFiles -gt $MaxFiles) { throw 'KGH_MCP_INSTALL_TREE_LIMIT' }
             $totalBytes += $item.Length
-            if ($files.Count -ge 20000 -or $totalBytes -gt 1073741824) { throw 'KGH_MCP_INSTALL_TREE_LIMIT' }
+            if ($totalBytes -gt $MaxBytes) { throw 'KGH_MCP_INSTALL_TREE_BYTES_LIMIT' }
             $relative = [IO.Path]::GetRelativePath($root, $item.FullName).Replace('\', '/')
-            $files.Add([pscustomobject]@{ path = $relative; fullPath = $item.FullName })
+            $entries.Add([pscustomobject]@{ path = $relative; fullPath = $item.FullName })
         }
     }
-    $orderedFiles = @($files | Sort-Object -Property path -CaseSensitive)
+    $ordered = @($entries | Sort-Object -Property path -CaseSensitive)
     $sha = [Security.Cryptography.SHA256]::Create()
-    $stream = [IO.MemoryStream]::new()
+    $buffer = New-Object byte[] 8192
     try {
-        foreach ($file in $orderedFiles) {
+        foreach ($file in $ordered) {
             $nameBytes = [Text.Encoding]::UTF8.GetBytes($file.path + "`0")
+            [void]$sha.TransformBlock($nameBytes, 0, $nameBytes.Length, $null, 0)
             $digestBytes = [Convert]::FromHexString((Get-KghMcpDigest -Path $file.fullPath))
-            $stream.Write($nameBytes, 0, $nameBytes.Length)
-            $stream.Write($digestBytes, 0, $digestBytes.Length)
+            [void]$sha.TransformBlock($digestBytes, 0, $digestBytes.Length, $null, 0)
         }
-        ([BitConverter]::ToString($sha.ComputeHash($stream.ToArray()))).Replace('-', '').ToLowerInvariant()
-    } finally { $sha.Dispose(); $stream.Dispose() }
+        [void]$sha.TransformFinalBlock($buffer, 0, 0)
+        ([BitConverter]::ToString($sha.Hash)).Replace('-', '').ToLowerInvariant()
+    } finally { $sha.Dispose() }
 }
 
 function Assert-KghMcpPath {
@@ -259,20 +271,19 @@ function Get-KghMcpLockHash {
     param([Parameter(Mandatory)][string]$LockDirectory, [Parameter(Mandatory)][string[]]$LockFiles)
     Assert-KghMcpPath $LockDirectory | Out-Null
     $sha = [Security.Cryptography.SHA256]::Create()
-    $stream = $null
     try {
-        $stream = [IO.MemoryStream]::new()
         foreach ($name in $LockFiles) {
             $path = Join-Path $LockDirectory $name
             if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw 'KGH_MCP_LOCK_MISSING' }
             Assert-KghMcpPath $path | Out-Null
             $bytes = [IO.File]::ReadAllBytes($path)
             $nameBytes = [Text.Encoding]::UTF8.GetBytes($name + "`0")
-            $stream.Write($nameBytes, 0, $nameBytes.Length)
-            $stream.Write($bytes, 0, $bytes.Length)
+            [void]$sha.TransformBlock($nameBytes, 0, $nameBytes.Length, $null, 0)
+            [void]$sha.TransformBlock($bytes, 0, $bytes.Length, $null, 0)
         }
-        ([BitConverter]::ToString($sha.ComputeHash($stream.ToArray()))).Replace('-', '').ToLowerInvariant()
-    } finally { $sha.Dispose(); if ($stream) { $stream.Dispose() } }
+        [void]$sha.TransformFinalBlock([byte[]]::new(0), 0, 0)
+        ([BitConverter]::ToString($sha.Hash)).Replace('-', '').ToLowerInvariant()
+    } finally { $sha.Dispose() }
 }
 
 function Get-KghMcpNpmToolchain {
@@ -466,7 +477,6 @@ function Invoke-KghUvAcquire {
 function Get-KghPortableBundleHash {
     param([string]$Directory, $Descriptor)
     $files = @($Descriptor.artifactFile, $Descriptor.manifestFile) + @($Descriptor.licenseFiles)
-    $stream = [IO.MemoryStream]::new()
     $sha = [Security.Cryptography.SHA256]::Create()
     try {
         foreach ($name in $files | Sort-Object -Unique) {
@@ -476,11 +486,13 @@ function Get-KghPortableBundleHash {
             Assert-KghMcpPath $path | Out-Null
             $prefix = [Text.Encoding]::UTF8.GetBytes($name + "`0")
             $digest = [Convert]::FromHexString((Get-KghMcpDigest -Path $path))
-            $stream.Write($prefix, 0, $prefix.Length)
-            $stream.Write($digest, 0, $digest.Length)
+            [void]$sha.TransformBlock($prefix, 0, $prefix.Length, $null, 0)
+            [void]$sha.TransformBlock($digest, 0, $digest.Length, $null, 0)
         }
-        ([BitConverter]::ToString($sha.ComputeHash($stream.ToArray()))).Replace('-', '').ToLowerInvariant()
-    } finally { $sha.Dispose(); $stream.Dispose() }
+        [void]$sha.TransformFinalBlock([byte[]]::new(0), 0, 0)
+        $result = ([BitConverter]::ToString($sha.Hash)).Replace('-', '').ToLowerInvariant()
+        $result
+    } finally { $sha.Dispose() }
 }
 
 function Invoke-KghPortableAcquire {
@@ -577,7 +589,7 @@ function Test-KghMcpInstalledRecord {
         if ($LASTEXITCODE -ne 0 -or $nodeVersion -ne $Record.nodeVersion -or (Get-KghMcpDigest -Path $Record.nodePath) -ne $Record.nodeSha256) {
             throw 'KGH_MCP_NODE_RUNTIME_DRIFT'
         }
-        return [pscustomobject]@{ status = 'PASS'; version = $Record.version; lockHash = $Record.lockHash; treeHash = $treeHash }
+        return [pscustomobject]@{ status = 'PASS'; version = $Record.version; lockHash = $Record.lockHash; treeHash = $treeHash; nodeVersion = $Record.nodeVersion; nodeSha256 = $Record.nodeSha256; npmVersion = $Record.npmVersion }
     }
 
     if ($Management.kind -eq 'uv') {
@@ -601,7 +613,7 @@ function Test-KghMcpInstalledRecord {
             (Get-KghMcpDigest -Path $executable) -ne $Record.executableSha256 -or $marker.executableSha256 -ne $Record.executableSha256) {
             throw 'KGH_MCP_INSTALLED_ARTIFACT_DRIFT'
         }
-        return [pscustomobject]@{ status = 'PASS'; version = $Record.version; lockHash = $Record.lockHash; treeHash = $treeHash }
+        return [pscustomobject]@{ status = 'PASS'; version = $Record.version; lockHash = $Record.lockHash; treeHash = $treeHash; pythonVersion = $pythonVersion; pythonSha256 = Get-KghMcpDigest -Path $python }
     }
 
     if ($Management.kind -eq 'portable') {
@@ -617,7 +629,7 @@ function Test-KghMcpInstalledRecord {
             (Get-KghMcpDigest -Path $executable) -ne $Record.executableSha256 -or $marker.executableSha256 -ne $Record.executableSha256) {
             throw 'KGH_MCP_INSTALLED_ARTIFACT_DRIFT'
         }
-        return [pscustomobject]@{ status = 'PASS'; version = $Record.version; lockHash = $Record.lockHash }
+        return [pscustomobject]@{ status = 'PASS'; version = $Record.version; lockHash = $Record.lockHash; treeHash = $Record.lockHash }
     }
     throw 'KGH_MCP_VERIFICATION_ADAPTER_UNAVAILABLE'
 }
@@ -938,7 +950,7 @@ function Invoke-KghMcpAdmin {
         [switch]$Offline,
         [switch]$Confirmar,
         [switch]$TestOnly,
-        [ValidateSet('None', 'AfterOverlayWrite', 'AfterInstallPromotion')][string]$TestFailurePoint = 'None'
+        [ValidateSet('None', 'AfterOverlayWrite', 'AfterInstallPromotion', 'AfterUninstallRemoval')][string]$TestFailurePoint = 'None'
     )
 
     $template = Get-KghMcpAdminCatalog -TemplatePath $TemplatePath
@@ -947,7 +959,7 @@ function Invoke-KghMcpAdmin {
         return ,(Get-KghMcpToolStatus -TemplatePath $TemplatePath -LockRoot $LockRoot -InstallRoot $InstallRoot -StateRoot $StateRoot -GlobalConfigRoot $GlobalConfigRoot -TestOnly:$TestOnly)
     }
     if ($ServerId -notin $ids) { throw 'KGH_MCP_SERVER_UNKNOWN' }
-    if ($Accion -in @('Adquirir', 'Instalar', 'Activar', 'Desactivar', 'Actualizar', 'Restaurar') -and -not $Confirmar) {
+    if ($Accion -in @('Adquirir', 'Instalar', 'Activar', 'Desactivar', 'Actualizar', 'Restaurar', 'Desinstalar') -and -not $Confirmar) {
         throw 'KGH_MCP_MUTATION_REQUIRES_CONFIRM'
     }
     $management = $template.toolManagement[$ServerId]
@@ -969,7 +981,16 @@ function Invoke-KghMcpAdmin {
         Initialize-KghMcpState -Path $StateRoot -TestOnly:$TestOnly
         if ($Accion -in @('Adquirir', 'Instalar', 'Actualizar')) { Initialize-KghMcpPrivateRoot -Path $InstallRoot -TestOnly:$TestOnly }
         $lockPath = Join-Path $StateRoot 'manager.lock'
-        $lock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+        $lock = $null
+        for ($attempt = 0; $attempt -lt 50; $attempt++) {
+            try {
+                $lock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+                break
+            } catch [IO.IOException] {
+                if (($_.Exception.HResult -band 0xFFFF) -notin @(32, 33) -or $attempt -eq 49) { throw }
+                Start-Sleep -Milliseconds 100
+            }
+        }
         try {
             $statePath = Join-Path $StateRoot 'mcp-tools.json'
             $state = Get-KghMcpState -Path $statePath -InstallRoot ([IO.Path]::GetFullPath($InstallRoot)) -TestOnly:$TestOnly
@@ -1013,14 +1034,29 @@ function Invoke-KghMcpAdmin {
                     $record.softwareStatus = 'NOT_APPLICABLE'
                 } else {
                     if (-not $state.servers.ContainsKey($ServerId)) { throw 'KGH_MCP_NOT_INSTALLED' }
-                    $null = Test-KghMcpInstalledRecord -Management $management -Record $record -ServerId $ServerId -InstallRoot $InstallRoot
+                    $verifyResult = Test-KghMcpInstalledRecord -Management $management -Record $record -ServerId $ServerId -InstallRoot $InstallRoot
                     $record.softwareStatus = 'PASS'
+                    $record.lockHash = $verifyResult.lockHash
+                    $record.treeHash = $verifyResult.treeHash
+                    if ($management.kind -in @('npm', 'npm-cli', 'npm-mcp')) {
+                        $record.nodeVersion = $verifyResult.nodeVersion
+                        $record.nodeSha256 = $verifyResult.nodeSha256
+                        $record.npmVersion = $verifyResult.npmVersion
+                    }
+                    if ($management.kind -eq 'uv') {
+                        $record.pythonVersion = $verifyResult.pythonVersion
+                    }
                 }
                 $record.catalogStatus = 'NOT_VERIFIED'
                 $record.permissionStatus = 'NOT_VERIFIED'
                 $record.catalogCapturedAt = $null
                 $record.toolNames = @()
                 $record.rolePermissions = @{}
+                $record.catalogEvidenceHash = $null
+                $record.catalogLinkedVersion = $null
+                $record.catalogLinkedConfigHash = $null
+                $record.catalogLinkedLockHash = $null
+                $record.catalogLinkedRuntimeHashes = @{}
                 if ($CatalogEvidencePath) {
                     $evidencePath = [IO.Path]::GetFullPath($CatalogEvidencePath)
                     $statePrefix = [IO.Path]::GetFullPath($StateRoot).TrimEnd([char[]]@('\', '/')) + '\'
@@ -1059,11 +1095,25 @@ function Invoke-KghMcpAdmin {
                     $record.toolNames = $toolNamesObserved
                     $record.rolePermissions = $roles
                     $record.catalogEvidenceHash = Get-KghMcpDigest -Path $evidencePath
+                    $record.catalogLinkedVersion = $record.version
+                    if ($record.ContainsKey('lockHash')) { $record.catalogLinkedLockHash = $record.lockHash }
+                    if ($record.nativeConfig) { $record.catalogLinkedConfigHash = Get-KghMcpDigest -Path (Join-Path $GlobalConfigRoot 'kilo.json') }
+                    if ($management.kind -in @('npm', 'npm-cli', 'npm-mcp') -and $record.ContainsKey('nodeSha256')) {
+                        $record.catalogLinkedRuntimeHashes.node = $record.nodeSha256
+                        $record.catalogLinkedRuntimeHashes.executable = $record.executableSha256
+                    }
+                    if ($management.kind -eq 'uv' -and $record.ContainsKey('pythonSha256')) {
+                        $record.catalogLinkedRuntimeHashes.python = $record.pythonSha256
+                        $record.catalogLinkedRuntimeHashes.executable = $record.executableSha256
+                    }
+                    if ($management.kind -eq 'portable') {
+                        $record.catalogLinkedRuntimeHashes.executable = $record.executableSha256
+                    }
                 }
                 $state.servers[$ServerId] = $record
                 Save-KghMcpState -Path $statePath -State $state
                 $verificationStatus = if ($record.catalogStatus -eq 'OBSERVED_FROM_EVIDENCE') { 'CATALOG_OBSERVED' } elseif ($record.softwareStatus -eq 'PASS') { 'SOFTWARE_VERIFIED' } else { 'NOT_VERIFIED' }
-                return [pscustomobject]@{ status = $verificationStatus; serverId = $ServerId; version = $record.version; runtimeCatalog = $record.catalogStatus; toolNames = @($record.toolNames); rolePermissions = $record.rolePermissions }
+                return [pscustomobject]@{ status = $verificationStatus; serverId = $ServerId; version = $record.version; runtimeCatalog = $record.catalogStatus; toolNames = @($record.toolNames); rolePermissions = $record.rolePermissions; catalogLinked = [bool]($record.catalogStatus -eq 'OBSERVED_FROM_EVIDENCE') }
             }
             if ($Accion -in @('Activar', 'Desactivar', 'Restaurar')) {
                 if (-not $state.servers.ContainsKey($ServerId)) { throw 'KGH_MCP_NOT_INSTALLED' }
@@ -1129,7 +1179,53 @@ function Invoke-KghMcpAdmin {
             }
         } finally { $lock.Dispose() }
     }
-    if ($Accion -eq 'Desinstalar') { throw 'KGH_MCP_ACTION_UNSUPPORTED' }
+    if ($Accion -eq 'Desinstalar') {
+        Initialize-KghMcpState -Path $StateRoot -TestOnly:$TestOnly
+        if (Test-Path -LiteralPath $InstallRoot -PathType Container) {
+            Assert-KghMcpPrivateRoot -Path $InstallRoot -TestOnly:$TestOnly
+        }
+        $lockPath = Join-Path $StateRoot 'manager.lock'
+        $lock = $null
+        for ($attempt = 0; $attempt -lt 50; $attempt++) {
+            try {
+                $lock = [IO.File]::Open($lockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+                break
+            } catch [IO.IOException] {
+                if (($_.Exception.HResult -band 0xFFFF) -notin @(32, 33) -or $attempt -eq 49) { throw }
+                Start-Sleep -Milliseconds 100
+            }
+        }
+        try {
+            $statePath = Join-Path $StateRoot 'mcp-tools.json'
+            $state = Get-KghMcpState -Path $statePath -InstallRoot ([IO.Path]::GetFullPath($InstallRoot)) -TestOnly:$TestOnly
+            $null = Resolve-KghMcpPendingOverlay -State $state -StatePath $statePath -GlobalConfigRoot $GlobalConfigRoot
+            if (-not $state.servers.ContainsKey($ServerId)) { throw 'KGH_MCP_NOT_INSTALLED' }
+            $record = $state.servers[$ServerId]
+            $management = $template.toolManagement[$ServerId]
+
+            if ($record.active) {
+                $previousRecord = ConvertTo-Json -InputObject $record -Depth 30 | ConvertFrom-Json -AsHashtable
+                $record.active = $false
+                $record.activeVersion = $null
+                if ($record.nativeConfig) { $record.nativeConfig.enabled = $false }
+                $null = Write-KghMcpOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
+                    -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
+            }
+
+            $installedPath = [IO.Path]::GetFullPath($record.installedPath)
+            $expectedRoot = [IO.Path]::GetFullPath((Join-Path (Join-Path $InstallRoot 'packages') $ServerId)).TrimEnd([char[]]@('\', '/')) + '\'
+            if (-not $installedPath.StartsWith($expectedRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'KGH_MCP_INSTALLED_PATH_INVALID' }
+            $serverPackageRoot = [IO.Path]::GetFullPath((Join-Path (Join-Path $InstallRoot 'packages') $ServerId))
+            if (Test-Path -LiteralPath $serverPackageRoot -PathType Container) {
+                try { Assert-KghMcpPath $serverPackageRoot | Out-Null; Remove-Item -LiteralPath $serverPackageRoot -Recurse -Force }
+                catch { throw 'KGH_MCP_UNINSTALL_FAILED' }
+            }
+            if ($TestOnly -and $TestFailurePoint -eq 'AfterUninstallRemoval') { throw 'KGH_TEST_FAIL_AFTER_UNINSTALL_REMOVAL' }
+            $state.servers.Remove($ServerId)
+            Save-KghMcpState -Path $statePath -State $state
+            return [pscustomobject]@{ status = 'UNINSTALLED'; serverId = $ServerId; removedPath = $serverPackageRoot }
+        } finally { if ($lock) { $lock.Dispose() } }
+    }
     if ($Accion -eq 'Verificar') { throw 'KGH_MCP_NOT_INSTALLED' }
     (Get-KghMcpToolStatus -TemplatePath $TemplatePath -LockRoot $LockRoot -InstallRoot $InstallRoot -StateRoot $StateRoot -GlobalConfigRoot $GlobalConfigRoot -TestOnly:$TestOnly | Where-Object id -eq $ServerId)
 }
