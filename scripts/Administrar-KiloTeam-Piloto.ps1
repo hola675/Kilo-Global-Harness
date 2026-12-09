@@ -19,7 +19,7 @@ param(
     [string]$McpLockRoot,
     [string]$McpTemplatePath,
     [string]$CatalogEvidencePath,
-    [ValidateSet('None', 'AfterOverlayJournal', 'AfterOverlayRollback', 'AfterOverlayWrite', 'AfterInstallPromotion', 'AfterUninstallRemoval')][string]$McpTestFailurePoint = 'None',
+    [ValidateSet('None', 'AfterOverlayJournal', 'AfterOverlayRollback', 'AfterOverlayTempStage', 'AfterOverlayWrite', 'AfterInstallPromotion', 'AfterUninstallRemoval')][string]$McpTestFailurePoint = 'None',
     [switch]$Offline
 )
 

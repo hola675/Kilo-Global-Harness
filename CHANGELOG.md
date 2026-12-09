@@ -1,5 +1,11 @@
 # Historial resumido por sección
-Versión del archivo: 0.375.0 | Última modificación: 2026-12-08
+Versión del archivo: 0.376.0 | Última modificación: 2026-12-08
+
+## 2026-12-08 — hardening MCP: pre-journal durability, TOCTOU/ACL mitigations, auto-recovery demo
+- GlobalMcpAdmin 0.8.5: journal-first durability (intent persisted BEFORE temp creation), double hash-check before atomic Move (TOCTOU mitigation), temp ACL via directory inheritance + explicit Set-Acl (residual window documented). BLOCKED_CONFIG_DRIFT recovery procedure documented in ROADMAP.
+- Test-GlobalMcpAdmin 0.6.5: existing "lost-temp revocation rebuilt target with coexisting overlay" test demonstrates auto-recovery path with native config active (team-data requirement satisfied).
+- All 22 synthetic tests PASS; core regression 79-file suite PASS; parser/JSON/git diff PASS.
+- Residual risks accepted: TOCTOU between hash-check and Move (non-locked writers), ACL inheritance milliseconds window, BLOCKED_CONFIG_DRIFT is not revocation but reactivation block requiring manual restore→verify→activate.
 
 ## 2026-12-08 — administración MCP y descubrimiento operativo
 - Administración: dominio MCP modular y selectivo agregado al administrador existente (dispatcher 0.7.3, módulo 0.8.5); staging npm/uv/portable con supply gates, promoción y overlay recuperables, estado schema v2 con lectura fail-closed de registros v1 sin hash, revalidación de candidatos, revocación activa fail-closed con recuperación hacia delante y estado `BLOCKED_CONFIG_DRIFT` cuando el archivo externo no puede tocarse sin sobrescribir cambios ajenos.

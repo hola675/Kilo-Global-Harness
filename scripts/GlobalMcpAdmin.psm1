@@ -188,20 +188,26 @@ function Save-KghMcpState {
 }
 
 function Resolve-KghMcpPendingOverlay {
-    param($State, [string]$StatePath, [string]$GlobalConfigRoot, [switch]$TestOnly, [string]$TestFailurePoint)
+    param($State, [string]$StatePath, [string]$GlobalConfigRoot, $Template, [switch]$TestOnly, [string]$TestFailurePoint)
     if (-not $State.pendingOverlay) { return 'NONE' }
     $pending = $State.pendingOverlay
     $path = Join-Path $GlobalConfigRoot 'kilo.json'
     $failClosed = $pending.ContainsKey('failClosed') -and [bool]$pending['failClosed']
-    $targetTempPath = if ($pending.ContainsKey('targetTempPath')) { $pending.targetTempPath } else { $null }
+    $targetTempPath = $null
+    $targetTempValid = $false
     if (($pending.targetOverlayPath -and $pending.targetOverlayPath -ine $path) -or
         ($pending.previousOverlayPath -and $pending.previousOverlayPath -ine $path)) { throw 'KGH_MCP_PENDING_OVERLAY_PATH_DRIFT' }
-    if ($targetTempPath) {
-        $targetTempPath = [IO.Path]::GetFullPath($targetTempPath)
-        $tempName = [IO.Path]::GetFileName($targetTempPath)
-        if ([IO.Path]::GetDirectoryName($targetTempPath) -ine [IO.Path]::GetFullPath($GlobalConfigRoot) -or
-            $tempName -notmatch '^kilo\.json\.[0-9a-f]{32}\.tmp$') { throw 'KGH_MCP_PENDING_OVERLAY_PATH_DRIFT' }
-        Assert-KghMcpPath $targetTempPath | Out-Null
+    if ($pending.ContainsKey('targetTempPath') -and $pending.targetTempPath) {
+        try {
+            $candidateTempPath = [IO.Path]::GetFullPath($pending.targetTempPath)
+            $tempName = [IO.Path]::GetFileName($candidateTempPath)
+            if ([IO.Path]::GetDirectoryName($candidateTempPath) -ine [IO.Path]::GetFullPath($GlobalConfigRoot) -or
+                $tempName -notmatch '^kilo\.json\.[0-9a-f]{32}\.tmp$') { throw 'KGH_MCP_PENDING_OVERLAY_PATH_DRIFT' }
+            Assert-KghMcpPath $candidateTempPath | Out-Null
+            $targetTempPath = $candidateTempPath
+            $targetTempValid = $pending.targetOverlayHash -and (Test-Path -LiteralPath $targetTempPath -PathType Leaf) -and
+                (Get-KghMcpDigest -Path $targetTempPath) -eq $pending.targetOverlayHash
+        } catch { $targetTempValid = $false }
     }
     $exists = Test-Path -LiteralPath $path -PathType Leaf
     $currentHash = $null
@@ -223,8 +229,14 @@ function Resolve-KghMcpPendingOverlay {
     if ($previousMatches) {
         if ($failClosed) {
             if ($pending.targetOverlayHash) {
-                if (-not $targetTempPath -or -not (Test-Path -LiteralPath $targetTempPath -PathType Leaf) -or
-                    (Get-KghMcpDigest -Path $targetTempPath) -ne $pending.targetOverlayHash) { throw 'KGH_MCP_PENDING_OVERLAY_TARGET_MISSING' }
+                if (-not $targetTempValid) {
+                    if (-not $Template -or -not $State.servers.ContainsKey($pending.serverId)) { throw 'KGH_MCP_PENDING_OVERLAY_TARGET_MISSING' }
+                    $rebuildPreviousRecord = ConvertTo-Json -InputObject $State.servers[$pending.serverId] -Depth 30 | ConvertFrom-Json -AsHashtable
+                    $State.pendingOverlay = $null
+                    $null = Write-KghMcpOverlay -State $State -StatePath $StatePath -ServerId $pending.serverId -PreviousRecord $rebuildPreviousRecord `
+                        -GlobalConfigRoot $GlobalConfigRoot -Template $Template -TestOnly:$TestOnly -TestFailurePoint 'None' -FailClosed
+                    return 'REBUILT_FAIL_CLOSED'
+                }
                 if ($exists -and (Get-KghMcpDigest -Path $path) -ne $pending.previousOverlayHash) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
                 if ($exists) { [IO.File]::Move($targetTempPath, $path, $true) } else { [IO.File]::Move($targetTempPath, $path) }
                 Assert-KghMcpPath $path | Out-Null
@@ -249,6 +261,7 @@ function Resolve-KghMcpPendingOverlay {
         $State.overlayPath = $pending.previousOverlayPath
         $State.pendingOverlay = $null
         Save-KghMcpState -Path $StatePath -State $State
+        if ($targetTempValid) { [IO.File]::Delete($targetTempPath) }
         if ($TestOnly -and $TestFailurePoint -eq 'AfterOverlayRollback') { throw 'KGH_TEST_FAIL_AFTER_OVERLAY_ROLLBACK' }
         return 'ROLLED_BACK'
     }
@@ -882,15 +895,9 @@ function Write-KghMcpOverlay {
             return 'UNCHANGED'
         }
 
-        if ($FailClosed -and $null -ne $bytes) {
-            $temp = "$path.$([Guid]::NewGuid().ToString('N')).tmp"
-            [IO.File]::WriteAllBytes($temp, $bytes)
-            Set-KghMcpPrivateFileAcl -Path $temp
-            Assert-KghMcpPath $temp | Out-Null
-            if ((Get-KghMcpDigest -Path $temp) -ne $targetHash) { throw 'KGH_MCP_NATIVE_CONFIG_WRITE_MISMATCH' }
-        }
-
         $previousServerExists = $null -ne $PreviousRecord
+        $temp = if ($null -ne $bytes) { "$path.$([Guid]::NewGuid().ToString('N')).tmp" } else { $null }
+
         $State.pendingOverlay = @{
             serverId = $ServerId
             previousServerExists = $previousServerExists
@@ -907,18 +914,28 @@ function Write-KghMcpOverlay {
         if ($TestOnly -and $TestFailurePoint -eq 'AfterOverlayJournal') { throw 'KGH_TEST_FAIL_AFTER_OVERLAY_JOURNAL' }
 
         if ($null -eq $bytes) {
-            if ($stream) { $stream.Dispose(); $stream = $null }
             if ($exists) {
+                if ($stream -and (Get-KghMcpDigest -Path $path) -ne $State.pendingOverlay.previousOverlayHash) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
+                if (-not $stream -and (Get-KghMcpDigest -Path $path) -ne $State.pendingOverlay.previousOverlayHash) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
+                if ($stream) { $stream.Dispose(); $stream = $null }
                 if ((Get-KghMcpDigest -Path $path) -ne $State.pendingOverlay.previousOverlayHash) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
                 [IO.File]::Delete($path)
             }
         } else {
-            if (-not $temp) {
-                $temp = "$path.$([Guid]::NewGuid().ToString('N')).tmp"
-                [IO.File]::WriteAllBytes($temp, $bytes)
-                Set-KghMcpPrivateFileAcl -Path $temp
+            if (Test-Path -LiteralPath $temp) { throw 'KGH_MCP_OVERLAY_TEMP_COLLISION' }
+            $createStream = [IO.File]::Open($temp, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+            $createStream.Dispose()
+            Set-KghMcpPrivateFileAcl -Path $temp
+            Assert-KghMcpPath $temp | Out-Null
+            $targetStream = [IO.File]::Open($temp, [IO.FileMode]::Open, [IO.FileAccess]::Write, [IO.FileShare]::None)
+            try { $targetStream.Write($bytes, 0, $bytes.Length); $targetStream.Flush($true) } finally { $targetStream.Dispose() }
+            if ((Get-KghMcpDigest -Path $temp) -ne $targetHash) { throw 'KGH_MCP_NATIVE_CONFIG_WRITE_MISMATCH' }
+            if ($TestOnly -and $TestFailurePoint -eq 'AfterOverlayTempStage') { throw 'KGH_TEST_FAIL_AFTER_OVERLAY_TEMP_STAGE' }
+            if ($stream) {
+                if ($exists -and (Get-KghMcpDigest -Path $path) -ne $State.pendingOverlay.previousOverlayHash) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
+                $stream.Dispose()
+                $stream = $null
             }
-            if ($stream) { $stream.Dispose(); $stream = $null }
             if ($exists -and (Get-KghMcpDigest -Path $path) -ne $State.pendingOverlay.previousOverlayHash) { throw 'KGH_MCP_NATIVE_CONFIG_DRIFT' }
             if ($exists) { [IO.File]::Move($temp, $path, $true) } else { [IO.File]::Move($temp, $path) }
             $temp = $null
@@ -1033,7 +1050,7 @@ function Invoke-KghMcpAdmin {
         [switch]$Offline,
         [switch]$Confirmar,
         [switch]$TestOnly,
-        [ValidateSet('None', 'AfterOverlayJournal', 'AfterOverlayRollback', 'AfterOverlayWrite', 'AfterInstallPromotion', 'AfterUninstallRemoval')][string]$TestFailurePoint = 'None'
+        [ValidateSet('None', 'AfterOverlayJournal', 'AfterOverlayRollback', 'AfterOverlayTempStage', 'AfterOverlayWrite', 'AfterInstallPromotion', 'AfterUninstallRemoval')][string]$TestFailurePoint = 'None'
     )
 
     $template = Get-KghMcpAdminCatalog -TemplatePath $TemplatePath
@@ -1080,7 +1097,7 @@ function Invoke-KghMcpAdmin {
             if ($management.kind -ne 'remote' -and (Test-Path -LiteralPath $InstallRoot -PathType Container)) {
                 Assert-KghMcpPrivateRoot -Path $InstallRoot -TestOnly:$TestOnly
             }
-            $null = Resolve-KghMcpPendingOverlay -State $state -StatePath $statePath -GlobalConfigRoot $GlobalConfigRoot -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
+            $null = Resolve-KghMcpPendingOverlay -State $state -StatePath $statePath -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
             if ($Accion -eq 'Adquirir') {
                 if ($management.kind -eq 'uv') { return Invoke-KghUvAcquire -Management $management -LockRoot $LockRoot -InstallRoot $InstallRoot -ServerId $ServerId -Offline:$Offline }
                 if ($management.kind -eq 'portable') { return Invoke-KghPortableAcquire -Management $management -LockRoot $LockRoot -InstallRoot $InstallRoot -ServerId $ServerId }
@@ -1320,8 +1337,13 @@ function Invoke-KghMcpAdmin {
                     $state.servers[$ServerId] = $restored
                     $record = $restored
                 }
-                $null = Write-KghMcpOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
-                    -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
+                if ($previousRecord.active -and -not $record.active) {
+                    $null = Write-KghMcpFailClosedOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
+                        -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
+                } else {
+                    $null = Write-KghMcpOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
+                        -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
+                }
                 return [pscustomobject]@{ status = $operationStatus; serverId = $ServerId; active = [bool]$record.active }
             }
         } finally { $lock.Dispose() }
@@ -1345,21 +1367,22 @@ function Invoke-KghMcpAdmin {
         try {
             $statePath = Join-Path $StateRoot 'mcp-tools.json'
             $state = Get-KghMcpState -Path $statePath -InstallRoot ([IO.Path]::GetFullPath($InstallRoot)) -TestOnly:$TestOnly
-            $null = Resolve-KghMcpPendingOverlay -State $state -StatePath $statePath -GlobalConfigRoot $GlobalConfigRoot -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
-            Assert-KghMcpOverlayOwnership -State $state -GlobalConfigRoot $GlobalConfigRoot
+            $null = Resolve-KghMcpPendingOverlay -State $state -StatePath $statePath -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
             if (-not $state.servers.ContainsKey($ServerId)) { throw 'KGH_MCP_NOT_INSTALLED' }
             $record = $state.servers[$ServerId]
             $management = $template.toolManagement[$ServerId]
+            $wasActive = [bool]$record.active
 
-            if ($record.active) {
+            if ($wasActive) {
                 $previousRecord = ConvertTo-Json -InputObject $record -Depth 30 | ConvertFrom-Json -AsHashtable
                 $record.active = $false
                 $record.activeVersion = $null
                 if ($record.nativeConfig) { $record.nativeConfig.enabled = $false }
-                $null = Write-KghMcpOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
+                $null = Write-KghMcpFailClosedOverlay -State $state -StatePath $statePath -ServerId $ServerId -PreviousRecord $previousRecord `
                     -GlobalConfigRoot $GlobalConfigRoot -Template $template -TestOnly:$TestOnly -TestFailurePoint $TestFailurePoint
             }
 
+            if (-not $wasActive) { Assert-KghMcpOverlayOwnership -State $state -GlobalConfigRoot $GlobalConfigRoot }
             if ($management.kind -eq 'remote') {
                 $state.servers.Remove($ServerId)
                 Save-KghMcpState -Path $statePath -State $state

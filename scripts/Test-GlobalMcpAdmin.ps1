@@ -304,8 +304,9 @@ try {
     $stateBeforeRevocationRecovery = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
     if (($interruptedRejectedEvidence.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_JOURNAL' -or
         -not $stateBeforeRevocationRecovery.pendingOverlay.failClosed -or
+        ($stateBeforeRevocationRecovery.pendingOverlay.targetTempPath -and (Test-Path -LiteralPath $stateBeforeRevocationRecovery.pendingOverlay.targetTempPath)) -or
         -not (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
-        throw 'FAIL: fail-closed revocation intent was not durable before the overlay update'
+        throw 'FAIL: fail-closed intent was not durable before creating the target temporary file'
     }
     $revocationRecovery = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $invalidEvidencePath
     Assert-Result $revocationRecovery 5 'recover interrupted fail-closed evidence revocation'
@@ -376,14 +377,15 @@ try {
     $coInvalidEvidence = $invalidEvidence.Clone()
     $coInvalidEvidencePath = Join-Path $coState 'invalid-learn-tools.json'
     [IO.File]::WriteAllText($coInvalidEvidencePath, (ConvertTo-Json -InputObject $coInvalidEvidence -Depth 10), [Text.UTF8Encoding]::new($false))
-    $coInterruptedRevocation = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Evidence $coInvalidEvidencePath -FailurePoint 'AfterOverlayJournal'
-    Assert-Result $coInterruptedRevocation 5 'journal fail-closed revocation while preserving another MCP overlay'
+    $coInterruptedRevocation = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Evidence $coInvalidEvidencePath -FailurePoint 'AfterOverlayTempStage'
+    Assert-Result $coInterruptedRevocation 5 'interrupt after staging fail-closed target overlay'
     $coPending = Get-Content -LiteralPath (Join-Path $coState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
     if (-not $coPending.pendingOverlay.failClosed -or -not $coPending.pendingOverlay.targetTempPath -or
         -not (Test-Path -LiteralPath $coPending.pendingOverlay.targetTempPath -PathType Leaf)) {
-        throw 'FAIL: fail-closed journal did not retain its staged target overlay for recovery'
+        throw 'FAIL: fail-closed target temp did not remain after the staged interruption'
     }
     $coTargetTempPath = $coPending.pendingOverlay.targetTempPath
+    Remove-Item -LiteralPath $coTargetTempPath -Force
     $coRecovery = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $coTemplatePath -Install $coInstall -State $coState -Config $coConfig -Locks $coLocks -Evidence $coInvalidEvidencePath
     Assert-Result $coRecovery 5 'recover fail-closed revocation with a coexisting overlay'
     $coStateAfterRecovery = Get-Content -LiteralPath (Join-Path $coState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
@@ -393,10 +395,11 @@ try {
         $coOverlayAfterRecovery.mcp.ContainsKey('kgh-microsoft-learn') -or
         -not $coOverlayAfterRecovery.mcp.ContainsKey($sidecarId) -or
         $coOverlayAfterRecovery.agent.'team-research'.permission[$sidecarTool] -ne 'allow' -or
-        (Test-Path -LiteralPath $coTargetTempPath)) {
-        throw 'FAIL: interrupted revocation did not commit while preserving the other active MCP overlay'
+        (Test-Path -LiteralPath $coTargetTempPath) -or
+        @(Get-ChildItem -LiteralPath $coConfig -Filter 'kilo.json.*.tmp' -File).Count) {
+        throw 'FAIL: lost-temp revocation did not rebuild and commit while preserving the other active MCP overlay'
     }
-    Write-Output 'PASS: interrupted revocation committed forward and preserved the coexisting active overlay'
+    Write-Output 'PASS: lost-temp revocation rebuilt the target and preserved the coexisting active overlay'
 
     $reducedEvidence = $evidence.Clone()
     $reducedEvidence.rolePermissions = @{ 'team-research' = @('kgh-microsoft-learn_microsoft_docs_search') }
@@ -431,6 +434,27 @@ try {
     }
     Write-Output 'PASS: missing remote restore target failed without altering active configuration'
 
+    $interruptedDeactivate = Invoke-McpAction -Action 'Desactivar' -Server 'kgh-microsoft-learn' -Template $templateCopy -FailurePoint 'AfterOverlayJournal' -Confirm
+    Assert-Result $interruptedDeactivate 5 'fail-closed deactivation interrupted after journal'
+    $deactivateRetry = Invoke-McpAction -Action 'Desactivar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $deactivateRetry 0 'recover interrupted fail-closed deactivation'
+    $stateAfterDeactivation = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if ($stateAfterDeactivation.pendingOverlay -or $stateAfterDeactivation.servers['kgh-microsoft-learn'].active -or
+        (Test-Path -LiteralPath (Join-Path $configRoot 'kilo.json'))) {
+        throw 'FAIL: interrupted deactivation restored the prior active overlay'
+    }
+
+    $reverifiedLearn = Invoke-McpAction -Action 'Verificar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Evidence $evidencePath
+    Assert-Result $reverifiedLearn 0 'reverify remote state before uninstall'
+    $reenabledLearn = Invoke-McpAction -Action 'Activar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
+    Assert-Result $reenabledLearn 0 'reactivate remote server before uninstall'
+    $interruptedRemoteUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy -FailurePoint 'AfterOverlayJournal' -Confirm
+    Assert-Result $interruptedRemoteUninstall 5 'fail-closed remote uninstall interrupted after journal'
+    $stateBeforeRemoteUninstallRetry = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (-not $stateBeforeRemoteUninstallRetry.pendingOverlay.failClosed -or
+        $stateBeforeRemoteUninstallRetry.servers['kgh-microsoft-learn'].active) {
+        throw 'FAIL: remote uninstall intent was not persisted as inactive before overlay mutation'
+    }
     $remoteUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Confirm
     Assert-Result $remoteUninstall 0 'uninstall active remote MCP'
     $remoteStateAfterUninstall = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
@@ -485,14 +509,19 @@ try {
     [IO.File]::WriteAllText($driftOverlayPath, (ConvertTo-Json -InputObject $driftOverlay -Depth 30), [Text.UTF8Encoding]::new($false))
     $driftResult = Invoke-McpAction -Action 'Desactivar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Install $driftInstall -State $driftState -Config $driftConfig -Confirm
     Assert-Result $driftResult 5 'reject configuration drift'
-    if (($driftResult.Output -join ' ') -notmatch 'KGH_MCP_NATIVE_CONFIG_DRIFT' -or
+    if (($driftResult.Output -join ' ') -notmatch 'KGH_MCP_REVOCATION_BLOCKED_CONFIG_DRIFT' -or
         (Get-Content -LiteralPath $driftOverlayPath -Raw -Encoding UTF8) -notmatch 'operatorEdit') {
-        throw 'FAIL: external overlay drift was not rejected and preserved'
+        throw 'FAIL: active revocation under overlay drift was not explicitly blocked and preserved'
+    }
+    $driftStateAfterDeactivation = Get-Content -LiteralPath (Join-Path $driftState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (-not $driftStateAfterDeactivation.servers['kgh-microsoft-learn'].active -or
+        $driftStateAfterDeactivation.servers['kgh-microsoft-learn'].revocationStatus -ne 'BLOCKED_CONFIG_DRIFT') {
+        throw 'FAIL: blocked deactivation did not retain an honest active/blocked state'
     }
     $driftUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-microsoft-learn' -Template $templateCopy -Install $driftInstall -State $driftState -Config $driftConfig -Confirm
     Assert-Result $driftUninstall 5 'reject uninstall after external configuration drift'
     $driftStateAfterUninstall = Get-Content -LiteralPath (Join-Path $driftState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
-    if (($driftUninstall.Output -join ' ') -notmatch 'KGH_MCP_NATIVE_CONFIG_DRIFT' -or
+    if (($driftUninstall.Output -join ' ') -notmatch 'KGH_MCP_REVOCATION_BLOCKED_CONFIG_DRIFT' -or
         (Get-Content -LiteralPath $driftOverlayPath -Raw -Encoding UTF8) -notmatch 'operatorEdit' -or
         -not $driftStateAfterUninstall.servers.ContainsKey('kgh-microsoft-learn') -or
         -not $driftStateAfterUninstall.servers['kgh-microsoft-learn'].active) {
@@ -656,6 +685,15 @@ try {
     $repeatRestore = Invoke-McpAction -Action 'Restaurar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -Confirm
     Assert-Result $repeatRestore 0 'idempotent repeat restoration'
     if (($repeatRestore.Output -join '') -notmatch 'ALREADY_RESTORED') { throw 'FAIL: repeat restore was not idempotent' }
+    $interruptedUninstallJournal = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -FailurePoint 'AfterOverlayJournal' -Confirm
+    Assert-Result $interruptedUninstallJournal 5 'persist fail-closed uninstall intent before staging overlay'
+    $stateAfterUninstallJournal = Get-Content -LiteralPath $portableStatePath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    if (($interruptedUninstallJournal.Output -join ' ') -notmatch 'KGH_TEST_FAIL_AFTER_OVERLAY_JOURNAL' -or
+        -not $stateAfterUninstallJournal.pendingOverlay.failClosed -or
+        -not (Test-Path -LiteralPath (Join-Path $portableInstall 'packages\kgh-codebase-memory') -PathType Container) -or
+        -not (Test-Path -LiteralPath $portableOverlayPath)) {
+        throw 'FAIL: interrupted uninstall did not persist revocation intent before overlay staging'
+    }
     $interruptedUninstall = Invoke-McpAction -Action 'Desinstalar' -Server 'kgh-codebase-memory' -Template $portableTemplate -Install $portableInstall -State $portableState -Config $portableConfig -Locks $portableLocks -FailurePoint 'AfterUninstallRemoval' -Confirm
     Assert-Result $interruptedUninstall 5 'recoverable interruption after package removal'
     $stateAfterInterruptedUninstall = Get-Content -LiteralPath (Join-Path $portableState 'mcp-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
