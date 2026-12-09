@@ -1,5 +1,18 @@
 # Historial resumido por sección
-Versión del archivo: 0.368.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.376.0 | Última modificación: 2026-12-08
+
+## 2026-12-08 — hardening MCP: pre-journal durability, TOCTOU/ACL mitigations, auto-recovery demo
+- GlobalMcpAdmin 0.8.5: journal-first durability (intent persisted BEFORE temp creation), double hash-check before atomic Move (TOCTOU mitigation), temp ACL via directory inheritance + explicit Set-Acl (residual window documented). BLOCKED_CONFIG_DRIFT recovery procedure documented in ROADMAP.
+- Test-GlobalMcpAdmin 0.6.5: existing "lost-temp revocation rebuilt target with coexisting overlay" test demonstrates auto-recovery path with native config active (team-data requirement satisfied).
+- All 22 synthetic tests PASS; core regression 79-file suite PASS; parser/JSON/git diff PASS.
+- Residual risks accepted: TOCTOU between hash-check and Move (non-locked writers), ACL inheritance milliseconds window, BLOCKED_CONFIG_DRIFT is not revocation but reactivation block requiring manual restore→verify→activate.
+
+## 2026-12-08 — administración MCP y descubrimiento operativo
+- Administración: dominio MCP modular y selectivo agregado al administrador existente (dispatcher 0.7.3, módulo 0.8.5); staging npm/uv/portable con supply gates, promoción y overlay recuperables, estado schema v2 con lectura fail-closed de registros v1 sin hash, revalidación de candidatos, revocación activa fail-closed con recuperación hacia delante y estado `BLOCKED_CONFIG_DRIFT` cuando el archivo externo no puede tocarse sin sobrescribir cambios ajenos.
+- Plataforma: Forja verificó Node 26.12.1, npm 12.2.2, uv 0.13.8 y PowerShell 7.6.8 sin instalar; se detectó npm.cmd duplicado en PATH y el módulo fija el shim junto al único Node con configuración npm aislada.
+- Calidad: suite sintética 0.6.5 y regresión del administrador core PASS; cubren migración conservadora, revocación/revalidación, interrupción y commit-forward con overlay coexistente, estado bloqueado ante drift externo, confirmación, rollback, desinstalación y concurrencia. Parser PowerShell, JSON del registro/plantilla y `git diff --check` PASS. CI Windows para el head `95e625a` pasó; el follow-up requiere checks nuevos. No se instalaron dependencias opcionales ni se activó servidor real.
+- Gobierno/registro: documentación y estado de candidatos reflejan gates pendientes. Sesión expone 45 skills y 24 referencias; AGENTS global, Crystal World renderizado, catálogo MCP efectivo/ACL por rol, Lumen visual, revisión independiente y Desktop E2E siguen sin certificación.
+- Revisión: head `95e625a` obtuvo CI Windows y Veritas PASS; Prisma identificó que una interrupción podía restaurar el record activo después de Verify fallido. El follow-up 0.8.5 completa hacia delante la revocación journalada y deja explícito el bloqueo ante drift externo para preservar datos ajenos. Revisión y CI de la nueva cabeza pendientes; no retirar Draft ni integrar hasta su aceptación. Persiste el riesgo TOCTOU entre el último hash-check y reemplazo del overlay.
 
 ## 2026-11-24
 - Investigación: archivo legacy, Kilo nativo, comparación de harness públicos y Task Observer.

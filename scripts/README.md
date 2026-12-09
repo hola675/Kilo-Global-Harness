@@ -1,5 +1,5 @@
 # Plan de scripts Windows
-Versión del archivo: 0.31.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.33.0 | Última modificación: 2026-12-08
 
 F02: Diagnosticar-KiloTeam.ps1 (solo lectura, versiones, paths, presencia de configuraciones sin secretos, procesos, herramientas y salida JSON sanitizada). F03: fixture de PoC aislado y verificación manual de sesión. F13: Administrar-KiloTeam-Piloto.ps1 con modos Diagnostico, Simular, Instalar, Verificar, Actualizar, Desinstalar y Restaurar. F04: Probar-Nucleo-KiloTeam.ps1 es un procedimiento temporal de laboratorio, no el instalador F13. PowerShell 7, rutas con espacios y Unicode, códigos de salida documentados, sin admin por defecto, sin sobrescribir archivos no administrados, pruebas idempotentes y protección de junctions. No utilizar legacy como instalador.
 
@@ -72,3 +72,6 @@ Manager 0.1.1 completa inventario explícito: nueve agentes, 45 SKILL.md, 24 ref
 
 ## Resultado F13 del piloto global (2026-12-07)
 El estado de diagnóstico/fuente `NOT_RUN` anterior queda supersedido: Administrar 0.1.1 instaló y verificó 79 fuentes en el root XDG global (9 agentes, 45 skills, 24 referencias, AGENTS.md). El binario Kilo 7.8.27 listó 9/9 agentes desde dos CWD de proyectos independientes. La UI Desktop no expuso terminal ni comando de catálogo de skills, por lo que descubrimiento efectivo de skills/referencias/política es NOT_RUN. No se tocaron perfiles administrados, JSONC, MCP ni archivos por proyecto.
+
+## Continuación MCP global (2026-12-08)
+El administrador del núcleo 0.7.0 mantiene `Nucleo` como dominio predeterminado. `-Dominio Mcp` delega a `GlobalMcpAdmin.psm1` 0.8.0 y añade acciones selectivas sin reinstalar ni cambiar las 79 fuentes core. Paquetes privados fuera de workspaces, estado por raíz donde aplica, adapters npm/uv/portable con supply gates, journal recuperable del overlay y la promoción, verificación de integridad y rollback selectivo. El CLI nativo MCP y el catálogo efectivo no están disponibles en PATH/sesión: todos los candidatos permanecen disabled; no afirmar conexión ni materialización real.

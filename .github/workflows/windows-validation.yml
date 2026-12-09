@@ -1,0 +1,60 @@
+# Version: 0.1.0 | Fecha: 2026-12-08
+name: Windows PowerShell validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - work/global-tools-mcp-admin
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: PowerShell and lifecycle regressions
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Validate PowerShell parser and JSON
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = @(
+            'scripts/GlobalMcpAdmin.psm1',
+            'scripts/Administrar-KiloTeam-Piloto.ps1',
+            'scripts/Test-GlobalMcpAdmin.ps1',
+            'scripts/Test-Administrar-KiloTeam-Piloto.ps1'
+          )
+          foreach ($script in $scripts) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $PWD $script), [ref]$tokens, [ref]$errors
+            ) | Out-Null
+            if ($errors.Count) {
+              $errors | ForEach-Object { Write-Error $_ }
+              exit 1
+            }
+          }
+          @(
+            'integration/mcp/global-mcp.template.json',
+            'registry/global-pilot.json'
+          ) | ForEach-Object {
+            Get-Content -LiteralPath $_ -Raw | ConvertFrom-Json -ErrorAction Stop | Out-Null
+          }
+
+      - name: Run core administrator regression
+        shell: pwsh
+        run: ./scripts/Test-Administrar-KiloTeam-Piloto.ps1
+
+      - name: Run MCP lifecycle recovery and concurrency tests
+        shell: pwsh
+        run: ./scripts/Test-GlobalMcpAdmin.ps1

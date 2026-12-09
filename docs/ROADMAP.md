@@ -1,5 +1,5 @@
 # Roadmap de ejecución
-Versión del archivo: 0.244.0 | Última modificación: 2026-12-07
+Versión del archivo: 0.251.0 | Última modificación: 2026-12-08
 
 Leyenda: DONE_POC_LIMITED = PoC suficiente para desarrollar candidatos, certificación parcial y restricciones de activación/release vigentes; DONE_INVENTORY = inventario estático y preparación de laboratorio completados dentro del alcance; no certificación funcional ni cobertura absoluta; IN_PROGRESS = trabajo iniciado, puerta aún no superada; DONE_DOC = entregable documental completado; PENDING = no iniciado/certificado; BLOCKED = dependencia no disponible; NO_NECESARIO = brecha descartada con evidencia (solo fases condicionales). No confundir DONE_DOC con PASS de runtime.
 
@@ -29,6 +29,43 @@ La autorización del operador para el piloto global se ejerció sobre el núcleo
 
 ## Consolidación global KGH (2026-12-07)
 MAIN ya conserva versiones más nuevas que el árbol visible de agentes/skills del candidato; no se reimportan versiones antiguas. Se añadieron launchers PowerShell que usan el CWD de `InstanceState.directory`, estado Serena por hash de raíz y pareja `CBM_CACHE_DIR`/`CBM_RUNTIME_DIR` por raíz para evitar que el catálogo de lectura compartido cruce proyectos. Prueba unitaria propia, parser PowerShell, plantilla JSON y rechazo cerrado PASS; cinco entradas disabled. Los locks npm de Context7 y ast-grep están portados con raíz kgh-*; el `uv.lock` de Serena permanece candidato-local. Revisión completa de licencias/vulnerabilidades pendiente. Playwright no tiene lock/config/launcher en ese candidato; conservar disabled. Ningún MCP fue iniciado y no hubo instalación. El siguiente paso es completar importación auditada del lock Serena, revisión estática, PR y aceptación antes de instalación global.
+
+## Continuación KILO-GLOBAL-HARNESS-TEAM (2026-12-08)
+
+En rama temporal `work/global-tools-mcp-admin`, sin tocar PR #181 ni reinstalar el núcleo, se amplió `Administrar-KiloTeam-Piloto.ps1` a 0.7.3 y módulo `GlobalMcpAdmin.psm1` a 0.8.5. El módulo implementa diagnóstico, adquisición en staging, promoción recuperable, verificación íntegra, activación/desactivación selectiva, actualización, restauración y desinstalación; adaptadores cubren npm, uv y artefactos portables declarados con hash/licencias. El remoto Learn no se instala como paquete. Todas las entradas siguen disabled y sus estados `supplyChainStatus` pendientes bloquean paquetes reales.
+
+`Test-GlobalMcpAdmin.ps1` 0.6.5 PASS, incluyendo commit-forward fail-closed tras interrupción con otro overlay activo y bloqueo explícito cuando el hash externo no permite revocar sin sobrescribir. Schema migration, candidatos, evidencia inválida/expirada, rollback, confirmación, drift activo/inactivo, uninstall remoto/local y contención por lock también pasan. `Test-Administrar-KiloTeam-Piloto.ps1`, parser PowerShell, plantilla/registro JSON y `git diff --check` pasan; la instalación 79/79 anterior se conserva sin repetirla. CI Windows para `95e625a` pasó; el siguiente head requiere sus propios checks. Nada de esto acredita catálogo/permisos Kilo efectivos, instalación de terceros, protocolo MCP real, carga Desktop ni concurrencia real de servidores.
+
+Fuentes oficiales consultadas: Kilo admite permisos MCP namespaced y reglas en `agent.<id>.permission`; Microsoft Learn documenta servicio Streamable HTTP y los nombres `microsoft_docs_search`, `microsoft_docs_fetch`, `microsoft_code_sample_search`, pero exige descubrir el catálogo dinámico mediante cliente MCP, no invocar el endpoint como API directa. La sesión actual expone 45 skills y se observaron 24 referencias globales; aplicación automática del AGENTS global y consulta/uso de la referencia Crystal World en una UI renderizada siguen sin evidencia. Lumen cargó las skills de diseño/accesibilidad, pero su inspección visual del workspace fue NOT_RUN por falta de acceso a esa raíz en su subcontexto.
+
+Los contextos de dos raíces sintéticas y aislamiento sin copias del Harness conservan el PASS reportado previamente; no se repitieron. El head `95e625a` obtuvo CI Windows y Veritas PASS; Prisma detectó que un rollback del journal podía restaurar permisos tras una revocación interrumpida. El follow-up 0.8.5 conserva un archivo temporal protegido para completar la revocación al reconciliar; ante drift externo, registra `BLOCKED_CONFIG_DRIFT`, preserva el archivo y bloquea reactivación hasta resolverlo manualmente. Revisión/CI de la nueva cabeza siguen pendientes; PR permanece Draft. No se observó un MCP en la sesión Kilo actual ni está disponible `kilo` en PATH; catálogo efectivo, permisos por rol, operación online/offline, adquisición autorizada y utilización delegada siguen NOT_RUN/BLOCKED.
+
+## Residual risks y procedimientos MCP (2026-12-08)
+
+Tras la revisión focal de team-security (Bastión) en head `64b2204`, se documentan las siguientes ventanas residuales y procedimientos de recuperación:
+
+### Ventanas residuales aceptadas con mitigación
+
+1. **Pre-journal crash window** (mitigada): La intención de escritura (entrada `pendingOverlay`) se persiste ANTES de crear el archivo temporal. Si el proceso falla entre journal y temp, la reconciliación en `Resolve-KghMcpPendingOverlay` detecta la intención sin temp y puede reconstruir el overlay desde `Template` + `PreviousRecord` (fail-closed) o hacer rollback al estado anterior.
+
+2. **TOCTOU hash→Move** (mitigada con doble verificación): Entre la verificación de hash del archivo destino y el `Move` atómico, un escritor externo no coordinado podría modificar el archivo. Mitigación: doble verificación de hash inmediatamente antes del `Move` (stream abierto + verificación post-Dispose) y serialización por `manager.lock`. Ventana residual aceptada: escritor externo que no use el lock podría colisionar; probabilidad baja en operación normal.
+
+3. **ACL inheritance window** (ventana residual documentada): El archivo temporal se crea con el ACL heredado del directorio (ya restringido a owner/SYSTEM/Administrators) y luego se aplica `Set-KghMcpPrivateFileAcl` explícitamente. Ventana de milisegundos entre creación y ACL explícito. Mitigación: directorio padre ya tiene ACL restrictiva; no se observó explotación práctica.
+
+### Estado `BLOCKED_CONFIG_DRIFT` — no es revocación, es bloqueo de reactivación
+
+Cuando `Verificar` detecta drift externo en `kilo.json` (hash ≠ `previousOverlayHash`) y el servidor estaba activo:
+- **No se sobrescribe** el archivo externo (se preserva la edición del propietario)
+- Se registra `revocationStatus = 'BLOCKED_CONFIG_DRIFT'` y `revocationFailure` en el registro del servidor
+- Se lanza `KGH_MCP_REVOCATION_BLOCKED_CONFIG_DRIFT`
+- El servidor permanece **activo en el estado** pero su overlay nativo no se revoca automáticamente
+
+**Procedimiento de recuperación manual:**
+1. Propietario restaura `kilo.json` al estado gestionado (hash = `previousOverlayHash`)
+2. Ejecuta `Verificar` con evidencia válida → limpia `BLOCKED_CONFIG_DRIFT`
+3. Ejecuta `Activar` con `-Confirmar` → reactiva con overlay consistente
+
+Este diseño evita destrucción de datos del usuario y fuerza reconciliación explícita.
 
 ## F09.6-A — Distribución local y bloqueo de modelo (2026-12-07)
 
